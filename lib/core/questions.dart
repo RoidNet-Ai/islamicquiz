@@ -1,4 +1,4 @@
-// Question model and aggregation. Content batches in questions1..15.dart.
+// Question model and aggregation. Content batches in questions1..18.dart.
 import 'questions1.dart';
 import 'questions2.dart';
 import 'questions3.dart';
@@ -14,6 +14,9 @@ import 'questions12.dart';
 import 'questions13.dart';
 import 'questions14.dart';
 import 'questions15.dart';
+import 'questions16.dart';
+import 'questions17.dart';
+import 'questions18.dart';
 
 class Q {
   const Q(this.id, this.cat, this.level, this.q, this.options, this.answer,
@@ -33,6 +36,7 @@ const allQuestions = <Q>[
   ...batch7, ...batch8, ...batch9,
   ...batch10, ...batch11, ...batch12,
   ...batch13, ...batch14, ...batch15,
+  ...batch16, ...batch17, ...batch18,
 ];
 
 const cats = ['anbiya', 'quran', 'sira', 'fiqh', 'aqida', 'akhlaq'];
