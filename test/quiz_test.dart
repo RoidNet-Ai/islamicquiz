@@ -3,9 +3,9 @@ import 'package:islamicquiz/core/questions.dart';
 
 void main() {
   test('questions: 600 originals across 6 categories and 3 levels', () {
-    expect(allQuestions.length, greaterThanOrEqualTo(890));
+    expect(allQuestions.length, greaterThanOrEqualTo(1040));
     for (final c in cats) {
-      expect(byCat(c).length, greaterThanOrEqualTo(145), reason: c);
+      expect(byCat(c).length, greaterThanOrEqualTo(170), reason: c);
       expect(byCatLevel(c, 1).isNotEmpty, true, reason: '$c easy');
       expect(byCatLevel(c, 2).isNotEmpty, true, reason: '$c medium');
       expect(byCatLevel(c, 3).isNotEmpty, true, reason: '$c hard');
