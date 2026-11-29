@@ -63,5 +63,9 @@ class S {
     'questions_count': 'questions',
   };
 
+  /// Raw locale tables, exposed for tests so coverage checks bypass the
+  /// English fallback in [t].
+  static Map<String, Map<String, String>> get debugTable => {'ar': _ar, 'en': _en};
+
   String t(String k) => (code == 'ar' ? _ar : _en)[k] ?? _en[k] ?? k;
 }
