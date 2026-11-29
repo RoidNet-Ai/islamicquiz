@@ -41,6 +41,7 @@ import 'questions39.dart';
 import 'questions40.dart';
 import 'questions41.dart';
 import 'questions42.dart';
+import 'questions43.dart';
 
 class Q {
   const Q(this.id, this.cat, this.level, this.q, this.options, this.answer,
@@ -65,6 +66,7 @@ const allQuestions = <Q>[
   ...batch22, ...batch23, ...batch24,
   ...batch25, ...batch26, ...batch27,
   ...batch28, ...batch29, ...batch30, ...batch31, ...batch32, ...batch33, ...batch34, ...batch35, ...batch36, ...batch37, ...batch38, ...batch39, ...batch40, ...batch41, ...batch42,
+    ...batch43,
 ];
 
 const cats = ['anbiya', 'quran', 'sira', 'fiqh', 'aqida', 'akhlaq'];
