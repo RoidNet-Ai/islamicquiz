@@ -1,0 +1,67 @@
+// AR (primary) + EN UI strings.
+class S {
+  S(this.code);
+  final String code;
+  bool get rtl => code == 'ar';
+
+  static const _ar = {
+    'app_name': 'أسئلة دينية',
+    'tab_play': 'العب',
+    'tab_daily': 'تحدي اليوم',
+    'tab_duel': 'تحدي ثنائي',
+    'choose_cat': 'اختر الفئة',
+    'choose_level': 'اختر المستوى',
+    'anbiya': 'الأنبياء',
+    'quran': 'القرآن الكريم',
+    'sira': 'السيرة النبوية',
+    'fiqh': 'الفقه',
+    'aqida': 'العقيدة',
+    'akhlaq': 'الأخلاق',
+    'easy': 'سهل',
+    'medium': 'متوسط',
+    'hard': 'صعب',
+    'score': 'النتيجة',
+    'next': 'التالي',
+    'finish': 'النتيجة النهائية',
+    'explanation': 'الشرح',
+    'restart': 'إعادة',
+    'player1': 'اللاعب ١',
+    'player2': 'اللاعب ٢',
+    'turn_of': 'الدور على',
+    'wins': 'فاز',
+    'draw': 'تعادل',
+    'daily_intro': 'عشرة أسئلة جديدة كل يوم من كل الفئات',
+    'questions_count': 'سؤالا',
+  };
+  static const _en = {
+    'app_name': 'Islamic Quiz',
+    'tab_play': 'Play',
+    'tab_daily': 'Daily',
+    'tab_duel': 'Duel',
+    'choose_cat': 'Choose a category',
+    'choose_level': 'Choose a level',
+    'anbiya': 'Prophets',
+    'quran': 'Quran',
+    'sira': 'Sira',
+    'fiqh': 'Fiqh',
+    'aqida': 'Aqida',
+    'akhlaq': 'Manners',
+    'easy': 'Easy',
+    'medium': 'Medium',
+    'hard': 'Hard',
+    'score': 'Score',
+    'next': 'Next',
+    'finish': 'Final score',
+    'explanation': 'Explanation',
+    'restart': 'Restart',
+    'player1': 'Player 1',
+    'player2': 'Player 2',
+    'turn_of': 'Turn of',
+    'wins': 'wins',
+    'draw': 'Draw',
+    'daily_intro': 'Ten new questions every day from all categories',
+    'questions_count': 'questions',
+  };
+
+  String t(String k) => (code == 'ar' ? _ar : _en)[k] ?? _en[k] ?? k;
+}

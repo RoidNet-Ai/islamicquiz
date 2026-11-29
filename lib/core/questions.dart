@@ -1,0 +1,35 @@
+// Question model and aggregation. Content batches in questions1..3.dart.
+import 'questions1.dart';
+import 'questions2.dart';
+import 'questions3.dart';
+
+class Q {
+  const Q(this.id, this.cat, this.level, this.q, this.options, this.answer,
+      this.why);
+  final String id;
+  final String cat; // anbiya|quran|sira|fiqh|aqida|akhlaq
+  final int level; // 1 easy, 2 medium, 3 hard
+  final String q;
+  final List<String> options;
+  final int answer;
+  final String why;
+}
+
+const allQuestions = <Q>[...batch1, ...batch2, ...batch3];
+
+const cats = ['anbiya', 'quran', 'sira', 'fiqh', 'aqida', 'akhlaq'];
+
+List<Q> byCat(String cat) => allQuestions.where((q) => q.cat == cat).toList();
+
+List<Q> byCatLevel(String cat, int level) =>
+    allQuestions.where((q) => q.cat == cat && q.level == level).toList();
+
+/// Daily challenge: 10 questions rotating by date, mixed across categories.
+List<Q> dailyChallenge(DateTime now) {
+  final day = now.difference(DateTime(now.year)).inDays;
+  final out = <Q>[];
+  for (var i = 0; i < 10; i++) {
+    out.add(allQuestions[(day * 10 + i) % allQuestions.length]);
+  }
+  return out;
+}
