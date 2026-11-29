@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
 
 void main() {
-  test('questions: 300 originals across 6 categories and 3 levels', () {
-    expect(allQuestions.length, greaterThanOrEqualTo(290));
+  test('questions: 450 originals across 6 categories and 3 levels', () {
+    expect(allQuestions.length, greaterThanOrEqualTo(440));
     for (final c in cats) {
-      expect(byCat(c).length, greaterThanOrEqualTo(45), reason: c);
+      expect(byCat(c).length, greaterThanOrEqualTo(70), reason: c);
       expect(byCatLevel(c, 1).isNotEmpty, true, reason: '$c easy');
       expect(byCatLevel(c, 2).isNotEmpty, true, reason: '$c medium');
       expect(byCatLevel(c, 3).isNotEmpty, true, reason: '$c hard');
