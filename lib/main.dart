@@ -90,33 +90,57 @@ class QuizSession extends StatefulWidget {
 }
 
 class _QuizSessionState extends State<QuizSession> {
+  late List<Q> _qs = widget.qs;
+  final _missed = <Q>[];
   int _i = 0, _score = 0;
   int? _picked;
+  bool _reviewing = false;
+
+  void _startReview() => setState(() {
+        _qs = List.of(_missed);
+        _missed.clear();
+        _i = 0;
+        _score = 0;
+        _picked = null;
+        _reviewing = true;
+      });
 
   @override
   Widget build(BuildContext context) {
     final s = widget.s;
-    if (_i >= widget.qs.length) {
+    if (_i >= _qs.length) {
       return Center(
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text('${s.t('finish')}: $_score / ${widget.qs.length}',
+          Text('${s.t('finish')}: $_score / ${_qs.length}',
               style:
                   const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+          if (_missed.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text("${s.t('mistakes_count')}: ${_missed.length}"),
+            const SizedBox(height: 8),
+            FilledButton.tonal(
+              onPressed: _startReview,
+              child: Text(s.t('review_mistakes')),
+            ),
+          ],
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: () => widget.onDone(_score, widget.qs.length),
+            onPressed: () => widget.onDone(_score, _qs.length),
             child: Text(s.t('restart')),
           ),
         ]),
       );
     }
-    final q = widget.qs[_i];
+    final q = _qs[_i];
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (widget.label != null)
+        if (_reviewing)
+          Text(s.t('review_mistakes'),
+              style: const TextStyle(color: Colors.grey))
+        else if (widget.label != null)
           Text(widget.label!, style: const TextStyle(color: Colors.grey)),
-        Text('${s.t('score')}: $_score  ·  ${_i + 1}/${widget.qs.length}'),
+        Text('${s.t('score')}: $_score  ·  ${_i + 1}/${_qs.length}'),
         const SizedBox(height: 12),
         Text(q.q,
             style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600)),
@@ -140,7 +164,11 @@ class _QuizSessionState extends State<QuizSession> {
                   ? null
                   : () => setState(() {
                         _picked = o;
-                        if (o == q.answer) _score++;
+                        if (o == q.answer) {
+                          _score++;
+                        } else {
+                          _missed.add(q);
+                        }
                       }),
               child: Text(q.options[o], textAlign: TextAlign.center),
             ),
