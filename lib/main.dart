@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/questions.dart';
 import 'core/strings.dart';
 import 'core/guide.dart';
+import 'reminder_tile.dart';
 
 void main() => runApp(const App());
 
@@ -42,6 +43,18 @@ class _HomeState extends State<Home> {
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(title: Text(s.t('app_name')), actions: [
+          IconButton(
+            key: const Key('reminder_button'),
+            icon: const Icon(Icons.notifications_outlined, color: Colors.white),
+            tooltip: s.t('reminder_title'),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              builder: (_) => Directionality(
+                textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+                child: SafeArea(child: ReminderTile(lang: widget.lang)),
+              ),
+            ),
+          ),
           TextButton(
             onPressed: () =>
                 widget.onLang(widget.lang == 'ar' ? 'en' : 'ar'),
