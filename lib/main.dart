@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'core/questions.dart';
 import 'core/strings.dart';
+import 'core/guide.dart';
 
 void main() => runApp(const App());
 
@@ -51,6 +52,7 @@ class _HomeState extends State<Home> {
         body: switch (_tab) {
           1 => DailyPage(s: s),
           2 => DuelPage(s: s),
+          3 => GuidePage(s: s),
           _ => PlayPage(s: s),
         },
         bottomNavigationBar: NavigationBar(
@@ -64,6 +66,8 @@ class _HomeState extends State<Home> {
                 label: s.t('tab_daily')),
             NavigationDestination(
                 icon: const Icon(Icons.people), label: s.t('tab_duel')),
+            NavigationDestination(
+                icon: const Icon(Icons.menu_book), label: s.t('tab_guide')),
           ],
         ),
       ),
@@ -396,5 +400,43 @@ class _DuelPageState extends State<DuelPage> {
         ],
       ]),
     );
+  }
+}
+
+/// What's new + short study guide tab.
+class GuidePage extends StatelessWidget {
+  const GuidePage({super.key, required this.s});
+  final S s;
+  @override
+  Widget build(BuildContext context) {
+    final ar = s.rtl;
+    return ListView(padding: const EdgeInsets.all(16), children: [
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s.t('whats_new'),
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Text('- ${s.t('wn1')}'),
+            Text('- ${s.t('wn2')}'),
+            Text('- ${s.t('wn3')}'),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 12),
+      for (final g in guideSections)
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(ar ? g.titleAr : g.titleEn,
+                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              Text(ar ? g.bodyAr : g.bodyEn),
+            ]),
+          ),
+        ),
+    ]);
   }
 }

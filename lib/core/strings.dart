@@ -5,6 +5,11 @@ class S {
   bool get rtl => code == 'ar';
 
   static const _ar = {
+    'tab_guide': 'الدليل',
+    'whats_new': 'ما الجديد',
+    'wn1': '٢٦٠٠ سؤال أصلي في ست فئات وثلاثة مستويات.',
+    'wn2': 'تحدي يومي جديد كل يوم من كل الفئات.',
+    'wn3': 'تحدي ثنائي للعب مع صديق على نفس الجهاز.',
     'app_name': 'أسئلة دينية',
     'tab_play': 'العب',
     'tab_daily': 'تحدي اليوم',
@@ -36,6 +41,11 @@ class S {
     'questions_count': 'سؤالا',
   };
   static const _en = {
+    'tab_guide': 'Guide',
+    'whats_new': "What's new",
+    'wn1': '2,600 original questions across six categories and three levels.',
+    'wn2': 'A fresh daily challenge every day from all categories.',
+    'wn3': 'A two-player duel on the same device.',
     'app_name': 'Islamic Quiz',
     'tab_play': 'Play',
     'tab_daily': 'Daily',
