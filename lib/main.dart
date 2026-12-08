@@ -4,6 +4,7 @@ import 'core/strings.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
 
+import 'features/settings/settings_page.dart';
 void main() => runApp(const App());
 
 class App extends StatefulWidget {
@@ -43,6 +44,11 @@ class _HomeState extends State<Home> {
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(title: Text(s.t('app_name')), actions: [
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RoidnetSettingsPage())),
+          ),
           IconButton(
             key: const Key('reminder_button'),
             icon: const Icon(Icons.notifications_outlined, color: Colors.white),
