@@ -28,6 +28,19 @@ void main() {
     }
   });
 
+  test('playable prompts are distinct after Arabic text normalization', () {
+    final seen = <String, String>{};
+    for (final q in allQuestions) {
+      final key = q.q
+          .replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '')
+          .replaceAll(RegExp(r'[أإآ]'), 'ا')
+          .replaceAll('ى', 'ي')
+          .replaceAll(RegExp(r'[^ء-يA-Za-z0-9]'), '');
+      expect(seen[key], isNull, reason: '${q.id} duplicates ${seen[key]}');
+      seen[key] = q.id;
+    }
+  });
+
   test('daily challenge returns 10 questions deterministically per day', () {
     final a = dailyChallenge(DateTime(2026, 3, 5));
     final b = dailyChallenge(DateTime(2026, 3, 5));
