@@ -90,6 +90,12 @@ def main():
     tap('خيارات الاختبار')
     tap('الإعدادات')
     shot('03-settings', 'سياسة الخصوصية')
+    back()
+    find('ابدأ جولة')
+    # The daily set now draws from every category, so open it on the device too.
+    tap('خيارات الاختبار')
+    tap('تحدي اليوم')
+    shot('04-daily', 'السؤال: ١ من ١٠', exact=False)
 
 
 if __name__ == '__main__':
