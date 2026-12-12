@@ -60,7 +60,13 @@ class _HomeState extends State<Home> {
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(s.t('app_name')),
+          // Large accessibility text used to push the toolbar wider than a
+          // small phone, clipping the app name. Shrink it instead.
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(s.t('app_name')),
+          ),
           actions: [
             PopupMenuButton<int>(
               tooltip: s.t('menu'),
@@ -99,11 +105,11 @@ class _HomeState extends State<Home> {
                 ),
               ),
             ),
-            TextButton(
+            IconButton(
+              key: const Key('language_button'),
+              icon: const Icon(Icons.translate),
+              tooltip: widget.lang == 'ar' ? 'الإنجليزية' : 'العربية',
               onPressed: () => widget.onLang(widget.lang == 'ar' ? 'en' : 'ar'),
-              child: widget.lang == 'ar'
-                  ? const Text('الإنجليزية')
-                  : const Text('العربية', style: _arabicStyle),
             ),
           ],
         ),

@@ -1,0 +1,213 @@
+// Small-screen and large-text checks for the screens a player actually sees.
+//
+//   LAYOUT_SHOTS=1 flutter test test/layout_stress_test.dart
+//
+// Screenshots land in /downloads/quiz-stress-<screen>.png at 2x.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/questions.dart';
+import 'package:islamicquiz/core/strings.dart';
+import 'package:islamicquiz/features/settings/settings_page.dart';
+import 'package:islamicquiz/main.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const _sizes = [Size(320, 568), Size(360, 640)];
+const _scales = [1.0, 1.3, 1.6, 2.0];
+
+Future<void> _loadFonts() async {
+  final loader = FontLoader('Almarai');
+  for (final weight in ['Light', 'Regular', 'Bold', 'ExtraBold']) {
+    loader.addFont(rootBundle.load('assets/fonts/almarai/Almarai-$weight.ttf'));
+  }
+  await loader.load();
+
+  // Icons and Latin text so the screenshots show what a device shows.
+  final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/tmp/flutter';
+  final icons = FontLoader('MaterialIcons');
+  icons.addFont(
+    Future.value(
+      ByteData.sublistView(
+        File(
+          '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+        ).readAsBytesSync(),
+      ),
+    ),
+  );
+  await icons.load();
+  final noto =
+      Platform.environment['FONT_DIR'] ?? '/usr/share/fonts/truetype/noto';
+  final latin = FontLoader('Roboto');
+  for (final name in ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']) {
+    latin.addFont(
+      Future.value(ByteData.sublistView(File('$noto/$name').readAsBytesSync())),
+    );
+  }
+  await latin.load();
+}
+
+Future<void> _shoot(GlobalKey boundary, String name) async {
+  if (Platform.environment['LAYOUT_SHOTS'] != '1') return;
+  await Future<void>.delayed(Duration.zero);
+  final layer =
+      boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final picture = await layer.toImage(pixelRatio: 2);
+  final png = await picture.toByteData(format: ui.ImageByteFormat.png);
+  File('/downloads/quiz-stress-$name.png')
+      .writeAsBytesSync(png!.buffer.asUint8List());
+  picture.dispose();
+}
+
+Q get _longestQuestion =>
+    allQuestions.reduce((a, b) => _weight(a) >= _weight(b) ? a : b);
+
+int _weight(Q q) => q.q.length + q.options.fold<int>(0, (n, o) => n + o.length);
+
+void main() {
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    await _loadFonts();
+  });
+
+  void setUpView(WidgetTester t, Size size, double scale) {
+    t.view.physicalSize = size;
+    t.view.devicePixelRatio = 1;
+    t.platformDispatcher.textScaleFactorTestValue = scale;
+    addTearDown(() {
+      t.view.reset();
+      t.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+  }
+
+  /// Answers [qs] wrong, walking to the round result screen.
+  Future<void> playThroughWrong(WidgetTester t, List<Q> qs) async {
+    for (final q in qs) {
+      final wrong = find.text(q.options[(q.answer + 1) % q.options.length]);
+      await t.ensureVisible(wrong);
+      await t.tap(wrong);
+      await t.pumpAndSettle();
+      final next = find.text(S('ar').t('next'));
+      await t.ensureVisible(next);
+      await t.tap(next);
+      await t.pumpAndSettle();
+    }
+  }
+
+  Widget session(List<Q> qs, {Key? key}) => MaterialApp(
+    key: key,
+    debugShowCheckedModeBanner: false,
+    theme: quizTheme(arabic: true),
+    home: Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('القرآن الكريم')),
+        body: QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {}),
+      ),
+    ),
+  );
+
+  testWidgets('hub, question, feedback, result and settings fit a small phone '
+      'with large text', (t) async {
+    setUpView(t, const Size(320, 568), 1.3);
+    final key = GlobalKey();
+
+    await t.pumpWidget(RepaintBoundary(key: key, child: const App()));
+    await t.pumpAndSettle();
+    expect(find.text(S('ar').t('hub_start')), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.runAsync(() => _shoot(key, 'hub'));
+
+    final longest = _longestQuestion;
+    await t.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: session([longest], key: const ValueKey('longest')),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text(longest.q), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.runAsync(() => _shoot(key, 'question'));
+
+    final wrong = find.text(
+      longest.options[(longest.answer + 1) % longest.options.length],
+    );
+    await t.ensureVisible(wrong);
+    await t.tap(wrong);
+    await t.pumpAndSettle();
+    expect(find.text(longest.sourceAr), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.runAsync(() => _shoot(key, 'feedback'));
+
+    final round = byCat('anbiya').take(3).toList();
+    await t.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: session(round, key: const ValueKey('round')),
+      ),
+    );
+    await t.pumpAndSettle();
+    await playThroughWrong(t, round);
+    expect(find.text(S('ar').t('review_mistakes')), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.runAsync(() => _shoot(key, 'result'));
+
+    await t.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: quizTheme(arabic: true),
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const Scaffold(body: SafeArea(child: RoidnetSettingsPage())),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await t.runAsync(() => _shoot(key, 'settings'));
+  });
+
+  for (final scale in _scales) {
+    for (final size in _sizes) {
+      testWidgets(
+        'hub has no overflow at ${size.width.toInt()}x${size.height.toInt()} '
+        'and text scale $scale',
+        (t) async {
+          setUpView(t, size, scale);
+          await t.pumpWidget(const App());
+          await t.pumpAndSettle();
+          expect(find.text(S('ar').t('app_name')), findsOneWidget);
+          expect(t.takeException(), isNull);
+        },
+      );
+
+      testWidgets('round result has no overflow at ${size.width.toInt()}x'
+          '${size.height.toInt()} and text scale $scale', (t) async {
+        setUpView(t, size, scale);
+        final round = byCat('anbiya').take(3).toList();
+        await t.pumpWidget(session(round));
+        await t.pumpAndSettle();
+        await playThroughWrong(t, round);
+        expect(find.text(S('ar').t('review_mistakes')), findsOneWidget);
+        expect(t.takeException(), isNull);
+      });
+
+      testWidgets('longest question has no overflow at ${size.width.toInt()}x'
+          '${size.height.toInt()} and text scale $scale', (t) async {
+        setUpView(t, size, scale);
+        final longest = _longestQuestion;
+        await t.pumpWidget(session([longest]));
+        await t.pumpAndSettle();
+        expect(find.text(longest.q), findsOneWidget);
+        expect(t.takeException(), isNull);
+      });
+    }
+  }
+}

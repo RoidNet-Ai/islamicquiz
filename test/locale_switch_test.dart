@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islamicquiz/main.dart';
 
 void main() {
@@ -7,7 +8,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('ابدأ جولة'), findsWidgets);
 
-    await tester.tap(find.text('الإنجليزية'));
+    await tester.tap(find.byKey(const Key('language_button')));
     await tester.pumpAndSettle();
 
     expect(
