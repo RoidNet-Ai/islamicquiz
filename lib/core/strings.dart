@@ -6,6 +6,12 @@ class S {
 
   String digits(int n) => numerals('$n');
 
+  String fraction(int current, int total, {bool spaced = false}) => rtl
+      ? '${digits(current)} من ${digits(total)}'
+      : spaced
+      ? '$current / $total'
+      : '$current/$total';
+
   String numerals(String value, {bool decimal = false}) {
     if (!rtl) return value;
     final text = decimal
@@ -63,6 +69,7 @@ class S {
     'medium': 'متوسط',
     'hard': 'صعب',
     'score': 'النتيجة',
+    'question': 'السؤال',
     'next': 'التالي',
     'finish': 'النتيجة النهائية',
     'explanation': 'الشرح',
@@ -122,6 +129,7 @@ class S {
     'medium': 'Medium',
     'hard': 'Hard',
     'score': 'Score',
+    'question': 'Question',
     'next': 'Next',
     'finish': 'Final score',
     'explanation': 'Explanation',

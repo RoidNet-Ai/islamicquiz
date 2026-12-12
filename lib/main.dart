@@ -197,7 +197,7 @@ class _QuizSessionState extends State<QuizSession> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              '${s.t('finish')}: ${s.digits(_score)} / ${s.digits(_qs.length)}',
+              '${s.t('finish')}: ${s.fraction(_score, _qs.length, spaced: true)}',
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             if (_missed.isNotEmpty) ...[
@@ -232,7 +232,7 @@ class _QuizSessionState extends State<QuizSession> {
           else if (widget.label != null)
             Text(widget.label!, style: const TextStyle(color: Colors.grey)),
           Text(
-            '${s.t('score')}: ${s.digits(_score)}  ·  ${s.digits(_i + 1)}/${s.digits(_qs.length)}',
+            '${s.t('score')}: ${s.digits(_score)}  ·  ${s.t('question')}: ${s.fraction(_i + 1, _qs.length)}',
           ),
           const SizedBox(height: 12),
           Text(
@@ -646,7 +646,7 @@ class _DuelPageState extends State<DuelPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}  ·  ${s.digits(_i + 1)}/${s.digits(qs.length)}',
+            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}  ·  ${s.fraction(_i + 1, qs.length)}',
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               color: Color(0xFF1B5E20),

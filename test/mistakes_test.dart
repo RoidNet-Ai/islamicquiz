@@ -36,7 +36,7 @@ void main() {
     await tester.pump();
 
     // Finish screen shows 2/3 and one mistake with a review button.
-    expect(find.text('${S('ar').t('finish')}: ٢ / ٣'), findsOneWidget);
+    expect(find.text('${S('ar').t('finish')}: ٢ من ٣'), findsOneWidget);
     expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsOneWidget);
     expect(find.text(S('ar').t('review_mistakes')), findsWidgets);
 
@@ -44,14 +44,14 @@ void main() {
     await tester.tap(find.text(S('ar').t('review_mistakes')).first);
     await tester.pump();
     expect(find.text(qs[0].q), findsOneWidget);
-    expect(find.textContaining("١/١"), findsOneWidget);
+    expect(find.textContaining("١ من ١"), findsOneWidget);
 
     // Answer it correctly this time; review ends with no mistakes left.
     await tester.tap(find.text(qs[0].options[qs[0].answer]).first);
     await tester.pump();
     await tester.tap(find.text(S('ar').t('next')));
     await tester.pump();
-    expect(find.text('${S('ar').t('finish')}: ١ / ١'), findsOneWidget);
+    expect(find.text('${S('ar').t('finish')}: ١ من ١'), findsOneWidget);
     expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsNothing);
   });
 }
