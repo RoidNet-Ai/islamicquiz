@@ -2,11 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/strings.dart';
 import 'package:islamicquiz/main.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets(
     'category opens ten questions, shows citations, then starts next round',
     (tester) async {
+      SharedPreferences.setMockInitialValues({});
       final s = S('ar');
       await tester.pumpWidget(const App());
       expect(find.byType(ListTile), findsNothing);
@@ -36,6 +38,12 @@ void main() {
       expect(find.textContaining('1/10'), findsOneWidget);
       final second = tester.widget<QuizSession>(find.byType(QuizSession));
       expect(second.qs.every((q) => !firstRound.contains(q.id)), isTrue);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, s.t('anbiya')));
+      await tester.pumpAndSettle();
+      final reopened = tester.widget<QuizSession>(find.byType(QuizSession));
+      expect(reopened.qs.every((q) => !firstRound.contains(q.id)), isTrue);
     },
   );
 }

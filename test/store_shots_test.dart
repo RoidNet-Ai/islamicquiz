@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:islamicquiz/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _font(String family, List<String> paths) async {
   final loader = FontLoader(family);
@@ -28,6 +29,7 @@ void main() {
     'store screenshots',
     skip: Platform.environment['STORE_SHOTS'] == null,
     (tester) async {
+      SharedPreferences.setMockInitialValues({});
       final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/tmp/fl';
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',

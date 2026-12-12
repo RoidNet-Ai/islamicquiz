@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/questions.dart';
+import 'core/round_progress.dart';
 import 'core/strings.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
@@ -154,12 +156,14 @@ class QuizSession extends StatefulWidget {
     required this.onDone,
     this.label,
     this.doneLabel,
+    this.onRoundComplete,
   });
   final S s;
   final List<Q> qs;
   final void Function(int score, int total) onDone;
   final String? label;
   final String? doneLabel;
+  final VoidCallback? onRoundComplete;
 
   @override
   State<QuizSession> createState() => _QuizSessionState();
@@ -301,10 +305,15 @@ class _QuizSessionState extends State<QuizSession> {
             ),
             const SizedBox(height: 12),
             FilledButton(
-              onPressed: () => setState(() {
-                _i++;
-                _picked = null;
-              }),
+              onPressed: () {
+                setState(() {
+                  _i++;
+                  _picked = null;
+                });
+                if (!_reviewing && _i == _qs.length) {
+                  widget.onRoundComplete?.call();
+                }
+              },
               child: Text(s.t('next')),
             ),
           ],
@@ -488,8 +497,35 @@ class CategoryRounds extends StatefulWidget {
 }
 
 class _CategoryRoundsState extends State<CategoryRounds> {
-  late final List<Q> _bank = byCat(widget.cat)..shuffle();
-  var _round = 0;
+  late final List<Q> _bank = byCat(widget.cat);
+  late final String _storageKey = 'quiz_category_seen_${widget.cat}';
+  late final Future<void> _load = _restoreProgress();
+  SharedPreferences? _prefs;
+  List<Q> _questions = [];
+  Set<String> _seenAfterRound = {};
+  int _round = 0;
+
+  Future<void> _restoreProgress() async {
+    try {
+      _prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      // Play is still available if storage is unavailable.
+    }
+    _select((_prefs?.getStringList(_storageKey) ?? const <String>[]).toSet());
+  }
+
+  void _select(Set<String> prior) {
+    final next = nextCategoryRound(_bank, prior);
+    _questions = next.questions;
+    _seenAfterRound = next.seen;
+  }
+
+  void _advance() {
+    setState(() {
+      _select(_seenAfterRound);
+      _round++;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -499,19 +535,30 @@ class _CategoryRoundsState extends State<CategoryRounds> {
       child: Scaffold(
         appBar: AppBar(title: Text(s.t(widget.cat))),
         body: SafeArea(
-          child: QuizSession(
-            key: ValueKey(_round),
-            s: s,
-            qs: [
-              for (var i = 0; i < 10; i++)
-                _bank[(_round * 10 + i) % _bank.length],
-            ],
-            doneLabel: s.t('next_round'),
-            onDone: (_, _) => setState(() => _round++),
+          child: FutureBuilder<void>(
+            future: _load,
+            builder: (context, _) => _questions.isEmpty
+                ? const Center(child: CircularProgressIndicator())
+                : QuizSession(
+                    key: ValueKey(_round),
+                    s: s,
+                    qs: _questions,
+                    doneLabel: s.t('next_round'),
+                    onRoundComplete: _recordCompletedRound,
+                    onDone: (_, _) => _advance(),
+                  ),
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _recordCompletedRound() async {
+    try {
+      await _prefs?.setStringList(_storageKey, _seenAfterRound.toList());
+    } catch (_) {
+      // The current session can continue without saved progress.
+    }
   }
 }
 
