@@ -1,4 +1,6 @@
 // The playable question bank, checked against the referenced sources.
+import 'dart:math';
+
 part 'generated_quran_questions.dart';
 
 class Q {
@@ -5320,14 +5322,25 @@ const allQuestions = <Q>[...reviewedQuestions, ...generatedQuranQuestions];
 const cats = ['anbiya', 'quran', 'sira', 'fiqh', 'aqida', 'akhlaq'];
 List<Q> byCat(String cat) => allQuestions.where((q) => q.cat == cat).toList();
 
+/// Ten questions for one day, the same on every device.
+///
+/// The bank is grouped by category, so walking it in order gave a daily set
+/// that could sit inside a single category. This deals one question from each
+/// category per pass instead, shuffled with the day as the seed.
 List<Q> dailyChallenge(DateTime now) {
   final day = DateTime.utc(
     now.year,
     now.month,
     now.day,
   ).difference(DateTime.utc(now.year)).inDays;
-  return [
-    for (var i = 0; i < 10; i++)
-      allQuestions[(day * 10 + i) % allQuestions.length],
-  ];
+  final rng = Random(day);
+  final pools = [for (final cat in cats) byCat(cat).toList()..shuffle(rng)];
+  final picked = <Q>[];
+  for (var round = 0; picked.length < 10; round++) {
+    for (final pool in pools) {
+      if (round < pool.length) picked.add(pool[round]);
+      if (picked.length == 10) break;
+    }
+  }
+  return picked;
 }

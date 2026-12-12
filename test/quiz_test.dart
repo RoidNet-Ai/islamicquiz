@@ -59,4 +59,21 @@ void main() {
     final c = dailyChallenge(DateTime(2026, 3, 6));
     expect(c.map((q) => q.id).toList(), isNot(a.map((q) => q.id).toList()));
   });
+
+  test('a daily set draws from every category, not one block of the bank', () {
+    for (final day in [
+      DateTime(2026, 12, 13),
+      DateTime(2026, 12, 14),
+      DateTime(2026, 12, 20),
+    ]) {
+      final qs = dailyChallenge(day);
+      expect(qs, hasLength(10));
+      expect(qs.map((q) => q.id).toSet(), hasLength(10));
+      expect(
+        qs.map((q) => q.cat).toSet().length,
+        greaterThanOrEqualTo(5),
+        reason: '$day drew ${qs.map((q) => q.cat).toList()}',
+      );
+    }
+  });
 }
