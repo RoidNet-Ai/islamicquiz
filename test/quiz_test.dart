@@ -7,6 +7,16 @@ void main() {
     for (final q in allQuestions) {
       expect(q.sourceAr.trim(), isNotEmpty, reason: q.id);
       expect(q.sourceEn.trim(), isNotEmpty, reason: q.id);
+      expect(q.sourceLinks, isNotEmpty, reason: q.id);
+      for (final link in q.sourceLinks) {
+        final url = Uri.parse(link);
+        expect(url.scheme, 'https', reason: q.id);
+        expect(
+          ['quran.com', 'sunnah.com', 'github.com'],
+          contains(url.host),
+          reason: q.id,
+        );
+      }
     }
   });
 

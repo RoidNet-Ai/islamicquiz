@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'core/questions.dart';
 import 'core/round_progress.dart';
@@ -145,6 +146,34 @@ class _QuestionFeedback extends StatelessWidget {
       Text(question.why, style: _arabicStyle, textDirection: TextDirection.rtl),
       const SizedBox(height: 8),
       Text(strings.rtl ? question.sourceAr : question.sourceEn),
+      for (var i = 0; i < question.sourceLinks.length; i++)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            icon: const Icon(Icons.open_in_new, size: 18),
+            label: Text(
+              question.sourceLinks.length == 1
+                  ? strings.t('read_source')
+                  : '${strings.t('read_source')} ${strings.digits(i + 1)}',
+            ),
+            onPressed: () async {
+              bool opened = false;
+              try {
+                opened = await launchUrl(
+                  Uri.parse(question.sourceLinks[i]),
+                  mode: LaunchMode.externalApplication,
+                );
+              } catch (_) {
+                // The source text and locator remain visible offline.
+              }
+              if (!opened && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(strings.t('source_unavailable'))),
+                );
+              }
+            },
+          ),
+        ),
     ],
   );
 }

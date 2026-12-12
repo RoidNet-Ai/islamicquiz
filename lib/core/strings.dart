@@ -73,6 +73,8 @@ class S {
     'next': 'التالي',
     'finish': 'النتيجة النهائية',
     'explanation': 'الشرح',
+    'read_source': 'اقرأ المصدر',
+    'source_unavailable': 'تعذّر فتح الرابط. يبقى مرجع الإجابة معروضًا.',
     'restart': 'إعادة',
     'review_mistakes': 'مراجعة الأخطاء',
     'mistakes_count': 'أخطاء',
@@ -133,6 +135,9 @@ class S {
     'next': 'Next',
     'finish': 'Final score',
     'explanation': 'Explanation',
+    'read_source': 'Read source',
+    'source_unavailable':
+        'Could not open the link. The citation is still shown.',
     'restart': 'Restart',
     'review_mistakes': 'Review mistakes',
     'mistakes_count': 'Mistakes',
