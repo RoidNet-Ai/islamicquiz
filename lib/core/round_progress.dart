@@ -2,7 +2,7 @@ import 'questions.dart';
 
 /// A round spends unseen questions first. Once a bank is exhausted, start
 /// another pass without repeating a question inside this round.
-({List<Q> questions, Set<String> seen}) nextCategoryRound(
+({List<Q> questions, Set<String> seen, bool repeats}) nextCategoryRound(
   List<Q> bank,
   Set<String> previous,
 ) {
@@ -11,6 +11,7 @@ import 'questions.dart';
   final seen = bank.where((q) => prior.contains(q.id)).toList()..shuffle();
   final questions = [...unseen, ...seen].take(10).toList();
   return (
+    repeats: unseen.length < 10,
     questions: questions,
     seen: {
       if (unseen.length >= 10) ...prior,

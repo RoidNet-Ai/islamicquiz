@@ -584,6 +584,7 @@ class _CategoryRoundsState extends State<CategoryRounds> {
   SharedPreferences? _prefs;
   List<Q> _questions = [];
   Set<String> _seenAfterRound = {};
+  bool _repeats = false;
   int _round = 0;
 
   Future<void> _restoreProgress() async {
@@ -599,6 +600,7 @@ class _CategoryRoundsState extends State<CategoryRounds> {
     final next = nextCategoryRound(_bank, prior);
     _questions = next.questions;
     _seenAfterRound = next.seen;
+    _repeats = next.repeats;
   }
 
   void _advance() {
@@ -651,6 +653,7 @@ class _CategoryRoundsState extends State<CategoryRounds> {
                     key: ValueKey(_round),
                     s: s,
                     qs: _questions,
+                    label: _repeats ? s.t('review_round') : null,
                     doneLabel: s.t('next_round'),
                     onRoundComplete: _recordCompletedRound,
                     onDone: (_, _) => _advance(),

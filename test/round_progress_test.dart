@@ -17,6 +17,15 @@ void main() {
     expect(third.seen, hasLength(7));
   });
 
+  test('a round says when it is reusing answered questions', () {
+    final bank = byCat('anbiya').take(12).toList();
+    final first = nextCategoryRound(bank, const <String>{});
+    expect(first.repeats, isFalse, reason: 'twelve unseen questions remain');
+    final second = nextCategoryRound(bank, first.seen);
+    expect(second.repeats, isTrue, reason: 'only two unseen questions remain');
+    expect(second.questions.map((q) => q.id).toSet(), hasLength(10));
+  });
+
   test('all questions have four different answer strings', () {
     for (final q in allQuestions) {
       expect(

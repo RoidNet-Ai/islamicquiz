@@ -181,6 +181,37 @@ void main() {
     await t.runAsync(() => _shoot(key, 'settings'));
   });
 
+  testWidgets('review round notice fits above the question', (t) async {
+    setUpView(t, const Size(320, 568), 1.6);
+    final key = GlobalKey();
+    final q = byCat('sira').first;
+    await t.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: quizTheme(arabic: true),
+          home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              appBar: AppBar(title: const Text('السيرة')),
+              body: QuizSession(
+                s: S('ar'),
+                qs: [q],
+                label: S('ar').t('review_round'),
+                onDone: (_, _) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text(S('ar').t('review_round')), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.runAsync(() => _shoot(key, 'review-round'));
+  });
+
   for (final scale in _scales) {
     for (final size in _sizes) {
       testWidgets(
