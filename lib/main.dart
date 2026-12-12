@@ -181,6 +181,31 @@ class _QuestionFeedback extends StatelessWidget {
   );
 }
 
+/// A labeled count in one RTL-safe line. Score and progress are separate.
+class RoundCount extends StatelessWidget {
+  const RoundCount({
+    super.key,
+    required this.strings,
+    required this.label,
+    required this.current,
+    required this.total,
+    this.result = false,
+  });
+  final S strings;
+  final String label;
+  final int current, total;
+  final bool result;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    '${strings.t(label)}: ${strings.fraction(current, total, spaced: result)}',
+    textDirection: strings.rtl ? TextDirection.rtl : TextDirection.ltr,
+    style: result
+        ? const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)
+        : null,
+  );
+}
+
 /// Shared quiz session widget: runs through [qs], shows explanations,
 /// reports score via [onDone].
 class QuizSession extends StatefulWidget {
@@ -228,9 +253,12 @@ class _QuizSessionState extends State<QuizSession> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              '${s.t('finish')}: ${s.fraction(_score, _qs.length, spaced: true)}',
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+            RoundCount(
+              strings: s,
+              label: 'finish',
+              current: _score,
+              total: _qs.length,
+              result: true,
             ),
             if (_missed.isNotEmpty) ...[
               const SizedBox(height: 8),
@@ -263,8 +291,18 @@ class _QuizSessionState extends State<QuizSession> {
             )
           else if (widget.label != null)
             Text(widget.label!, style: const TextStyle(color: Colors.grey)),
-          Text(
-            '${s.t('score')}: ${s.digits(_score)}  ·  ${s.t('question')}: ${s.fraction(_i + 1, _qs.length)}',
+          RoundCount(
+            strings: s,
+            label: 'score',
+            current: _score,
+            total: _qs.length,
+          ),
+          const SizedBox(height: 3),
+          RoundCount(
+            strings: s,
+            label: 'question',
+            current: _i + 1,
+            total: _qs.length,
           ),
           const SizedBox(height: 12),
           Text(
@@ -680,9 +718,8 @@ class _DuelPageState extends State<DuelPage> {
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text(
-              '${s.t('player1')}: ${s.digits(_s1)}  ·  ${s.t('player2')}: ${s.digits(_s2)}',
-            ),
+            Text('${s.t('player1')}: ${s.digits(_s1)}'),
+            Text('${s.t('player2')}: ${s.digits(_s2)}'),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => setState(() {
@@ -705,15 +742,20 @@ class _DuelPageState extends State<DuelPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}  ·  ${s.fraction(_i + 1, qs.length)}',
+            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}',
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               color: Color(0xFF1B5E20),
             ),
           ),
-          Text(
-            '${s.t('player1')}: ${s.digits(_s1)}  ·  ${s.t('player2')}: ${s.digits(_s2)}',
+          RoundCount(
+            strings: s,
+            label: 'question',
+            current: _i + 1,
+            total: qs.length,
           ),
+          Text('${s.t('player1')}: ${s.digits(_s1)}'),
+          Text('${s.t('player2')}: ${s.digits(_s2)}'),
           const SizedBox(height: 12),
           Text(
             q.q,

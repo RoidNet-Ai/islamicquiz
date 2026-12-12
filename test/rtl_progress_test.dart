@@ -53,7 +53,8 @@ void main() {
         ),
       ),
     );
-    const progress = 'النتيجة: ٠  ·  السؤال: ١ من ١٠٠';
+    const progress = 'السؤال: ١ من ١٠٠';
+    expect(find.text('النتيجة: ٠ من ١٠٠'), findsOneWidget);
     final finder = find.text(progress);
     expect(finder, findsOneWidget);
     final paragraph = tester.renderObject<RenderParagraph>(
@@ -73,5 +74,44 @@ void main() {
         .single;
     expect(currentBox.left, greaterThan(totalBox.right));
     expect(S('en').fraction(1, 100), '1/100');
+  });
+  testWidgets('live score and result render ٣ before ١٢ in Arabic', (
+    tester,
+  ) async {
+    for (final pair in [
+      ('score', 'النتيجة: ٣ من ١٢'),
+      ('finish', 'النتيجة النهائية: ٣ من ١٢'),
+    ]) {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: RoundCount(
+            strings: S('ar'),
+            label: pair.$1,
+            current: 3,
+            total: 12,
+            result: pair.$1 == 'finish',
+          ),
+        ),
+      );
+      final finder = find.text(pair.$2);
+      expect(finder, findsOneWidget);
+      final p = tester.renderObject<RenderParagraph>(
+        find.descendant(of: finder, matching: find.byType(RichText)),
+      );
+      final i = pair.$2.indexOf('٣');
+      final j = pair.$2.indexOf('١٢');
+      final a = p
+          .getBoxesForSelection(
+            TextSelection(baseOffset: i, extentOffset: i + 1),
+          )
+          .single;
+      final b = p
+          .getBoxesForSelection(
+            TextSelection(baseOffset: j, extentOffset: j + 2),
+          )
+          .single;
+      expect(a.left, greaterThan(b.right));
+    }
   });
 }
