@@ -22,9 +22,14 @@ class _AppState extends State<App> {
     title: 'أسئلة دينية',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
-      colorSchemeSeed: const Color(0xFF1B5E20),
+      colorScheme: ColorScheme.fromSeed(seedColor: _emerald).copyWith(
+        primary: _emerald,
+        secondary: const Color(0xFF76551D),
+        surface: _paper,
+      ),
       useMaterial3: true,
       fontFamily: _lang == 'ar' ? 'Almarai' : null,
+      cardTheme: const CardThemeData(elevation: 0),
     ),
     home: Home(lang: _lang, onLang: (l) => setState(() => _lang = l)),
   );
@@ -99,16 +104,25 @@ class _HomeState extends State<Home> {
             TextButton(
               onPressed: () => widget.onLang(widget.lang == 'ar' ? 'en' : 'ar'),
               child: widget.lang == 'ar'
-                  ? const Text('EN')
-                  : const Text('عربي', style: _arabicStyle),
+                  ? const Text('الإنجليزية')
+                  : const Text('العربية', style: _arabicStyle),
             ),
           ],
         ),
-        body: SafeArea(child: PlayPage(s: s)),
+        body: SafeArea(
+          child: _QuizHub(
+            s: s,
+            onStart: () => open(PlayPage(s: s), s.t('choose_cat')),
+          ),
+        ),
       ),
     );
   }
 }
+
+const _emerald = Color(0xFF084638);
+const _paper = Color(0xFFFAF7EE);
+const _gold = Color(0xFFE6C57F);
 
 const _arabicStyle = TextStyle(fontFamily: 'Almarai');
 
@@ -300,6 +314,143 @@ class _QuizSessionState extends State<QuizSession> {
   }
 }
 
+class _QuizHub extends StatelessWidget {
+  const _QuizHub({required this.s, required this.onStart});
+  final S s;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final count = cats.where((cat) => byCat(cat).length >= 10).length;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 30, 24, 32),
+      children: [
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    color: const Color(0xFF9D7230),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  s.t('hub_title'),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontSize: 34,
+                    height: 1.25,
+                    fontWeight: FontWeight.w800,
+                    color: _emerald,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  s.t('hub_caption'),
+                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
+                ),
+                const SizedBox(height: 28),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: _emerald,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: _gold),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.all(9),
+                              child: Icon(
+                                Icons.menu_book_outlined,
+                                color: _gold,
+                                size: 24,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          s.t('hub_round'),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          s.t('hub_round_sub'),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            height: 1.5,
+                            color: const Color(0xFFEEF2E9),
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        FilledButton(
+                          onPressed: onStart,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: _gold,
+                            foregroundColor: _emerald,
+                            minimumSize: const Size.fromHeight(48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                          ),
+                          child: Text(s.t('hub_start')),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Chip(
+                      label: Text(
+                        s
+                            .t('hub_categories')
+                            .replaceAll('{n}', s.digits(count)),
+                      ),
+                    ),
+                    Chip(
+                      label: Text(
+                        s
+                            .t('hub_questions')
+                            .replaceAll('{n}', s.digits(allQuestions.length)),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 22),
+                Text(
+                  s.t('disclaimer'),
+                  style: theme.textTheme.bodySmall?.copyWith(height: 1.65),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class PlayPage extends StatelessWidget {
   const PlayPage({super.key, required this.s});
   final S s;
@@ -308,21 +459,19 @@ class PlayPage extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.all(16),
     children: [
-      Text(s.t('choose_cat'), style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 12),
       for (final cat in cats)
-        if (byCat(cat).length >= 10)
-          Card(
-            child: ListTile(
-              title: Text(s.t(cat)),
-              trailing: const Icon(Icons.play_arrow_rounded),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => CategoryRounds(s: s, cat: cat),
-                ),
+        if (byCat(cat).length >= 10) ...[
+          ListTile(
+            title: Text(s.t(cat)),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => CategoryRounds(s: s, cat: cat),
               ),
             ),
           ),
+          const Divider(height: 1),
+        ],
       const SizedBox(height: 12),
       Text(s.t('disclaimer'), style: Theme.of(context).textTheme.bodySmall),
     ],

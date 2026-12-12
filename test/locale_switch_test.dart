@@ -5,17 +5,16 @@ void main() {
   testWidgets('switching language rebuilds page content', (tester) async {
     await tester.pumpWidget(const App());
     await tester.pumpAndSettle();
-    expect(find.text('اختر الفئة'), findsWidgets);
+    expect(find.text('ابدأ جولة'), findsWidgets);
 
-    await tester.tap(find.text('EN'));
+    await tester.tap(find.text('الإنجليزية'));
     await tester.pumpAndSettle();
 
     expect(
-      find.text('Choose a category'),
+      find.text('Start a round'),
       findsWidgets,
-      reason:
-          'category heading must rebuild in the new language after the switch',
+      reason: 'home CTA must rebuild in the new language after the switch',
     );
-    expect(find.text('اختر الفئة'), findsNothing);
+    expect(find.text('ابدأ جولة'), findsNothing);
   });
 }

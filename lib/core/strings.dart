@@ -4,7 +4,18 @@ class S {
   final String code;
   bool get rtl => code == 'ar';
 
+  String digits(int n) => rtl
+      ? n.toString().split('').map((d) => '٠١٢٣٤٥٦٧٨٩'[int.parse(d)]).join()
+      : '$n';
+
   static const _ar = {
+    'hub_title': 'تعلّم وتذكّر',
+    'hub_caption': 'راجع معلوماتك الدينية، واقرأ مصدر كل إجابة.',
+    'hub_round': 'جولة من عشرة أسئلة',
+    'hub_round_sub': 'اختر فئة، وأجب عن سؤال واحد في كل مرة.',
+    'hub_start': 'ابدأ جولة',
+    'hub_categories': '{n} فئات',
+    'hub_questions': '{n} سؤالًا موثّقًا',
     'correct_answer': 'الإجابة الصحيحة',
     'wrong_answer': 'إجابة خاطئة',
 
@@ -55,6 +66,13 @@ class S {
     'questions_count': 'سؤالا',
   };
   static const _en = {
+    'hub_title': 'Learn and review',
+    'hub_caption': 'Test what you know and read the source behind each answer.',
+    'hub_round': 'A ten-question round',
+    'hub_round_sub': 'Choose a category, then take one question at a time.',
+    'hub_start': 'Start a round',
+    'hub_categories': '{n} categories',
+    'hub_questions': '{n} sourced questions',
     'correct_answer': 'Correct answer',
     'wrong_answer': 'Incorrect answer',
 

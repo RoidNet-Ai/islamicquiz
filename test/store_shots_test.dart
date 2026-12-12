@@ -83,10 +83,14 @@ void main() {
         );
         await settle();
         if (lang == 'en') {
-          await tester.tap(find.text('EN'));
+          await tester.tap(find.text('الإنجليزية'));
           await settle();
         }
         await shoot(lang, 1);
+        await tester.tap(
+          find.text(lang == 'ar' ? 'ابدأ جولة' : 'Start a round'),
+        );
+        await settle();
         await tester.tap(find.byType(ListTile).first);
         await settle();
         await shoot(lang, 2);

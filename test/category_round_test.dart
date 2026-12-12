@@ -9,6 +9,9 @@ void main() {
     (tester) async {
       final s = S('ar');
       await tester.pumpWidget(const App());
+      expect(find.byType(ListTile), findsNothing);
+      await tester.tap(find.text(s.t('hub_start')));
+      await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ListTile, s.t('anbiya')));
       await tester.pumpAndSettle();
       final firstRound = <String>{};
