@@ -77,6 +77,16 @@ def start(package):
     print(run, flush=True)
 
 
+def home():
+    """Back on the hub, relaunching once if the emulator dropped the app."""
+    try:
+        find('ابدأ جولة', seconds=8)
+    except AssertionError:
+        adb('shell', 'am', 'start', '-W', '-n',
+            'com.roidnet.islamicquiz/.MainActivity')
+        find('ابدأ جولة', seconds=45)
+
+
 def main():
     start('com.roidnet.islamicquiz')
     shot('01-home', 'ابدأ جولة')
@@ -85,17 +95,17 @@ def main():
     shot('02-question', 'السؤال: ١ من ١٠', exact=False)
     back()
     back()
-    find('ابدأ جولة')
+    home()
     # Flutter's localized menu tooltip is exposed as a content description.
-    tap('خيارات الاختبار')
-    tap('الإعدادات')
-    shot('03-settings', 'سياسة الخصوصية')
-    back()
-    find('ابدأ جولة')
-    # The daily set now draws from every category, so open it on the device too.
+    # The daily set now draws from every category, so open it on the device.
     tap('خيارات الاختبار')
     tap('تحدي اليوم')
-    shot('04-daily', 'السؤال: ١ من ١٠', exact=False)
+    shot('03-daily', 'السؤال: ١ من ١٠', exact=False)
+    back()
+    home()
+    tap('خيارات الاختبار')
+    tap('الإعدادات')
+    shot('04-settings', 'سياسة الخصوصية')
 
 
 if __name__ == '__main__':
