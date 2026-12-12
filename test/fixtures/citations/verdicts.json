@@ -120,6 +120,12 @@
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
     },
+    "ak15_m1": {
+      "ref": "18:39",
+      "digest": "e5402bc9dcd1768d24b104864c199ba956a5c15611bf1af23a8a6ba5db9aa864",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
     "ak16_e2": {
       "ref": "h:bukhari:6224",
       "digest": "17cc0c644cfa8b1b561a742ab6fdb404f0f11ede7b0304e0d203e7cc27ecd038",
@@ -127,6 +133,18 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
+    },
+    "ak16_h1": {
+      "ref": "59:10",
+      "digest": "04f5b3bd7108b986b05486d8e6989772a559877c1280e28a440a774b11b75916",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا تجعل في قلوبنا غلا للذين آمنوا",
+          "ref": "59:10"
+        }
+      ]
     },
     "ak2_e2": {
       "ref": "17:23",
@@ -255,6 +273,12 @@
     "ak40_m1": {
       "ref": "17:23",
       "digest": "675da361d49427f1a974da812574bc06e0dc2f8f034c3ce49c7c444dfcc478a2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak40_m2": {
+      "ref": "4:8",
+      "digest": "924af7a7b646aa67a222cdd7903be82cc0809814cbbc5d5f42db231d345efc5d",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -527,6 +551,12 @@
           "ref": "49:12"
         }
       ]
+    },
+    "ak52_m1": {
+      "ref": "23:1-8",
+      "digest": "f10cf522c980a23048749a4e5d24c6339668b1ef984512865012b2675e7a2489",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "ak_e3": {
       "ref": "h:bukhari:5971",
@@ -1608,6 +1638,12 @@
       "hadithLocator": "exact_sunnah_page",
       "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
     },
+    "aq40_h1": {
+      "ref": "42:11",
+      "digest": "26a50ef7b3907a84f193ea157fb18380de4c1630a4c8e32013bf83ed6f3b5e8d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
     "aq40_m3": {
       "ref": "43:77",
       "digest": "1f55e8593cd0f4f4d57059e10b3587b875e26b28d043a219a2c6369415b16951",
@@ -1761,6 +1797,18 @@
         {
           "text": "ومبشرا برسول يأتي من بعدي اسمه أحمد",
           "ref": "61:6"
+        }
+      ]
+    },
+    "aq50_m3": {
+      "ref": "4:48",
+      "digest": "be84807134fbb4a5795b38834876beb251094eec85250f22941b7d710e4286bd",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن الله لا يغفر أن يشرك به",
+          "ref": "4:48"
         }
       ]
     },
@@ -1966,6 +2014,12 @@
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "62c3b71e5b3d0a051e04313affac95b3790e4735ac3162033012a33f968d9bad"
     },
+    "fi18_e2": {
+      "ref": "2:173",
+      "digest": "f17fafe6736c7da25a210ec0a07b0a0e6646444feb7b0e087c2e87428e1afe0e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
     "fi18_m3": {
       "ref": "h:bukhari:1454",
       "digest": "b9cc2047e9c5217eba8039b106673c967aa176ab7bb2c459cd17f652a12c9286",
@@ -2036,6 +2090,12 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
+    "fi45_m2": {
+      "ref": "5:89",
+      "digest": "e814c53050f1ef412b52a1f5f28b4e75ea9437c15a921f213fd6a2e925c1a0b9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
     "fi46_h1": {
       "ref": "h:bukhari:1483",
       "digest": "c65d0711703f4e97226657d121255f84371ac98ee9292a86c91fe5201cac9259",
@@ -2043,6 +2103,24 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "49943de44b50e32f8522392dc272b03d953ee493a4d278880dedc8ce490cf569"
+    },
+    "fi46_m3": {
+      "ref": "6:141",
+      "digest": "09e56bbb22bc3e4194ed1082de029200785668b6c9d7954d60b626571ab84d99",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi48_e1": {
+      "ref": "2:144",
+      "digest": "aee7b8a9c9c49a5ef2624f591f1204a9a014695ec5ff8b5b0e5e5dac7b3aff62",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وحيث ما كنتم فولوا وجوهكم شطره",
+          "ref": "2:144"
+        }
+      ]
     },
     "fi4_m7": {
       "ref": "h:muslim:1162b",
@@ -2095,6 +2173,22 @@
       "digest": "344b8636de55f7b6a9638c56783795e6d439954c24b606fc140720dcddc77571",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
+    },
+    "fi_m4": {
+      "ref": "3:97",
+      "digest": "ae0cb71dc154981eace78f590bb7f01357492ca0a78b30a7fe5e06956118345b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "من استطاع إليه سبيلا",
+          "ref": "3:97"
+        },
+        {
+          "text": "ولله على الناس حج البيت",
+          "ref": "3:97"
+        }
+      ]
     },
     "fi_m8": {
       "ref": "9:60",
@@ -2555,6 +2649,18 @@
       "digest": "fc3ea6b201d968c94a829d3f5da5a4b490720c7bd2d8658482cadd98fdbc4737",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
+    },
+    "qu42_m2": {
+      "ref": "40:77",
+      "digest": "28155efd72ad209307e28b246bde6d14c7fb9838358ef1961d3ee0a933a16c3d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فاصبر إن وعد الله حق فإما نرينك بعض الذي نعدهم",
+          "ref": "40:77"
+        }
+      ]
     },
     "qu42_m3": {
       "ref": "61:14",
