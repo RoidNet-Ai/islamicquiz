@@ -1,0 +1,3344 @@
+{
+  "sources": {
+    "quran": {
+      "name": "Tanzil Quran Text, Uthmani 1.1",
+      "url": "https://tanzil.net/download/",
+      "sha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8"
+    },
+    "hadith": {
+      "name": "Arabic Hadith API v1 (Bukhari, Tirmidhi, Abu Dawud) and exact Arabic Sunnah.com locator pages (Muslim)",
+      "urls": [
+        "https://github.com/fawazahmed0/hadith-api/",
+        "https://sunnah.com/muslim"
+      ]
+    },
+    "structural": {
+      "name": "Madinah Mushaf, Hafs narration",
+      "url": "https://github.com/thetruetruth/quran-data-kfgqpc"
+    }
+  },
+  "items": {
+    "ak11_e4": {
+      "ref": "h:bukhari:6018",
+      "digest": "7b589d14a09075861504d9d5eca5fdec150541fd260332bb4bf88a67a1862d24",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
+    },
+    "ak12_e2": {
+      "ref": "17:23",
+      "digest": "e7ac741a654a65994e062f9d40a51fb25be7e344f3da1b5a45ece6bea622c01a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak12_m2": {
+      "ref": "h:muslim:2589",
+      "digest": "dd44229e2183c5647c3e8de1585ac614f3aff6803872a85a97fbc82e7a2422b0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
+    },
+    "ak13_e1": {
+      "ref": "68:4",
+      "digest": "3b05aab641600c0e96f3b909b8461e19107399c7daf7cdc5ba2178f80a79a15a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak13_e2": {
+      "ref": "h:bukhari:13",
+      "digest": "1b6b1215e5c61c92c9e1aa74302ee4f9faee3864034f7c95ea0b3892c19d3a15",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5"
+    },
+    "ak13_m1": {
+      "ref": "h:bukhari:10",
+      "digest": "74a539ae43182b30394308fd06458e46ad13fd7a2bba7b50ec31d2c712d29c30",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
+    },
+    "ak14_e1": {
+      "ref": "17:23",
+      "digest": "a6408e29de3093f30ae831283acc7053617921e0f30d122b14e40f9835ce59d0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak14_e2": {
+      "ref": "h:bukhari:33",
+      "digest": "e17913607103ce5515d0e7f44e35b2ddc85285edaa97ef8d2097ffe48c256f31",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "0eff38f709cc2ec2ff4316cc979841d207cf821811d6fe105a0866ba492cfddf"
+    },
+    "ak14_e3": {
+      "ref": "49:12",
+      "digest": "27011c5624578b7c66717c6ba0afd290501c66d192c2c038e67fab175572f048",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا يغتب بعضكم بعضاً، أيحب أحدكم أن يأكل لحم أخيه ميتاً فكرهتموه",
+          "ref": "49:12"
+        }
+      ]
+    },
+    "ak14_h2": {
+      "ref": "h:bukhari:6117",
+      "digest": "6e3f7eff7782d26edc9f850e14c8ad487159944271ec6b245f81db6794c15882",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "769a490097c39ddc6430b87bf8236d5705f90683bf1354aa8e637d35c8f424e4"
+    },
+    "ak14_m1": {
+      "ref": "h:bukhari:6014",
+      "digest": "fee03e1e7e5d2c77313c77d777078e339d80b03a53b494d5b76f3fe1a901a1a7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
+    },
+    "ak14_m3": {
+      "ref": "h:bukhari:6018",
+      "digest": "05909dfbb7dab285afc19d2aaf0a5fb8d92aa26ec3848d953d7fe282ceab2001",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
+    },
+    "ak15_e2": {
+      "ref": "h:bukhari:6014",
+      "digest": "9d6dd5f6ee69c6c124c9c40c24f0c3b2029aeed2d377d0795dd59ce2761a6ca9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
+    },
+    "ak16_e2": {
+      "ref": "h:bukhari:6224",
+      "digest": "17cc0c644cfa8b1b561a742ab6fdb404f0f11ede7b0304e0d203e7cc27ecd038",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
+    },
+    "ak2_e2": {
+      "ref": "17:23",
+      "digest": "c82cebcf241135c336b1b89cde56f1d0cf944c0d8f8bc70a0448e73c71f42d8c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak2_e5": {
+      "ref": "h:muslim:2589",
+      "digest": "7241ad8b0dc9687e22be18bbb754cc4644dc332eca7cd39dfa369631001498b3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
+    },
+    "ak2_h2": {
+      "ref": "h:bukhari:6018",
+      "digest": "dfee2c1aae5a9b677069e4cd8c0f28f9749d5b6b6fd41f8da361dddb45bffe31",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
+    },
+    "ak2_m7": {
+      "ref": "h:bukhari:10",
+      "digest": "bf38ee61536a5c3e95a24e55d35e254520ed63947c3b95b7b9a742e43e0bcb6a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
+    },
+    "ak2_m9": {
+      "ref": "h:muslim:2594a",
+      "digest": "3c6f2aabc253f6dd94b9fb57c80dfd8bf41084834f14b75059d10221eadd5dd8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "9b0445de688611d488a6eb461bf74f0d7fc795291d370d1c3422a20311034c33"
+    },
+    "ak39_e1": {
+      "ref": "h:bukhari:6116",
+      "digest": "920d614d3537a534494ba52d2a661299ca2ae6957380bd5e975ad92ecb8df7ea",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7a7bd6fe9bc7c850779f8c3c8214ed02927c9e866f5f9ae6618eaebe53b9b25b"
+    },
+    "ak39_h1": {
+      "ref": "h:bukhari:6114",
+      "digest": "093d0e9d21ab6f7d10091531f282758579b3418f460e153914d26e1b09ab31cc",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7c0e8861fd8a9abe9565ba4dfa4c81ec8b67091a010d67129390bb9ede091627"
+    },
+    "ak39_m2": {
+      "ref": "h:bukhari:2442",
+      "digest": "da14816f77b621eb6539d19e0d1530815e0587490e9762ba30b4c32c30912931",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "c15a344c2a10ff579ffd7b8da79c2270445c3436978bd4f1cb5f6f1961bfc980"
+    },
+    "ak3_e5": {
+      "ref": "h:bukhari:2363",
+      "digest": "a2370b7c5187e496d9b81338c7f1486fd842d14e532752905789424a1b897dd2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "3e483a24095b09a242b335136e2e1b0255c391eca21263b0cacb9b6769a14ba9"
+    },
+    "ak3_e7": {
+      "ref": "h:bukhari:6224",
+      "digest": "8a3f587c7bd3bc2bb3ac7c82ca3a93a67ffcad114c64190aca04fcaaede11d39",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
+    },
+    "ak3_m1": {
+      "ref": "h:bukhari:33",
+      "digest": "3d08b7300e58b6eaa83ba24c18f3cf3e50ba6f79820e2b9366113bb63c42defd",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "0eff38f709cc2ec2ff4316cc979841d207cf821811d6fe105a0866ba492cfddf"
+    },
+    "ak3_m8": {
+      "ref": "h:bukhari:13",
+      "digest": "33fd4da611761e93935d81c786aa06e4fb6632edc337e78f1810967ef072ce38",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5"
+    },
+    "ak40_e1": {
+      "ref": "68:4",
+      "digest": "62c77b730d8867d80a3d491bbeeb69b4780ac73b997d45f86cdbaba8f4cee9ce",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وإنك لعلى خلق عظيم",
+          "ref": "68:4"
+        }
+      ]
+    },
+    "ak40_e3": {
+      "ref": "17:32",
+      "digest": "54e30a657925c2a53faec82ca6a14d5524a1fa115e51396eed665e04b0cb84bc",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا تقربوا الزنا إنه كان فاحشة وساء سبيلا",
+          "ref": "17:32"
+        }
+      ]
+    },
+    "ak40_h1": {
+      "ref": "2:263",
+      "digest": "353c8b14f0316663c3b9e7ec2d9411fae0ca0482df3cea65f4ba006b243d8d33",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak40_m1": {
+      "ref": "17:23",
+      "digest": "675da361d49427f1a974da812574bc06e0dc2f8f034c3ce49c7c444dfcc478a2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak40_m3": {
+      "ref": "24:58",
+      "digest": "8a6b8d1ed92755b93b5f543d871cf97c0a9855aeb356d2e3f10390df80e71367",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak41_m1": {
+      "ref": "h:muslim:2589",
+      "digest": "80ec4e0d762ccc1b9fa6f17bff197431e8930f568128cfd88ee28c2863fbab97",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
+    },
+    "ak42_e2": {
+      "ref": "h:bukhari:6224",
+      "digest": "ad0bee1e3b0176f76fc1242684585348903f879a7b24554aa046c76208c16f92",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
+    },
+    "ak42_h2": {
+      "ref": "2:283",
+      "digest": "9913031f13c71a08b17f9e643ce87d4dbc2b47af42501248442f2ffc1da1a36e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا تكتموا الشهادة ومن يكتمها فإنه آثم قلبه",
+          "ref": "2:283"
+        }
+      ]
+    },
+    "ak42_h3": {
+      "ref": "h:muslim:2594a",
+      "digest": "badb3e8b00638dec359d6119e838658bd485af59f8a26a38644d2cc548672ea8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "9b0445de688611d488a6eb461bf74f0d7fc795291d370d1c3422a20311034c33"
+    },
+    "ak43_e2": {
+      "ref": "31:18",
+      "digest": "8f13901586d30ba73ab41fa29419e02995d1e137af3eb124463b1c21b348804c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا تصعر خدك للناس",
+          "ref": "31:18"
+        }
+      ]
+    },
+    "ak43_h1": {
+      "ref": "2:3",
+      "digest": "f6a8816682c634b42824e5dc274b540cdfc60e86ae12efeca143ae5ce7f7b3f0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "الذين يؤمنون بالغيب ويقيمون الصلاة ومما رزقناهم ينفقون",
+          "ref": "2:3"
+        }
+      ]
+    },
+    "ak43_h3": {
+      "ref": "23:1-3",
+      "digest": "51866818f5924bb98aa244fafe94d465c6e3c55ff2364bd5d977c12f908ef9a9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak43_m1": {
+      "ref": "h:bukhari:6014",
+      "digest": "29287a3f0547a25702ee8712ee6d1c495364a431b0c764e954a801805139cd14",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
+    },
+    "ak43_m2": {
+      "ref": "49:12",
+      "digest": "36e311d99b7c2b804f59c7c5107c02cc2276d27b102b4b9bbde963565c9d1057",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "اجتنبوا كثيرا من الظن إن بعض الظن",
+          "ref": "49:12"
+        },
+        {
+          "text": "اجتنبوا كثيرا من الظن إن بعض الظن إثم",
+          "ref": "49:12"
+        }
+      ]
+    },
+    "ak43_m3": {
+      "ref": "49:12",
+      "digest": "21138aae19452d79d26026a74d86f17dfef4ad207d92cba0a06f3af367dbb099",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا تجسسوا ولا يغتب بعضكم بعضا",
+          "ref": "49:12"
+        }
+      ]
+    },
+    "ak44_e1": {
+      "ref": "h:bukhari:6018",
+      "digest": "04b494b9b5bfd27fdcd976d64d4162a6556c5a4f92a04204e4eebbef1b59dceb",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a",
+      "anchors": [
+        {
+          "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو",
+          "ref": "h:bukhari:6018"
+        }
+      ]
+    },
+    "ak44_e2": {
+      "ref": "h:bukhari:13",
+      "digest": "33028ae1062c29f4beaeeb1c1c648ef32db2f58b00b452505cfd14da7d12c9b4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5",
+      "anchors": [
+        {
+          "text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب",
+          "ref": "h:bukhari:13"
+        }
+      ]
+    },
+    "ak44_m1": {
+      "ref": "h:bukhari:6114",
+      "digest": "6892ac65aa7575600eb151fef7a9de9f6afafaf6ff3df94f93ebc7f62b9e9a9d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7c0e8861fd8a9abe9565ba4dfa4c81ec8b67091a010d67129390bb9ede091627",
+      "anchors": [
+        {
+          "text": "ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند",
+          "ref": "h:bukhari:6114"
+        }
+      ]
+    },
+    "ak44_m3": {
+      "ref": "h:bukhari:10",
+      "digest": "5c3e641f1919ed5792595d2ab678e0976ae958b322a9d1c86559573b8dc02c73",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8",
+      "anchors": [
+        {
+          "text": "المسلم من سلم المسلمون من لسانه و",
+          "ref": "h:bukhari:10"
+        }
+      ]
+    },
+    "ak46_m1": {
+      "ref": "h:muslim:2593",
+      "digest": "6e947c749d7f491a1ca1e923f12b034acf709edfd66ad2391c2b46e3bc3b6f87",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "9c5378bfbe06dd8478c4dc456a55242f52492bcf70f9facbce3c63e13ca8274f",
+      "anchors": [
+        {
+          "text": "إن الله رفيق يحب الرفق ويعطي على الرفق ما لا يعطي على",
+          "ref": "h:muslim:2593"
+        }
+      ]
+    },
+    "ak47_e2": {
+      "ref": "h:bukhari:69",
+      "digest": "07a0e8863d33c9f92bc0e59cef87930aee0b1622f1ae14d0f9c877f83857fe93",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "1388778a37b5268355da92ea22e7c045315651f21ca1876bb54bd7cd65a02c36",
+      "anchors": [
+        {
+          "text": "يسروا ولا",
+          "ref": "h:bukhari:69"
+        }
+      ]
+    },
+    "ak47_h1": {
+      "ref": "h:muslim:2319a",
+      "digest": "6f885329b1e8ad9178b821a7fe6a92651e35daf0ad9f36ee903a29a74bbc0656",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "0f19397bc930a2c5db632730841672f0a3a7c65ed5e3c80ff3e29888a0309ee8",
+      "anchors": [
+        {
+          "text": "من لا يرحم الناس لا يرحمه",
+          "ref": "h:muslim:2319a"
+        }
+      ]
+    },
+    "ak49_e1": {
+      "ref": "h:bukhari:13",
+      "digest": "86b57ac6f124a01b98aea5e464bf538ae553803e832569519624b27abab91edb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5"
+    },
+    "ak49_e2": {
+      "ref": "4:36",
+      "digest": "92a35cb9000a75729300430eeebb9366287fe5e98778564c3b4acf827d0e99df",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak49_h1": {
+      "ref": "h:bukhari:6014",
+      "digest": "7788d8824720412478b66418a5132f0d453fe34c87ba1af50c09906fd2bc6d9d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
+    },
+    "ak49_m2": {
+      "ref": "h:bukhari:10",
+      "digest": "d323d9bbc6fe5e809305f9e39ed052ab60f7558ca9327b6e00639b2548de01a2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
+    },
+    "ak4_e2": {
+      "ref": "17:24",
+      "digest": "50a064b4cbffbf11a79e079ec44dbb117ddc7befeb9a086c41531a2418206c23",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak50_e2": {
+      "ref": "h:bukhari:6224",
+      "digest": "61f1906d5d5ba0128ddfa89e1072b1aa6435afab026f1122e8c74bf26cf603a3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
+    },
+    "ak52_e2": {
+      "ref": "h:muslim:2699a",
+      "digest": "b4e2361fc337dae390fe6324a05a7fa8992fddeee45579da950ef15976bf5157",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "5edba86e15430b512d97ccad9b78adea28b0cdb9fa1752ecc2ab526e580217e8"
+    },
+    "ak52_h1": {
+      "ref": "49:12",
+      "digest": "b8b0b1d20349dcce4dbbf5a00488fc9dd907ec02a4153b66bf2a92ae05220475",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولا تجسسوا",
+          "ref": "49:12"
+        }
+      ]
+    },
+    "ak_e3": {
+      "ref": "h:bukhari:5971",
+      "digest": "58728eef2a310f3d551ab58895cf7c8cb6e266b2fce08b36ef09f4af38dfaade",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7813c25acaba9bf2d110536186a529fb4d5c6a3c2a9cc352d7e564577c9d7a39"
+    },
+    "ak_e4": {
+      "ref": "49:12",
+      "digest": "cc4aa7aa8e314e88682c2b899e8b6cb5a24cb33bc6636dc406ba49c5e592012e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak_e6": {
+      "ref": "h:bukhari:6224",
+      "digest": "c2ab0d1ede22f3ddbc09950e2dbda43a496905f415c522381eb46b3ba3ddf122",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
+    },
+    "ak_h5": {
+      "ref": "h:bukhari:10",
+      "digest": "6f7e0397ebefd4878066646fe70ae8819e98d9f44de2c7f41b253c67f5891215",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
+    },
+    "ak_m1": {
+      "ref": "h:muslim:2589",
+      "digest": "74f590d0f5b053b23b16d7003d91387c9272b7a9576aa86e10586cb58265c823",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
+    },
+    "ak_m2": {
+      "ref": "h:muslim:2589",
+      "digest": "e216ab1fb98122a858e80ef6190b9f62b08ef83b158e9d6fc6137bb10451c5e4",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
+    },
+    "an11_m4": {
+      "ref": "11:45-46",
+      "digest": "a543002315b471bbc1e109631990a1f45796b7c17d172417d1d690152188216c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an12_e3": {
+      "ref": "12:100",
+      "digest": "5ea3fb9c361bb6853bcbfeac24c5ef0c4bd8e306bc8a5cbe3b5594625251b189",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an12_e4": {
+      "ref": "2:127",
+      "digest": "9bfbfe0ac21ee807e7a6fb64d603227793e4d434493660f563122bf55414b42f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an12_m3": {
+      "ref": "28:11-13",
+      "digest": "bb9d7ca2dc6e9729458ca875c8776feaf5e7b5f8e4eaa10076e1db1db7e773ad",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an12_m4": {
+      "ref": "7:73-78",
+      "digest": "3655eaf56ecb44b9f8b088283cb74d7f7e4add16ab723b3e7b2f10fc0585dbd1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an13_e1": {
+      "ref": "21:81",
+      "digest": "7fcecab558a32656fc48912449a424990f6e98818c6eab1445ba7d299ae39889",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولسليمان الريح عاصفة تجري بأمره إلى الأرض التي باركنا فيها",
+          "ref": "21:81"
+        }
+      ]
+    },
+    "an13_e2": {
+      "ref": "19:56-57",
+      "digest": "b655861e8a2ee9a30d2f540b529dc39ab87ef155ecdcd197104ab121594b1484",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an13_h1": {
+      "ref": "4:125",
+      "digest": "d869c09ad6ca64f514c45abf9ee93aee8a017373d95dc3af63f86b1335a40a71",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "واتخذ الله إبراهيم",
+          "ref": "4:125"
+        }
+      ]
+    },
+    "an13_m1": {
+      "ref": "20:29-30",
+      "digest": "4fea5a8c7c801727c3c8ffc351424a5ae312f953dc5f0699dd458ef1ffcadfac",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an14_e3": {
+      "ref": "15:59-60",
+      "digest": "fdfb497fa3266262ae18ccff5a29f726c41adb45c37d057a720a1954fc58d065",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an14_h2": {
+      "ref": "37:123-127",
+      "digest": "5af59434227cacce6850888d35054ae64ff4f51dcf4c346ffca07cefcbdc6971",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an14_h3": {
+      "ref": "19:56-57",
+      "digest": "9141fbf4a25e38fff39c3709b166429777102a7e0a792351beececf45d20d67c",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ورفعناه مكانًا عليًّا",
+          "ref": "19:56-57"
+        }
+      ]
+    },
+    "an14_m2": {
+      "ref": "19:12",
+      "digest": "09c0ee8a052db85c561760df6b3e25c8c3b33e3553fd51bafde12560193eb651",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "يا يحيى خذ الكتاب بقوة وآتيناه الحكم صبياً",
+          "ref": "19:12"
+        }
+      ]
+    },
+    "an14_m3": {
+      "ref": "3:52",
+      "digest": "2ce0f6bedca39e8aafed0f62089221e1d2323be6d535ff3a95389406164bcd3e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an15_e1": {
+      "ref": "2:57",
+      "digest": "4bb426848ceff9f300758b9507cf93448e278540ebcbd63d482b56a2228f6e84",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وظللنا عليكم الغمام",
+          "ref": "2:57"
+        }
+      ]
+    },
+    "an15_h1": {
+      "ref": "2:260",
+      "digest": "56511c27e4c48fa201ae51abadcf73d622af35932757344e0f7861dce846edc7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an15_m3": {
+      "ref": "18:94-95",
+      "digest": "9c15ffc6169bafc2bb5d6b9f86c59db6c9a8cc4bee13e43f78870dd68e17c643",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an15_m4": {
+      "ref": "12:46-49",
+      "digest": "76df62c7c726d46877ff530feb96727b9e0274f654a841ba6fdbff3dd35a1101",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an16_e3": {
+      "ref": "7:143",
+      "digest": "e02f82677064809cc4c99b07a24e4bcfab4e2faf201582c3884318ff555e3a42",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an16_m1": {
+      "ref": "2:260",
+      "digest": "508b7bf322cc74cd77520cbb820373ea94939bd90338fdee1d031317a3ae2c44",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an16_m3": {
+      "ref": "12:36-41",
+      "digest": "7c000d3567ea79c4573a8fb92ed57b7bfb92af0bb377f1c9a94c07ffa6766484",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an17_e1": {
+      "ref": "3:49",
+      "digest": "cf94ef68e46f871869bfbd38c63d4270487566afa44685b017e351b9e019ae39",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an17_e3": {
+      "ref": "12:10-20",
+      "digest": "9e2062ca0d02a5540fd9fbcd98716f03c1f90e089d2435d5a349606ee829be01",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an17_h2": {
+      "ref": "27:9-10",
+      "digest": "b941c7f94077670d7f1b08f9eadcc55106209e96022e76cdd660961827480bd5",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وألق عصاك، فلما رآها تهتز كأنها جان",
+          "ref": "27:9-10"
+        }
+      ]
+    },
+    "an17_m2": {
+      "ref": "38:34",
+      "digest": "8ad6d778f95be13363dd93ef5eb3d253e4ce0612ee05f9ae4764e718cb0c0424",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولقد فتنا سليمان وألقينا على كرسيه جسداً ثم أناب",
+          "ref": "38:34"
+        }
+      ]
+    },
+    "an17_m3": {
+      "ref": "11:71-72",
+      "digest": "d2dd7aad137260f96a05c490ce639ed6ffac66b54b972e601edd55ad9bbbe1ca",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an17_m4": {
+      "ref": "21:79",
+      "digest": "31d56233439fc318ceb0311f779c0ea137e02b5b5bebe4820334d700207bbfb4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وسخرنا مع داود الجبال يسبحن والطير",
+          "ref": "21:79"
+        }
+      ]
+    },
+    "an18_e1": {
+      "ref": "20:39",
+      "digest": "9fb0579ca10b80197f7faa18f4f34a05933988ba76af9204906bf395e2c8acb5",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "أن اقذفيه في التابوت فاقذفيه في اليم",
+          "ref": "20:39"
+        }
+      ]
+    },
+    "an18_h1": {
+      "ref": "18:77-82",
+      "digest": "34a5185ede83d54c6136d5b233058a446ec9f63875ae9d1062d33d265fd3824f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an18_m1": {
+      "ref": "3:39",
+      "digest": "821ec9b802819512693ce45ed86f206d138d3cdcc6f77957066d464f7a9aa792",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "مصدقاً بكلمة من الله وسيداً وحصوراً ونبياً من الصالحين",
+          "ref": "3:39"
+        }
+      ]
+    },
+    "an18_m2": {
+      "ref": "28:13",
+      "digest": "715d2e41d119be9daf694b9adac1bce52f9b3517069a724b2132bebefed40eb7",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فرددناه إلى أمه كي تقر عينها ولا تحزن ولتعلم أن وعد الله حق",
+          "ref": "28:13"
+        }
+      ]
+    },
+    "an18_m3": {
+      "ref": "3:39",
+      "digest": "42eae83a0f4701f6c514b8d604406b870cf33379e6f0249064856a0c886db882",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an39_e2": {
+      "ref": "54:9-10",
+      "digest": "5190f7283addb767dd5ab4ae9e12f16bab6b5da0847bdacee2033c2b7ed8a6b7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an39_h2": {
+      "ref": "11:75",
+      "digest": "59e4629cab73d6ed5e58ca3c40ae32b1279255e68d48798ab84132f6defc68b8",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن إبراهيم لحليم أواه منيب",
+          "ref": "11:75"
+        }
+      ]
+    },
+    "an39_h3": {
+      "ref": "27:38-42",
+      "digest": "4a3416770f3f2e0e46f1c0a381484e185cd3c9e8aa08af3ddaec576ed6457694",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an39_m2": {
+      "ref": "28:22-24",
+      "digest": "3aece939d473f62b84b70e463abce7a6d44ced4936ca5e85442c58e3bab92c45",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an39_m3": {
+      "ref": "20:41",
+      "digest": "2a6659f0b37f04d2325cc1b8de78eb3eba7b0418856df59d004878a68afa537d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "واصطنعتك لنفسي",
+          "ref": "20:41"
+        }
+      ]
+    },
+    "an40_e1": {
+      "ref": "4:163",
+      "digest": "3bea209309e4e02db01be62a8fb97838aa936b3720140ef6eeb786e09b9109cc",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وآتينا داود زبورا",
+          "ref": "4:163"
+        }
+      ]
+    },
+    "an40_e2": {
+      "ref": "34:10",
+      "digest": "a794a70da896c83bccce2436f8fadf5a3a24442ed511f5d29378c28e030294ad",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولقد آتينا داود منا فضلا يا جبال أوبي معه والطير",
+          "ref": "34:10"
+        }
+      ]
+    },
+    "an40_e3": {
+      "ref": "38:34-36",
+      "digest": "6427695685bc45787bf06402717990814185dca3ff26ffda74d8d16bf2124fd3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an40_h2": {
+      "ref": "21:85",
+      "digest": "f5d01f2b9310e1fd00a1b71f3243214f0f13867108a4c6bc8a3010564ce368cd",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وإسماعيل وإدريس وذا الكفل كل من الصابرين",
+          "ref": "21:85"
+        }
+      ]
+    },
+    "an40_m2": {
+      "ref": "3:41",
+      "digest": "3ef0ea754f691c142561ad232ac7437a0b908b747c53bca6cc9b106d6c79a184",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "آيتك ألا تكلم الناس ثلاثة أيام إلا رمزا",
+          "ref": "3:41"
+        }
+      ]
+    },
+    "an41_e3": {
+      "ref": "27:38-40",
+      "digest": "31656cacd812dedb655ed998dfeab8e4a13fd44ccc6a46d7a459d6b6050bbf17",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an41_h1": {
+      "ref": "19:12",
+      "digest": "670f95e651b68e31bb6e58faf1328792e3d15e63b0f1210c16d8b6705b0f3d77",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "خذ الكتاب بقوة وآتيناه الحكم صبيا",
+          "ref": "19:12"
+        },
+        {
+          "text": "يا يحيى خذ الكتاب بقوة وآتيناه الحكم صبيا",
+          "ref": "19:12"
+        }
+      ]
+    },
+    "an41_h2": {
+      "ref": "28:7",
+      "digest": "b4dc21873efe52358b1f466c6c0ab4e55a181877c345e4734dd60be236453023",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وأوحينا إلى أم موسى أن أرضعيه فإذا خفت عليه فألقيه في اليم",
+          "ref": "28:7"
+        }
+      ]
+    },
+    "an41_h3": {
+      "ref": "7:11-12",
+      "digest": "82cca20138fdf241a4d52b898149e61b43cd2b10622b682693b316be562a927c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an41_m3": {
+      "ref": "7:150",
+      "digest": "5f31ca2fe7f74d198ebb369ab75ff1601c9e8b2aa2374aa81f441250a432448b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ولما رجع موسى إلى قومه غضبان أسفا قال بئسما خلفتموني من بعدي أعجلتم أمر ربكم وألقى الألواح",
+          "ref": "7:150"
+        }
+      ]
+    },
+    "an42_e3": {
+      "ref": "6:74-79",
+      "digest": "090c82016d0b983bb15f5cda066b9cb444ab93d59ce9cdeb0335693822d3dae1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an42_h1": {
+      "ref": "3:39",
+      "digest": "df72cf7e78284f2d441976739111a480e4d43175d5875af35e59ea8d1498b83c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فنادته الملائكة وهو قائم يصلي في المحراب أن الله يبشرك بيحيى",
+          "ref": "3:39"
+        }
+      ]
+    },
+    "an42_h2": {
+      "ref": "11:42-46",
+      "digest": "2f9f82bd09042db7ef79614006188dc771868fdf5f1155776969765fb3b9e7fa",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an42_h3": {
+      "ref": "26:141-149",
+      "digest": "65f467dd60097812e3e31462758bc397e160a594bdda4fd7d000c963fdb87823",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an42_m2": {
+      "ref": "19:56-57",
+      "digest": "6622dcf9acddca225923199ca024f23594f588d92347a2cb0a9aaf4ca5c26544",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an42_m3": {
+      "ref": "19:54",
+      "digest": "6eac6ef1efcc344aed6282eba247bd0096ec4301970554c8106b6d73c69c9aec",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "واذكر في الكتاب إسماعيل إنه كان صادق الوعد وكان رسولا نبيا",
+          "ref": "19:54"
+        }
+      ]
+    },
+    "an43_e1": {
+      "ref": "11:37",
+      "digest": "92aaa667c5a09ec19577ffcf22f8b1b6d89573362542d0b7ebc6a7ce1052ae3b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "واصنع الفلك بأعيننا ووحينا",
+          "ref": "11:37"
+        }
+      ]
+    },
+    "an43_e3": {
+      "ref": "2:69",
+      "digest": "2aba6443cc70dded15d0c199a6578a526d2f0e6856a97bd192c4f4c3d2b1efdd",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "قالوا ادع لنا ربك يبين لنا ما لونها قال إنه يقول إنها بقرة صفراء فاقع لونها تسر الناظرين",
+          "ref": "2:69"
+        }
+      ]
+    },
+    "an43_h3": {
+      "ref": "4:171",
+      "digest": "9324e9d1e4687bcb7683f8323f180efe3350c6e3cfbd70206b0b3a5b12468692",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إنما المسيح عيسى ابن مريم رسول الله وكلمته ألقاها إلى مريم وروح منه",
+          "ref": "4:171"
+        }
+      ]
+    },
+    "an43_m2": {
+      "ref": "38:17-20",
+      "digest": "fdec9dd20562b40365dc47061b66b9e9e365af6b43fe222161556d0b03eac475",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an43_m3": {
+      "ref": "21:51-58",
+      "digest": "f8a6892a438fb887147ea7ce4f3dff0bbd4379b66502e0799b54116e930be34b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an44_e2": {
+      "ref": "46:29-32",
+      "digest": "243df49211bdac92ce0dc9e87a5e056f3c5185e758c0f22fd1f3657a47173134",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an44_m1": {
+      "ref": "12:4-6,12:83-86",
+      "digest": "4422a8a665f68711cb26d37d1f831ad4af84acef8f1a3b275048ff4b8585b016",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an44_m3": {
+      "ref": "21:69",
+      "digest": "33ed0ad9c770380a8c8e0effb275647da49c5f0bca7ab158018b851a4821d5b3",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "يا نار كوني بردا وسلاما على إبراهيم",
+          "ref": "21:69"
+        }
+      ]
+    },
+    "an45_e3": {
+      "ref": "19:27-33",
+      "digest": "b558605353f2d8be17b8fbe5e1a89e82825bafacec6a093dc15fbf579f0414a5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an45_h1": {
+      "ref": "7:73-78",
+      "digest": "0ee7a9af63c84d610a604df3335865bcbc85624ac128f09d8344d684314c8268",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an45_m1": {
+      "ref": "11:80",
+      "digest": "462e20371d1617f6437fd42d2d2741d1c5b5d88e67fee7d72bdcb0ce18c7677a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an45_m2": {
+      "ref": "20:29-30",
+      "digest": "508343bf6be1037d06f604a26c6dc68c90162324ecc28dffca679a0b7d32b289",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an45_m3": {
+      "ref": "34:10-11",
+      "digest": "45654f5210fb488c7e0c573a01d34d47c3855df9ebcb89129396bb2b62c15963",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an46_e1": {
+      "ref": "7:65",
+      "digest": "b402407f72cbccae65fc8b8a5a6a74c51676d7f0b06e2f4fbca61eb94e851738",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an46_h1": {
+      "ref": "27:16-17",
+      "digest": "1d1a911ac607ab127d0c8bbaafe36fb443b08cd03b08ac1b4e8e1f004020d7d3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an46_h3": {
+      "ref": "12:4,12:100",
+      "digest": "46606a7b42d5d5229f0fced7ecda96de22b918e06a499d6f893c4b0c6373375a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an46_m3": {
+      "ref": "38:42",
+      "digest": "f4caa352769b507435be66c91576b4a28cdcd854180cba073556738bfe4c0d01",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an47_e1": {
+      "ref": "4:164",
+      "digest": "640c6c35fc45cc33220737ae3474b8d92b0562e6d9ab3f9ac41c67e15e669fa0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وكلم الله موسى تكليما",
+          "ref": "4:164"
+        }
+      ]
+    },
+    "an47_e2": {
+      "ref": "4:125",
+      "digest": "15905274ab126446588b56cf7739bbd2dd7e2467cd205056f5e9fd724a33ee0a",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "واتخذ الله إبراهيم خليلا",
+          "ref": "4:125"
+        }
+      ]
+    },
+    "an47_e3": {
+      "ref": "12:15-20",
+      "digest": "414b8aacf2a7ec6d90336c7d9d0212470957d75b3913b6c408e001b832ba6393",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an47_h1": {
+      "ref": "19:7",
+      "digest": "ae5cae084b1cf2f20c83c1c3f4bb048d616e4865098866be13f5f0ecbf62ebbf",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an47_m3": {
+      "ref": "3:49",
+      "digest": "5e19513f84b1f934f7ebfb5c08b143436cb51ab2833f8f15ea9c2593fc0761f1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an48_e3": {
+      "ref": "10:90-92",
+      "digest": "ebb42a198d48469c8fab9179b674e836b838258cbe05a0b38a634c52c25272eb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an49_h1": {
+      "ref": "2:260",
+      "digest": "76d6d76a56f09ee8a24abba52ff1d2213b79704b96fc4594ba419c864971bba0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an49_h3": {
+      "ref": "19:12-13",
+      "digest": "7a0128dc77eb83e303c2ab9269fb44c1083e5f5221f2753937bc8e8327fd01da",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an49_m2": {
+      "ref": "34:12",
+      "digest": "c52e8df48744a80149d90d322d0149bded9bc2c74d44fab149cd566628bf1b3a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an49_m3": {
+      "ref": "34:10",
+      "digest": "46c902231c5fe159c77d92decbbebd223340ce9df905f0d7713a831b3bf01ca4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وألنّا له الحديد",
+          "ref": "34:10"
+        }
+      ]
+    },
+    "an50_h2": {
+      "ref": "21:71",
+      "digest": "caff820a5beede024e18bfd66467991136779b482c9b8380ccd24596d874a10f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ونجيناه ولوطا إلى الأرض التي باركنا فيها للعالمين",
+          "ref": "21:71"
+        }
+      ]
+    },
+    "an50_m3": {
+      "ref": "7:142",
+      "digest": "2e847483eaced84b6f7389f3d13a8a90979ff80f80306767cf69ac3b08db0aa0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وواعدنا موسى ثلاثين ليلة وأتممناها بعشر فتم ميقات ربه أربعين ليلة",
+          "ref": "7:142"
+        }
+      ]
+    },
+    "an51_e1": {
+      "ref": "17:101",
+      "digest": "52038f57de03e6f61fae4518125bf7809101714ec1a5efd57bbe6ead0074fb66",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an51_e2": {
+      "ref": "4:171",
+      "digest": "8608504367b402a406ca2954213ee0f7403964c306bde42a400f9cf9dbbf7708",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an51_h1": {
+      "ref": "21:83",
+      "digest": "6428a50e659dd38cfd9be3ec1d7b95d807d27d8cf19e9c36fd3c487c64064037",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وأيوب إذ نادى ربه أني مسني الضر وأنت أرحم الراحمين",
+          "ref": "21:83"
+        }
+      ]
+    },
+    "an51_h2": {
+      "ref": "21:89",
+      "digest": "7037239d2aa1f0d6e0ce0f58368a7ebf8293a6632ebb828086936db952b24218",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an51_m1": {
+      "ref": "48:2",
+      "digest": "3541392773bb3f1a41e287dd52756ef57058b5757414776f2257d6f4ae6dbc1d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an52_e2": {
+      "ref": "38:35-40",
+      "digest": "eb916b39c1f234dbddcd1951c8a5eb19e12593921b7483e2cf5fb82248459922",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an52_h2": {
+      "ref": "21:87,37:139-142",
+      "digest": "0d7028416597c922b885660823e62a820607f01073538caa4dca6791c3e3049f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ذا النون",
+          "ref": "21:87"
+        }
+      ]
+    },
+    "an52_m2": {
+      "ref": "3:45",
+      "digest": "7e641987538d3117748eb9219abec3862e644bbf1063cb805a0a3b058664370c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إذ قالت الملائكة يا مريم إن الله يبشرك بكلمة منه اسمه المسيح عيسى ابن مريم وجيها في الدنيا والآخرة",
+          "ref": "3:45"
+        }
+      ]
+    },
+    "an52_m3": {
+      "ref": "87:18-19,53:36-37",
+      "digest": "1c663cfde5b4a0641c38864998707a4670d6aba2d45f7d493c3c52be0f6ac2d8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an6_m7": {
+      "ref": "26:176-189",
+      "digest": "20e645dc4826d67e95fd51ce81ceb76039b035a848d65dbc02be8c61b542cd08",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an7_e10": {
+      "ref": "12:92",
+      "digest": "ec1aa395882296c8591da8571233e32f7aa1de3d317670e57179cdc54d15d217",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an7_e5": {
+      "ref": "3:49",
+      "digest": "a352f5c75ee2744f25d96e693d7bf62aaa4ce96a18162bca17f68399b6ebdfdf",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an7_m7": {
+      "ref": "87:18-19",
+      "digest": "a46d3051eaee44b552c226a1e0aec6f00b222a44fcf66f8f0c12df4878501e09",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an9_e6": {
+      "ref": "21:89-90",
+      "digest": "bea67bc4a469b0e14512d99398ba4b7ff924c097c5b9730a4b91902f5b8ee1bc",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an9_h5": {
+      "ref": "11:64-65",
+      "digest": "894959fc23da0d3223250205c668074cc40f1e795d6f00b5054bc4e6b556e02c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e10": {
+      "ref": "4:171",
+      "digest": "4530eff215c90b61cbe0349a4d208819e6243ab618f99094fab7a3e08220a1eb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e2": {
+      "ref": "33:40",
+      "digest": "29f8efde6f2e2fba03dda54c5a71040e13a8ea3cb26f454286e6c632820c1255",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e3": {
+      "ref": "11:36-38",
+      "digest": "9df443502cb365df744ab8523ab4a0865389fce81eb9fb7c7303330897af33e8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e4": {
+      "ref": "37:139-142",
+      "digest": "9c32726c1f4867318aa8addd8aa8cff07985ac5b197eda4d7a204dce2416badb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e6": {
+      "ref": "4:163",
+      "digest": "622e0e9cd8ab094301d43acfa0b4d0caf82c59a4af3ebd1144fa23fbe40dc0de",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e7": {
+      "ref": "12:43-49",
+      "digest": "49ab6cf724626051ebcd2a6bc022012b326d02d11d85374f1ea0e48a2073e1d3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e8": {
+      "ref": "4:164",
+      "digest": "c90ee68c82735a6adca01aa9c3d4c9a1789bb319291a199a47a519c232beec9f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_e9": {
+      "ref": "34:10",
+      "digest": "a08e061e71b6ff783078f2b9a59d1c4709cb6ef50d708123999cf9ce34de5116",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_h2": {
+      "ref": "21:87,37:139-142",
+      "digest": "6eb6afe9e38e70561dcb15f9b21fa8c1cf522a251c67863f2b480e09bab363b1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m1": {
+      "ref": "7:65",
+      "digest": "17fef96da2de0840087c71fb4bcb88249bb6e7e8bce4244e78af8bec95cfcff3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m10": {
+      "ref": "19:7-9",
+      "digest": "6b5995528d90a8338f25cf2edd1f604d021d2afa5cb593164f48fb7200c90736",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m2": {
+      "ref": "7:73",
+      "digest": "2dbb1e6bedca1e87f485220443d0b0fc6fbd61928b53134b77b66383441f7e01",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m3": {
+      "ref": "11:84",
+      "digest": "d62a5e5f3c290b89b7d50dc5646847ad0323a0b2dbb652f02fab76bdec986fa0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m4": {
+      "ref": "29:14",
+      "digest": "f8201d2d48f22ab2bad2e1829a259e8b8515eabcdf9ee66aef4cf9e70195afee",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m5": {
+      "ref": "12:10-15",
+      "digest": "097a79a614fe6a73d721af2dee78d20a8aefd73165f48e471ed7f923d682a248",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m6": {
+      "ref": "21:83-84",
+      "digest": "ed65576495c36450c5e9b087c99aa650c248c9ee00d4100f804982e94f22c652",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m8": {
+      "ref": "27:16-19,34:12",
+      "digest": "61caba3794681dbd51b728cab443ce0d1375a0ec30c87a8c6e8011c8905a83f8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "an_m9": {
+      "ref": "4:157-158",
+      "digest": "11036102d61245856eba095439d59805d7ad88e5a496d23dd8bc27c8f5b061ea",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq12_e3": {
+      "ref": "43:74-77",
+      "digest": "c7bb3667651f4997c3fbc1cf6e7093e7093107a99ddd7cdbf043d0e72448d20c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq13_e1": {
+      "ref": "h:muslim:8a",
+      "digest": "bb3a45dbd2ae880868fd065485358c401b4842e8dab674adfe256d85de55f413",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq13_m2": {
+      "ref": "21:25",
+      "digest": "b262545702485892a2846f7c12ad5511c7938652aba5209b000cfa3207c44fd9",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وما أرسلنا من قبلك من رسول إلا نوحي إليه أنه لا إله إلا أنا فاعبدون",
+          "ref": "21:25"
+        }
+      ]
+    },
+    "aq14_m3": {
+      "ref": "21:47",
+      "digest": "e5f3c52e4bf4aea27fa86c1eb614037f3673873abc315778473206eff5562f4d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq15_e1": {
+      "ref": "h:muslim:8a",
+      "digest": "d66149290cb45390e13a40d5857dd177eeba33bc5d5e60fc1a0738016453863b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq15_e2": {
+      "ref": "37:62-64,44:43-46",
+      "digest": "10a484348037fda52fc8c9988b77cc15194eefd995c20ef433725c18db53944a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq15_h1": {
+      "ref": "43:77",
+      "digest": "2b7236b058df4b38fdce60f10e17c9b877e15b17a62e67b677d24e4c515bc03e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq16_e2": {
+      "ref": "17:85",
+      "digest": "7e8cd0921c4fb0fe9a252a608e8e9187f230d9efc6f77dd16ba66d89c512b938",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq16_m2": {
+      "ref": "31:34",
+      "digest": "5cbde299ccc8cbe0803f14df40929467f84684a4833cd9c3141a33d47d3750ee",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq17_e2": {
+      "ref": "15:44",
+      "digest": "dd82133bdd9583754e06fa3ef2cb2420afc1e232682f4f3ec624f468ee294f82",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "لها سبعة أبواب لكل باب منهم جزء مقسوم",
+          "ref": "15:44"
+        }
+      ]
+    },
+    "aq17_m1": {
+      "ref": "70:4",
+      "digest": "e908068223d05532f16ff19dd33e0979ded9a7588de2aa7405f2d6681b1123a4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "تعرج الملائكة والروح إليه",
+          "ref": "70:4"
+        }
+      ]
+    },
+    "aq17_m4": {
+      "ref": "38:75",
+      "digest": "cf42cb3c6586b4c342578887c8e4431f3219ee003aa2ec05328b3d363d895c12",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq18_m2": {
+      "ref": "7:46",
+      "digest": "84599fbede4c7f229fd7f4240a237d5898fb053b5bde207007f757b030fb7c12",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq18_m4": {
+      "ref": "69:17",
+      "digest": "46694f3411c5750a64ace1936c0a7ccf1d041e216d0ad70455edda548a50c7c5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq2_e1": {
+      "ref": "h:muslim:8a",
+      "digest": "43746025aeb9010f137c344d1f33c2be2d1defd69c232f73ce75645413eaca22",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq2_e6": {
+      "ref": "h:muslim:8a",
+      "digest": "83167cb72844d17874e86ee11ba5957bec64c8a79730add5a0647e23905654bc",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq39_e2": {
+      "ref": "44:56",
+      "digest": "9dd7cbd65e4c27364c0a8415aeeae0dd9431fae62437b60e3b4c14aa2054f37c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq40_e2": {
+      "ref": "h:muslim:8a",
+      "digest": "0ed41f101d28ac745f961cdb078e4d238a0d978f0a2767be40dca0b175894fe1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq40_m3": {
+      "ref": "43:77",
+      "digest": "1f55e8593cd0f4f4d57059e10b3587b875e26b28d043a219a2c6369415b16951",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq41_m2": {
+      "ref": "15:44",
+      "digest": "b04c95913b0699f9c44a1c8b479ecb4d791be74ff6f1e55268b9ba55c1d4436f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "لها سبعة أبواب لكل باب منهم جزء مقسوم",
+          "ref": "15:44"
+        }
+      ]
+    },
+    "aq42_e1": {
+      "ref": "82:10-12",
+      "digest": "d62172a644b97e943df7fe7505f9b386539a86872eaae23a3bcfde82f25d6d98",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وإن عليكم لحافظين كراما كاتبين يعلمون ما تفعلون",
+          "ref": "82:10-12"
+        }
+      ]
+    },
+    "aq42_e2": {
+      "ref": "69:17",
+      "digest": "9d22cb9d30c25b18186a79b53a7dfa65ec8aec4de3ad68d1bcb1fce4aef550a1",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ويحمل عرش ربك فوقهم يومئذ ثمانية",
+          "ref": "69:17"
+        }
+      ]
+    },
+    "aq42_h1": {
+      "ref": "10:10",
+      "digest": "84923619faf656ee299a1c8603b27bf5f324045e6bbf4518f4514f3edc507df8",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "دعواهم فيها سبحانك اللهم وتحيتهم فيها سلام وآخر دعواهم أن الحمد لله رب العالمين",
+          "ref": "10:10"
+        }
+      ]
+    },
+    "aq42_m1": {
+      "ref": "7:44-46",
+      "digest": "55c775af398255382123fa680a2f92106a5d8f477b9320a8547a77ada32b102b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq43_h1": {
+      "ref": "39:73",
+      "digest": "5d893bd7c6f818ca0c610e9e6a623c00c0c7a6dac5077327f31c20ab8b328ba5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq43_h2": {
+      "ref": "44:43-45",
+      "digest": "e314df1c2b8947c2beb84fbe539607645d154bd0c29957174be502f80fdfe787",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن شجرة الزقوم طعام الأثيم كالمهل يغلي في البطون",
+          "ref": "44:43-45"
+        }
+      ]
+    },
+    "aq43_m1": {
+      "ref": "55:58",
+      "digest": "979ad5ba30888bd42a819ad00fea472400094de1de464468dd0484b0100fc914",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "كأنهن الياقوت والمرجان",
+          "ref": "55:58"
+        }
+      ]
+    },
+    "aq43_m3": {
+      "ref": "44:51-53",
+      "digest": "b837520ef548ce0b1c90ab1d1fdbbaf9c4a7e2a5ec95c98bbab39b2d11d49533",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq46_h2": {
+      "ref": "69:17",
+      "digest": "9d0a4bcd8f6ee6e2d885baa1d7f8bf96ceb211ba9d7b7879ce1e31abd723ee1f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ويحمل عرش ربك فوقهم يومئذ ثمانية",
+          "ref": "69:17"
+        }
+      ]
+    },
+    "aq47_e3": {
+      "ref": "32:11",
+      "digest": "cc4eb22d7a163a90b905004b594daf2a2ef1c244d28a8a69e3465b78d571e4d6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq49_e1": {
+      "ref": "51:58",
+      "digest": "1e6114af8be14b0daaa78186c494f0b9e752f1d35c57f6dfc4b24a8fd0c49a9f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "aq49_m1": {
+      "ref": "15:44",
+      "digest": "b10a7f4683591a6a936ac8b02b5237eac5c1af4b813ea7c146075369a69e5e8b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "لها سبعة أبواب لكل باب منهم جزء مقسوم",
+          "ref": "15:44"
+        }
+      ]
+    },
+    "aq50_e1": {
+      "ref": "33:40",
+      "digest": "b880edeb398e7d8dcf80d3b55f9fe521ef6d52acea57735d8e40f4bc9fbbf68c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ما كان محمد أبا أحد من رجالكم ولكن رسول الله وخاتم النبيين",
+          "ref": "33:40"
+        }
+      ]
+    },
+    "aq50_h1": {
+      "ref": "61:6",
+      "digest": "37e645a290f8ddb89c0817a37e54fc7b20dc3b255620f548e4ebe3fb27483901",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ومبشرا برسول يأتي من بعدي اسمه أحمد",
+          "ref": "61:6"
+        }
+      ]
+    },
+    "aq52_e3": {
+      "ref": "7:54",
+      "digest": "1e46c2f8df3d3c1d18cfa6ee3f3dfc706ce110ef8b6d8c2713bb111c7070e397",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن ربكم الله الذي خلق السماوات والأرض في ستة أيام ثم استوى على العرش",
+          "ref": "7:54"
+        }
+      ]
+    },
+    "aq52_h1": {
+      "ref": "20:120",
+      "digest": "01deb8165dc94069a1d67c009d2c39f29e3b199a7909d2d939d3b4fc2d2d7551",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فوسوس إليه الشيطان قال يا آدم هل أدلك على شجرة الخلد وملك لا يبلى",
+          "ref": "20:120"
+        }
+      ]
+    },
+    "aq52_h2": {
+      "ref": "74:30-31",
+      "digest": "1631d47f80251446998be1ca22756baf24bc5a09a30194e4a24780acf46ea80a",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "عليها تسعة عشر، وما جعلنا أصحاب النار إلا ملائكة",
+          "ref": "74:30-31"
+        }
+      ]
+    },
+    "aq5_e7": {
+      "ref": "h:muslim:8a",
+      "digest": "7877bf73bc2571611a8b310d551eb842c46c7b7b9af9113f6f96a3a168d0ba9e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq7_h2": {
+      "ref": "h:muslim:8a",
+      "digest": "03a282813b8949d514ed45f2b10f4fc90709e9c88c0d3fb5393e84032670b277",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq_e1": {
+      "ref": "h:muslim:8a",
+      "digest": "e871fdc39764fef6a27c6fa0c1c6033cd4473b473fb0248a79f2f935a74e5502",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq_e2": {
+      "ref": "h:muslim:8a",
+      "digest": "95fde1b3c45e4fba83409e3e45b4fb4b7307057dfbb8d13fee8bb560a30640eb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "aq_e7": {
+      "ref": "h:muslim:8a",
+      "digest": "c209888bca870c7d9c8a8082edad48c1b279eb5fd4179af76948981f838f6aaa",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+    },
+    "corpus_01": {
+      "ref": "17:23",
+      "digest": "8f599643e4b5da13c4eb123431ba81da2a662036ff092e77d183ec0fd08deaac",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_02": {
+      "ref": "5:8",
+      "digest": "370d8d4c9bfa026ec9fb97004e0be7e44a8ada86b865cc4b7e76f3c521bb2b80",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_03": {
+      "ref": "24:27",
+      "digest": "b1dc2ada17b931fffd116cd8f2f9993ca963fcbd23d29da9c83fc2ec049ee228",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_04": {
+      "ref": "4:58",
+      "digest": "6943301bbabbec86dc071c0315f03c0068ebd9bd89dbfdf7cf541fa3f631a2e9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_05": {
+      "ref": "49:10",
+      "digest": "cf2a08eb7154681feb624db542b4837b09a74e3acc7ffeaaaf32ca779a4490bb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_06": {
+      "ref": "17:34",
+      "digest": "aff69f38eb1bc9493e3e7538b4e22bd116abca048f72daee7f12073a5c139cb2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_07": {
+      "ref": "4:86",
+      "digest": "8cc513c60f823fd38495b5f7327986cc1c2810b73dc13627e734d354ff9cde1a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_08": {
+      "ref": "31:19",
+      "digest": "4d6e898c0ded1085a16b76ca88506db2ee8736feec9b440ae1657d623dc772ea",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_09": {
+      "ref": "17:53",
+      "digest": "b353eecec4f34a5f3f1e6d59a0cd492ab9dcb57736eae9524fad62380714f5d4",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "corpus_10": {
+      "ref": "49:12",
+      "digest": "cf078382980ae8a065808b386f82c93375d22b602a9562d85f2fcc95ed598593",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi13_h2": {
+      "ref": "5:6",
+      "digest": "0a209679fba6cd6dfe5aa3ced75de9bfb51e75f407eef3068837f23b4a754096",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi13_m3": {
+      "ref": "h:bukhari:1503",
+      "digest": "bf39cd54513510565fb37d0a005ec14e68e300147a3cb6320d33e2fe58d70f8b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "507c1f604ca67eff3a3d2f82e21270c8b33b4704f215d106da4a7fab4e1b2805"
+    },
+    "fi14_m1": {
+      "ref": "5:6",
+      "digest": "ce97438c8367f037d5a0db0a83174eab2450440b5998fab8a941ef2b8a75bc75",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi14_m2": {
+      "ref": "h:bukhari:998",
+      "digest": "bc3b5d2c9dc2dc8fa8abdfa63c05157171ee2c06b9d55bc3a594b820d6d84268",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "c717b517a6372c63a9989e5089dda89ef12715c169556350fb53371ad92d1e7e"
+    },
+    "fi15_h1": {
+      "ref": "2:185",
+      "digest": "4625736b0d292c11d10801f715b9cfc084502a881606310fe63956f001db4867",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi16_e2": {
+      "ref": "h:bukhari:46",
+      "digest": "a15eb8cda42955dd1eaa7a60030a0879fc6c54cf327ead9eea6899fd3455dc22",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "abc64f26c542236de40d1335483a3481650d063c857c5013cc7846f124e761a9"
+    },
+    "fi16_h2": {
+      "ref": "h:muslim:276a",
+      "digest": "c222868b16c139a4fdf837eb3adab7eda18730b324fa1426beb2464addd647ec",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "88511458e4039a35037521172fda13d72a271dcce267b11dbf2480cc0326b433"
+    },
+    "fi16_m4": {
+      "ref": "h:tirmidhi:761",
+      "digest": "2505199fd0ea1ddb10af2052529832b5f9c9dbd9842dcc9c6d0937bd623d6d95",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7e80d7b3ce26abeb300e79d0d58b0b3eb623b4dbff0d2fd755f8fac548e98e44"
+    },
+    "fi18_e1": {
+      "ref": "h:bukhari:2236",
+      "digest": "7dfdb987f86101c739891f47d7fce6c8f3aacbe5da796a1e617cb20eea00499e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "62c3b71e5b3d0a051e04313affac95b3790e4735ac3162033012a33f968d9bad"
+    },
+    "fi18_m3": {
+      "ref": "h:bukhari:1454",
+      "digest": "b9cc2047e9c5217eba8039b106673c967aa176ab7bb2c459cd17f652a12c9286",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "04a1e0bc4dcdd92ae643017a08853c301057da40565008df0ca1cd9021018ba2"
+    },
+    "fi39_m3": {
+      "ref": "9:60",
+      "digest": "0c1942dbe12e2aca0bcc66039e621e658b603bd00a402f5ed2545a75329c31a8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi40_e1": {
+      "ref": "h:bukhari:1333",
+      "digest": "4f7f1998fd8199e928fa9ccbdde81ac03e26ad7010a6ead0a47fad191b9029e9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "6c58d0fe6785350cbe55943bc03e0432bc0905c0e6c7b88ccad25ce669eb0d8e"
+    },
+    "fi40_e2": {
+      "ref": "h:bukhari:349",
+      "digest": "67d162a687c5a12df893d42b44da168a764cd5e556577c0fa00dfd7c22ac8e15",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "3fd34756dc86662dc4eadf3182ccac165db22b117e7c29cb3d950a3385a52ec2"
+    },
+    "fi40_e3": {
+      "ref": "h:tirmidhi:413",
+      "digest": "aa2656f221f5cee2a5fad270195e55023cf15d62a4a6155123846e524f4d6b57",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "a8064af862485786ed92a962fd65fd4fd30d9e06fb89f1310e2d25bda4943243"
+    },
+    "fi40_m1": {
+      "ref": "5:6",
+      "digest": "7c3bdcb272038d6e11b62d8e64eff86a9bba17d4fe8ffea8f3b841852448bc4f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi41_m3": {
+      "ref": "h:tirmidhi:696",
+      "digest": "3bd9c8035d39b91a653295fec9372890c8563cc2684625230ef8445405684456",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "3e892c347bedc236436644eaa4e166791639eecb2a06980154daf3c16a15a753"
+    },
+    "fi43_m1": {
+      "ref": "9:36",
+      "digest": "e99fcc9fc8a3219cdf4a8f76678bbf940fd251dcd7faefcb64254209b938cb67",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن عدة الشهور عند الله اثنا عشر شهرا في كتاب الله يوم خلق السماوات والأرض منها أربعة حرم",
+          "ref": "9:36"
+        }
+      ]
+    },
+    "fi45_h2": {
+      "ref": "9:60",
+      "digest": "9ffd59bf9691dadd4eef22a8722e4d836a4c3ef490c7ee5252cf5f277517d198",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi46_h1": {
+      "ref": "h:bukhari:1483",
+      "digest": "c65d0711703f4e97226657d121255f84371ac98ee9292a86c91fe5201cac9259",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "49943de44b50e32f8522392dc272b03d953ee493a4d278880dedc8ce490cf569"
+    },
+    "fi4_m7": {
+      "ref": "h:muslim:1162b",
+      "digest": "6df3d6000fea4da061829dbf18225baaf3a95a70fbedb9966ea49723ecb01090",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "7a47984940338d4e778b92e0adffd905df5cfa2892eb83c7bccaab1779df4c18"
+    },
+    "fi50_e2": {
+      "ref": "h:tirmidhi:69",
+      "digest": "fe1c9b6b8cde6cf15869119463ec203910938bdcb9793f084f830901373d45bd",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "d858da1dbf1e73f05981ee23900b934e928b12734dd47027b41d26fa679d8b08"
+    },
+    "fi51_e1": {
+      "ref": "5:6",
+      "digest": "31159b29ca3d7cf350f1288395fdc1a9e70679516c398df1fcafb521b58e85d3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi51_m1": {
+      "ref": "h:muslim:752b",
+      "digest": "8a188d9a571d3c62c477a2fbfbec15821de1559a0e9d4d726e296f5e99821703",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "774bb8b4fcca6d8f18ea3325b57c64f8e0ae6880ac929604e37f9b9870af9645"
+    },
+    "fi6_m7": {
+      "ref": "h:muslim:1164a",
+      "digest": "db2bf08bfab21d1cd6826037253c30586d4ff798061db1db87f2cb1d01bed199",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "17da58f656d103a02e358e41b3563915509e04694556b84994f91ee8baf39bf6"
+    },
+    "fi_e1": {
+      "ref": "h:bukhari:8",
+      "digest": "a33ffeca8174688eab572c61bace6de0962f9f80f13e185887b98aae0620383d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "67d8b677bc90f68f4e1ce24565b34025c0184f8740fc4bec1bdc44cad3406cf1"
+    },
+    "fi_h5": {
+      "ref": "9:60",
+      "digest": "344b8636de55f7b6a9638c56783795e6d439954c24b606fc140720dcddc77571",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "fi_m8": {
+      "ref": "9:60",
+      "digest": "03cb658782ba1a617048a13752da649d5f1414a818be5973f02ea4fcb6195414",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu10_h4": {
+      "ref": "49:12",
+      "digest": "80875e9fe2cb4eb6a53ce1f9463bd687972ce8c468946b77ec394895ba4243a6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu10_m5": {
+      "ref": "34:19",
+      "digest": "c43dbe2c470922431330eb75295f81a97097ca62733da7134f96d6cbc934c5fd",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu10_m9": {
+      "ref": "97:4",
+      "digest": "71fa162b6f1ed03d2e536ee9d0c179420e3b2210108dc6060adf9f6f0cd3edeb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu11_e2": {
+      "ref": "27:30",
+      "digest": "4a2893ac5e66219f1a27e15428f26600a8285c8153fdb701c79eb13c4d759de5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu11_e4": {
+      "ref": "7:206",
+      "digest": "575d86d1fab6d16d78abae56568b7d2ff3379588c017413f5f88a9edfa225070",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu11_m4": {
+      "ref": "3:144,47:2,48:29,33:40",
+      "digest": "d9eaac1df1e9c8d07181c3ad97f36d20e6e658baa16290804950cabed365b3f8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu12_e2": {
+      "ref": "3:19",
+      "digest": "a71efa23b209e0e30d879b413c9772643ca7b9820e31e4e5b3940b8badc6ca87",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu13_m1": {
+      "ref": "h:muslim:810",
+      "digest": "6397e5babc20fdfcd6a355b130644fe7b4cf24a75da77c9add5182e26ef3d467",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "f7c373491a3921124e9c153a29af39cd54d477ebc6d18cfaf05c8424d0b7b31a"
+    },
+    "qu14_e1": {
+      "ref": "h:bukhari:5013",
+      "digest": "feefbacd909a775fa4d4f452a3467b2e17325aa47a45707143eb207a47579016",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
+    },
+    "qu14_e2": {
+      "ref": "2:286",
+      "digest": "d666d7424a0a76c6ff0f7e4fb668abf6b2e964a4f573e01c967bd6a6ffd30c78",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu14_h1": {
+      "ref": "61:6",
+      "digest": "77b9c04dd32de0974edbf57b45e665e14104c1ef6a3a6ca0e04f3759dd54ffdf",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu15_e1": {
+      "ref": "75:1",
+      "digest": "772ec493aa9d87f41fc4528b6c63afaa81c7bdbbf1420e1ada7df99a96ab661b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "لا أقسم بيوم القيامة",
+          "ref": "75:1"
+        }
+      ]
+    },
+    "qu15_h2": {
+      "ref": "3:144",
+      "digest": "ecc114e6c6bab116a90df81dbdaa80bcc198d86c5b0cd8f91f19cee0c56d8200",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وما محمد إلا رسول قد خلت من قبله الرسل",
+          "ref": "3:144"
+        }
+      ]
+    },
+    "qu15_h3": {
+      "ref": "33:33",
+      "digest": "61c2c1f70ceaee7a066d18a7a09aa9f69c01da7de24c9e466f97e5aaabc7bd8b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu15_h4": {
+      "ref": "22:1",
+      "digest": "85b355b97d4f1d84a84e09578a3d8ffbfa84c7c827e82fa0d0d27585aacad784",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "يا أيها الناس اتقوا ربكم إن زلزلة الساعة شيء عظيم",
+          "ref": "22:1"
+        }
+      ]
+    },
+    "qu15_m1": {
+      "ref": "49:2",
+      "digest": "d3d84a928cc91d0cea4eabc3fd5bdd5d9b4dd88975a18aa12ef9fa773a55d3f7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu16_e2": {
+      "ref": "27:18-19",
+      "digest": "26e22d157bf403d3ebcccca7f62761339f28ef36f2fbd53c304fce127388dbc8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu16_h1": {
+      "ref": "57:25",
+      "digest": "7956d62eefa4ecb842eb84b83f2dfd2c049c5e62ed64ec5279b3a05222cda956",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وأنزلنا الحديد فيه بأس شديد ومنافع للناس",
+          "ref": "57:25"
+        }
+      ]
+    },
+    "qu16_h2": {
+      "ref": "6:151",
+      "digest": "4b6ffb5da18374debcbfdc16ed746bd4af8529dcaca7dbb495a2f0ce783d3158",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu16_m2": {
+      "ref": "30:17",
+      "digest": "d92065f24adea42bcc00b40835a879885260b774f68080cd02b80006b356f1b5",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فسبحان الله حين تمسون وحين تصبحون",
+          "ref": "30:17"
+        }
+      ]
+    },
+    "qu16_m3": {
+      "ref": "28:22-28",
+      "digest": "f9793f364fa488e79d4030278978536975ed2f34697b7ec1807f0ead74cffac1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu16_m4": {
+      "ref": "72:1",
+      "digest": "2ee6a034f482e227551f4b47dba0e4069f9ac23d304cc837d2461697d0f4e153",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu17_e1": {
+      "ref": "25:1",
+      "digest": "aa7d9dd7a9418453ac9476f6dad182f5f94e5442026079a1e912822be8519424",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "تبارك الذي نزل الفرقان على عبده ليكون للعالمين نذيراً",
+          "ref": "25:1"
+        }
+      ]
+    },
+    "qu17_e3": {
+      "ref": "114:6",
+      "digest": "02f3caedee3cfbdd21feb11c2065b8a0f0e3809bb874d828dbbc0a87d4615b64",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu17_h1": {
+      "ref": "45:28",
+      "digest": "512c53aa9b918325c0a064d18a5aec1f4680601f7cb3520002f52f5366d02135",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وترى كل أمة جاثية",
+          "ref": "45:28"
+        }
+      ]
+    },
+    "qu17_h2": {
+      "ref": "51:1",
+      "digest": "b4f65b8cae1b36ec71a5d437618a0b1f6f3c20177f64d5499f91eca1a03ea7ab",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu17_m2": {
+      "ref": "32:16",
+      "digest": "4a82404df04da5c79de84c842ff46b2911507e39b40cdf0332d15abcc1401b75",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "تتجافى جنوبهم عن المضاجع",
+          "ref": "32:16"
+        }
+      ]
+    },
+    "qu17_m3": {
+      "ref": "70:1",
+      "digest": "3cb41c0318ee662108d4673099b56e9642583db351d67249c8fb09fcc2752871",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "سأل سائل بعذاب واقع",
+          "ref": "70:1"
+        }
+      ]
+    },
+    "qu17_m4": {
+      "ref": "67:1",
+      "digest": "d81c11bca9cbaa14c0e170ca08328186c1776a955d2ecc8e765543697d8959cc",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "تبارك الذي بيده الملك وهو على كل شيء قدير",
+          "ref": "67:1"
+        }
+      ]
+    },
+    "qu18_e2": {
+      "ref": "21:1",
+      "digest": "707bafb6619f0281f3f359bb725e3456364c351742d3c3b586b6d76b731d4914",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "اقترب للناس حسابهم",
+          "ref": "21:1"
+        }
+      ]
+    },
+    "qu18_e3": {
+      "ref": "33:37",
+      "digest": "e3c0dc87fbe9689ee0cd264dc5d94a7154326cbb9c71934a09992f91934aff41",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu18_h1": {
+      "ref": "58:1",
+      "digest": "e7b2e5034c31d304a31b8039e1d2616731d715b287cbba87cee41882b4ea40f1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu18_m2": {
+      "ref": "24:55",
+      "digest": "3eaa1cd0c301651328589d81544cb3b8ac6cade2d6618bb9790f17547482fce7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu18_m4": {
+      "ref": "23:1",
+      "digest": "45a2ab4e5f6012283c1e684d97a88917445d68f7fe0bd1f6d5fd726682a82bfb",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "قد أفلح المؤمنون",
+          "ref": "23:1"
+        }
+      ]
+    },
+    "qu2_e2": {
+      "ref": "m:aya-count",
+      "digest": "2b09bc8e5efe8bcff56f941b633bb7fde3f36632f70758f1853a7df6f3a8188f",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu2_e5": {
+      "ref": "3:97",
+      "digest": "d28cafc3c615d62346442a502f221f2ce793d432ff4791267f7a4576a1250948",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu2_e7": {
+      "ref": "m:juz-count",
+      "digest": "5805610de7e9117df43c76aaeec71034ddce5752d6ee004e5c8d53048fa1d6fc",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu2_m5": {
+      "ref": "m:hafs",
+      "digest": "f594ae11b62bac9ae7c88a7340c9aeea98918c8e0afe351d8173a915fc77a8e9",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu2_m6": {
+      "ref": "17:1",
+      "digest": "df0e2ce117bcca24ae9c5055fe305984b5ef6f0822831fc1674f7cbb6d81d2ee",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "سبحان الذي أسرى بعبده ليلاً",
+          "ref": "17:1"
+        }
+      ]
+    },
+    "qu2_m9": {
+      "ref": "78:1",
+      "digest": "ae11cef8cd20104dd96a97b6e24c4a9eed4f4ce1f9ee072d28860eed9f4b7e4e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_e2": {
+      "ref": "108:1-3",
+      "digest": "6559dd1c6e40d13b87aba19cc3cddc60855838fad50ff07e1214e84988e50018",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_e3": {
+      "ref": "112:1-4",
+      "digest": "b5348e333ca1b9d81e4c7eaee27bc747d66ba6834b32b81e68824fbffea25c68",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_e4": {
+      "ref": "105:1-5",
+      "digest": "fe7b2af475f7cdb194c0d999f405b96edb4b2c38781af1e977f7bd3a3a142324",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_h1": {
+      "ref": "20:114",
+      "digest": "c6d92ed07ff99f3e4de525b2f1e2f00f87813f72c4f234f1af62eee3eabfa015",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_h2": {
+      "ref": "29:45",
+      "digest": "36d6fed4d6f4625f85c1c2c812b0c69b1d8cea4bb79f2d8fa540844bb80e1c32",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_m2": {
+      "ref": "13:28",
+      "digest": "89b2dbcce327f79d08e83500f9c8ae8659383dfb6657eba251991be7f96934db",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu39_m3": {
+      "ref": "33:56",
+      "digest": "0c5766811c562534946e0c816779f934154cd643d726b0e22bf74c822c4d5f4b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu3_e5": {
+      "ref": "3:61",
+      "digest": "8a7b2f10e192c348b56be2e6b163bb72944044a7b0f3422dce38c5f052487bf8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu3_e7": {
+      "ref": "2:255",
+      "digest": "018245e36875522c997fab44d33f15ffdcc2ce439d96331b5a7830affca262bc",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu3_e8": {
+      "ref": "96:1",
+      "digest": "437b90b5469f0abbeb48f7bf17232734eee3960cb65330bff242868528db51b2",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "اقرأ باسم ربك",
+          "ref": "96:1"
+        }
+      ]
+    },
+    "qu3_m4": {
+      "ref": "108:1",
+      "digest": "569573ce6e492ce66706e506f69541e7c88c7c73c95b18c54184717a4c863e3b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu40_e1": {
+      "ref": "17:1",
+      "digest": "dcaa324a017e08d3d2be4442468a51543782cf30f35f8e98bf5d85d8817beb87",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "سبحان الذي أسرى بعبده ليلا",
+          "ref": "17:1"
+        }
+      ]
+    },
+    "qu40_h3": {
+      "ref": "27:30",
+      "digest": "3218a514ccd69d4e9e6d8d148e0b902c61822620d5df83c432271a12c41c1ce6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu40_m3": {
+      "ref": "17:85",
+      "digest": "d5ef3489bfa969c0c4bfaebfee4651adc847fdaa54d3b86f833ec69124a206e3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu41_h2": {
+      "ref": "18:25",
+      "digest": "05d50c60e586c958a8d7c0800f1da4533f9f189ef4941d902c5459877fc4da86",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu41_m2": {
+      "ref": "85:4-8",
+      "digest": "9269f62418fe56f24f7f885d92059ac8deded13bbdb1f3d0757a09eaee93d2a7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu42_e3": {
+      "ref": "3:61",
+      "digest": "57229e4426aad434f631f5bf01ee4eed9460c45bed1c2b56c2376d2becc20bf3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu42_h2": {
+      "ref": "51:56",
+      "digest": "8698c6293e4942119d5167a9953a474f5e1eb128f5950de5d4b7556a2fa3a4ef",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وما خلقت الجن والإنس إلا ليعبدون",
+          "ref": "51:56"
+        }
+      ]
+    },
+    "qu42_m1": {
+      "ref": "2:183",
+      "digest": "fc3ea6b201d968c94a829d3f5da5a4b490720c7bd2d8658482cadd98fdbc4737",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu42_m3": {
+      "ref": "61:14",
+      "digest": "7ef506821e696c9333048f694fe82045ae36d5515a5d141f5d22c6dedb4a60db",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu43_e1": {
+      "ref": "m:second-sura",
+      "digest": "2ae9e4f63cb19d363bb2b74ee50a11e2fd58e85bf5c17cc43f10e845eb11e3f5",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu43_e2": {
+      "ref": "23:1",
+      "digest": "46b6d24d82210810802a1b080e5a198032f04eb5e759a6d3a3636fa66cec5681",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "قد أفلح المؤمنون",
+          "ref": "23:1"
+        }
+      ]
+    },
+    "qu43_e3": {
+      "ref": "2:196",
+      "digest": "56219ce415a41a4aa2fc22f1e4f4ee9c1b22e5b338b889e61345babf5b8dc412",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فمن لم يجد فصيام ثلاثة أيام في الحج وسبعة إذا رجعتم تلك عشرة كاملة",
+          "ref": "2:196"
+        }
+      ]
+    },
+    "qu43_h1": {
+      "ref": "5:55",
+      "digest": "aa3e27eba44e0f6e681b60aa1677693bbeced4b753834aae68975c6b9ff99676",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu43_h2": {
+      "ref": "63:1",
+      "digest": "10628dbdba613bb90be72978ac1579beddf0500cb5981f3b0fefc82103f888bb",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إذا جاءك المنافقون",
+          "ref": "63:1"
+        }
+      ]
+    },
+    "qu43_m1": {
+      "ref": "12:1",
+      "digest": "e92ce3c610e3871b7ed4c2968e73148db5b254bf72ae292d94e2aa9c8fce4511",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu43_m2": {
+      "ref": "66:6",
+      "digest": "f2e4abcdd800ce2ccee88fb8e2453891e7bf7c7537535f6cbc0da786d48c7927",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu44_e1": {
+      "ref": "m:juz-count",
+      "digest": "b026a65bb0ee97999cdb7d069882c07c0c833cc6be1962b1ab8d2bc30e15f2ea",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu44_e2": {
+      "ref": "h:bukhari:3",
+      "digest": "6e9b6065b1b7a10cbfbe441337a94314fad345c2e1a58081d5cbf9940cd4cd70",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "b20de2142c81ea0ec3984cd0ad768f64ec6e6bc9798127b1ca4d841fc6120c4d"
+    },
+    "qu44_m1": {
+      "ref": "h:bukhari:5013",
+      "digest": "b723c94ae2fbbd2b98caf00b961aec0089c1fc19d8a5de3d15efca87889fe590",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
+    },
+    "qu45_e1": {
+      "ref": "m:longest-sura",
+      "digest": "0064d97af477f4d7509a5b0adbb70eeba3eeabc906b93b9790bd377bab2664de",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu45_m2": {
+      "ref": "27:30",
+      "digest": "10dcf5458df44dbfaa3bdc4dddf15ff55960088defa0dc8f0bab984dbb5170f7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu46_e2": {
+      "ref": "23:1",
+      "digest": "481a876884f98ba4ec00a0c899cfbffeb03e3e98fead51aad28a5adf682360cf",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "قد أفلح المؤمنون",
+          "ref": "23:1"
+        }
+      ]
+    },
+    "qu46_h2": {
+      "ref": "4:45",
+      "digest": "010116aa80e8605a61431afbb6c5094d84ccd4ae8c66262fbab8e2502c3da53e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "والله أعلم بأعدائكم وكفى بالله وليا وكفى بالله نصيرا",
+          "ref": "4:45"
+        },
+        {
+          "text": "وكفى بالله وليا وكفى بالله نصيرا",
+          "ref": "4:45"
+        }
+      ]
+    },
+    "qu46_m1": {
+      "ref": "49:12",
+      "digest": "b448bcc49ccd463a50ad6a2fd6fdb28bbd8fe470d6af0a763ef820ae2369f1d7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu46_m2": {
+      "ref": "h:bukhari:5013",
+      "digest": "f9bfde5831d23a18dcef50d80dd48134435adbda138c857d348517660d48f5d2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
+    },
+    "qu46_m3": {
+      "ref": "1:1-7",
+      "digest": "4d5057540f008d4e19cb7ec9af80236ecc9c26ed20fba4d1af443194d1019be2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu47_e1": {
+      "ref": "67:1",
+      "digest": "9acd36a5de4850a01db46568621060339e13490113ab6cce952c703a1f6646c5",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "تبارك الذي بيده الملك",
+          "ref": "67:1"
+        },
+        {
+          "text": "تبارك الذي بيده الملك وهو على كل شيء قدير",
+          "ref": "67:1"
+        }
+      ]
+    },
+    "qu47_e2": {
+      "ref": "57:4",
+      "digest": "8b41d947893c5e48a7abbc13329609681d37b8d21e06d20be6ef2d35bb2ef8c4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وهو معكم أين ما كنتم والله بما تعملون بصير",
+          "ref": "57:4"
+        }
+      ]
+    },
+    "qu47_e3": {
+      "ref": "63:1",
+      "digest": "7668cd35c8703d648b54095b5726a1f26bc309668bb58d21fbed34ba86c00ba7",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إذا جاءك المنافقون قالوا نشهد إنك لرسول الله",
+          "ref": "63:1"
+        }
+      ]
+    },
+    "qu47_m2": {
+      "ref": "8:17",
+      "digest": "512da54491836d69a46307d1be7e8847562a75c47c1e9cae871caac711ac76a6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu48_e2": {
+      "ref": "2:152",
+      "digest": "11f842460d560fe215c402a2d15b71d11813a553b5197c9780b114c5f3ec06aa",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فاذكروني أذكركم واشكروا لي ولا تكفرون",
+          "ref": "2:152"
+        }
+      ]
+    },
+    "qu48_e3": {
+      "ref": "57:25",
+      "digest": "33b1d9d2d6fc646937c166186d83bc325501cff1f0c98c4df2daf3b8f0589f9e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu48_h2": {
+      "ref": "25:74",
+      "digest": "6d749c731a49a2af11770a4bdde222df60733f6f76707573dc3cda28b09ece84",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماما",
+          "ref": "25:74"
+        }
+      ]
+    },
+    "qu48_m1": {
+      "ref": "2:183-185",
+      "digest": "263164b521257620bd449e94447eda872b40778918c8df34de2df533b05485ec",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu48_m3": {
+      "ref": "53:62",
+      "digest": "11e36fe510283744860313b160d49c0d75d12b901dae7af72cb73408ce419789",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "فاسجدوا لله واعبدوا",
+          "ref": "53:62"
+        }
+      ]
+    },
+    "qu49_e3": {
+      "ref": "27:30",
+      "digest": "f3b176a3aaea2f381f57510c621fdb226b427fa4dc4236884428216f64aa1910",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu49_h2": {
+      "ref": "85:4-8",
+      "digest": "016e243cec53d019befc4c2e2c214456917237727e6a5c303d6f3cfc4476e256",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu4_e7": {
+      "ref": "94:1",
+      "digest": "39e739f0695c8a1f9d057d5b5ed60a05559cbe4c10f01c88f8061b97468034ef",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu4_e9": {
+      "ref": "99:1",
+      "digest": "9e692ff2e3b7ed003b89df77cdec86def85f8f4f6321f87859b5a7e5e03ff82a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu4_m2": {
+      "ref": "108:3",
+      "digest": "209da86a3e189428d82003f2b61e11b478964db7da94f0a75b847835981a6836",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن شانئك هو الأبتر",
+          "ref": "108:3"
+        }
+      ]
+    },
+    "qu50_e1": {
+      "ref": "2:275-279",
+      "digest": "6e46bf698f265e95c731a7685941c385060a19e0218bc4126f5a195c07a1f475",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu50_e2": {
+      "ref": "7:206",
+      "digest": "5463490dc5473511834e9d8175d09123b773f418432c1d1603fcc20fa1d7a35f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu50_e3": {
+      "ref": "57:25",
+      "digest": "55005fcc80c4b34d3e133cab6125b6656841b13696189d4c065e739788541726",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu50_h2": {
+      "ref": "33:33",
+      "digest": "f44c96dfa00bb30c063a7fd61581b0b73bcadb812a4f73612241a02a1f51b377",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu50_h3": {
+      "ref": "17:110",
+      "digest": "841a770bf335208451436c11ef195412f8945653c734a7f39abefbcafa70c9e6",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "قل ادعوا الله أو ادعوا الرحمن",
+          "ref": "17:110"
+        }
+      ]
+    },
+    "qu51_e2": {
+      "ref": "8:2",
+      "digest": "1f10d5590decc7b53b12fa0c79c33c3bc7479021f139d046560bb2ad29bff6ad",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إنما المؤمنون الذين إذا ذكر الله وجلت قلوبهم",
+          "ref": "8:2"
+        }
+      ]
+    },
+    "qu51_h2": {
+      "ref": "26:78-80",
+      "digest": "7b49c59fec7aaea47afb44f214d07f5d5e312494603014b69bc0ba347646444c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu51_h3": {
+      "ref": "53:14",
+      "digest": "6b1b296ab4271c5cf0ea0b8051d357afa0e6749014539c03f7d7b309c22dc7c5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu51_m1": {
+      "ref": "3:200",
+      "digest": "bd6f6e73911aa922bf0c1fa73bc1228a4e5ce62fa417d41e3e70b0cc6169a322",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu51_m3": {
+      "ref": "24:35",
+      "digest": "8478330474990b588ebff2d8c199b038c220e134b112f8999076aa7a694b7e2c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu52_e3": {
+      "ref": "17:9",
+      "digest": "70d1485db5110a2e6d4b92dd967683ba78ac3500701e017d24710c7dfd8dbb1a",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إن هذا القرآن يهدي للتي هي أقوم",
+          "ref": "17:9"
+        }
+      ]
+    },
+    "qu52_h1": {
+      "ref": "2:177",
+      "digest": "6337fc8ef13ed8502bf718146e67a28b3e66eb8d434e914b0f8593cd5b8312f0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu52_h2": {
+      "ref": "10:1",
+      "digest": "3124eea2e05c189f505fea5d9c9bd22cf21a66cc59bed0d761dfc67cf5edd667",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu52_h3": {
+      "ref": "67:30",
+      "digest": "0383f86d7846aab3dc8d2300b6d5804a5760819d8f893de8e82611f12abea452",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu52_m2": {
+      "ref": "28:76-82",
+      "digest": "a87d205e354c85c942f30a8eafb207c1f905b6df09c7d83131a0f788885bfc40",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu52_m3": {
+      "ref": "94:1",
+      "digest": "92244159bca7509ffb20010c137f46f4a3ad52ddf8cb6e2eb3ffdc57099e6f3c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "ألم نشرح لك صدرك",
+          "ref": "94:1"
+        }
+      ]
+    },
+    "qu5_e1": {
+      "ref": "110:1",
+      "digest": "bbc0bcb2d11cb13f81bab11e27a87a3d0e53d280b3e301ebd2d93b8018a26eb8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_e10": {
+      "ref": "78:38",
+      "digest": "063704884249abdc8b113d4b7b133c434611ad2741a7667239bcfa0aa483ae55",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_h2": {
+      "ref": "2:286",
+      "digest": "1ce7943f9ce9ddd84b9b5e381226d640ce175c337c2315ed39b6286c8994562a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_h5": {
+      "ref": "64:9",
+      "digest": "45e7cd7cc32a8b1ccb61d754036b88d88f31d80dc0340500c6fc9d347f1c26c3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_m10": {
+      "ref": "88:1",
+      "digest": "f44949b55b5725e32f511f0f50cc6e597147e860efd3fdb20ba589212abcc9fe",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_m3": {
+      "ref": "81:1",
+      "digest": "e67876b9b4cf6c56f94023922db220a0c414508a2faa587293ee16e35ef64ad2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_m4": {
+      "ref": "82:1",
+      "digest": "3cbd4515ce953f47b2ed3327a68d016fb5331b89ea7af0351c6313ca26a41ffb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu5_m9": {
+      "ref": "87:1",
+      "digest": "e5129c4b68a5c8603a534b48ec9594b3953dc301db1da7357cc65932a13c3dd6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu6_e3": {
+      "ref": "50:1",
+      "digest": "7a4257cb421f9552a6eab77f8e2d3fb995e185884a579fec0c0f5d5660b5edc6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu6_e5": {
+      "ref": "m:last-sura",
+      "digest": "e015ae461ec194a754c5fc75c994109fc21ab5d86cab780e79647024edfcd60b",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu6_e6": {
+      "ref": "2:246-251",
+      "digest": "5f8ae6be01516820ab937cddfeda89a86880b162f10171a260d1edbc84511c39",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu6_e9": {
+      "ref": "25:38",
+      "digest": "8606a64f74f1dc894aca4afb4d37757af98d7305d2ca397c4a1c28d026baf0d1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu6_m1": {
+      "ref": "18:9",
+      "digest": "7da8db2c24eb8e4f888853460e628550df7371664b266b20f3fa386742722d16",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu6_m8": {
+      "ref": "5:90-91",
+      "digest": "e1bd0a8f1b4686b2365b22bf43ab4db88bd5d040d1f1020c3c032f414f3a7b14",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu7_e2": {
+      "ref": "1:1-7",
+      "digest": "71cfc0f3e4c8db6cf4d8053371098fc68fe263e34f4c49d79e2d6de452f49010",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu7_e4": {
+      "ref": "38:1",
+      "digest": "34a964787baede5fbb380ab77b2779262abb4176892570ec91544d2b4e1b91ee",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu7_e9": {
+      "ref": "5:3",
+      "digest": "7d4d31ac5a5a409ff88fc9565b3c950e3272791ed2bf74f9d6df6732aec56f86",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu8_e1": {
+      "ref": "112:1",
+      "digest": "7133bb543e910c9c2bb112baf1228016963fe7259d10869950f1dd3cb3c0b5d5",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "قل هو الله أحد",
+          "ref": "112:1"
+        }
+      ]
+    },
+    "qu8_m1": {
+      "ref": "16:90",
+      "digest": "3b607018e1bf25f0828be9571a4dff357460f369c82f7efa9d67afaed96d44e4",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu9_m2": {
+      "ref": "33:40",
+      "digest": "098d468014d3c6ee1cdbe6f74f25ae66f166f6597b725c17198872b2ed1beebe",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu9_m5": {
+      "ref": "33:53",
+      "digest": "46a3c5d12405e6d00fc77306be50674d32b6db782cd4d01138aaec03838fb75a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu_e1": {
+      "ref": "m:first-sura",
+      "digest": "201e205c027d79db967ad36f309082478e924b74efebd4955b5f251cdce16adc",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu_e2": {
+      "ref": "m:longest-sura",
+      "digest": "6732f62f0b3f637362366b8b65d4d94d5ea4b794ecb121578baa0ac2fde2caa7",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu_e3": {
+      "ref": "m:sura-count",
+      "digest": "49e6e17caa5e2514c57d6145574762b7ddd232a6ba0d0408b251a5749dd05487",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu_e4": {
+      "ref": "h:bukhari:5013",
+      "digest": "7ea93da848b800866201d9e771365a0d4c19c0c80ac7f1e20f81e4c12150e7eb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
+    },
+    "qu_e5": {
+      "ref": "2:185",
+      "digest": "aa69bc3b92b737a93a801750c9cce6f34971a584c226e31011e25704df6580c8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu_m1": {
+      "ref": "h:muslim:810",
+      "digest": "4fd8fffd9f6f536f82974ca916b79e2e9335d02479e838e215de8f528bf76cfc",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "f7c373491a3921124e9c153a29af39cd54d477ebc6d18cfaf05c8424d0b7b31a"
+    },
+    "qu_m2": {
+      "ref": "2:282",
+      "digest": "90a00c5bd06e9263cd8a352dab24ebe5724ed67d0a846708927d2c471d2f6e1c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu_m3": {
+      "ref": "27:30",
+      "digest": "923b2c236a163c68e232cc00c146efca9c621a7e7ba588de7153a9e2f33c517d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "qu_m4": {
+      "ref": "m:juz-count",
+      "digest": "d784f9b07ab744fedcedd7952aee60b90a4ac82dfd32da1cb8296f63b600453e",
+      "kind": "edition_reference",
+      "verdict": "pass"
+    },
+    "qu_m9": {
+      "ref": "97:1",
+      "digest": "d38c05be656c0682e2a9a14b762c732735556b7430231b54f6f8502e718c7e5e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "si11_e3": {
+      "ref": "h:bukhari:3653",
+      "digest": "21b6190f1aee6ea0b78cf01221e60d6bf9ff1fd615e2bddf3ed59a3ba268cd4c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "6d2347e844ca9b4c0de03d2ab2adafc9a7eabcd43c65c53a3b07b225eba20237"
+    },
+    "si15_h1": {
+      "ref": "h:bukhari:4154",
+      "digest": "968957a889eff83df89efe591806c6ebf9d2c0ee400760556cc9fadec8e14840",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "ec1afbd133ef1bc6cb079a3a21c9a4c137b16277ea023458131be4ec94445b25"
+    },
+    "si16_m4": {
+      "ref": "h:bukhari:3989",
+      "digest": "c3ce550de75a5e988c8c7091a5953639a33e4865528d45c35815617eda9bb7fd",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "095486cff0e576fb99a8dd9f8fe7e3f3b9bf6eaa9bd2f2007286584f9d3623a6"
+    },
+    "si17_e3": {
+      "ref": "h:bukhari:1333",
+      "digest": "8577679385a3b108b6d1c6f2258905cf617d15d826ae4a6bfdea30d35ff7960b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "6c58d0fe6785350cbe55943bc03e0432bc0905c0e6c7b88ccad25ce669eb0d8e"
+    },
+    "si17_h1": {
+      "ref": "h:bukhari:3803",
+      "digest": "70644447728ccabdf43ba05f4f98ad400d3059f961a4c7bb2b7c3c0306875d25",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "1a082af67d85db4528016832bd64c5aaa03eeb887c93a99b0096a10ae3d1182d"
+    },
+    "si17_m3": {
+      "ref": "h:bukhari:3745",
+      "digest": "8227ea8282a61abb60cb78064762fc865503292d890921d29f586a0499feea39",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "94a4f282ecc806fea1370f51e4dcc43e86bfd1ba9441dc3bc0aba46fa8a0b6d3"
+    },
+    "si18_e1": {
+      "ref": "h:abudawud:3607",
+      "digest": "a2d6ab7d28744501263803c39dbb44efe06d3d0e05e15a2fdc2a567ebc56a0a8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "ee464206b44c2ad1e5b7d8bbde4400bbf9e8b4f1940ce617a323897e8d197334"
+    },
+    "si18_e2": {
+      "ref": "h:bukhari:402",
+      "digest": "c084a804ee9d4c6a8d95e675a3b7c8e7c2de6c44c8b5ae07c1c0bda2deb39da2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7a0633463772b071736282105356329ad4515569d6cc5c33fb23277db90575b0"
+    },
+    "si18_h2": {
+      "ref": "h:bukhari:3803",
+      "digest": "b6dd87aff499fd2c00071e36cdc84989c2db3a6a9957c51adf597b50a76d7c1d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "1a082af67d85db4528016832bd64c5aaa03eeb887c93a99b0096a10ae3d1182d"
+    },
+    "si40_h1": {
+      "ref": "h:bukhari:3745",
+      "digest": "eb3a5f23e3ed2b90cca6409d1531a4c6af1838b008634c18544ad83812c20e43",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "94a4f282ecc806fea1370f51e4dcc43e86bfd1ba9441dc3bc0aba46fa8a0b6d3"
+    },
+    "si40_h2": {
+      "ref": "h:bukhari:3803",
+      "digest": "bf781eef5b938a15f09dd4d90737abcd90ec1ef174cdcd655c785ccb1461d8b5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "1a082af67d85db4528016832bd64c5aaa03eeb887c93a99b0096a10ae3d1182d"
+    },
+    "si41_e1": {
+      "ref": "h:muslim:1162e",
+      "digest": "5fb8d653012bfbc97a4a7417009b11365afe788916f640088c923e97823944cb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "4eda895d5e4401d016cc7b7022c556ce35f00ec89102a5124bc9f4a2b3240448"
+    },
+    "si41_m2": {
+      "ref": "h:bukhari:4986",
+      "digest": "f9ff6f85a2a2a16d5d3a0668a0baa50c45f745b91ba652a3d4759c5d4cd4932d",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7353ccdfad51e1e66ae377abbe6f0744f6911ffce8e331f5915a2d8a77672b46"
+    },
+    "si41_m3": {
+      "ref": "h:bukhari:4986",
+      "digest": "8f9f6509d1dcd699e58aba5dc4c6ea8f59ab507232cfa55bfee90ca76aec21ce",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "7353ccdfad51e1e66ae377abbe6f0744f6911ffce8e331f5915a2d8a77672b46"
+    },
+    "si42_h1": {
+      "ref": "h:bukhari:3728",
+      "digest": "34199f04bef908bac0c10cb57a0d2b1407ba8c3642e008f38a2b401ac424df9c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "cd6323db76a4c82ce6ecb28f8500c9dafd6572a10c2610f05a24b995443b69bf"
+    },
+    "si43_h1": {
+      "ref": "h:tirmidhi:2715",
+      "digest": "76628a742906d4dfef51d06b2baae41bc260649fe07953b86c40ef40e7db0c65",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "e04c73ba7e7308fc3cebcdb9d7fc76a5c78cb580185bfae4e201b00627f5aff7"
+    },
+    "si45_m3": {
+      "ref": "h:bukhari:4262",
+      "digest": "5e0e7d7f7ef17202fddb13cc402b3f28129a15648aaafa827338988a71396109",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "038dbd4a029e4774139bd40ebc553eb6ae5eaaba9c4e0715b76ee30f84e553b6"
+    },
+    "si51_h2": {
+      "ref": "h:bukhari:3045",
+      "digest": "39ce87add1709fea9e235f1ba202e5e2f9563a29d812a9af9bfd491f082f67e7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "e0b88ab3d819817e0de96750e4a39074d2558fb41c9565fca8efb812fa081736"
+    },
+    "si51_m1": {
+      "ref": "h:bukhari:3952",
+      "digest": "8b2e6722d9ff093b730e64794e5674a1336c342b8b9faef63821b7703a97990c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "67f5634d9b5f5f690dad3334df7fed0d726677ecd72d7185f550922d4dd1f03b"
+    },
+    "si6_e1": {
+      "ref": "h:bukhari:3547",
+      "digest": "bbf2363daeb7a79cd0bf66e93b08707c25e549c0d1613399f830378d255b40fb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "404ca4498497d2ebb07944ccb6d9edc8c30ec19855acd2f2a2e02b25a74a442c"
+    },
+    "si6_e9": {
+      "ref": "h:muslim:2053a",
+      "digest": "9f46700205b5265f6d9071841a0a5243cbca02419d7c9ff22088cc6344e44267",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "exact_sunnah_page",
+      "sourceDigest": "366468f598afee849bc5cf9779b981030972f6342fdc3883532920ff755c23a0"
+    },
+    "si6_m2": {
+      "ref": "h:bukhari:2889",
+      "digest": "0c1a24d76f2bb141f3f00aeb275992565736eb20e2dc84541b52b3c9b3dae1e5",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "d06a2c7dd7a9bece761a4d9488a13da3586e541d6d4888d972a44d321b7d44d6",
+      "anchors": [
+        {
+          "text": "جبل يحبنا ونحبه",
+          "ref": "h:bukhari:2889"
+        }
+      ]
+    },
+    "si7_e5": {
+      "ref": "h:bukhari:3",
+      "digest": "beda256e95ea99ac1d4f8ba1ea437a9c81745049ff069814b671b567e7173758",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass",
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "b20de2142c81ea0ec3984cd0ad768f64ec6e6bc9798127b1ca4d841fc6120c4d"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Quiz citation gate
+
+Run `flutter test test/citation_audit_test.dart`. The test checks every
+playable question against the local manifest, its entire current content
+fingerprint, allowed source URLs, and the bundled verse index. Any edit to a
+question or its source requires a new audit before the test will pass. The
+Quran fixture is the unmodified Uthmani 1.1 export from the [Tanzil Project](https://tanzil.net/download/).
+Its attribution, license and redistribution terms are in the preserved
+copyright block. It is a test fixture, not a Flutter runtime asset.
+
+To refresh an audit: run `dart tool/export_citation_records.dart > /tmp/quiz-citations.json`,
+then `python3 tool/audit_citations.py /tmp/quiz-citations.json --write` and review
+all changes. Supply the locally authorized Arabic test inputs in the ignored
+`.citation-corpora/` directory, or point `--hadith` to an alternate private
+directory. Use the Arabic Hadith API v1 `bukhari.json`, `tirmidhi.json` and
+`abudawud.json` editions; their sequential numbering matches the audited
+cited locators. For `muslim-sunnah-exact.json`, use a JSON object keyed by
+exact Sunnah.com locator including any letter suffix. The Arabic Hadith API
+Muslim index uses different numbering; substituting it silently would be
+wrong. That text is never checked into the repository. Only verdicts and
+content hashes are stored for the hadith corpus.
+
+`verified_quotation` and `verified_range_quotation` require contiguous
+matching for text marked as a direct quotation under plain-to-Uthmani
+orthography normalization. `editorial_paraphrase` means the target exists;
+it does not mean that software has established semantic entailment. A
+reviewer still needs to check the prompt, correct option and explanation
+against the passage. A title like “آية البر” is a conventional label, not
+quoted verse text. `edition_reference` checks the known edition reference;
+it does not claim that all edition facts were independently recomputed by
+the test. Missing local hadith evidence is `unverified`, not a pass.
+
+The gate detected two omitted parts of direct Quran quotations (`an13_e1`,
+`an41_m3`) and a hadith wording/locator mismatch (`ak47_e2`). The quotations
+were repaired; the hadith item now uses the wording and order of al-Bukhari
+69 rather than attributing it to al-Bukhari 6125. Uthmani spelling variants
+are handled in normalization without modifying the licensed corpus.
