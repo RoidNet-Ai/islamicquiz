@@ -87,30 +87,50 @@ def home():
         find('ابدأ جولة', seconds=45)
 
 
+def answer_until_source(category, needle, name, tries=10):
+    """Answer questions in a category until the card cites what we want.
+
+    The card names its source in the question's own words, so the loop looks for
+    a Quran verse reference or a hadith reference rather than a fixed string.
+    """
+    tap('ابدأ جولة')
+    tap(category)
+    find('السؤال: ١ من ١٠', exact=False)
+    for _ in range(tries):
+        tap_first_option()
+        find('التالي')
+        visible = [node.attrib.get('text') or '' for node in candidates()]
+        if any(needle in text for text in visible):
+            shot(name, needle, exact=False)
+            back()
+            back()
+            home()
+            return
+        tap('التالي')
+    raise AssertionError(f'No {needle!r} source in {category} after {tries} answers')
+
+
 def main():
     start('com.roidnet.islamicquiz')
     shot('01-home', 'ابدأ جولة')
     # The language switch is the icon button that replaced the old text button.
     tap('الإنجليزية')
-    shot('05-english', 'Start a round')
+    shot('02-english', 'Start a round')
     tap('العربية')
     find('ابدأ جولة')
-    tap('ابدأ جولة')
-    tap('الأنبياء')
-    shot('02-question', 'السؤال: ١ من ١٠', exact=False)
-    back()
-    back()
-    home()
-    # Flutter's localized menu tooltip is exposed as a content description.
-    # The daily set now draws from every category, so open it on the device.
+    # One Quran question and one fiqh question, because the two cite different
+    # sites and the listing promises a source on every answer.
+    answer_until_source('القرآن الكريم', 'سورة', '03-quran-source')
+    answer_until_source('الفقه', 'حديث', '04-fiqh-source')
+    # The daily set now draws from every category, so open it on the device too.
     tap('خيارات الاختبار')
     tap('تحدي اليوم')
-    shot('03-daily', 'السؤال: ١ من ١٠', exact=False)
+    shot('05-daily', 'السؤال: ١ من ١٠', exact=False)
     back()
     home()
     tap('خيارات الاختبار')
     tap('الإعدادات')
-    shot('04-settings', 'سياسة الخصوصية')
+    shot('06-settings', 'سياسة الخصوصية')
 
 
 if __name__ == '__main__':
