@@ -24,6 +24,7 @@ class _AppState extends State<App> {
     theme: ThemeData(
       colorSchemeSeed: const Color(0xFF1B5E20),
       useMaterial3: true,
+      fontFamily: _lang == 'ar' ? 'Almarai' : null,
     ),
     home: Home(lang: _lang, onLang: (l) => setState(() => _lang = l)),
   );
@@ -97,7 +98,9 @@ class _HomeState extends State<Home> {
             ),
             TextButton(
               onPressed: () => widget.onLang(widget.lang == 'ar' ? 'en' : 'ar'),
-              child: Text(widget.lang == 'ar' ? 'EN' : 'عربي'),
+              child: widget.lang == 'ar'
+                  ? const Text('EN')
+                  : const Text('عربي', style: _arabicStyle),
             ),
           ],
         ),
@@ -105,6 +108,26 @@ class _HomeState extends State<Home> {
       ),
     );
   }
+}
+
+const _arabicStyle = TextStyle(fontFamily: 'Almarai');
+
+class _QuestionFeedback extends StatelessWidget {
+  const _QuestionFeedback({required this.question, required this.strings});
+
+  final Q question;
+  final S strings;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(strings.t('explanation')),
+      Text(question.why, style: _arabicStyle, textDirection: TextDirection.rtl),
+      const SizedBox(height: 8),
+      Text(strings.rtl ? question.sourceAr : question.sourceEn),
+    ],
+  );
 }
 
 /// Shared quiz session widget: runs through [qs], shows explanations,
@@ -191,7 +214,11 @@ class _QuizSessionState extends State<QuizSession> {
           const SizedBox(height: 12),
           Text(
             q.q,
-            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
+            textDirection: TextDirection.rtl,
+            style: _arabicStyle.copyWith(
+              fontSize: 19,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 16),
           for (var o = 0; o < q.options.length; o++)
@@ -238,7 +265,12 @@ class _QuizSessionState extends State<QuizSession> {
                       const SizedBox(width: 8),
                     ],
                     Flexible(
-                      child: Text(q.options[o], textAlign: TextAlign.center),
+                      child: Text(
+                        q.options[o],
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: _arabicStyle,
+                      ),
                     ),
                   ],
                 ),
@@ -250,9 +282,7 @@ class _QuizSessionState extends State<QuizSession> {
               color: const Color(0xFFFFF8E1),
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: Text(
-                  '${s.t('explanation')}: ${q.why}\n\n${s.rtl ? q.sourceAr : q.sourceEn}',
-                ),
+                child: _QuestionFeedback(question: q, strings: s),
               ),
             ),
             const SizedBox(height: 12),
@@ -423,7 +453,11 @@ class _DuelPageState extends State<DuelPage> {
           const SizedBox(height: 12),
           Text(
             q.q,
-            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600),
+            textDirection: TextDirection.rtl,
+            style: _arabicStyle.copyWith(
+              fontSize: 19,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 16),
           for (var o = 0; o < q.options.length; o++)
@@ -461,7 +495,12 @@ class _DuelPageState extends State<DuelPage> {
                       const SizedBox(width: 8),
                     ],
                     Flexible(
-                      child: Text(q.options[o], textAlign: TextAlign.center),
+                      child: Text(
+                        q.options[o],
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: _arabicStyle,
+                      ),
                     ),
                   ],
                 ),
@@ -473,9 +512,7 @@ class _DuelPageState extends State<DuelPage> {
               color: const Color(0xFFFFF8E1),
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: Text(
-                  '${s.t('explanation')}: ${q.why}\n\n${s.rtl ? q.sourceAr : q.sourceEn}',
-                ),
+                child: _QuestionFeedback(question: q, strings: s),
               ),
             ),
             const SizedBox(height: 12),

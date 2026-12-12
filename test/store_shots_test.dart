@@ -2,9 +2,8 @@
 //
 //   STORE_SHOTS=1 flutter test test/store_shots_test.dart
 //
-// Output: build/store_shots/<lang>/<n>.png at 1290x2796. Real fonts are loaded
-// from /usr/share/fonts/truetype/noto (set FONT_DIR to change): Roboto for
-// Latin, Noto Naskh Arabic for Arabic script. SHOT_LANGS=en,ar limits langs.
+// Output: build/store_shots/<lang>/<n>.png at 1290x2796. The production
+// App and bundled Almarai are used. SHOT_LANGS=en,ar limits languages.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -29,20 +28,23 @@ void main() {
     'store screenshots',
     skip: Platform.environment['STORE_SHOTS'] == null,
     (tester) async {
-      final noto =
-          Platform.environment['FONT_DIR'] ?? '/usr/share/fonts/truetype/noto';
       final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/tmp/fl';
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
       ]);
+      final noto =
+          Platform.environment['FONT_DIR'] ?? '/usr/share/fonts/truetype/noto';
       await _font('Roboto', [
         '$noto/NotoSans-Regular.ttf',
         '$noto/NotoSans-Bold.ttf',
       ]);
-      await _font('Noto Naskh Arabic', [
-        '$noto/NotoNaskhArabic-Regular.ttf',
-        '$noto/NotoNaskhArabic-Bold.ttf',
-      ]);
+      final almarai = FontLoader('Almarai');
+      for (final weight in ['Light', 'Regular', 'Bold', 'ExtraBold']) {
+        almarai.addFont(
+          rootBundle.load('assets/fonts/almarai/Almarai-$weight.ttf'),
+        );
+      }
+      await almarai.load();
 
       tester.view.physicalSize = const Size(1290, 2796);
       tester.view.devicePixelRatio = 3;
@@ -76,18 +78,14 @@ void main() {
         await tester.pumpWidget(
           RepaintBoundary(
             key: key,
-            child: MaterialApp(
-              debugShowCheckedModeBanner: false,
-              theme: ThemeData(
-                colorSchemeSeed: const Color(0xFF1B5E20),
-                useMaterial3: true,
-                fontFamilyFallback: const ['Noto Naskh Arabic'],
-              ),
-              home: Home(lang: lang, onLang: (_) {}),
-            ),
+            child: App(key: ValueKey(lang)),
           ),
         );
         await settle();
+        if (lang == 'en') {
+          await tester.tap(find.text('EN'));
+          await settle();
+        }
         await shoot(lang, 1);
         await tester.tap(find.byType(ListTile).first);
         await settle();
