@@ -18,7 +18,7 @@ void main() {
       await tester.pumpAndSettle();
       final firstRound = <String>{};
       for (var i = 1; i <= 10; i++) {
-        expect(find.textContaining('$i/10'), findsOneWidget);
+        expect(find.textContaining('${s.digits(i)}/١٠'), findsOneWidget);
         final session = tester.widget<QuizSession>(find.byType(QuizSession));
         final q = session.qs[i - 1];
         firstRound.add(q.id);
@@ -32,10 +32,10 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(firstRound, hasLength(10));
-      expect(find.text('${s.t('finish')}: 10 / 10'), findsOneWidget);
+      expect(find.text('${s.t('finish')}: ١٠ / ١٠'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, s.t('next_round')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('1/10'), findsOneWidget);
+      expect(find.textContaining('١/١٠'), findsOneWidget);
       final second = tester.widget<QuizSession>(find.byType(QuizSession));
       expect(second.qs.every((q) => !firstRound.contains(q.id)), isTrue);
       await tester.tap(find.byType(BackButton));

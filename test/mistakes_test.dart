@@ -7,14 +7,16 @@ import 'package:islamicquiz/main.dart';
 void main() {
   testWidgets('mistakes are collected and can be reviewed', (tester) async {
     final qs = allQuestions.take(3).toList();
-    await tester.pumpWidget(MaterialApp(
-      home: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          body: QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {}),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {}),
+          ),
         ),
       ),
-    ));
+    );
 
     // Q1: wrong answer on purpose.
     final wrong1 = (qs[0].answer + 1) % 4;
@@ -34,22 +36,22 @@ void main() {
     await tester.pump();
 
     // Finish screen shows 2/3 and one mistake with a review button.
-    expect(find.text('${S('ar').t('finish')}: 2 / 3'), findsOneWidget);
-    expect(find.text('${S('ar').t('mistakes_count')}: 1'), findsOneWidget);
+    expect(find.text('${S('ar').t('finish')}: ٢ / ٣'), findsOneWidget);
+    expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsOneWidget);
     expect(find.text(S('ar').t('review_mistakes')), findsWidgets);
 
     // Review replays only the missed question.
     await tester.tap(find.text(S('ar').t('review_mistakes')).first);
     await tester.pump();
     expect(find.text(qs[0].q), findsOneWidget);
-    expect(find.textContaining("1/1"), findsOneWidget);
+    expect(find.textContaining("١/١"), findsOneWidget);
 
     // Answer it correctly this time; review ends with no mistakes left.
     await tester.tap(find.text(qs[0].options[qs[0].answer]).first);
     await tester.pump();
     await tester.tap(find.text(S('ar').t('next')));
     await tester.pump();
-    expect(find.text('${S('ar').t('finish')}: 1 / 1'), findsOneWidget);
-    expect(find.text('${S('ar').t('mistakes_count')}: 1'), findsNothing);
+    expect(find.text('${S('ar').t('finish')}: ١ / ١'), findsOneWidget);
+    expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsNothing);
   });
 }

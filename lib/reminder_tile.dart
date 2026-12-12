@@ -35,11 +35,12 @@ class _ReminderTileState extends State<ReminderTile> {
   Future<bool> _schedule() {
     final s = S(widget.lang);
     return ReminderService.instance.schedule(
-        hour: _min ~/ 60,
-        minute: _min % 60,
-        title: s.t('reminder_notif'),
-        body: s.t('reminder_body'),
-        channelName: s.t('reminder_channel'));
+      hour: _min ~/ 60,
+      minute: _min % 60,
+      title: s.t('reminder_notif'),
+      body: s.t('reminder_body'),
+      channelName: s.t('reminder_channel'),
+    );
   }
 
   Future<void> _toggle(bool v) async {
@@ -65,8 +66,9 @@ class _ReminderTileState extends State<ReminderTile> {
 
   Future<void> _pickTime() async {
     final t = await showTimePicker(
-        context: context,
-        initialTime: TimeOfDay(hour: _min ~/ 60, minute: _min % 60));
+      context: context,
+      initialTime: TimeOfDay(hour: _min ~/ 60, minute: _min % 60),
+    );
     if (t == null || _p == null) return;
     _min = t.hour * 60 + t.minute;
     await _p!.setInt(_kMin, _min);
@@ -79,21 +81,23 @@ class _ReminderTileState extends State<ReminderTile> {
     final s = S(widget.lang);
     final hh = (_min ~/ 60).toString().padLeft(2, '0');
     final mm = (_min % 60).toString().padLeft(2, '0');
-    return Column(children: [
-      SwitchListTile(
-        key: const Key('reminder_switch'),
-        secondary: const Icon(Icons.notifications_outlined),
-        title: Text(s.t('reminder_title')),
-        subtitle: Text(s.t('reminder_sub')),
-        value: _on,
-        onChanged: _toggle,
-      ),
-      if (_on)
-        ListTile(
-          title: Text(s.t('reminder_time')),
-          trailing: Text('$hh:$mm'),
-          onTap: _pickTime,
+    return Column(
+      children: [
+        SwitchListTile(
+          key: const Key('reminder_switch'),
+          secondary: const Icon(Icons.notifications_outlined),
+          title: Text(s.t('reminder_title')),
+          subtitle: Text(s.t('reminder_sub')),
+          value: _on,
+          onChanged: _toggle,
         ),
-    ]);
+        if (_on)
+          ListTile(
+            title: Text(s.t('reminder_time')),
+            trailing: Text(s.numerals('$hh:$mm')),
+            onTap: _pickTime,
+          ),
+      ],
+    );
   }
 }

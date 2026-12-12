@@ -23,6 +23,9 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) => MaterialApp(
     title: 'أسئلة دينية',
     debugShowCheckedModeBanner: false,
+    locale: Locale(_lang),
+    supportedLocales: const [Locale('ar'), Locale('en')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: _emerald).copyWith(
         primary: _emerald,
@@ -194,12 +197,12 @@ class _QuizSessionState extends State<QuizSession> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              '${s.t('finish')}: $_score / ${_qs.length}',
+              '${s.t('finish')}: ${s.digits(_score)} / ${s.digits(_qs.length)}',
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             if (_missed.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text("${s.t('mistakes_count')}: ${_missed.length}"),
+              Text("${s.t('mistakes_count')}: ${s.digits(_missed.length)}"),
               const SizedBox(height: 8),
               FilledButton.tonal(
                 onPressed: _startReview,
@@ -228,7 +231,9 @@ class _QuizSessionState extends State<QuizSession> {
             )
           else if (widget.label != null)
             Text(widget.label!, style: const TextStyle(color: Colors.grey)),
-          Text('${s.t('score')}: $_score  ·  ${_i + 1}/${_qs.length}'),
+          Text(
+            '${s.t('score')}: ${s.digits(_score)}  ·  ${s.digits(_i + 1)}/${s.digits(_qs.length)}',
+          ),
           const SizedBox(height: 12),
           Text(
             q.q,
@@ -616,7 +621,9 @@ class _DuelPageState extends State<DuelPage> {
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text('${s.t('player1')}: $_s1  ·  ${s.t('player2')}: $_s2'),
+            Text(
+              '${s.t('player1')}: ${s.digits(_s1)}  ·  ${s.t('player2')}: ${s.digits(_s2)}',
+            ),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => setState(() {
@@ -639,13 +646,15 @@ class _DuelPageState extends State<DuelPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}  ·  ${_i + 1}/${qs.length}',
+            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}  ·  ${s.digits(_i + 1)}/${s.digits(qs.length)}',
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               color: Color(0xFF1B5E20),
             ),
           ),
-          Text('${s.t('player1')}: $_s1  ·  ${s.t('player2')}: $_s2'),
+          Text(
+            '${s.t('player1')}: ${s.digits(_s1)}  ·  ${s.t('player2')}: ${s.digits(_s2)}',
+          ),
           const SizedBox(height: 12),
           Text(
             q.q,

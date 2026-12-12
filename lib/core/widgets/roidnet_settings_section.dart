@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../config/app_config.dart';
+import '../strings.dart';
 
 const Map<String, Map<String, String>> _roidnetStrings = {
   'en': {
@@ -160,7 +161,7 @@ class RoidnetSettingsSection extends StatelessWidget {
           leading: const Icon(Icons.chat_outlined),
           title: Text(t('contact')),
           subtitle: Text(
-            AppConfig.contactPhone,
+            S(code).numerals(AppConfig.contactPhone),
             textDirection: TextDirection.ltr,
           ),
           onTap: () => _roidnetLaunch(AppConfig.getWhatsappUrl(code)),
@@ -180,8 +181,9 @@ class RoidnetSettingsSection extends StatelessWidget {
           title: Text(t('dev')),
           subtitle: FutureBuilder<PackageInfo>(
             future: PackageInfo.fromPlatform(),
-            builder: (c, snap) =>
-                Text('${t('version')}: ${snap.data?.version ?? ''}'),
+            builder: (c, snap) => Text(
+              '${t('version')}: ${S(code).numerals(snap.data?.version ?? '')}',
+            ),
           ),
         ),
       );

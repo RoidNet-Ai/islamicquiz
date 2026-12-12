@@ -4,9 +4,21 @@ class S {
   final String code;
   bool get rtl => code == 'ar';
 
-  String digits(int n) => rtl
-      ? n.toString().split('').map((d) => '٠١٢٣٤٥٦٧٨٩'[int.parse(d)]).join()
-      : '$n';
+  String digits(int n) => numerals('$n');
+
+  String numerals(String value, {bool decimal = false}) {
+    if (!rtl) return value;
+    final text = decimal
+        ? value.replaceAllMapped(
+            RegExp(r'([0-9])\.(?=[0-9])'),
+            (m) => '${m[1]}٫',
+          )
+        : value;
+    return text.replaceAllMapped(
+      RegExp(r'[0-9]'),
+      (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
+    );
+  }
 
   static const _ar = {
     'hub_title': 'تعلّم وتذكّر',
