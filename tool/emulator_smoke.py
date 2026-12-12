@@ -70,8 +70,11 @@ def start(package):
     adb('wait-for-device')
     print(adb('install', '-r', str(APK), timeout=120).decode(), flush=True)
     run = adb('shell', 'am', 'start', '-W', '-n', f'{package}/.MainActivity').decode()
-    if 'Status: ok' not in run:
+    if 'Status: ok' not in run and 'Status: timeout' not in run:
         raise AssertionError(f'App did not start: {run}')
+    # am start -W can time out on a cold Flutter frame. The next shot still
+    # requires the actual on-device Home label, so a blank/crashed app fails.
+    print(run, flush=True)
 
 
 def main():
