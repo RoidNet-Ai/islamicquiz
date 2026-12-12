@@ -6,6 +6,36 @@ import 'package:islamicquiz/main.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('Arabic phone groups preserve the country-code prefix', (
+    tester,
+  ) async {
+    const raw = '+963 933 025 098';
+    final visual = S('ar').numberIdentifier(raw);
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.rtl,
+        child: Text(visual, textDirection: TextDirection.ltr),
+      ),
+    );
+    final paragraph = tester.renderObject<RenderParagraph>(
+      find.byType(RichText),
+    );
+    final first = visual.indexOf('+');
+    final last = visual.lastIndexOf('٨');
+    final prefix = paragraph
+        .getBoxesForSelection(
+          TextSelection(baseOffset: first, extentOffset: first + 1),
+        )
+        .single;
+    final suffix = paragraph
+        .getBoxesForSelection(
+          TextSelection(baseOffset: last, extentOffset: last + 1),
+        )
+        .single;
+    expect(prefix.left, lessThan(suffix.left));
+    expect(S('en').numberIdentifier(raw), raw);
+  });
+
   testWidgets('Arabic current and total render in reading order', (
     tester,
   ) async {

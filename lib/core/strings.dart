@@ -6,6 +6,11 @@ class S {
 
   String digits(int n) => numerals('$n');
 
+  /// Phone and build identifiers retain left-to-right character order even
+  /// after their digits are localized to Arabic-Indic.
+  String numberIdentifier(String value) =>
+      rtl ? '\u202D${numerals(value)}\u202C' : value;
+
   String fraction(int current, int total, {bool spaced = false}) => rtl
       ? '${digits(current)} من ${digits(total)}'
       : spaced

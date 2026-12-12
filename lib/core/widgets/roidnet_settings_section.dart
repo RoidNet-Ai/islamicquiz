@@ -161,7 +161,8 @@ class RoidnetSettingsSection extends StatelessWidget {
           leading: const Icon(Icons.chat_outlined),
           title: Text(t('contact')),
           subtitle: Text(
-            S(code).numerals(AppConfig.contactPhone),
+            S(code).numberIdentifier(AppConfig.contactPhone),
+            textAlign: TextAlign.right,
             textDirection: TextDirection.ltr,
           ),
           onTap: () => _roidnetLaunch(AppConfig.getWhatsappUrl(code)),
@@ -171,7 +172,7 @@ class RoidnetSettingsSection extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.language),
           title: Text(t('website')),
-          subtitle: const Text('roidnet.com'),
+          subtitle: code == 'ar' ? null : const Text('roidnet.com'),
           onTap: () => _roidnetLaunch(AppConfig.roidnetUrl),
         ),
       );
@@ -182,7 +183,7 @@ class RoidnetSettingsSection extends StatelessWidget {
           subtitle: FutureBuilder<PackageInfo>(
             future: PackageInfo.fromPlatform(),
             builder: (c, snap) => Text(
-              '${t('version')}: ${S(code).numerals(snap.data?.version ?? '')}',
+              '${t('version')}: ${S(code).numberIdentifier(snap.data?.version ?? '')}',
             ),
           ),
         ),
