@@ -1,1 +1,2 @@
 test/fixtures/citations/quran-uthmani.txt -text whitespace=-blank-at-eol
+test/fixtures/citations/quran-simple-clean.txt -text whitespace=-blank-at-eol

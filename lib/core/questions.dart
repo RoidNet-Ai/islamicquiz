@@ -1,4 +1,6 @@
 // The playable question bank, checked against the referenced sources.
+part 'generated_quran_questions.dart';
+
 class Q {
   const Q(
     this.id,
@@ -16,7 +18,7 @@ class Q {
   final int answer;
 }
 
-const allQuestions = <Q>[
+const reviewedQuestions = <Q>[
   Q(
     'an_e2',
     'anbiya',
@@ -5312,6 +5314,8 @@ const allQuestions = <Q>[
     ['https://quran.com/49/12'],
   ),
 ];
+
+const allQuestions = <Q>[...reviewedQuestions, ...generatedQuranQuestions];
 
 const cats = ['anbiya', 'quran', 'sira', 'fiqh', 'aqida', 'akhlaq'];
 List<Q> byCat(String cat) => allQuestions.where((q) => q.cat == cat).toList();

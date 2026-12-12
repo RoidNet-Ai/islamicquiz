@@ -35,3 +35,25 @@ The gate detected two omitted parts of direct Quran quotations (`an13_e1`,
 were repaired; the hadith item now uses the wording and order of al-Bukhari
 69 rather than attributing it to al-Bukhari 6125. Uthmani spelling variants
 are handled in normalization without modifying the licensed corpus.
+
+## Mechanically generated Quran practice
+
+A separate bank adds 590 unique questions while leaving the 429 earlier rows
+unchanged: 160 verse endings, 160 surah identification, 90 preceding-verse,
+90 following-verse and 90 verse membership. The non-playable old IDs stay in
+Git history, not in the served bank. Generated prompts and answer verses
+were selected only where the King Fahd Madinah Hafs v18 Imlaei field and the
+verbatim Tanzil Simple Clean 1.1 export agree exactly. The Uthmani fixture
+provides a second script/index check. Both Tanzil fixtures retain their
+notices; see https://tanzil.net/docs/Text_License. The app includes the source
+reference and link with every answer, and credits Tanzil on the Quran category
+screen. The full text files are test inputs, not app assets.
+
+Reproduce the generated bank with `python3 tool/generate_quran_questions.py
+--king-fahd /path/to/original-hafs.json --records /tmp/generated-citations.json`.
+The King Fahd mirror file is verified by SHA-256 and kept out of Git. If IDs
+change, combine the generated records with the exported reviewed records,
+then rerun the audit for the combined bank. The Flutter gate independently
+rechecks generated question rules from the local verse index, including the
+one correct answer, the precise positions of adjacent verses, and membership
+of alternatives. Existing editorial paraphrases retain their separate status.

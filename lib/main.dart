@@ -27,16 +27,7 @@ class _AppState extends State<App> {
     locale: Locale(_lang),
     supportedLocales: const [Locale('ar'), Locale('en')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: _emerald).copyWith(
-        primary: _emerald,
-        secondary: const Color(0xFF76551D),
-        surface: _paper,
-      ),
-      useMaterial3: true,
-      fontFamily: _lang == 'ar' ? 'Almarai' : null,
-      cardTheme: const CardThemeData(elevation: 0),
-    ),
+    theme: quizTheme(arabic: _lang == 'ar'),
     home: Home(lang: _lang, onLang: (l) => setState(() => _lang = l)),
   );
 }
@@ -130,6 +121,17 @@ class _HomeState extends State<Home> {
 const _emerald = Color(0xFF084638);
 const _paper = Color(0xFFFAF7EE);
 const _gold = Color(0xFFE6C57F);
+
+ThemeData quizTheme({required bool arabic}) => ThemeData(
+  colorScheme: ColorScheme.fromSeed(seedColor: _emerald).copyWith(
+    primary: _emerald,
+    secondary: const Color(0xFF76551D),
+    surface: _paper,
+  ),
+  useMaterial3: true,
+  fontFamily: arabic ? 'Almarai' : null,
+  cardTheme: const CardThemeData(elevation: 0),
+);
 
 const _arabicStyle = TextStyle(fontFamily: 'Almarai');
 
@@ -568,7 +570,34 @@ class _CategoryRoundsState extends State<CategoryRounds> {
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
-        appBar: AppBar(title: Text(s.t(widget.cat))),
+        appBar: AppBar(
+          title: Text(s.t(widget.cat)),
+          actions: [
+            if (widget.cat == 'quran')
+              IconButton(
+                icon: const Icon(Icons.info_outline),
+                tooltip: s.t('quran_text_credit'),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(s.t('quran_text_credit')),
+                    content: Text(s.t('quran_text_credit_body')),
+                    actions: [
+                      TextButton(
+                        onPressed: () async {
+                          await launchUrl(
+                            Uri.https('tanzil.net'),
+                            mode: LaunchMode.externalApplication,
+                          );
+                        },
+                        child: Text(s.t('quran_text_credit_link')),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
         body: SafeArea(
           child: FutureBuilder<void>(
             future: _load,

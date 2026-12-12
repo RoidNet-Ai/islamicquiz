@@ -105,6 +105,41 @@ def hadith_read(directory):
     return hadith
 
 
+def check_generated(row, simple, relatives, names):
+    uid, cat, question, options, answer_at, why, ar, en, links = row['values']
+    proof = row['proof']
+    kind = proof['type']
+    assert cat == 'quran' and len(set(options)) == 4 and 0 <= answer_at < 4
+    sura, verse = map(int, proof['prompt'].split(':'))
+    a_sura, a_verse = map(int, proof['answer'].split(':'))
+    assert uid == f'gen_{kind}_{sura}_{verse}' and a_sura == sura
+    prompt = simple[sura, verse]
+    answer = simple[a_sura, a_verse]
+    assert relatives[prompt] == {(sura, verse)} and relatives[answer] == {(a_sura, a_verse)}
+    name = names[str(sura)]
+    assert proof['surahName'] == name
+    correct = options[answer_at]
+    if kind == 'complete':
+        prefix = ' '.join(prompt.split()[:-2])
+        assert question == f'أكمل الآية باختيار تتمّتها:\n«{prefix}»' and verse == a_verse
+        assert answer == prefix + ' ' + correct and f'«{answer}»' in why
+        assert [i for i, value in enumerate(options) if prefix + ' ' + value in relatives] == [answer_at]
+    elif kind == 'surah':
+        assert question == f'في أيّ سورة وردت الآية الآتية؟\n«{prompt}»' and verse == a_verse
+        assert correct == name and all(option in names.values() for option in options) and name in why
+    elif kind == 'member':
+        assert question == f'أيّ من الآيات الآتية وردت في سورة {name}؟' and verse == a_verse
+        assert correct == answer and f'«{answer}»' in why
+        assert [i for i, value in enumerate(options) if any(s == sura for s, a in relatives[value])] == [answer_at]
+    else:
+        stems = {'before': 'أيّ آية تسبق هذه الآية مباشرةً في السورة نفسها؟', 'after': 'أيّ آية تلي هذه الآية مباشرةً في السورة نفسها؟'}
+        assert kind in stems and a_verse == verse + (-1 if kind == 'before' else 1)
+        assert question == f'{stems[kind]}\n«{prompt}»'
+        assert correct == answer and all(option in relatives for option in options) and f'«{answer}»' in why
+    lo, hi = sorted((verse, a_verse))
+    assert row['ref'] == (f'{sura}:{lo}' if lo == hi else f'{sura}:{lo}-{hi}')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('compiled', type=Path, help='JSON records with ref and compiled Q constructor fields in order')
@@ -113,6 +148,13 @@ def main():
     args = parser.parse_args()
     chapters = quran_read()
     hadith = hadith_read(args.hadith)
+    from generate_quran_questions import read_simple, SIMPLE_HASH, KING_FAHD_HASH
+    simple = read_simple()
+    names_file = FIXTURES / 'surah-names.json'
+    names = json.loads(names_file.read_text())
+    relatives = {}
+    for ref, text in simple.items():
+        relatives.setdefault(text, set()).add(ref)
     results = {}
     for row in json.loads(args.compiled.read_text()):
         fields = row['values']
@@ -146,6 +188,13 @@ def main():
             else:
                 found = list(passages(reference, chapters))
                 assert links == [f"https://quran.com/{x.replace(':', '/', 1)}" for x, _ in found]
+                if 'proof' in row:
+                    check_generated(row, simple, relatives, names)
+                    for key in {'prompt', 'answer'}:
+                        pos = tuple(map(int, row['proof'][key].split(':')))
+                        assert matches_uthmani(simple[pos], chapters[pos])
+                    v.update(kind='generated_' + row['proof']['type'], verdict='pass', proof=row['proof'])
+                    continue
                 anchors = []
                 for quotation in set(quotation_candidates(question, explanation)):
                     key = normalize(quotation)
@@ -163,6 +212,7 @@ def main():
         except (AssertionError, ValueError, KeyError) as exc:
             v.update(kind='mismatch', verdict='fail', issue=str(exc) or 'Locator or edition does not match the source')
     bundle = {'sources': {'quran': {'name': 'Tanzil Quran Text, Uthmani 1.1', 'url': 'https://tanzil.net/download/', 'sha256': QURAN_HASH}, 'hadith': {'name': 'Arabic Hadith API v1 (Bukhari, Tirmidhi, Abu Dawud) and exact Arabic Sunnah.com locator pages (Muslim)', 'urls': ['https://github.com/fawazahmed0/hadith-api/', 'https://sunnah.com/muslim']}, 'structural': {'name': 'Madinah Mushaf, Hafs narration', 'url': 'https://github.com/thetruetruth/quran-data-kfgqpc'}}, 'items': dict(sorted(results.items()))}
+    bundle['sources']['generated'] = {'name': 'King Fahd Madinah Hafs v18 and Tanzil Simple Clean 1.1, identical verse text only', 'kingFahdSha256': KING_FAHD_HASH, 'simpleSha256': SIMPLE_HASH, 'surahNamesSha256': hashlib.sha256(names_file.read_bytes()).hexdigest()}
     for key in sorted({r['kind'] for r in results.values()}):
         print(key, sum(r['kind'] == key for r in results.values()))
     for i, v in results.items():

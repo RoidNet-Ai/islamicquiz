@@ -24,6 +24,31 @@ void main() {
       if (match != null) ids.add('${match[1]}:${match[2]}');
     }
     expect(ids, hasLength(6236));
+    final generatedSources =
+        manifest['sources']['generated'] as Map<String, dynamic>;
+    final simpleBytes = File('$directory/quran-simple-clean.txt')
+        .readAsBytesSync();
+    final namesBytes = File('$directory/surah-names.json').readAsBytesSync();
+    expect(
+      sha256.convert(simpleBytes).toString(),
+      generatedSources['simpleSha256'],
+    );
+    expect(
+      sha256.convert(namesBytes).toString(),
+      generatedSources['surahNamesSha256'],
+    );
+    final names = (jsonDecode(utf8.decode(namesBytes)) as Map<String, dynamic>)
+        .cast<String, String>();
+    final verses = <String, String>{};
+    final locations = <String, List<String>>{};
+    for (final line in const LineSplitter().convert(utf8.decode(simpleBytes))) {
+      final m = RegExp(r'^(\d+)\|(\d+)\|(.+)$').firstMatch(line);
+      if (m == null) continue;
+      final ref = '${m[1]}:${m[2]}';
+      verses[ref] = m[3]!;
+      (locations[m[3]!] ??= []).add(ref);
+    }
+    expect(verses.keys.toSet(), ids);
     for (final q in allQuestions) {
       final entry = items[q.id] as Map<String, dynamic>;
       final reference = entry['ref'] as String;
@@ -91,10 +116,83 @@ void main() {
             expect(ids, contains('${m[1]}:$i'), reason: '${q.id}: $ref');
           }
         }
-        if (entry['kind'] != 'editorial_paraphrase') {
+        if (q.id.startsWith('gen_')) {
+          _checkGenerated(q, entry, verses, locations, names);
+        } else if (entry['kind'] != 'editorial_paraphrase') {
           expect(entry['anchors'], isNotEmpty, reason: q.id);
         }
       }
     }
   });
+}
+
+void _checkGenerated(
+  Q q,
+  Map<String, dynamic> entry,
+  Map<String, String> verses,
+  Map<String, List<String>> locations,
+  Map<String, String> names,
+) {
+  final proof = entry['proof'] as Map<String, dynamic>;
+  final type = proof['type'] as String;
+  final ref = proof['prompt'] as String;
+  final answerRef = proof['answer'] as String;
+  final source = ref.split(':');
+  final target = answerRef.split(':');
+  final surah = source.first;
+  final n = int.parse(source.last);
+  final next = int.parse(target.last);
+  final prompt = verses[ref]!;
+  final answer = verses[answerRef]!;
+  final name = names[surah]!;
+  expect(target.first, surah, reason: q.id);
+  expect(q.id, 'gen_${type}_${surah}_$n');
+  expect(entry['kind'], 'generated_$type');
+  expect(q.cat, 'quran');
+  expect(locations[prompt], [ref], reason: q.id);
+  expect(locations[answer], [answerRef], reason: q.id);
+  expect(proof['surahName'], name, reason: q.id);
+  expect(q.options.toSet(), hasLength(4), reason: q.id);
+  final correct = q.options[q.answer];
+  final first = n < next ? n : next;
+  final last = n > next ? n : next;
+  expect(
+    entry['ref'],
+    first == last ? '$surah:$first' : '$surah:$first-$last',
+    reason: q.id,
+  );
+  switch (type) {
+    case 'complete':
+      final words = prompt.split(' ');
+      final prefix = words.take(words.length - 2).join(' ');
+      expect(q.q, 'أكمل الآية باختيار تتمّتها:\n«$prefix»');
+      expect('$prefix $correct', answer);
+      expect(q.options.where((o) => locations.containsKey('$prefix $o')), [
+        correct,
+      ]);
+    case 'surah':
+      expect(q.q, 'في أيّ سورة وردت الآية الآتية؟\n«$prompt»');
+      expect(correct, name);
+      expect(q.options.every(names.containsValue), isTrue);
+    case 'member':
+      expect(q.q, 'أيّ من الآيات الآتية وردت في سورة $name؟');
+      expect(correct, answer);
+      expect(
+        q.options.where(
+          (option) => locations[option]!.any((id) => id.startsWith('$surah:')),
+        ),
+        [correct],
+      );
+    case 'before' || 'after':
+      final verb = type == 'before' ? 'تسبق' : 'تلي';
+      expect(next - n, type == 'before' ? -1 : 1);
+      expect(
+        q.q,
+        'أيّ آية $verb هذه الآية مباشرةً في السورة نفسها؟\n«$prompt»',
+      );
+      expect(correct, answer);
+      expect(q.options.every(locations.containsKey), isTrue);
+    default:
+      fail('Unknown generated question type $type');
+  }
 }

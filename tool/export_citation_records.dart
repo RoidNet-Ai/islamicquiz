@@ -14,6 +14,7 @@ void main() {
       for (final q in allQuestions)
         {
           'ref': _reference(q, items[q.id]?['ref'] as String?),
+          if (items[q.id]?['proof'] != null) 'proof': items[q.id]['proof'],
           'values': [
             q.id,
             q.cat,
