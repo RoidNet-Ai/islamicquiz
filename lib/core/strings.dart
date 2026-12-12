@@ -5,9 +5,16 @@ class S {
   bool get rtl => code == 'ar';
 
   static const _ar = {
+    'correct_answer': 'الإجابة الصحيحة',
+    'wrong_answer': 'إجابة خاطئة',
+
+    'settings': 'الإعدادات',
+    'next_round': 'الجولة التالية',
+    'disclaimer': 'هذا الاختبار للتعلّم والمراجعة، وليس للفتوى. في مسائل العبادات والأحكام الخاصة بحالتك، اسأل أهل العلم المؤهلين.',
+
     'tab_guide': 'الدليل',
     'whats_new': 'ما الجديد',
-    'wn1': '٢٦٠٠ سؤال أصلي في ست فئات وثلاثة مستويات.',
+    'wn1': 'المصدر مذكور بعد كل إجابة.',
     'wn2': 'تحدي يومي جديد كل يوم من كل الفئات.',
     'wn3': 'تحدي ثنائي للعب مع صديق على نفس الجهاز.',
     'app_name': 'أسئلة دينية',
@@ -44,23 +51,32 @@ class S {
     'turn_of': 'الدور على',
     'wins': 'فاز',
     'draw': 'تعادل',
-    'daily_intro': 'عشرة أسئلة جديدة كل يوم من كل الفئات',
+    'daily_intro': 'عشرة أسئلة للمراجعة اليومية',
     'questions_count': 'سؤالا',
   };
   static const _en = {
+    'correct_answer': 'Correct answer',
+    'wrong_answer': 'Incorrect answer',
+
+    'settings': 'Settings',
+    'next_round': 'Next round',
+    'disclaimer': 'This quiz is for learning and review, not a source of fatwas. For religious rulings about your situation, consult a qualified scholar.',
+
     'tab_guide': 'Guide',
     'whats_new': "What's new",
-    'wn1': '2,600 original questions across six categories and three levels.',
+    'wn1': 'Each answer shows its source.',
     'wn2': 'A fresh daily challenge every day from all categories.',
     'wn3': 'A two-player duel on the same device.',
     'app_name': 'Islamic Quiz',
     'reminder_title': 'Daily reminder',
-    'reminder_sub': 'Optional. Asks for notification permission when you turn it on.',
+    'reminder_sub':
+        'Optional. Asks for notification permission when you turn it on.',
     'reminder_time': 'Reminder time',
     'reminder_body': 'A few questions are waiting for you today.',
     'reminder_notif': 'Quiz time',
     'reminder_channel': 'Quiz reminders',
-    'reminder_denied': 'Notifications are not allowed, so the reminder stays off.',
+    'reminder_denied':
+        'Notifications are not allowed, so the reminder stays off.',
     'tab_play': 'Play',
     'tab_daily': 'Daily',
     'tab_duel': 'Duel',
@@ -87,13 +103,16 @@ class S {
     'turn_of': 'Turn of',
     'wins': 'wins',
     'draw': 'Draw',
-    'daily_intro': 'Ten new questions every day from all categories',
+    'daily_intro': 'Ten questions for daily review',
     'questions_count': 'questions',
   };
 
   /// Raw locale tables, exposed for tests so coverage checks bypass the
   /// English fallback in [t].
-  static Map<String, Map<String, String>> get debugTable => {'ar': _ar, 'en': _en};
+  static Map<String, Map<String, String>> get debugTable => {
+    'ar': _ar,
+    'en': _en,
+  };
 
   String t(String k) => (code == 'ar' ? _ar : _en)[k] ?? _en[k] ?? k;
 }
