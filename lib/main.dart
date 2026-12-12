@@ -72,6 +72,7 @@ class _HomeState extends State<Home> {
           title: Text(s.t('app_name')),
           actions: [
             PopupMenuButton<int>(
+              tooltip: s.t('menu'),
               onSelected: (value) {
                 switch (value) {
                   case 0:

@@ -38,6 +38,7 @@ class S {
     'wrong_answer': 'إجابة خاطئة',
 
     'settings': 'الإعدادات',
+    'menu': 'خيارات الاختبار',
     'next_round': 'الجولة التالية',
     'disclaimer': 'هذا الاختبار للتعلّم والمراجعة، وليس للفتوى. في مسائل العبادات والأحكام الخاصة بحالتك، اسأل أهل العلم المؤهلين.',
 
@@ -98,6 +99,7 @@ class S {
     'wrong_answer': 'Incorrect answer',
 
     'settings': 'Settings',
+    'menu': 'Quiz options',
     'next_round': 'Next round',
     'disclaimer': 'This quiz is for learning and review, not a source of fatwas. For religious rulings about your situation, consult a qualified scholar.',
 

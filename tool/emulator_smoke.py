@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Walk the real installed debug app. Missing screen labels fail this job."""
+import re
+import subprocess
+import time
+from pathlib import Path
+from xml.etree import ElementTree
+
+APK = Path('build/app/outputs/flutter-apk/app-debug.apk')
+OUT = Path('build/emulator-shots')
+REMOTE_TREE = '/sdcard/window.xml'
+
+
+def adb(*args, timeout=30, check=True):
+    return subprocess.run(['adb', *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          timeout=timeout, check=check).stdout
+
+
+def candidates():
+    # The hierarchy is rebuilt after every navigation and checked again before
+    # selecting anything, rather than tapping a guessed screen coordinate.
+    adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
+    data = adb('exec-out', 'cat', REMOTE_TREE, timeout=4)
+    return list(ElementTree.fromstring(data).iter('node'))
+
+
+def find(label, *, exact=True, seconds=32):
+    deadline = time.monotonic() + seconds
+    visible = []
+    while time.monotonic() < deadline:
+        try:
+            nodes = candidates()
+            visible = [v for node in nodes for key in ('text', 'content-desc')
+                       if (v := node.attrib.get(key))]
+            for node in nodes:
+                for key in ('text', 'content-desc'):
+                    value = node.attrib.get(key, '')
+                    if (value == label if exact else label in value):
+                        return node
+        except (subprocess.SubprocessError, ElementTree.ParseError):
+            pass
+        time.sleep(0.7)
+    raise AssertionError(f'Screen did not contain {label!r}; visible: {visible!r}')
+
+
+def tap(label, *, exact=True):
+    node = find(label, exact=exact)
+    bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
+    if len(bounds) != 4 or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
+        raise AssertionError(f'Invalid tap bounds for {label!r}: {bounds!r}')
+    adb('shell', 'input', 'tap', str((bounds[0] + bounds[2]) // 2),
+        str((bounds[1] + bounds[3]) // 2))
+
+
+def back():
+    adb('shell', 'input', 'keyevent', '4')
+
+
+def shot(name, label, *, exact=True):
+    find(label, exact=exact)
+    png = adb('exec-out', 'screencap', '-p')
+    if not png.startswith(b'\x89PNG\r\n\x1a\n') or len(png) < 4096:
+        raise AssertionError(f'Screenshot did not contain a full PNG for {name}')
+    (OUT / f'{name}.png').write_bytes(png)
+    print(f'Confirmed {name}: {label}', flush=True)
+
+
+def start(package):
+    OUT.mkdir(parents=True, exist_ok=True)
+    adb('wait-for-device')
+    print(adb('install', '-r', str(APK), timeout=120).decode(), flush=True)
+    run = adb('shell', 'am', 'start', '-W', '-n', f'{package}/.MainActivity').decode()
+    if 'Status: ok' not in run:
+        raise AssertionError(f'App did not start: {run}')
+
+
+def main():
+    start('com.roidnet.islamicquiz')
+    shot('01-home', 'ابدأ جولة')
+    tap('ابدأ جولة')
+    tap('الأنبياء')
+    shot('02-question', 'السؤال: ١ من ١٠', exact=False)
+    back()
+    back()
+    find('ابدأ جولة')
+    # Flutter's localized menu tooltip is exposed as a content description.
+    tap('خيارات الاختبار')
+    tap('الإعدادات')
+    shot('03-settings', 'سياسة الخصوصية')
+
+
+if __name__ == '__main__':
+    main()
