@@ -1,0 +1,38 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/strings.dart';
+import 'package:islamicquiz/main.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets(
+    'category opens ten questions, shows citations, then starts next round',
+    (tester) async {
+      final s = S('ar');
+      await tester.pumpWidget(const App());
+      await tester.tap(find.widgetWithText(ListTile, s.t('anbiya')));
+      await tester.pumpAndSettle();
+      final firstRound = <String>{};
+      for (var i = 1; i <= 10; i++) {
+        expect(find.textContaining('$i/10'), findsOneWidget);
+        final session = tester.widget<QuizSession>(find.byType(QuizSession));
+        final q = session.qs[i - 1];
+        firstRound.add(q.id);
+        expect(find.text(q.q), findsOneWidget);
+        await tester.tap(find.byType(ElevatedButton).at(q.answer));
+        await tester.pumpAndSettle();
+        expect(find.textContaining(q.sourceAr), findsOneWidget);
+        final next = find.widgetWithText(FilledButton, s.t('next'));
+        await tester.ensureVisible(next);
+        await tester.tap(next);
+        await tester.pumpAndSettle();
+      }
+      expect(firstRound, hasLength(10));
+      expect(find.text('${s.t('finish')}: 10 / 10'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, s.t('next_round')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('1/10'), findsOneWidget);
+      final second = tester.widget<QuizSession>(find.byType(QuizSession));
+      expect(second.qs.every((q) => !firstRound.contains(q.id)), isTrue);
+    },
+  );
+}
