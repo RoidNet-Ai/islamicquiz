@@ -26,28 +26,35 @@ Future<void> _loadFonts() async {
   }
   await loader.load();
 
-  // Icons and Latin text so the screenshots show what a device shows.
-  final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/tmp/flutter';
-  final icons = FontLoader('MaterialIcons');
-  icons.addFont(
-    Future.value(
-      ByteData.sublistView(
-        File(
-          '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-        ).readAsBytesSync(),
-      ),
-    ),
+  // Icons and Latin text make the screenshots look like a device, but they are
+  // optional: only the bundled Arabic font is guaranteed on every machine.
+  await _addFontIfPresent(
+    'MaterialIcons',
+    Platform.environment['FLUTTER_ROOT'] ?? '/tmp/flutter',
+    ['bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'],
   );
-  await icons.load();
-  final noto =
-      Platform.environment['FONT_DIR'] ?? '/usr/share/fonts/truetype/noto';
-  final latin = FontLoader('Roboto');
-  for (final name in ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']) {
-    latin.addFont(
-      Future.value(ByteData.sublistView(File('$noto/$name').readAsBytesSync())),
-    );
+  await _addFontIfPresent(
+    'Roboto',
+    Platform.environment['FONT_DIR'] ?? '/usr/share/fonts/truetype/noto',
+    ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf'],
+  );
+}
+
+Future<void> _addFontIfPresent(
+  String family,
+  String dir,
+  List<String> names,
+) async {
+  final files = [
+    for (final name in names)
+      if (File('$dir/$name').existsSync()) File('$dir/$name'),
+  ];
+  if (files.isEmpty) return;
+  final loader = FontLoader(family);
+  for (final file in files) {
+    loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
   }
-  await latin.load();
+  await loader.load();
 }
 
 Future<void> _shoot(GlobalKey boundary, String name) async {
