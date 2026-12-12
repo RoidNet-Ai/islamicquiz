@@ -90,6 +90,11 @@ def home():
 def main():
     start('com.roidnet.islamicquiz')
     shot('01-home', 'ابدأ جولة')
+    # The language switch is the icon button that replaced the old text button.
+    tap('الإنجليزية')
+    shot('05-english', 'Start a round')
+    tap('العربية')
+    find('ابدأ جولة')
     tap('ابدأ جولة')
     tap('الأنبياء')
     shot('02-question', 'السؤال: ١ من ١٠', exact=False)
