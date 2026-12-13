@@ -54,20 +54,26 @@ void main() {
       }
     }
     expect(bad, isEmpty, reason: bad.join('\n'));
-    // Fiqh is verse-stated and the sira pilot is hadith-based; a summary
-    // appearing here without its own decision would change this split.
+    // Fiqh is verse-stated and the sira pilot is hadith-based; the summaries
+    // are the Quran items whose key is the Mushaf's own structure (a count, an
+    // order, a numbering), which quotes no revelation. A summary appearing
+    // outside that group would change this split.
     final verse = translationsEn.values
         .where((e) => e.provenance == 'verse')
         .length;
     final hadith = translationsEn.values
         .where((e) => e.provenance == 'hadith')
         .length;
-    expect(verse, 532);
-    expect(hadith, 60);
+    final summary = translationsEn.values
+        .where((e) => e.provenance == 'summary')
+        .length;
+    expect(verse, 622);
+    expect(hadith, 63);
+    expect(summary, 17);
   });
 
   test('the rendered set is what we think it is', () {
     // This number moves only when items are translated, so a silent drop shows.
-    expect(translationsEn.length, 592);
+    expect(translationsEn.length, 702);
   });
 }
