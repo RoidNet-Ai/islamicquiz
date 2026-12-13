@@ -27,7 +27,7 @@ class QEn {
 
 const translationsEn = <String, QEn>{
   'fq8_a1': QEn(
-    'What does the verse command in «Eat of the good things We have provided you»?',
+    'What does the verse command in the passage shown above?',
     [
       'To leave the good things',
       'To eat of the good things and give thanks to Allah',
@@ -39,7 +39,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a2': QEn(
-    'What does the verse command in «Eat of what is on the earth, lawful and good»?',
+    'What does the verse command in the passage shown above?',
     [
       'To eat everything on the earth',
       'To abstain from what is on the earth',
@@ -51,7 +51,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a3': QEn(
-    'What has Allah prescribed at the approach of death for one who leaves wealth, as in «the bequest is for parents and near relatives»?',
+    'What has Allah prescribed at the approach of death for one who leaves wealth, as in the passage shown above?',
     [
       'A bequest to strangers',
       'A bequest to neighbours only',
@@ -63,7 +63,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a4': QEn(
-    'On whom falls the sin of altering a bequest, as in «so whoever alters it after hearing it, the sin is only on those who alter it»?',
+    'On whom falls the sin of altering a bequest, as in the passage shown above?',
     [
       'On the one who made the bequest',
       'On the executor alone',
@@ -75,7 +75,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a5': QEn(
-    'What does the verse forbid in «and do not marry polytheist women until they believe»?',
+    'What does the verse forbid in the passage shown above?',
     [
       'Marrying polytheist women',
       'Marrying believing women',
@@ -87,7 +87,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a6': QEn(
-    'When may the marriage tie be concluded, as in «and do not resolve on the marriage tie until the prescribed term is reached»?',
+    'When may the marriage tie be concluded, as in the passage shown above?',
     [
       'At the start of the waiting period',
       'At any time during the waiting period',
@@ -99,7 +99,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a7': QEn(
-    'What nullifies charity, as in «do not nullify your charities with reminders and injury»?',
+    'What nullifies charity, as in the passage shown above?',
     [
       'Concealment',
       'Reminders and injury',
@@ -111,7 +111,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a8': QEn(
-    'From what does Allah command spending in «spend from the good things you have earned»?',
+    'From what does Allah command spending in the passage shown above?',
     [
       'From the bad',
       'From all that you earn',
@@ -123,7 +123,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a9': QEn(
-    'What does Allah erase and what does He increase, as in «Allah erases riba and increases charities»?',
+    'What does Allah erase and what does He increase, as in the passage shown above?',
     [
       'He erases charities and increases riba',
       'He erases both',
@@ -135,7 +135,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a10': QEn(
-    'What does Allah command in «and give up what remains of riba»?',
+    'What does Allah command in the passage shown above?',
     [
       'Taking what remains of riba',
       'Increasing riba',
@@ -147,7 +147,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a11': QEn(
-    'What does the verse command in «and if he is in hardship, then deferment until ease»?',
+    'What does the verse command in the passage shown above?',
     [
       'Imprisonment until he can pay',
       'Taking all the wealth',
@@ -159,14 +159,14 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a12': QEn(
-    'What does the verse forbid in «do not consume riba, doubled and multiplied»?',
+    'What does the verse forbid in the passage shown above?',
     ['Eating the lawful', 'Trade', 'Consuming riba', 'Charity'],
     2,
     'The verse forbids consuming riba, the increase taken on a loan.',
     provenance: 'verse',
   ),
   'fq8_a13': QEn(
-    'What does the verse command in «and give the orphans their wealth»?',
+    'What does the verse command in the passage shown above?',
     [
       'Keeping the orphans\' wealth from them',
       'Taking the orphans wealth',
@@ -178,7 +178,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a14': QEn(
-    'What does the verse forbid in «and do not give the weak-minded your wealth»?',
+    'What does the verse forbid in the passage shown above?',
     [
       'Giving the weak-minded wealth',
       'Eating the lawful',
@@ -190,7 +190,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a15': QEn(
-    'When is the orphans\' wealth handed over, as in «until they reach marriage»?',
+    'When is the orphans\' wealth handed over, as in the passage shown above?',
     [
       'At seven years of age',
       'Only when they marry',
@@ -202,7 +202,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a16': QEn(
-    'What has Allah appointed for men and women in «for men is a share of what parents and near relatives leave»?',
+    'What has Allah appointed for men and women in the passage shown above?',
     [
       'The whole estate for men',
       'No share for women',
@@ -214,7 +214,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a17': QEn(
-    'What does the verse deny in «it is not lawful for you to inherit women against their will»?',
+    'What does the verse deny in the passage shown above?',
     [
       'Inheriting women against their will',
       'Inheriting from men',
@@ -226,7 +226,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a18': QEn(
-    'What does the verse forbid in «and do not marry those women whom your fathers married»?',
+    'What does the verse forbid in the passage shown above?',
     [
       'Marrying widows and divorcees',
       'Marrying believing women',
@@ -238,7 +238,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a19': QEn(
-    'What does the verse command when discord between the spouses is feared, in «then appoint an arbiter from his family and an arbiter from her family»?',
+    'What does the verse command when discord between the spouses is feared, in the passage shown above?',
     [
       'Separation without arbitration',
       'Appointing two arbiters',
@@ -250,7 +250,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a20': QEn(
-    'What does Allah command in «Allah commands you to render trusts to their owners»?',
+    'What does Allah command in the passage shown above?',
     [
       'Rendering trusts to their owners',
       'Keeping trusts from their owners',
@@ -262,7 +262,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a21': QEn(
-    'What is the expiation for killing by mistake for one who cannot find a slave, as in «then whoever does not find one, a fast of two consecutive months»?',
+    'What is the expiation for killing by mistake for one who cannot find a slave, as in the passage shown above?',
     [
       'A fast of one month',
       'Feeding sixty poor people',
@@ -274,7 +274,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a22': QEn(
-    'What does the verse command in «Fulfil your contracts»?',
+    'What does the verse command in the passage shown above?',
     [
       'Breaking contracts',
       'Fulfilling contracts',
@@ -286,7 +286,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a23': QEn(
-    'What does the verse forbid in «and do not cooperate in sin and aggression»?',
+    'What does the verse forbid in the passage shown above?',
     [
       'Cooperating in righteousness',
       'Cooperating in sin and aggression',
@@ -298,7 +298,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a24': QEn(
-    'What does Allah state about retaliation in «a life for a life, and an eye for an eye»?',
+    'What does Allah state about retaliation in the passage shown above?',
     [
       'An eye for a life',
       'Blood money for every life',
@@ -310,7 +310,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a25': QEn(
-    'What does the verse forbid in «do not forbid the good things Allah has made lawful for you»?',
+    'What does the verse forbid in the passage shown above?',
     [
       'Eating the good things',
       'Excess in eating',
@@ -322,7 +322,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a26': QEn(
-    'What does the verse command in «and give full measure and weight with justice»?',
+    'What does the verse command in the passage shown above?',
     [
       'Giving short measure',
       'Giving full measure and weight with justice',
@@ -334,7 +334,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a27': QEn(
-    'How does Allah describe those who hoard gold and silver, in «and do not spend it in the way of Allah»?',
+    'How does Allah describe those who hoard gold and silver, in the passage shown above?',
     [
       'That they spend it all',
       'That they give it in secret charity',
@@ -346,7 +346,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a28': QEn(
-    'What does the verse command before entering houses, in «until you seek permission and greet its people»?',
+    'What does the verse command before entering houses, in the passage shown above?',
     [
       'Entering directly',
       'Greeting without seeking permission',
@@ -358,7 +358,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a29': QEn(
-    'What does the verse command the believing women, in «and tell the believing women to lower their gaze»?',
+    'What does the verse command the believing women, in the passage shown above?',
     [
       'Letting the gaze roam',
       'Lowering the gaze',
@@ -370,7 +370,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a30': QEn(
-    'What does the verse command in «and marry the unmarried among you»?',
+    'What does the verse command in the passage shown above?',
     [
       'Marrying only the wealthy',
       'Marrying the unmarried',
@@ -382,7 +382,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a31': QEn(
-    'What is the waiting period of a woman divorced before consummation, as in «then you have no waiting period to count against them»?',
+    'What is the waiting period of a woman divorced before consummation, as in the passage shown above?',
     [
       'No waiting period for her',
       'Three menstrual cycles',
@@ -394,7 +394,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a32': QEn(
-    'What is the expiation for zihar for one who does not find a slave, as in «then whoever does not find one, a fast of two consecutive months»?',
+    'What is the expiation for zihar for one who does not find a slave, as in the passage shown above?',
     [
       'A fast of two consecutive months',
       'A fast of one month',
@@ -406,7 +406,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a33': QEn(
-    'What is the expiation for zihar for one unable to fast, as in «then whoever is unable, the feeding of sixty poor people»?',
+    'What is the expiation for zihar for one unable to fast, as in the passage shown above?',
     [
       'Feeding sixty poor people',
       'Feeding ten poor people',
@@ -418,7 +418,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a34': QEn(
-    'What does the verse command at divorce, in «then divorce them at their waiting period»?',
+    'What does the verse command at divorce, in the passage shown above?',
     [
       'Divorcing them during menstruation',
       'Divorcing them at their waiting period',
@@ -430,7 +430,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a35': QEn(
-    'Until when does maintenance for a divorced pregnant woman continue, as in «until they deliver their burden»?',
+    'Until when does maintenance for a divorced pregnant woman continue, as in the passage shown above?',
     [
       'Three months',
       'A full year',
@@ -442,7 +442,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a36': QEn(
-    'What does the verse command in «let the one of ample means spend from his means»?',
+    'What does the verse command in the passage shown above?',
     [
       'That the poor spend beyond their means',
       'That maintenance be abandoned',
@@ -454,7 +454,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a37': QEn(
-    'What is the share of siblings in the kalalah case, as in «so for the male is the like of the share of two females»?',
+    'What is the share of siblings in the kalalah case, as in the passage shown above?',
     [
       'For the female the like of two males',
       'The estate for males alone',
@@ -466,7 +466,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a38': QEn(
-    'Until when is it permitted to draw near an orphan\'s wealth, as in «until he reaches his strength»?',
+    'Until when is it permitted to draw near an orphan\'s wealth, as in the passage shown above?',
     [
       'Until he reaches his strength',
       'Until he is seven years old',
@@ -478,7 +478,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a39': QEn(
-    'What does the verse command in «and give full measure when you measure»?',
+    'What does the verse command in the passage shown above?',
     [
       'Giving full measure',
       'Giving short measure',
@@ -490,7 +490,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a40': QEn(
-    'What does the verse command in «be steadfast in justice, witnesses for Allah»?',
+    'What does the verse command in the passage shown above?',
     [
       'Standing firm in justice and bearing witness for Allah',
       'Standing for people',
@@ -502,7 +502,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a41': QEn(
-    'Whom does Allah love, as in «Allah loves those who repent and loves those who purify themselves»?',
+    'Whom does Allah love, as in the passage shown above?',
     [
       'The heedless',
       'The arrogant',
@@ -538,7 +538,7 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'si6_m2': QEn(
-    'Which mountain did the Prophet ﷺ say of: «a mountain that loves us and we love it»?',
+    'Which mountain did the Prophet ﷺ say of, named above?',
     [
       'Al-Nur',
       'Thawr',
@@ -574,7 +574,7 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'si17_m3': QEn(
-    'Which Companion did the Prophet ﷺ say of: «the trustworthy one of this community»?',
+    'Which Companion did the Prophet ﷺ say of, named above?',
     [
       'Abd al-Rahman ibn Awf al-Zuhri',
       'Talhah ibn Ubayd Allah',
@@ -582,7 +582,7 @@ const translationsEn = <String, QEn>{
       'Muadh ibn Jabal',
     ],
     2,
-    'The Prophet ﷺ said: «for every community there is a trustworthy one, and the trustworthy one of this community is Abu Ubaydah ibn al-Jarrah».',
+    'The Prophet ﷺ said this in the report shown above.',
     provenance: 'hadith',
   ),
   'si17_h1': QEn(
@@ -714,7 +714,7 @@ const translationsEn = <String, QEn>{
       'As the beloved of the Messenger of Allah',
     ],
     0,
-    'The Prophet ﷺ said: «until the banner was taken by a sword of the swords of Allah, until Allah gave them victory». The one who took it was Khalid ibn al-Walid, as in other reports.',
+    'The Prophet ﷺ said this in the report shown above. The one who took it was Khalid ibn al-Walid, as in other reports.',
     provenance: 'hadith',
   ),
   'si51_m1': QEn(
@@ -742,7 +742,7 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'si7_p1': QEn(
-    'What did the Prophet ﷺ say to his companion in the cave, as in His saying «when he said to his companion: do not grieve, Allah is with us»?',
+    'What did the Prophet ﷺ say to his companion in the cave, as in His saying shown above?',
     [
       'Do not tell anyone where we are',
       'Do not grieve, Allah is with us',
@@ -750,11 +750,11 @@ const translationsEn = <String, QEn>{
       'Leave before me',
     ],
     1,
-    'The verse states his words ﷺ to his companion: «do not grieve, Allah is with us». His companion in the cave was Abu Bakr al-Siddiq, may Allah be pleased with him, as in the report of the migration in the two Sahihs.',
+    'The verse states his words ﷺ to his companion, as shown above. His companion in the cave was Abu Bakr al-Siddiq, may Allah be pleased with him, as in the report of the migration in the two Sahihs.',
     provenance: 'verse',
   ),
   'si7_p2': QEn(
-    'In which battle did the victory mentioned in His saying «Allah had already given you victory at Badr while you were weak» take place?',
+    'In which battle did the victory mentioned in His saying shown above take place?',
     [
       'Uhud',
       'Badr',
@@ -766,7 +766,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p3': QEn(
-    'To which mosque was the Prophet ﷺ taken by night after the Sacred Mosque, as in His saying «Exalted is He who took His servant by night from the Sacred Mosque»?',
+    'To which mosque was the Prophet ﷺ taken by night after the Sacred Mosque, as in His saying shown above?',
     [
       'The Prophet\'s Mosque',
       'Quba Mosque',
@@ -778,7 +778,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p4': QEn(
-    'What does Allah mention of the Prophet\'s state in «did He not find you an orphan and give you shelter»?',
+    'What does Allah mention of the Prophet\'s state in the passage shown above?',
     [
       'He was an orphan and Allah sheltered him',
       'He was rich and Allah enriched him',
@@ -790,7 +790,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p5': QEn(
-    'Whom does Allah mention destroying in «have you not seen how your Lord dealt with the companions of the elephant»?',
+    'Whom does Allah mention destroying in the passage shown above?',
     [
       'The people of Nuh',
       'Ad',
@@ -802,7 +802,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p6': QEn(
-    'Toward what did Allah command His Prophet to turn his face in «so turn your face toward the Sacred Mosque»?',
+    'Toward what did Allah command His Prophet to turn his face in the passage shown above?',
     [
       'Al-Aqsa Mosque',
       'The Prophet\'s Mosque',
@@ -814,7 +814,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p7': QEn(
-    'What does the verse describe in His saying «when they came upon you from above you and from below you»?',
+    'What does the verse describe in His saying shown above?',
     [
       'Reinforcement by the angels',
       'Their going out to Badr',
@@ -826,7 +826,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p8': QEn(
-    'What does the surah give glad tidings of in His saying «when the victory of Allah has come, and the conquest»?',
+    'What does the surah give glad tidings of in His saying shown above?',
     [
       'The defeat of the Muslims',
       'The victory of Allah and the conquest',
@@ -838,7 +838,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p9': QEn(
-    'What does Allah mention in His saying «and when you left your household in the morning to post the believers at their stations for battle»?',
+    'What does Allah mention in His saying shown above?',
     [
       'Rain sent upon them',
       'Reinforcement by the angels',
@@ -850,7 +850,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p10': QEn(
-    'How many are the ones left behind named in His saying «and the three who were left behind»?',
+    'How many are the ones left behind named in His saying shown above?',
     [
       'Two',
       'Four',
@@ -862,7 +862,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q1': QEn(
-    'How does the Quran describe Muhammad ﷺ in «and Muhammad is not but a messenger; messengers have passed before him»?',
+    'How does the Quran describe Muhammad ﷺ in the passage shown above?',
     [
       'An angel',
       'A messenger before whom messengers have passed',
@@ -874,7 +874,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q2': QEn(
-    'How does Allah conclude the description of His Prophet in «but he is the messenger of Allah and the seal of the prophets»?',
+    'How does Allah conclude the description of His Prophet in the passage shown above?',
     [
       'The first of the messengers',
       'A messenger to the Children of Israel',
@@ -886,7 +886,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q3': QEn(
-    'How does Allah describe the Companions of the Prophet ﷺ in «severe against the disbelievers, merciful among themselves»?',
+    'How does Allah describe the Companions of the Prophet ﷺ in the passage shown above?',
     [
       'Merciful to the disbelievers, severe among themselves',
       'Cut off from people',
@@ -898,7 +898,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q4': QEn(
-    'What is Allah\'s share of the spoils, as in «and know that whatever you take as spoils, a fifth of it is for Allah»?',
+    'What is Allah\'s share of the spoils, as in the passage shown above?',
     [
       'A quarter',
       'A fifth',
@@ -910,7 +910,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q5': QEn(
-    'Whom did Allah bring down from their fortresses in «and He brought down those of the People of the Book who supported them from their fortresses»?',
+    'Whom did Allah bring down from their fortresses in the passage shown above?',
     [
       'The hypocrites',
       'The polytheists of Quraysh',
@@ -922,7 +922,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q6': QEn(
-    'Whom did Allah drive from their homes in «He it is who drove out those who disbelieved among the People of the Book from their homes»?',
+    'Whom did Allah drive from their homes in the passage shown above?',
     [
       'The hypocrites',
       'Those who disbelieved among the People of the Book',
@@ -934,7 +934,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q7': QEn(
-    'Where did the believers pledge allegiance to the Prophet ﷺ, as in «when they pledge allegiance to you under the tree»?',
+    'Where did the believers pledge allegiance to the Prophet ﷺ, as in the passage shown above?',
     [
       'At the Kaaba',
       'Under the tree',
@@ -946,7 +946,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q8': QEn(
-    'What pleased the Muslims in «and on the day of Hunayn, when your multitude pleased you»?',
+    'What pleased the Muslims in the passage shown above?',
     [
       'Their numbers',
       'Their weapons',
@@ -958,7 +958,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q9': QEn(
-    'What does Allah reproach the believers for in «what is with you, that when you are told to go forth in the way of Allah, you incline heavily to the earth»?',
+    'What does Allah reproach the believers for in the passage shown above?',
     [
       'Hanging back from going forth',
       'Leaving charity',
@@ -970,7 +970,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q10': QEn(
-    'In which event was the verse «do not think it bad for you; rather it is good for you» revealed?',
+    'In which event was the verse shown above revealed?',
     [
       'The spoils of Badr',
       'The treaty of Hudaybiyah',
@@ -982,7 +982,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q11': QEn(
-    'How does Allah describe the wives of the Prophet ﷺ in «and his wives are their mothers»?',
+    'How does Allah describe the wives of the Prophet ﷺ in the passage shown above?',
     [
       'Mothers of the believers',
       'Daughters of the believers',
@@ -994,7 +994,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q12': QEn(
-    'What did Allah command His Prophet in «and warn your closest kindred»?',
+    'What did Allah command His Prophet in the passage shown above?',
     [
       'The migration to Madinah',
       'Fighting the polytheists',
@@ -1006,7 +1006,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q13': QEn(
-    'What does Allah mention together with the approach of the Hour in «the Hour has drawn near and the moon has split»?',
+    'What does Allah mention together with the approach of the Hour in the passage shown above?',
     [
       'An eclipse of the sun',
       'An eclipse of the moon',
@@ -1018,7 +1018,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q14': QEn(
-    'How does Allah describe the character of His Prophet in «and indeed you are of a great character»?',
+    'How does Allah describe the character of His Prophet in the passage shown above?',
     [
       'A weak character',
       'A sharp character',
@@ -1030,7 +1030,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q15': QEn(
-    'What does Allah mention in «did We not expand for you your breast»?',
+    'What does Allah mention in the passage shown above?',
     [
       'The giving of kingship',
       'The sending of rain',
@@ -1042,7 +1042,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q16': QEn(
-    'What did Allah give His Prophet in «indeed We have given you al-Kawthar»?',
+    'What did Allah give His Prophet in the passage shown above?',
     [
       'Kingship',
       'Al-Kawthar',
@@ -1054,7 +1054,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q17': QEn(
-    'What did Allah tell His Prophet about his end and the end of people in «indeed you will die and indeed they will die»?',
+    'What did Allah tell His Prophet about his end and the end of people in the passage shown above?',
     [
       'That he will die and they will die',
       'That he lives and does not die',
@@ -1066,7 +1066,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q18': QEn(
-    'Of whom did Isa give glad tidings, as in «and giving glad tidings of a messenger who will come after me, whose name is Ahmad»?',
+    'Of whom did Isa give glad tidings, as in the passage shown above?',
     [
       'Yahya',
       'Musa',
@@ -1078,7 +1078,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q19': QEn(
-    'Among whom did Allah send His messenger, as in «He it is who sent among the unlettered a messenger from among them»?',
+    'Among whom did Allah send His messenger, as in the passage shown above?',
     [
       'The unlettered',
       'The People of the Book',
@@ -1090,7 +1090,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q20': QEn(
-    'How does Allah describe the Prophet ﷺ in «there has certainly been for you in the messenger of Allah a good example»?',
+    'How does Allah describe the Prophet ﷺ in the passage shown above?',
     [
       'A good example',
       'A near angel',
@@ -1102,7 +1102,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q21': QEn(
-    'What is the condition of Allah\'s love in «say: if you love Allah, then follow me, and Allah will love you»?',
+    'What is the condition of Allah\'s love in the passage shown above?',
     [
       'Following the Prophet ﷺ',
       'Much fasting',
@@ -1114,7 +1114,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q22': QEn(
-    'What wisdom does the verse give for the distribution of the fay, in «so that it will not be a perpetual distribution among the rich from among you»?',
+    'What wisdom does the verse give for the distribution of the fay, in the passage shown above?',
     [
       'That wealth be gathered for the able',
       'That wealth be kept from the poor',
@@ -1126,7 +1126,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q23': QEn(
-    'What did Allah promise His Prophet in «you will surely enter the Sacred Mosque, if Allah wills, in safety»?',
+    'What did Allah promise His Prophet in the passage shown above?',
     [
       'Leaving Makkah as migrants',
       'Victory at Badr',
@@ -1138,7 +1138,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q24': QEn(
-    'What does Allah mention in «and it is He who withheld their hands from you and your hands from them»?',
+    'What does Allah mention in the passage shown above?',
     [
       'Permitting fighting in the sanctuary',
       'Expelling the people of Makkah',
@@ -1150,7 +1150,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q25': QEn(
-    'On whom did Allah bestow what He mentions in «and what Allah restored to His messenger from them»?',
+    'On whom did Allah bestow what He mentions in the passage shown above?',
     [
       'On the migrants',
       'On the helpers',
@@ -1162,7 +1162,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q26': QEn(
-    'What does Allah mention in «there has already been for you a sign in two parties that met»?',
+    'What does Allah mention in the passage shown above?',
     [
       'A sign in the creation of the heavens',
       'A sign in the night and the day',
@@ -1174,7 +1174,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q27': QEn(
-    'How did Allah fulfil His promise, as in «and Allah had certainly fulfilled for you His promise, when you were killing them by His permission»?',
+    'How did Allah fulfil His promise, as in the passage shown above?',
     [
       'With wealth',
       'With victory over them',
@@ -1186,7 +1186,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q28': QEn(
-    'What did the believers say when they saw the confederates, as in «this is what Allah and His messenger promised us»?',
+    'What did the believers say when they saw the confederates, as in the passage shown above?',
     [
       'This is what Allah and His messenger promised us',
       'This is what we feared',
@@ -1198,7 +1198,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q29': QEn(
-    'What does the verse tell of in «and he certainly saw him in another descent»?',
+    'What does the verse tell of in the passage shown above?',
     [
       'Seeing Allah in this world',
       'Another seeing',
@@ -1210,7 +1210,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q30': QEn(
-    'Whom did Allah send to you, as in «indeed We have sent to you a messenger as a witness over you»?',
+    'Whom did Allah send to you, as in the passage shown above?',
     [
       'A noble angel',
       'A warner from the jinn',
@@ -1222,7 +1222,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q31': QEn(
-    'What did Allah command His messenger in «O messenger, convey what has been revealed to you from your Lord»?',
+    'What did Allah command His messenger in the passage shown above?',
     [
       'Struggle in the sanctuary',
       'Conveying what was revealed to him',
@@ -1234,7 +1234,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q32': QEn(
-    'What is hard for the Prophet ﷺ, as in «difficult for him is what you suffer»?',
+    'What is hard for the Prophet ﷺ, as in the passage shown above?',
     [
       'The suffering of his community',
       'Great wealth',
@@ -1246,7 +1246,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q33': QEn(
-    'How does Allah describe His Prophet in «indeed We have sent you as a witness, a bringer of glad tidings and a warner»?',
+    'How does Allah describe His Prophet in the passage shown above?',
     [
       'A poet and a soothsayer',
       'A near angel',
@@ -1258,7 +1258,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q34': QEn(
-    'To whom did the believers pledge when they pledged to the Prophet ﷺ, as in «indeed those who pledge to you pledge only to Allah»?',
+    'To whom did the believers pledge when they pledged to the Prophet ﷺ, as in the passage shown above?',
     [
       'The Prophet alone',
       'His successors',
@@ -1270,7 +1270,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q35': QEn(
-    'Whom does the verse say must not stay behind, as in «it was not for the people of Madinah and those around them of the desert Arabs to stay behind»?',
+    'Whom does the verse say must not stay behind, as in the passage shown above?',
     [
       'The people of Makkah',
       'The people of Taif',
@@ -1282,7 +1282,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q36': QEn(
-    'With what does Surat al-Tahrim begin, in «O Prophet, why do you forbid what Allah has made lawful for you»?',
+    'With what does Surat al-Tahrim begin, in the passage shown above?',
     [
       'Forbidding fighting',
       'Forbidding charity',
@@ -1294,7 +1294,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q37': QEn(
-    'How does Allah describe the community of the Prophet ﷺ in «and thus We have made you a middle community»?',
+    'How does Allah describe the community of the Prophet ﷺ in the passage shown above?',
     [
       'A strong community',
       'A middle community',
@@ -1306,7 +1306,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q38': QEn(
-    'With what did Allah send His messenger, as in «He it is who sent His messenger with guidance and the religion of truth»?',
+    'With what did Allah send His messenger, as in the passage shown above?',
     [
       'With wealth and children',
       'With strength and authority',
@@ -1318,7 +1318,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q39': QEn(
-    'From where was the messenger sent to the believers, as in «just as We sent among you a messenger from among you»?',
+    'From where was the messenger sent to the believers, as in the passage shown above?',
     [
       'From among them',
       'From the angels',
@@ -1330,7 +1330,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q40': QEn(
-    'From whom did Allah take the covenant, in «and when We took from the prophets their covenant»?',
+    'From whom did Allah take the covenant, in the passage shown above?',
     [
       'From the angels',
       'From the Companions',
@@ -1342,7 +1342,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r1': QEn(
-    'What did Ibrahim call for, in «our Lord, and send among them a messenger from among them»?',
+    'What did Ibrahim call for, in the passage shown above?',
     [
       'The sending of a messenger from his descendants',
       'The sending down of a book from heaven',
@@ -1354,7 +1354,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r2': QEn(
-    'Who are the closest of people to Ibrahim, as in «indeed the closest of people to Ibrahim are those who followed him, and this Prophet»?',
+    'Who are the closest of people to Ibrahim, as in the passage shown above?',
     [
       'The polytheists of Quraysh',
       'All the People of the Book',
@@ -1366,7 +1366,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r3': QEn(
-    'Who sends blessings upon the Prophet ﷺ, as in «indeed Allah and His angels send blessings upon the Prophet»?',
+    'Who sends blessings upon the Prophet ﷺ, as in the passage shown above?',
     [
       'Allah and His angels',
       'The prophets alone',
@@ -1378,7 +1378,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r4': QEn(
-    'How did Allah answer the believers, in «when you were imploring your Lord, and He answered you»?',
+    'How did Allah answer the believers, in the passage shown above?',
     [
       'By sending down rain',
       'By reinforcing them with a thousand angels',
@@ -1390,7 +1390,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r5': QEn(
-    'What did Allah promise the believers, in «yes, if you are patient and fear Allah»?',
+    'What did Allah promise the believers, in the passage shown above?',
     [
       'Reinforcement from the angels',
       'Wealth',
@@ -1402,7 +1402,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r6': QEn(
-    'What did Allah send against the soldiers in «so We sent against them a wind»?',
+    'What did Allah send against the soldiers in the passage shown above?',
     [
       'Rain',
       'Thunder',
@@ -1414,7 +1414,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r7': QEn(
-    'How does Allah describe the hypocrites in «they think the confederates have not gone»?',
+    'How does Allah describe the hypocrites in the passage shown above?',
     [
       'That they are steadfast with the Prophet ﷺ',
       'That they think the confederates have not gone',
@@ -1426,7 +1426,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r8': QEn(
-    'With what does Surat al-Fath begin, in «indeed We have given you a clear victory»?',
+    'With what does Surat al-Fath begin, in the passage shown above?',
     [
       'With a mighty victory',
       'With a noble migration',
@@ -1438,7 +1438,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r9': QEn(
-    'How does Allah describe those who disbelieved in «and they hindered you from the Sacred Mosque»?',
+    'How does Allah describe those who disbelieved in the passage shown above?',
     [
       'By preventing prayer in the Sacred Mosque',
       'By expelling the people of Madinah',
@@ -1450,7 +1450,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r10': QEn(
-    'How many were the Prophet ﷺ and his companion in the cave, as in «the second of the two»?',
+    'How many were the Prophet ﷺ and his companion in the cave, as in the passage shown above?',
     [
       'Three',
       'Four',
@@ -1462,7 +1462,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r11': QEn(
-    'How does Allah describe the gentleness of the Prophet ﷺ with his Companions in «so by mercy from Allah you were gentle with them»?',
+    'How does Allah describe the gentleness of the Prophet ﷺ with his Companions in the passage shown above?',
     [
       'That he was harsh with them',
       'That he turned away from them',
@@ -1474,7 +1474,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r12': QEn(
-    'What does the verse deny of the Prophet in «and it is not for a prophet to take spoils deceitfully»?',
+    'What does the verse deny of the Prophet in the passage shown above?',
     [
       'Mercy to people',
       'Patience under harm',
@@ -1486,7 +1486,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r13': QEn(
-    'What does the verse deny of the Prophet in «it is not for a prophet to have captives»?',
+    'What does the verse deny of the Prophet in the passage shown above?',
     [
       'That he accept ransom',
       'That he pardon a captive',
@@ -1498,7 +1498,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r14': QEn(
-    'What did Allah promise the captives in «say to those in your hands of the captives»?',
+    'What did Allah promise the captives in the passage shown above?',
     [
       'That they be returned to Makkah',
       'That they be given kingship',
@@ -1510,7 +1510,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r15': QEn(
-    'What did Allah command the believers when they meet those who disbelieve, in «so when you meet those who disbelieve, strike the necks»?',
+    'What did Allah command the believers when they meet those who disbelieve, in the passage shown above?',
     [
       'Scattering',
       'Fleeing',
@@ -1522,7 +1522,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r16': QEn(
-    'How does Allah describe those who strive in «they fight in His way in a row as if they were a solid structure»?',
+    'How does Allah describe those who strive in the passage shown above?',
     [
       'A row as if they were a solid structure',
       'Scattered across the lands',
@@ -1534,7 +1534,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r17': QEn(
-    'How does Allah describe the sale of the believers in «indeed Allah has purchased from the believers their lives and their wealth»?',
+    'How does Allah describe the sale of the believers in the passage shown above?',
     [
       'That they sell their wealth for this world',
       'That they sell their lives and wealth for Paradise',
@@ -1546,7 +1546,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r18': QEn(
-    'Whom does the verse name the highest in rank with Allah, in «those who believed and emigrated and strove»?',
+    'Whom does the verse name the highest in rank with Allah, in the passage shown above?',
     [
       'Those who gathered wealth',
       'Those who withdrew from people',
@@ -1558,7 +1558,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r19': QEn(
-    'How does Allah describe the helpers in «and they prefer them over themselves, even though they were in need»?',
+    'How does Allah describe the helpers in the passage shown above?',
     [
       'By gathering wealth',
       'By preferring themselves',
@@ -1570,7 +1570,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r20': QEn(
-    'For whom does the verse assign the fay in «for the poor migrants»?',
+    'For whom does the verse assign the fay in the passage shown above?',
     [
       'For the rich of Quraysh',
       'For the poor migrants',
@@ -1582,7 +1582,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r21': QEn(
-    'How does Allah describe the believers in «the believers are only those who have believed in Allah and His messenger»?',
+    'How does Allah describe the believers in the passage shown above?',
     [
       'By faith in Allah and His messenger',
       'By much wealth',
@@ -1594,7 +1594,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r22': QEn(
-    'What did Allah command the believers in «do not raise your voices above the voice of the Prophet»?',
+    'What did Allah command the believers in the passage shown above?',
     [
       'Leaving off speaking with the Prophet',
       'Not asking questions',
@@ -1606,7 +1606,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r23': QEn(
-    'What did Allah command in «do not put yourselves forward before Allah and His messenger»?',
+    'What did Allah command in the passage shown above?',
     [
       'That they put themselves forward in opinion',
       'That they not put themselves forward before Allah and His messenger',
@@ -1618,7 +1618,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r24': QEn(
-    'How does Allah describe the believers in «you will not find a people who believe in Allah and the Last Day loving those who oppose Allah and His messenger»?',
+    'How does Allah describe the believers in the passage shown above?',
     [
       'That they love the enemies',
       'That they leave off prayer',
@@ -1630,7 +1630,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r25': QEn(
-    'What did Allah command the believers in «obey Allah and obey the messenger, and do not invalidate your deeds»?',
+    'What did Allah command the believers in the passage shown above?',
     [
       'Gathering wealth',
       'Leaving emigration',
@@ -1642,7 +1642,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r26': QEn(
-    'What did the Prophet ﷺ say to his companion in the cave, as in «indeed Allah is with us»?',
+    'What did the Prophet ﷺ say to his companion in the cave, as in the passage shown above?',
     [
       'That Allah will help us tomorrow',
       'That Allah is with us',
@@ -1650,11 +1650,11 @@ const translationsEn = <String, QEn>{
       'That Allah will give us kingship',
     ],
     1,
-    'The Prophet ﷺ reassured his companion with his words «do not grieve, indeed Allah is with us».',
+    'The Prophet ﷺ reassured his companion with the words shown above.',
     provenance: 'verse',
   ),
   'si7_r27': QEn(
-    'What does Allah mention for the patient in «those are the ones upon whom are blessings from their Lord»?',
+    'What does Allah mention for the patient in the passage shown above?',
     [
       'Much wealth',
       'Blessings from their Lord and mercy',
@@ -1666,7 +1666,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r28': QEn(
-    'How does Allah describe those killed in His way in «rather they are alive with their Lord, provided for»?',
+    'How does Allah describe those killed in His way in the passage shown above?',
     [
       'That they are alive with their Lord, provided for',
       'That they are dead',
@@ -1678,7 +1678,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r29': QEn(
-    'What did Allah command the believers in «be patient, persevere, and hold your ground»?',
+    'What did Allah command the believers in the passage shown above?',
     [
       'Fasting and pilgrimage',
       'Patience, perseverance and holding the ground',
@@ -1690,7 +1690,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r30': QEn(
-    'With what did Allah give the believers glad tidings in «help from Allah and a near conquest»?',
+    'With what did Allah give the believers glad tidings in the passage shown above?',
     [
       'With help and a near conquest',
       'With wealth and children',
@@ -1702,7 +1702,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r31': QEn(
-    'What does Allah tell the believers in «say: do you await for us anything except one of the two best things»?',
+    'What does Allah tell the believers in the passage shown above?',
     [
       'That they await defeat for them',
       'That they will withdraw from fighting',
@@ -1714,7 +1714,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r32': QEn(
-    'What did Allah promise the believers in «if you support Allah, He will support you»?',
+    'What did Allah promise the believers in the passage shown above?',
     [
       'Victory and firm feet',
       'Wealth',
@@ -1726,7 +1726,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r33': QEn(
-    'What were the believers forbidden in «and do not dispute, lest you fail»?',
+    'What were the believers forbidden in the passage shown above?',
     [
       'Patience',
       'Dispute',
@@ -1738,7 +1738,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r34': QEn(
-    'What did Allah command the believers in «hold fast to the rope of Allah, all together, and do not divide»?',
+    'What did Allah command the believers in the passage shown above?',
     [
       'Scattering across the lands',
       'Gathering wealth',
@@ -1750,7 +1750,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r35': QEn(
-    'Whom does the verse command be obeyed together with Allah and His messenger, in «and those in authority among you»?',
+    'Whom does the verse command be obeyed together with Allah and His messenger, in the passage shown above?',
     [
       'Those of wealth',
       'Those of children',
@@ -1762,7 +1762,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r36': QEn(
-    'What did Allah make incumbent on the messenger in «so upon him is only what he was charged with»?',
+    'What did Allah make incumbent on the messenger in the passage shown above?',
     [
       'The charge of conveying',
       'The charge of spoils',
@@ -1774,7 +1774,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r37': QEn(
-    'What did the verse command in «and obey Allah and obey the messenger and beware»?',
+    'What did the verse command in the passage shown above?',
     [
       'Wealth and children',
       'Fasting and pilgrimage',
@@ -1786,7 +1786,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r38': QEn(
-    'What did the verse command in «and obey Allah and obey the messenger»?',
+    'What did the verse command in the passage shown above?',
     [
       'Gathering wealth',
       'Obedience to Allah and the messenger',
@@ -1798,7 +1798,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r39': QEn(
-    'What is the recompense of those who oppose Allah and His messenger, as in «they were defeated as those before them were defeated»?',
+    'What is the recompense of those who oppose Allah and His messenger, as in the passage shown above?',
     [
       'That they be defeated as those before them were',
       'That they be given wealth',
@@ -1810,7 +1810,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r40': QEn(
-    'What does Allah heal in «and He heals the breasts of a believing people»?',
+    'What does Allah heal in the passage shown above?',
     [
       'The bodies of the believers',
       'The breasts of a believing people',
@@ -1822,7 +1822,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s1': QEn(
-    'What did Allah swear to in «but no, by your Lord, they will not believe until they make you judge»?',
+    'What did Allah swear to in the passage shown above?',
     [
       'That they believe in words alone',
       'That they ask no one',
@@ -1834,7 +1834,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s2': QEn(
-    'What is the standing of obedience to the messenger ﷺ in «whoever obeys the messenger has obeyed Allah»?',
+    'What is the standing of obedience to the messenger ﷺ in the passage shown above?',
     [
       'Obedience to people',
       'Obedience to Allah',
@@ -1846,7 +1846,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s3': QEn(
-    'How does Allah describe the coming of His messenger in «there has come to you Our messenger, making clear to you much of what you used to conceal»?',
+    'How does Allah describe the coming of His messenger in the passage shown above?',
     [
       'That he makes clear much of what they used to conceal',
       'That he increases their wealth',
@@ -1858,7 +1858,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s4': QEn(
-    'To whom is the address directed in «O People of the Book, there has come to you Our messenger»?',
+    'To whom is the address directed in the passage shown above?',
     [
       'The People of the Book',
       'The people of Makkah',
@@ -1870,7 +1870,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s5': QEn(
-    'How does Allah describe the messenger in «those who follow the messenger, the unlettered prophet»?',
+    'How does Allah describe the messenger in the passage shown above?',
     [
       'As the near angel',
       'As the unlettered prophet',
@@ -1882,7 +1882,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s6': QEn(
-    'To whom was the Prophet ﷺ sent, as in «indeed I am the messenger of Allah to you all»?',
+    'To whom was the Prophet ﷺ sent, as in the passage shown above?',
     [
       'To Quraysh alone',
       'To the Arabs alone',
@@ -1894,7 +1894,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s7': QEn(
-    'What did Allah command the believers in «respond to Allah and the messenger when he calls you»?',
+    'What did Allah command the believers in the passage shown above?',
     [
       'Silence when called',
       'Holding back from answering',
@@ -1906,7 +1906,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s8': QEn(
-    'What were those who disbelieved doing to the Prophet ﷺ, as in «and when those who disbelieved plotted against you»?',
+    'What were those who disbelieved doing to the Prophet ﷺ, as in the passage shown above?',
     [
       'Seeking forgiveness for him',
       'Plotting against him',
@@ -1918,7 +1918,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s9': QEn(
-    'Whom is Allah pleased with in «and the first forerunners among the migrants and the helpers»?',
+    'Whom is Allah pleased with in the passage shown above?',
     [
       'The polytheists who became Muslim after the conquest',
       'The hypocrites',
@@ -1930,7 +1930,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s10': QEn(
-    'Upon whom did Allah turn in «Allah has certainly turned in mercy to the Prophet, and the migrants and the helpers»?',
+    'Upon whom did Allah turn in the passage shown above?',
     [
       'To the Prophet, the migrants and the helpers',
       'To the hypocrites',
@@ -1942,7 +1942,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s11': QEn(
-    'What is the believers\' word when called to Allah and His messenger, as in «that they say: we hear and we obey»?',
+    'What is the believers\' word when called to Allah and His messenger, as in the passage shown above?',
     [
       'We hear and disobey',
       'We shall consider',
@@ -1954,7 +1954,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s12': QEn(
-    'How does Allah describe the believers in «men who were true to what they pledged to Allah»?',
+    'How does Allah describe the believers in the passage shown above?',
     [
       'By much wealth',
       'By being true to what they pledged to Allah',
@@ -1966,7 +1966,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s13': QEn(
-    'What did the hypocrites say in «what Allah and His messenger promised us was nothing but delusion»?',
+    'What did the hypocrites say in the passage shown above?',
     [
       'What Allah and His messenger promised us was nothing but delusion',
       'Allah and His messenger promised us truth',
@@ -1978,7 +1978,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s14': QEn(
-    'What is the recompense of those who harm Allah and His messenger, as in «Allah has cursed them in this world and the Hereafter»?',
+    'What is the recompense of those who harm Allah and His messenger, as in the passage shown above?',
     [
       'He gave them wealth',
       'He raised their ranks',
@@ -1990,7 +1990,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s15': QEn(
-    'What did the verse command along with faith in Allah and His messenger, in «and honour him and respect him»?',
+    'What did the verse command along with faith in Allah and His messenger, in the passage shown above?',
     [
       'Leaving him alone',
       'Opposing him',
@@ -2002,7 +2002,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s16': QEn(
-    'Who are the ones the Prophet ﷺ will be addressed by, as in «those who stayed behind among the desert Arabs will say to you»?',
+    'Who are the ones the Prophet ﷺ will be addressed by, as in the passage shown above?',
     [
       'The migrants',
       'Those who stayed behind among the desert Arabs',
@@ -2014,7 +2014,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s17': QEn(
-    'What did Allah promise the believers in «Allah has promised you much spoil that you will take»?',
+    'What did Allah promise the believers in the passage shown above?',
     [
       'Much spoil',
       'Wealth and children',
@@ -2026,7 +2026,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s18': QEn(
-    'What did those who disbelieved place in their hearts, as in «when those who disbelieved placed in their hearts zealotry»?',
+    'What did those who disbelieved place in their hearts, as in the passage shown above?',
     [
       'Zealotry',
       'Mercy',
@@ -2038,7 +2038,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s19': QEn(
-    'How does Allah describe the believers in «then they did not waver»?',
+    'How does Allah describe the believers in the passage shown above?',
     [
       'That they wavered then repented',
       'That they gather wealth',
@@ -2050,7 +2050,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s20': QEn(
-    'What does the verse deny of your companion in «your companion has not gone astray, nor has he erred»?',
+    'What does the verse deny of your companion in the passage shown above?',
     [
       'Generosity and courage',
       'Knowledge and wisdom',
@@ -2062,7 +2062,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s21': QEn(
-    'How does Allah describe what His prophet speaks in «it is nothing but revelation revealed»?',
+    'How does Allah describe what His prophet speaks in the passage shown above?',
     [
       'That it is revelation revealed',
       'That it is poetry',
@@ -2074,7 +2074,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s22': QEn(
-    'How does Allah describe the sight of His prophet in «the sight did not swerve, nor did it transgress»?',
+    'How does Allah describe the sight of His prophet in the passage shown above?',
     [
       'That it did not swerve nor transgress',
       'That it swerved from the path',
@@ -2086,7 +2086,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s23': QEn(
-    'What did Allah command the believers in «be helpers of Allah»?',
+    'What did Allah command the believers in the passage shown above?',
     [
       'That they gather wealth',
       'That they withdraw',
@@ -2098,7 +2098,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s24': QEn(
-    'What did the hypocrites say when they came to the Prophet ﷺ, as in «they say: we bear witness that you are indeed the messenger of Allah»?',
+    'What did the hypocrites say when they came to the Prophet ﷺ, as in the passage shown above?',
     [
       'We bear witness that you are the messenger of Allah',
       'We bear witness that you are a king',
@@ -2110,7 +2110,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s25': QEn(
-    'To whom did the Prophet ﷺ confide a report, as in «and when the Prophet confided to one of his wives a report»?',
+    'To whom did the Prophet ﷺ confide a report, as in the passage shown above?',
     [
       'To some of his Companions',
       'To his uncle',
@@ -2122,7 +2122,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s26': QEn(
-    'What address does Surat al-Muzzammil begin with, in «O you who wraps himself»?',
+    'What address does Surat al-Muzzammil begin with, in the passage shown above?',
     [
       'O you who covers himself',
       'O you who wraps himself',
@@ -2134,7 +2134,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s27': QEn(
-    'What address does Surat al-Muddaththir begin with, in «O you who covers himself»?',
+    'What address does Surat al-Muddaththir begin with, in the passage shown above?',
     [
       'O you who wraps himself',
       'O you who covers himself',
@@ -2146,7 +2146,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s28': QEn(
-    'With what does Surat Abasa begin, in «he frowned and turned away»?',
+    'With what does Surat Abasa begin, in the passage shown above?',
     [
       'With praise of the Prophet ﷺ',
       'With admonishing the rich',
@@ -2158,7 +2158,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s29': QEn(
-    'What does the verse deny of your companion in «and your companion is not mad»?',
+    'What does the verse deny of your companion in the passage shown above?',
     [
       'Truthfulness',
       'Trust',
@@ -2170,7 +2170,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s30': QEn(
-    'How did Allah reassure His prophet in «your Lord has not forsaken you, nor has He detested you»?',
+    'How did Allah reassure His prophet in the passage shown above?',
     [
       'That He will leave him',
       'That He has not forsaken him nor detested him',
@@ -2182,7 +2182,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s31': QEn(
-    'What does Allah mention in «and He found you astray and guided you»?',
+    'What does Allah mention in the passage shown above?',
     [
       'That He found him rich and enriched him',
       'That He found him astray and guided him',
@@ -2194,7 +2194,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s32': QEn(
-    'What does Allah mention in «and He found you poor and enriched you»?',
+    'What does Allah mention in the passage shown above?',
     [
       'That He found him an orphan and sheltered him',
       'That He found him astray and guided him',
@@ -2206,7 +2206,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s33': QEn(
-    'What does Allah mention in «and We removed from you your burden»?',
+    'What does Allah mention in the passage shown above?',
     [
       'The giving of kingship',
       'The removal of the burden from him',
@@ -2218,7 +2218,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s34': QEn(
-    'With what command does Surat al-Alaq begin, in «recite in the name of your Lord who created»?',
+    'With what command does Surat al-Alaq begin, in the passage shown above?',
     [
       'Prostrate',
       'Warn',
@@ -2230,7 +2230,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s35': QEn(
-    'What did Allah command His prophet in «so pray to your Lord and sacrifice»?',
+    'What did Allah command His prophet in the passage shown above?',
     [
       'Fasting and seclusion',
       'Struggle and migration',
@@ -2242,7 +2242,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s36': QEn(
-    'What did the surah command in «so as for the orphan, do not oppress him»?',
+    'What did the surah command in the passage shown above?',
     [
       'Not feeding the asker',
       'Not mentioning the favour',
@@ -2254,7 +2254,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s37': QEn(
-    'What did Allah command His prophet in «then glorify the praises of your Lord and ask His forgiveness»?',
+    'What did Allah command His prophet in the passage shown above?',
     [
       'Fasting and charity',
       'Migration and struggle',
@@ -2274,7 +2274,7 @@ const translationsEn = <String, QEn>{
       'Six gates',
     ],
     0,
-    'The verse states: «it has seven gates, for each gate a portion appointed» (15:44).',
+    'The verse states this in the passage shown above (15:44).',
     provenance: 'verse',
   ),
   'aq18_m4': QEn(
@@ -2286,7 +2286,7 @@ const translationsEn = <String, QEn>{
       'Seventeen',
     ],
     2,
-    'The verse states: «and there bear the Throne of your Lord above them that Day eight» (69:17).',
+    'The verse states this in the passage shown above (69:17).',
     provenance: 'verse',
   ),
   'aq52_h2': QEn(
@@ -2298,7 +2298,7 @@ const translationsEn = <String, QEn>{
       'Fourteen',
     ],
     0,
-    'The verse states: «over it are nineteen» (74:30), and the next verse says they are angels.',
+    'The verse states this in the passage shown above (74:30), and the next verse says they are angels.',
     provenance: 'verse',
   ),
   'aq15_e2': QEn(
@@ -2322,7 +2322,7 @@ const translationsEn = <String, QEn>{
       'The God-fearing',
     ],
     1,
-    'The verse states: «indeed the tree of Zaqqum is the food of the sinful» (44:43-44).',
+    'The verse states this in the passage shown above (44:43-44).',
     provenance: 'verse',
   ),
   'aq42_e1': QEn(
@@ -2334,7 +2334,7 @@ const translationsEn = <String, QEn>{
       'Strong guards',
     ],
     1,
-    'The verse states: «and indeed over you are guardians, noble writers» (82:10-11).',
+    'The verse states this in the passage shown above (82:10-11).',
     provenance: 'verse',
   ),
   'aq42_h1': QEn(
@@ -2346,11 +2346,11 @@ const translationsEn = <String, QEn>{
       'Peace',
     ],
     3,
-    'The verse states: «their call therein is glory to You, O Allah, and their greeting therein is peace» (10:10).',
+    'The verse states this in the passage shown above (10:10).',
     provenance: 'verse',
   ),
   'aq50_e1': QEn(
-    'In which surah is His saying «Muhammad is not the father of any of your men, but the Messenger of Allah and the seal of the prophets»?',
+    'In which surah is His saying shown above?',
     [
       'Al-Ahzab',
       'Muhammad',
@@ -2370,7 +2370,7 @@ const translationsEn = <String, QEn>{
       'Muhammad',
     ],
     1,
-    'The verse states: «and giving glad tidings of a messenger who will come after me, whose name is Ahmad» (61:6).',
+    'The verse states this in the passage shown above (61:6).',
     provenance: 'verse',
   ),
   'aq52_e3': QEn(
@@ -2382,7 +2382,7 @@ const translationsEn = <String, QEn>{
       'In forty days',
     ],
     2,
-    'The verse states: «indeed your Lord is Allah who created the heavens and the earth in six days» (7:54).',
+    'The verse states this in the passage shown above (7:54).',
     provenance: 'verse',
   ),
   'aq18_m2': QEn(
@@ -2394,7 +2394,7 @@ const translationsEn = <String, QEn>{
       'The extended bridge',
     ],
     1,
-    'The verse states: «and between them is a barrier, and on al-Araf are men who know each by their marks» (7:46).',
+    'The verse states this in the passage shown above (7:46).',
     provenance: 'verse',
   ),
   'aq16_e2': QEn(
@@ -2406,7 +2406,7 @@ const translationsEn = <String, QEn>{
       'The spirit is from the command of my Lord, and you have been given but little knowledge',
     ],
     3,
-    'The answer is in verse 85 of Surat al-Isra: «and they ask you about the spirit; say: the spirit is from the command of my Lord, and you have been given but little knowledge» (17:85).',
+    'The answer is in verse 85 of Surat al-Isra, as shown above (17:85).',
     provenance: 'verse',
   ),
   'aq47_e3': QEn(
@@ -2418,7 +2418,7 @@ const translationsEn = <String, QEn>{
       'Munkar and Nakir',
     ],
     1,
-    'The verse names him the angel of death: «say: the angel of death who is charged with you will take you» (32:11).',
+    'The verse names him the angel of death, as shown above (32:11).',
     provenance: 'verse',
   ),
   'aq43_h1': QEn(
@@ -2430,7 +2430,7 @@ const translationsEn = <String, QEn>{
       'May it be pleasant and wholesome',
     ],
     2,
-    'Surat az-Zumar gives the greeting of the keepers of Paradise to the God-fearing: «peace be upon you, you have been good, so enter it to abide forever» (39:73).',
+    'Surat az-Zumar gives the greeting of the keepers of Paradise to the God-fearing, as shown above (39:73).',
     provenance: 'verse',
   ),
   'aq16_m2': QEn(
@@ -2446,7 +2446,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'aq17_m1': QEn(
-    'What is the measure of the day mentioned in His saying «the angels and the Spirit ascend to Him»?',
+    'What is the measure of the day mentioned in His saying shown above?',
     [
       'Its measure is a thousand years only',
       'Its measure is three days and their nights',
@@ -2466,7 +2466,7 @@ const translationsEn = <String, QEn>{
       'Six',
     ],
     3,
-    'The Prophet ﷺ said in his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil», which is six matters.',
+    'The Prophet ﷺ said in his answer about faith, as shown above, which is six matters.',
     provenance: 'hadith',
   ),
   'aq13_e1': QEn(
@@ -2478,7 +2478,7 @@ const translationsEn = <String, QEn>{
       'Belief in the angels',
     ],
     2,
-    'The Prophet ﷺ began his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil». He named belief in Allah first.',
+    'The Prophet ﷺ began his answer about faith, as shown above. He named belief in Allah first.',
     provenance: 'hadith',
   ),
   'aq40_e2': QEn(
@@ -2490,7 +2490,7 @@ const translationsEn = <String, QEn>{
       'The fourth',
     ],
     0,
-    'The Prophet ﷺ closed his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil». He named the decree sixth and last.',
+    'The Prophet ﷺ closed his answer about faith, as shown above. He named the decree sixth and last.',
     provenance: 'hadith',
   ),
   'aq5_e7': QEn(
@@ -2502,7 +2502,7 @@ const translationsEn = <String, QEn>{
       'Optional for whoever wishes',
     ],
     0,
-    'The Prophet ﷺ named the angels in his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil».',
+    'The Prophet ﷺ named the angels in his answer about faith, as shown above.',
     provenance: 'hadith',
   ),
   'aq13_m2': QEn(
@@ -2514,7 +2514,7 @@ const translationsEn = <String, QEn>{
       'Seeking religious knowledge',
     ],
     2,
-    'The verse states: «and We did not send before you any messenger except that We revealed to him that there is no god but Me, so worship Me» (21:25).',
+    'The verse states this in the passage shown above (21:25).',
     provenance: 'verse',
   ),
   'aq39_e2': QEn(
@@ -2526,7 +2526,7 @@ const translationsEn = <String, QEn>{
       'Paradise',
     ],
     3,
-    'The verses say the God-fearing are in gardens and springs, and that «they will not taste death therein except the first death» (44:51-56).',
+    'The verses say the God-fearing are in gardens and springs, and that as shown above (44:51-56).',
     provenance: 'verse',
   ),
   'aq43_m1': QEn(
@@ -2538,7 +2538,7 @@ const translationsEn = <String, QEn>{
       'Pearls',
     ],
     0,
-    'The verse states: «as if they were rubies and coral» (55:58).',
+    'The verse states this in the passage shown above (55:58).',
     provenance: 'verse',
   ),
   'aq12_e3': QEn(
@@ -2586,7 +2586,7 @@ const translationsEn = <String, QEn>{
       'By the straight path',
     ],
     0,
-    'The verse states: «and We set up the just scales for the Day of Resurrection, so no soul will be wronged at all» (21:47).',
+    'The verse states this in the passage shown above (21:47).',
     provenance: 'verse',
   ),
   'aq17_m4': QEn(
@@ -2598,7 +2598,7 @@ const translationsEn = <String, QEn>{
       'Allah created him with His two hands',
     ],
     3,
-    'The verse states: «what prevented you from prostrating to what I created with My two hands» (38:75).',
+    'The verse states this in the passage shown above (38:75).',
     provenance: 'verse',
   ),
   'aq50_m3': QEn(
@@ -2610,7 +2610,7 @@ const translationsEn = <String, QEn>{
       'Lying to people',
     ],
     0,
-    'The verse states: «indeed Allah does not forgive that partners be associated with Him, and He forgives what is below that for whom He wills» (4:48).',
+    'The verse states this in the passage shown above (4:48).',
     provenance: 'verse',
   ),
   'aq52_h1': QEn(
@@ -2622,11 +2622,11 @@ const translationsEn = <String, QEn>{
       'That the tree leads to immortality',
     ],
     3,
-    'The verse states: «so Satan whispered to him, saying: Adam, shall I direct you to the tree of immortality» (20:120).',
+    'The verse states this in the passage shown above (20:120).',
     provenance: 'verse',
   ),
   'aq49_e1': QEn(
-    'Which name did Allah give Himself in Surat adh-Dhariyat alongside «the Strong, the Firm»?',
+    'Which name did Allah give Himself in Surat adh-Dhariyat alongside the passage shown above?',
     [
       'Ar-Razzaq, the Provider',
       'Al-Ghaffar, the Forgiving',
@@ -2634,7 +2634,7 @@ const translationsEn = <String, QEn>{
       'Al-Qahir, the Overpowering',
     ],
     0,
-    'The verse states: «indeed Allah is He, the Provider, the Strong, the Firm», and the Provider is the one who gives provision to His creation.',
+    'The verse states this in the passage shown above, and the Provider is the one who gives provision to His creation.',
     provenance: 'verse',
   ),
   'aq42_m1': QEn(
@@ -2646,7 +2646,7 @@ const translationsEn = <String, QEn>{
       'Between heaven and earth',
     ],
     1,
-    'The passage names the two parties, the companions of Paradise and the companions of the Fire, then states: «and between them is a barrier, and on al-Araf are men who know each by their marks» (7:44-49).',
+    'The passage names the two parties, the companions of Paradise and the companions of the Fire, then states this in the passage shown above (7:44-49).',
     provenance: 'verse',
   ),
   'ak14_e1': QEn(
@@ -2694,7 +2694,7 @@ const translationsEn = <String, QEn>{
       'Establishing prayer',
     ],
     3,
-    'The verse states: «those who believe in the unseen and establish prayer and spend out of what We have provided them» (2:3).',
+    'The verse states this in the passage shown above (2:3).',
     provenance: 'verse',
   ),
   'ak40_m3': QEn(
@@ -2778,7 +2778,7 @@ const translationsEn = <String, QEn>{
       'There is no power except with Allah',
     ],
     1,
-    'The Quran mentions: «what Allah wills, there is no power except with Allah». This verse does not mention warding off the evil eye.',
+    'The Quran mentions this in the passage shown above. This verse does not mention warding off the evil eye.',
     provenance: 'verse',
   ),
   'ak_e3': QEn(
@@ -2922,7 +2922,7 @@ const translationsEn = <String, QEn>{
       'Would one of you love to betray his trust, his family and his wealth',
     ],
     1,
-    'The verse states: «and do not backbite one another. Would one of you love to eat the flesh of his dead brother, and you detested it» (49:12).',
+    'The verse states this in the passage shown above (49:12).',
     provenance: 'verse',
   ),
   'ak40_e1': QEn(
@@ -2934,7 +2934,7 @@ const translationsEn = <String, QEn>{
       'Good',
     ],
     2,
-    'The verse states: «and indeed you are of a great character» (68:4).',
+    'The verse states this in the passage shown above (68:4).',
     provenance: 'verse',
   ),
   'ak40_e3': QEn(
@@ -2946,7 +2946,7 @@ const translationsEn = <String, QEn>{
       'Zina',
     ],
     3,
-    'The verse states: «and do not come near zina; indeed it is an indecency and an evil way» (17:32).',
+    'The verse states this in the passage shown above (17:32).',
     provenance: 'verse',
   ),
   'ak42_h2': QEn(
@@ -2958,7 +2958,7 @@ const translationsEn = <String, QEn>{
       'A painful punishment',
     ],
     0,
-    'The verse states: «and do not conceal testimony; whoever conceals it, his heart is sinful» (2:283).',
+    'The verse states this in the passage shown above (2:283).',
     provenance: 'verse',
   ),
   'ak43_m2': QEn(
@@ -2970,11 +2970,11 @@ const translationsEn = <String, QEn>{
       'Worship',
     ],
     1,
-    'The verse states: «avoid much suspicion; indeed some suspicion is sin» (49:12).',
+    'The verse states this in the passage shown above (49:12).',
     provenance: 'verse',
   ),
   'ak43_m3': QEn(
-    'What are the two things Allah forbade in His saying «and do not spy on one another, and do not backbite one another»?',
+    'What are the two things Allah forbade in His saying shown above?',
     [
       'Envy and transgression',
       'Showing off and arrogance',
@@ -2994,7 +2994,7 @@ const translationsEn = <String, QEn>{
       'Permitted for the public interest',
     ],
     0,
-    'The verse states: «and do not spy» (49:12), and spying is tracking the private matters of Muslims.',
+    'The verse states this in the passage shown above (49:12), and spying is tracking the private matters of Muslims.',
     provenance: 'verse',
   ),
   'ak12_e2': QEn(
@@ -3022,7 +3022,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'ak_h5': QEn(
-    'What is the meaning of «the Muslim is the one from whose tongue and hand the Muslims are safe»?',
+    'What is the meaning of the passage shown above?',
     [
       'The strong Muslim only',
       'Praying at night only',
@@ -3126,7 +3126,7 @@ const translationsEn = <String, QEn>{
       'He abandoned him for more than three days',
     ],
     0,
-    'The Prophet ﷺ said: «if it is in him what you say, you have backbitten him, and if it is not in him, you have slandered him». Slander is mentioning a person for what is not in him.',
+    'The Prophet ﷺ said this in the report shown above. Slander is mentioning a person for what is not in him.',
     provenance: 'hadith',
   ),
   'ak42_h3': QEn(
@@ -3154,7 +3154,7 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'ak43_e2': QEn(
-    'Which behaviour did Luqman forbid in his saying «and do not turn your cheek to people»?',
+    'Which behaviour did Luqman forbid in his saying the passage shown above?',
     [
       'Raising the voice',
       'Closing the eyes',
@@ -3162,7 +3162,7 @@ const translationsEn = <String, QEn>{
       'Smiling always',
     ],
     2,
-    'Luqman forbade his son to turn his face from people in pride: «and do not turn your cheek to people, and do not walk on the earth exultantly; indeed Allah does not love every arrogant boaster».',
+    'Luqman forbade his son to turn his face from people in pride, as shown above.',
     provenance: 'verse',
   ),
   'ak49_e2': QEn(
@@ -3178,7 +3178,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'ak16_h1': QEn(
-    'Which option expresses the prayer in His saying «and do not place in our hearts any rancour toward those who have believed»?',
+    'Which option expresses the prayer in His saying shown above?',
     [
       'Silence in speaking to people for fear of error',
       'Avoiding all mixing with people',
@@ -3442,7 +3442,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'an13_h1': QEn(
-    'What title did Allah give Ibrahim, peace be upon him, in His saying «and Allah took Ibrahim ...»?',
+    'What title did Allah give Ibrahim, peace be upon him, in His saying shown above?',
     [
       'A truthful one',
       'A spirit',
@@ -3474,7 +3474,7 @@ const translationsEn = <String, QEn>{
       'An iron box',
     ],
     2,
-    'Allah says: «cast him into the chest, then cast it into the river» (20:39).',
+    'Allah says this in the passage shown above (20:39).',
     provenance: 'verse',
   ),
   'an18_m1': QEn(
@@ -3486,7 +3486,7 @@ const translationsEn = <String, QEn>{
       'A master and one who restrains himself',
     ],
     3,
-    'Allah says: «confirming a word from Allah, and a master, and one who restrains himself, and a prophet from the righteous» (3:39).',
+    'Allah says this in the passage shown above (3:39).',
     provenance: 'verse',
   ),
   'an43_e1': QEn(
@@ -3498,7 +3498,7 @@ const translationsEn = <String, QEn>{
       'The steamer',
     ],
     2,
-    'Allah says: «and make the ark under Our eyes and Our revelation» (11:37).',
+    'Allah says this in the passage shown above (11:37).',
     provenance: 'verse',
   ),
   'an43_e3': QEn(
@@ -3510,7 +3510,7 @@ const translationsEn = <String, QEn>{
       'Yellow, intense in its colour',
     ],
     3,
-    'Allah says: «it is a yellow cow, intense in its colour, pleasing to those who see it» (2:69).',
+    'Allah says this in the passage shown above (2:69).',
     provenance: 'verse',
   ),
   'an50_m3': QEn(
@@ -3522,7 +3522,7 @@ const translationsEn = <String, QEn>{
       'Seven nights only',
     ],
     0,
-    'Allah says: «and We appointed for Musa thirty nights and completed them with ten, so the appointed time of his Lord was completed at forty nights» (7:142).',
+    'Allah says this in the passage shown above (7:142).',
     provenance: 'verse',
   ),
   'an_e7': QEn(
@@ -3570,7 +3570,7 @@ const translationsEn = <String, QEn>{
       'Musa',
     ],
     2,
-    'Yusuf forgave his brothers: «no blame upon you today; may Allah forgive you» (12:92).',
+    'Yusuf forgave his brothers, as shown above (12:92).',
     provenance: 'verse',
   ),
   'an9_e6': QEn(
@@ -3582,7 +3582,7 @@ const translationsEn = <String, QEn>{
       'Zakariya',
     ],
     3,
-    'Zakariya: «so We answered him and gave him Yahya, and set right his wife for him» (21:89-90).',
+    'Zakariya, as shown above (21:89-90).',
     provenance: 'verse',
   ),
   'an11_m4': QEn(
@@ -3594,7 +3594,7 @@ const translationsEn = <String, QEn>{
       'He is among the believers who are saved',
     ],
     0,
-    'Allah says: «He said: Nuh, indeed he is not of your family; indeed he is a work that was not righteous, so do not ask Me about that of which you have no knowledge» (11:45-46).',
+    'Allah says this in the passage shown above (11:45-46).',
     provenance: 'verse',
   ),
   'an12_e4': QEn(
@@ -3618,7 +3618,7 @@ const translationsEn = <String, QEn>{
       'Shuayb',
     ],
     1,
-    'Harun: Musa prayed «and appoint for me a minister from my family, Harun my brother» (20:29-30).',
+    'Harun: Musa prayed as shown above (20:29-30).',
     provenance: 'verse',
   ),
   'an14_e3': QEn(
@@ -3642,7 +3642,7 @@ const translationsEn = <String, QEn>{
       'Yahya, take the Book with strength',
     ],
     3,
-    'Allah says: «Yahya, take the Book with strength; and We gave him judgement while a boy» (19:12).',
+    'Allah says this in the passage shown above (19:12).',
     provenance: 'verse',
   ),
   'an16_e3': QEn(
@@ -3654,7 +3654,7 @@ const translationsEn = <String, QEn>{
       'Nuh',
     ],
     0,
-    'Musa asked his Lord for the sight, saying: «my Lord, show me, that I may look at You» (7:143).',
+    'Musa asked his Lord for the sight, saying, as shown above (7:143).',
     provenance: 'verse',
   ),
   'an16_m1': QEn(
@@ -3666,7 +3666,7 @@ const translationsEn = <String, QEn>{
       'Ismail',
     ],
     1,
-    'Ibrahim said: «my Lord, show me how You give life to the dead. He said: have you not believed? He said: yes, but that my heart may be at rest» (2:260).',
+    'Ibrahim said this in the passage shown above (2:260).',
     provenance: 'verse',
   ),
   'an16_m3': QEn(
@@ -3690,7 +3690,7 @@ const translationsEn = <String, QEn>{
       'Isa',
     ],
     3,
-    'Isa said: «I create for you from clay the shape of a bird, then I breathe into it and it becomes a bird by the permission of Allah» (3:49).',
+    'Isa said this in the passage shown above (3:49).',
     provenance: 'verse',
   ),
   'an17_m2': QEn(
@@ -3702,7 +3702,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim the close friend',
     ],
     0,
-    'Allah says: «and We certainly tried Sulayman and cast on his throne a body; then he returned» (38:34).',
+    'Allah says this in the passage shown above (38:34).',
     provenance: 'verse',
   ),
   'an18_m2': QEn(
@@ -3714,7 +3714,7 @@ const translationsEn = <String, QEn>{
       'That she earn reward and recompense',
     ],
     0,
-    'Allah says: «so We returned him to his mother that her eye be comforted and she not grieve, and that she know that the promise of Allah is true» (28:13).',
+    'Allah says this in the passage shown above (28:13).',
     provenance: 'verse',
   ),
   'an18_m3': QEn(
@@ -3726,7 +3726,7 @@ const translationsEn = <String, QEn>{
       'In the cave',
     ],
     1,
-    'Allah says: «so the angels called him while he was standing in prayer in the niche» (3:39).',
+    'Allah says this in the passage shown above (3:39).',
     provenance: 'verse',
   ),
   'an39_m3': QEn(
@@ -3738,7 +3738,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim',
     ],
     2,
-    'Allah addressed Musa: «and I made you for Myself» (20:41), honouring him.',
+    'Allah addressed Musa, as shown above (20:41), honouring him.',
     provenance: 'verse',
   ),
   'an39_h2': QEn(
@@ -3750,7 +3750,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim',
     ],
     3,
-    'Allah says: «indeed Ibrahim was forbearing, often turning to Him, and returning» (11:75).',
+    'Allah says this in the passage shown above (11:75).',
     provenance: 'verse',
   ),
   'an40_e2': QEn(
@@ -3762,7 +3762,7 @@ const translationsEn = <String, QEn>{
       'Yaqub',
     ],
     1,
-    'Allah says: «and We certainly gave Dawud a favour from Us: O mountains, echo with him, and the birds» (34:10).',
+    'Allah says this in the passage shown above (34:10).',
     provenance: 'verse',
   ),
   'an40_m2': QEn(
@@ -3774,7 +3774,7 @@ const translationsEn = <String, QEn>{
       'Yahya',
     ],
     2,
-    'Allah says of Zakariya: «your sign is that you will not speak to people for three days except by gesture» (3:41).',
+    'Allah says of Zakariya, as shown above (3:41).',
     provenance: 'verse',
   ),
   'an40_h2': QEn(
@@ -3786,7 +3786,7 @@ const translationsEn = <String, QEn>{
       'Dhul-Kifl',
     ],
     3,
-    'Allah says: «and Ismail, Idris and Dhul-Kifl, all among the patient» (21:85).',
+    'Allah says this in the passage shown above (21:85).',
     provenance: 'verse',
   ),
   'an41_m3': QEn(
@@ -3798,7 +3798,7 @@ const translationsEn = <String, QEn>{
       'Shuayb',
     ],
     0,
-    'Allah says: «and when Musa returned to his people angry and grieved, he said: evil is what you have done after me; did you hasten the command of your Lord? And he threw down the tablets» (7:150).',
+    'Allah says this in the passage shown above (7:150).',
     provenance: 'verse',
   ),
   'an41_h1': QEn(
@@ -3810,7 +3810,7 @@ const translationsEn = <String, QEn>{
       'Harun',
     ],
     1,
-    'Allah says: «Yahya, take the Book with strength; and We gave him judgement while a boy» (19:12).',
+    'Allah says this in the passage shown above (19:12).',
     provenance: 'verse',
   ),
   'an41_h2': QEn(
@@ -3822,7 +3822,7 @@ const translationsEn = <String, QEn>{
       'Ismail',
     ],
     2,
-    'Allah says: «and We revealed to the mother of Musa: nurse him, and when you fear for him, cast him into the river» (28:7).',
+    'Allah says this in the passage shown above (28:7).',
     provenance: 'verse',
   ),
   'an42_m2': QEn(
@@ -3846,7 +3846,7 @@ const translationsEn = <String, QEn>{
       'Zakariya',
     ],
     0,
-    'Allah says: «and mention in the Book Ismail; indeed he was true to his promise, and he was a messenger and a prophet» (19:54).',
+    'Allah says this in the passage shown above (19:54).',
     provenance: 'verse',
   ),
   'an42_h1': QEn(
@@ -3858,7 +3858,7 @@ const translationsEn = <String, QEn>{
       'Ilyas',
     ],
     1,
-    'Allah says: «so the angels called him while he was standing in prayer in the niche, that Allah gives you glad tidings of Yahya» (3:39).',
+    'Allah says this in the passage shown above (3:39).',
     provenance: 'verse',
   ),
   'an43_h3': QEn(
@@ -3870,7 +3870,7 @@ const translationsEn = <String, QEn>{
       'Jibril',
     ],
     0,
-    'Allah says: «the Messiah, Isa son of Maryam, is only the messenger of Allah and His word which He cast to Maryam, and a spirit from Him» (4:171).',
+    'Allah says this in the passage shown above (4:171).',
     provenance: 'verse',
   ),
   'an44_m3': QEn(
@@ -3882,7 +3882,7 @@ const translationsEn = <String, QEn>{
       'Yunus',
     ],
     1,
-    'Allah says: «O fire, be coolness and peace upon Ibrahim» (21:69).',
+    'Allah says this in the passage shown above (21:69).',
     provenance: 'verse',
   ),
   'an45_m1': QEn(
@@ -3894,7 +3894,7 @@ const translationsEn = <String, QEn>{
       'Hud',
     ],
     2,
-    'Lut said to his people: «if I had power over you, or could take refuge in a strong support» (11:80).',
+    'Lut said to his people, as shown above (11:80).',
     provenance: 'verse',
   ),
   'an46_m3': QEn(
@@ -3906,7 +3906,7 @@ const translationsEn = <String, QEn>{
       'Sulayman',
     ],
     0,
-    'Ayyub was told: «strike the ground with your foot; this is a cool washing place and drink» (38:42).',
+    'Ayyub was told, as shown above (38:42).',
     provenance: 'verse',
   ),
   'an47_m3': QEn(
@@ -3918,7 +3918,7 @@ const translationsEn = <String, QEn>{
       'Isa',
     ],
     3,
-    'Isa said: «and I heal the blind and the leper, and give life to the dead by the permission of Allah» (3:49).',
+    'Isa said this in the passage shown above (3:49).',
     provenance: 'verse',
   ),
   'an47_h1': QEn(
@@ -3954,7 +3954,7 @@ const translationsEn = <String, QEn>{
       'Iron',
     ],
     3,
-    'Allah says: «and We softened iron for him» (34:10).',
+    'Allah says this in the passage shown above (34:10).',
     provenance: 'verse',
   ),
   'an50_h2': QEn(
@@ -3966,7 +3966,7 @@ const translationsEn = <String, QEn>{
       'To the land of Egypt',
     ],
     1,
-    'Allah says: «and We saved him and Lut to the land which We blessed for the worlds» (21:71).',
+    'Allah says this in the passage shown above (21:71).',
     provenance: 'verse',
   ),
   'an51_m1': QEn(
@@ -3990,7 +3990,7 @@ const translationsEn = <String, QEn>{
       'Indeed harm has touched me, and You are the most merciful of the merciful',
     ],
     3,
-    'Allah says: «and Ayyub, when he called on his Lord: indeed harm has touched me, and You are the most merciful of the merciful» (21:83).',
+    'Allah says this in the passage shown above (21:83).',
     provenance: 'verse',
   ),
   'an51_h2': QEn(
@@ -4014,7 +4014,7 @@ const translationsEn = <String, QEn>{
       'Idris',
     ],
     1,
-    'Allah says: «when the angels said: Maryam, Allah gives you glad tidings of a word from Him, whose name is the Messiah, Isa son of Maryam, honoured in this world and the next» (3:45).',
+    'Allah says this in the passage shown above (3:45).',
     provenance: 'verse',
   ),
   'an12_m4': QEn(
@@ -4326,11 +4326,11 @@ const translationsEn = <String, QEn>{
       'Directly to Paradise',
     ],
     0,
-    'Allah says concerning Idris: «and We raised him to a high place».',
+    'Allah says concerning Idris, as shown above.',
     provenance: 'verse',
   ),
   'an15_e1': QEn(
-    'What are the two foods whose sending down is mentioned in His saying «and We shaded you with the cloud»?',
+    'What are the two foods whose sending down is mentioned in His saying shown above?',
     [
       'Honey and milk',
       'Manna and quail',
@@ -4350,7 +4350,7 @@ const translationsEn = <String, QEn>{
       'I want much wealth',
     ],
     2,
-    'Dhul-Qarnayn said: «what my Lord has established for me is better», then asked them to help him with strength.',
+    'Dhul-Qarnayn said this in the passage shown above, then asked them to help him with strength.',
     provenance: 'verse',
   ),
   'an15_m4': QEn(
@@ -4386,7 +4386,7 @@ const translationsEn = <String, QEn>{
       'Shuayb',
     ],
     1,
-    'The address in these two verses is to Musa: «and throw down your staff», then «Musa, do not fear».',
+    'The address in these two verses is to Musa: the first gives the command to throw down the staff, the second tells him not to fear.',
     provenance: 'verse',
   ),
   'an44_e2': QEn(
@@ -4398,7 +4398,7 @@ const translationsEn = <String, QEn>{
       'To gather wealth and equipment',
     ],
     0,
-    'They said to their people: «O our people, answer the caller of Allah and believe in him».',
+    'They said to their people, as shown above.',
     provenance: 'verse',
   ),
   'an44_m1': QEn(
@@ -4458,7 +4458,7 @@ const translationsEn = <String, QEn>{
       'Six',
     ],
     0,
-    'Allah says: «indeed the number of months with Allah is twelve in the Book of Allah on the day He created the heavens and the earth; of them four are sacred» (9:36).',
+    'Allah says this in the passage shown above (9:36).',
     provenance: 'verse',
   ),
   'fi13_h2': QEn(
@@ -4702,7 +4702,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fi_m4': QEn(
-    'What condition does the verse of the pilgrimage mention in His saying «and pilgrimage to the House is a duty owed to Allah by people»?',
+    'What condition does the verse of the pilgrimage mention in His saying shown above?',
     [
       'Every Muslim',
       'Whoever is able to make a way to it',
@@ -4710,7 +4710,7 @@ const translationsEn = <String, QEn>{
       'Everyone who visits Makkah and Madinah',
     ],
     1,
-    'The verse mentions ability in His saying «whoever is able to make a way to it».',
+    'The verse mentions ability in His saying shown above.',
     provenance: 'verse',
   ),
   'fi18_e2': QEn(
@@ -4746,11 +4746,11 @@ const translationsEn = <String, QEn>{
       'It is mentioned as recommended only',
     ],
     1,
-    'The command to turn toward the Sacred Mosque comes in His saying «and wherever you are, turn your faces toward it».',
+    'The command to turn toward the Sacred Mosque comes in His saying shown above.',
     provenance: 'verse',
   ),
   'fq7_a1': QEn(
-    'What does the verse command in wudu, as in His saying «wash your faces and your hands to the elbows»?',
+    'What does the verse command in wudu, as in His saying shown above?',
     [
       'Wiping the face and the hands',
       'Washing the feet only',
@@ -4762,7 +4762,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a2': QEn(
-    'What does the verse command when water is not found, as in His saying «then wipe your faces and your hands with it»?',
+    'What does the verse command when water is not found, as in His saying shown above?',
     [
       'Wiping the face and the hands with earth',
       'Washing the face and the hands',
@@ -4774,7 +4774,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a3': QEn(
-    'What has Allah set as the beginning of the fast in His saying «until the white thread is distinct to you from the black thread of dawn»?',
+    'What has Allah set as the beginning of the fast in His saying shown above?',
     [
       'Sunrise',
       'Noon',
@@ -4786,7 +4786,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a4': QEn(
-    'What does Allah mention for those who are able to fast, in His saying «and upon those who are able is a ransom of feeding a poor person»?',
+    'What does Allah mention for those who are able to fast, in His saying shown above?',
     [
       'Fasting two months',
       'Freeing a slave',
@@ -4798,7 +4798,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a5': QEn(
-    'How many days of fasting are there for one who cannot find the offering, in His saying «so three days during the pilgrimage and seven when you return»?',
+    'How many days of fasting are there for one who cannot find the offering, in His saying shown above?',
     [
       'Ten days',
       'Seven days',
@@ -4810,7 +4810,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a6': QEn(
-    'What does the verse command in His saying «and complete the hajj and the umrah for Allah»?',
+    'What does the verse command in His saying shown above?',
     [
       'To complete the hajj without the umrah',
       'To complete the hajj and the umrah for Allah',
@@ -4822,7 +4822,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a7': QEn(
-    'On whom is the pilgrimage to the House due, as in His saying «and pilgrimage to the House is a duty owed to Allah by people, whoever is able to make a way to it»?',
+    'On whom is the pilgrimage to the House due, as in His saying shown above?',
     [
       'On the one who is able',
       'On every Muslim',
@@ -4834,7 +4834,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a8': QEn(
-    'How does Allah describe the prayer in His saying «indeed the prayer is upon the believers a decree at fixed times»?',
+    'How does Allah describe the prayer in His saying shown above?',
     [
       'That it is a decree at fixed times',
       'That it is voluntary',
@@ -4846,7 +4846,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a9': QEn(
-    'What does the verse command on the day of Jumuah in His saying «so hasten to the remembrance of Allah and leave off trade»?',
+    'What does the verse command on the day of Jumuah in His saying shown above?',
     [
       'Hastening to trade',
       'Leaving off remembrance',
@@ -4858,7 +4858,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a10': QEn(
-    'For whom does the verse mention the charities in His saying «the charities are only for the poor and the needy»?',
+    'For whom does the verse mention the charities in His saying shown above?',
     [
       'For the rich',
       'For the poor and the needy and those the verse mentions after them',
@@ -4870,7 +4870,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a11': QEn(
-    'How does Allah describe the charity taken from wealth in His saying «purifying them and cleansing them by it»?',
+    'How does Allah describe the charity taken from wealth in His saying shown above?',
     [
       'That it increases their wealth',
       'That it preserves their wealth',
@@ -4882,7 +4882,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a12': QEn(
-    'What is the expiation of an oath as the verse mentions in His saying «feeding ten poor people from the average of what you feed your families»?',
+    'What is the expiation of an oath as the verse mentions in His saying shown above?',
     [
       'Feeding three poor people',
       'Feeding twenty poor people',
@@ -4894,7 +4894,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a13': QEn(
-    'What is the alternative to feeding the poor in the expiation of an oath, as in His saying «so whoever does not find that, then fasting three days»?',
+    'What is the alternative to feeding the poor in the expiation of an oath, as in His saying shown above?',
     [
       'Fasting three days',
       'Fasting seven days',
@@ -4906,7 +4906,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a14': QEn(
-    'What is the share of women above two in inheritance, as in His saying «then for them two thirds of what he left»?',
+    'What is the share of women above two in inheritance, as in His saying shown above?',
     [
       'A third',
       'A half',
@@ -4918,7 +4918,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a15': QEn(
-    'What is the share of the wife when there is no child, as in His saying «and for them a quarter of what you leave, if you have no child»?',
+    'What is the share of the wife when there is no child, as in His saying shown above?',
     [
       'An eighth',
       'A quarter',
@@ -4930,7 +4930,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a16': QEn(
-    'How long does the divorced woman wait, as in His saying «and the divorced women wait concerning themselves three periods»?',
+    'How long does the divorced woman wait, as in His saying shown above?',
     [
       'Three periods',
       'Four months and ten days',
@@ -4942,7 +4942,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a17': QEn(
-    'How long is the waiting period of a woman whose husband dies, as in His saying «they wait concerning themselves four months and ten days»?',
+    'How long is the waiting period of a woman whose husband dies, as in His saying shown above?',
     [
       'Three periods',
       'Two months',
@@ -4954,7 +4954,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a18': QEn(
-    'How many divorces does the verse mention in His saying «divorce is twice»?',
+    'How many divorces does the verse mention in His saying shown above?',
     [
       'Three times',
       'Once',
@@ -4966,7 +4966,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a19': QEn(
-    'When does the thrice-divorced woman become lawful to her first husband, as in His saying «until she marries a husband other than him»?',
+    'When does the thrice-divorced woman become lawful to her first husband, as in His saying shown above?',
     [
       'Until a year passes',
       'Until she marries a husband other than him',
@@ -4978,7 +4978,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a20': QEn(
-    'What is the period of nursing the verse mentions in His saying «and the mothers nurse their children two full years»?',
+    'What is the period of nursing the verse mentions in His saying shown above?',
     [
       'One year',
       'Two full years',
@@ -4990,7 +4990,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a21': QEn(
-    'What is the period of ila as in His saying «for those who swear off their wives is a waiting of four months»?',
+    'What is the period of ila as in His saying shown above?',
     [
       'Two months',
       'Six months',
@@ -5002,7 +5002,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a22': QEn(
-    'What does the verse command in His saying «and give the women their dowries as a gift»?',
+    'What does the verse command in His saying shown above?',
     [
       'Giving the women their dowries',
       'Withholding the dowry',
@@ -5014,7 +5014,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a23': QEn(
-    'What is the punishment the verse mentions in His saying «then flog each one of them with a hundred lashes»?',
+    'What is the punishment the verse mentions in His saying shown above?',
     [
       'Eighty lashes',
       'A hundred lashes',
@@ -5026,7 +5026,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a24': QEn(
-    'What is the punishment the verse mentions for one who accuses chaste women and does not bring four witnesses, in His saying «then flog them with eighty lashes»?',
+    'What is the punishment the verse mentions for one who accuses chaste women and does not bring four witnesses, in His saying shown above?',
     [
       'A hundred lashes',
       'Eighty lashes',
@@ -5038,7 +5038,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a25': QEn(
-    'What is the punishment the verse mentions in His saying «and the thief, male and female, cut off their hands»?',
+    'What is the punishment the verse mentions in His saying shown above?',
     [
       'Flogging',
       'A fine',
@@ -5050,7 +5050,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a26': QEn(
-    'What does the verse command concerning a debt to a named term in His saying «and let a writer write between you in justice»?',
+    'What does the verse command concerning a debt to a named term in His saying shown above?',
     [
       'Writing the debt in justice',
       'Leaving off writing',
@@ -5062,7 +5062,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a27': QEn(
-    'What does the verse mention when there is no writer, in His saying «then pledges taken in hand»?',
+    'What does the verse mention when there is no writer, in His saying shown above?',
     [
       'Oral testimony',
       'Sale',
@@ -5074,7 +5074,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a28': QEn(
-    'What has Allah forbidden in His saying «indeed He has forbidden to you the dead animal, the blood, and the flesh of swine»?',
+    'What has Allah forbidden in His saying shown above?',
     [
       'The dead animal alone',
       'The blood alone',
@@ -5086,7 +5086,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a29': QEn(
-    'What is the first thing the verse mentions among the forbidden in His saying «forbidden to you are the dead animal, the blood, and the flesh of swine»?',
+    'What is the first thing the verse mentions among the forbidden in His saying shown above?',
     [
       'The blood',
       'The flesh of swine',
@@ -5098,7 +5098,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a30': QEn(
-    'How does Allah describe wine and gambling in His saying «an abomination from the work of Satan»?',
+    'How does Allah describe wine and gambling in His saying shown above?',
     [
       'That they are lawful',
       'That they are only disliked',
@@ -5110,7 +5110,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a31': QEn(
-    'What does the verse forbid in His saying «and do not eat of that over which the name of Allah has not been mentioned»?',
+    'What does the verse forbid in His saying shown above?',
     [
       'Eating what the name of Allah has been mentioned over',
       'Eating what the name of Allah has not been mentioned over',
@@ -5122,7 +5122,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a32': QEn(
-    'What exception does the verse mention in eating wealth, in His saying «except that it be trade by mutual consent among you»?',
+    'What exception does the verse mention in eating wealth, in His saying shown above?',
     [
       'Inheritance',
       'Trade by mutual consent',
@@ -5134,7 +5134,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_b1': QEn(
-    'What does the verse command in His saying «guard the prayers and the middle prayer»?',
+    'What does the verse command in His saying shown above?',
     [
       'Praying at night only',
       'Guarding the prayers and the middle prayer',
@@ -5146,7 +5146,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_b2': QEn(
-    'When does the verse mention shortening in His saying «there is no blame upon you that you shorten the prayer»?',
+    'When does the verse mention shortening in His saying shown above?',
     [
       'When resident',
       'In Ramadan',
@@ -5158,7 +5158,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_b3': QEn(
-    'What is the share of the male with the female in inheritance, as in His saying «for the male the like of the share of two females»?',
+    'What is the share of the male with the female in inheritance, as in His saying shown above?',
     [
       'The like of the share of two females',
       'The like of the share of one female',
@@ -5170,7 +5170,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_b4': QEn(
-    'What has Allah made lawful and forbidden in His saying «and Allah has made trade lawful and has forbidden riba»?',
+    'What has Allah made lawful and forbidden in His saying shown above?',
     [
       'He made riba lawful and trade forbidden',
       'He made both lawful',
@@ -5182,7 +5182,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_c1': QEn(
-    'Until what time is the fast completed, as in His saying «then complete the fast until the night»?',
+    'Until what time is the fast completed, as in His saying shown above?',
     [
       'Until noon',
       'Until sunset',
@@ -5194,7 +5194,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_c2': QEn(
-    'What time has Allah set for the prayer in His saying «establish the prayer at the decline of the sun until the darkness of the night»?',
+    'What time has Allah set for the prayer in His saying shown above?',
     [
       'From the decline of the sun until the darkness of the night',
       'From dawn until noon',

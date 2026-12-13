@@ -69,14 +69,16 @@ this scan and find 118, nothing is wrong.
 | --- | --- | --- |
 | No answer key is a quotation | 2,808 option fields | No key is presented as «...», so no human rendering of a verse stands where the answer goes |
 | No Quran item's English field quotes a verse | 270 rendered Quran items | The ayah stays in the Arabic stem; the English line only names the surah |
-| An English gloss sits beside its Arabic quotation | 218 glossed stems | The English line never introduces scripture the Arabic item does not show |
+| No English field renders a passage at all | 4,212 English fields | No English rendering of a verse or a report sits anywhere in the bank, in any category |
 
-The third guard is the one that matters most, and it is also the narrowest.
-Two hundred and eighteen English stems quote the passage their question is
-about, in the other five categories, beside the Arabic quotation the reader
-also sees. The guard requires that pairing; it does not judge the rendering.
-Turning those glosses off is a decision about the app's English, not a defect
-this guard can settle.
+The third guard is the one that changed the bank. Two hundred and eighteen
+English stems and eighty-one explanations quoted the passage they were about,
+in English, beside the Arabic quotation the reader also sees. Every one of them
+now asks its question about the passage shown above instead of rendering it,
+and none was dropped: the Arabic stem carries the quotation in each case, so
+all 702 renderings survive with their keys untouched. A rendering may only be
+added back as a rendering if it is checked against a named translation, which
+is a decision about the app's English, not something this guard can settle.
 
 `test/arabic_notice_coverage_test.dart`
 

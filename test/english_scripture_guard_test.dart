@@ -8,12 +8,12 @@
 //  2. No English field of a Quran item quotes a verse. The Quran items ask
 //     which surah an ayah occurs in, so the ayah stays in the Arabic stem and
 //     the English line only names the surah.
-//  3. A gloss of a verse may only appear beside the Arabic quotation it
-//     renders. The English line never introduces scripture the Arabic item
-//     does not show.
+//  3. No English field renders a passage, in any category. The Arabic stem
+//     carries the quotation and the English line asks its question about it,
+//     so no English rendering of a verse sits under the app's name.
 //
-// What this does not prove: that a gloss is an accurate rendering of the
-// Arabic it sits beside. Only reading the two lines together shows that.
+// What this does not prove: that the English stem still asks a question the
+// Arabic quotation answers. Only reading the two lines together shows that.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
 import 'package:islamicquiz/core/translations_en.dart';
@@ -54,22 +54,20 @@ void main() {
     expect(bad, isEmpty, reason: bad.join('\n'));
   });
 
-  test('an English gloss of a verse sits beside the Arabic quotation', () {
+  test('no English field renders a passage at all', () {
+    // The Arabic stem carries the quotation. The English line asks its
+    // question about that quotation without rendering it, in every category:
+    // a gloss of a verse in English is a translation of the Quran under the
+    // app's name, whether or not it is the key.
     var checked = 0;
     final bad = <String>[];
     for (final e in translationsEn.entries) {
-      if (!_quotes(e.value.stem)) continue;
-      checked++;
-      final arabic = byId[e.key]!.q;
-      // The Arabic stem may mark its quotation with «...», with straight
-      // quotes, or with the phrase «قوله» that introduces it.
-      final carries = _quotes(arabic) || arabic.contains('"') ||
-          arabic.contains('قوله');
-      if (!carries) {
-        bad.add('${e.key}: the English stem quotes, the Arabic stem does not');
+      for (final field in [e.value.stem, e.value.why, ...e.value.options]) {
+        checked++;
+        if (_quotes(field)) bad.add('${e.key}: $field');
       }
     }
-    expect(checked, 218, reason: 'checked $checked glossed stems');
+    expect(checked, greaterThan(4000), reason: 'checked $checked English fields');
     expect(bad, isEmpty, reason: bad.join('\n'));
   });
 }
