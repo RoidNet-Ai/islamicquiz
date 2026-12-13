@@ -43,8 +43,8 @@ def find(label, *, exact=True, seconds=32):
     raise AssertionError(f'Screen did not contain {label!r}; visible: {visible!r}')
 
 
-def tap(label, *, exact=True):
-    node = find(label, exact=exact)
+def tap(label, *, exact=True, seconds=32):
+    node = find(label, exact=exact, seconds=seconds)
     bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
     if len(bounds) != 4 or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
         raise AssertionError(f'Invalid tap bounds for {label!r}: {bounds!r}')
@@ -54,6 +54,19 @@ def tap(label, *, exact=True):
 
 def back():
     adb('shell', 'input', 'keyevent', '4')
+
+
+def dismiss_dialogs():
+    """Clear a system dialog such as "Pixel Launcher isn't responding"."""
+    for label in ('Wait', 'Close app'):
+        try:
+            find(label, seconds=1)
+        except AssertionError:
+            continue
+        tap(label, seconds=2)
+        return True
+    return False
+
 
 
 def shot(name, label, *, exact=True):
@@ -81,10 +94,13 @@ def home():
     """Back on the hub, relaunching once if the emulator dropped the app."""
     try:
         find('ابدأ جولة', seconds=8)
+        return
     except AssertionError:
-        adb('shell', 'am', 'start', '-W', '-n',
-            'com.roidnet.islamicquiz/.MainActivity')
-        find('ابدأ جولة', seconds=45)
+        pass
+    dismiss_dialogs()
+    adb('shell', 'am', 'start', '-W', '-n',
+        'com.roidnet.islamicquiz/.MainActivity')
+    find('ابدأ جولة', seconds=45)
 
 
 def answer_until_source(category, needle, name, tries=10):
