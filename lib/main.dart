@@ -43,6 +43,30 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  // The bank is Arabic-only while the interface can be English, so a first run
+  // says so once and the quiz keeps a quiet line above every question.
+  static const _noticeKey = 'arabic_notice_seen';
+  bool _notice = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (!mounted) return;
+      setState(() => _notice = !(p.getBool(_noticeKey) ?? false));
+    }).catchError((_) {});
+  }
+
+  Future<void> _dismissNotice() async {
+    setState(() => _notice = false);
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(_noticeKey, true);
+    } catch (_) {
+      // The notice can return on a device with no storage; it never blocks.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S(widget.lang);
@@ -117,6 +141,8 @@ class _HomeState extends State<Home> {
         body: SafeArea(
           child: _QuizHub(
             s: s,
+            showNotice: _notice,
+            onDismissNotice: _dismissNotice,
             onStart: () => open(PlayPage(s: s), s.t('choose_cat')),
           ),
         ),
@@ -201,16 +227,24 @@ class RoundCount extends StatelessWidget {
     required this.current,
     required this.total,
     this.result = false,
+    this.suffix,
   });
   final S strings;
   final String label;
   final int current, total;
   final bool result;
 
+  /// A short note on the same line. It costs no height, which matters on a
+  /// 320x568 screen where an extra line pushes the pinned Next off the bottom.
+  final String? suffix;
+
   @override
   Widget build(BuildContext context) => Text(
-    '${strings.t(label)}: ${strings.fraction(current, total, spaced: result)}',
+    '${strings.t(label)}: ${strings.fraction(current, total, spaced: result)}'
+    '${suffix == null ? '' : ' · $suffix'}',
     textDirection: strings.rtl ? TextDirection.rtl : TextDirection.ltr,
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
     style: result
         ? const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)
         : null,
@@ -408,6 +442,7 @@ class _QuizSessionState extends State<QuizSession> {
                   label: 'question',
                   current: _i + 1,
                   total: _qs.length,
+                  suffix: s.t('questions_in_arabic'),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -511,10 +546,63 @@ class _QuizSessionState extends State<QuizSession> {
   }
 }
 
+/// A one-time notice that the bank is Arabic-only while the interface can be
+/// English. Dismissible, and remembered on the device.
+class _ArabicNotice extends StatelessWidget {
+  const _ArabicNotice({required this.s, required this.onDismiss});
+  final S s;
+  final Future<void> Function() onDismiss;
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF6DE),
+        border: Border.all(color: const Color(0xFFE6C57F)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            s.t('arabic_notice_title'),
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+              color: _emerald,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            s.t('arabic_notice_body'),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              key: const Key('arabic_notice_dismiss'),
+              onPressed: onDismiss,
+              child: Text(s.t('arabic_notice_ok')),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 class _QuizHub extends StatelessWidget {
-  const _QuizHub({required this.s, required this.onStart});
+  const _QuizHub({
+    required this.s,
+    required this.onStart,
+    required this.showNotice,
+    required this.onDismissNotice,
+  });
   final S s;
   final VoidCallback onStart;
+  final bool showNotice;
+  final Future<void> Function() onDismissNotice;
 
   @override
   Widget build(BuildContext context) {
@@ -552,6 +640,10 @@ class _QuizHub extends StatelessWidget {
                   s.t('hub_caption'),
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
                 ),
+                if (showNotice) ...[
+                  const SizedBox(height: 18),
+                  _ArabicNotice(s: s, onDismiss: onDismissNotice),
+                ],
                 const SizedBox(height: 28),
                 Material(
                   color: _emerald,
@@ -867,7 +959,8 @@ class _DuelPageState extends State<DuelPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}',
+            '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}'
+            ' · ${s.t('questions_in_arabic')}',
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               color: Color(0xFF1B5E20),

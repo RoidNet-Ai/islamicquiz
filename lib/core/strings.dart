@@ -51,6 +51,11 @@ class S {
   static const _ar = {
     'hub_title': 'تعلّم وتذكّر',
     'hub_caption': 'راجع معلوماتك الدينية، واقرأ مصدر كل إجابة.',
+    'arabic_notice_title': 'الأسئلة بالعربية',
+    'arabic_notice_body':
+        'كل سؤال وخيار وشرح في هذا التطبيق مكتوب بالعربية. الأزرار والقوائم تتبع لغة التطبيق، أما الأسئلة نفسها فلم تُترجم بعد.',
+    'arabic_notice_ok': 'فهمت',
+    'questions_in_arabic': 'الأسئلة بالعربية',
     'hub_round': 'جولة من عشرة أسئلة',
     'hub_round_sub': 'اختر فئة، وأجب عن سؤال واحد في كل مرة.',
     'hub_start': 'ابدأ جولة',
@@ -131,6 +136,11 @@ class S {
   static const _en = {
     'hub_title': 'Learn and review',
     'hub_caption': 'Test what you know and read the source behind each answer.',
+    'arabic_notice_title': 'The questions are in Arabic',
+    'arabic_notice_body':
+        'Every question, option and explanation in this app is written in Arabic. The buttons and menus follow the app language, but the questions themselves are not translated yet.',
+    'arabic_notice_ok': 'Got it',
+    'questions_in_arabic': 'Questions in Arabic',
     'hub_round': 'A ten-question round',
     'hub_round_sub': 'Choose a category, then take one question at a time.',
     'hub_start': 'Start a round',
