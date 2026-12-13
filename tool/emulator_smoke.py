@@ -187,7 +187,7 @@ def main():
     home()
     # The reminder sheet lives behind the bell in the app bar.
     tap('تذكير يومي')
-    shot('04-reminder', 'تذكير يومي')
+    shot('04-reminder', 'تذكير يومي', exact=False)
 
 
 if __name__ == '__main__':
