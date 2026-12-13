@@ -8,11 +8,13 @@ void main() {
   final byId = {for (final q in allQuestions) q.id: q};
 
   test('every translation belongs to a real question', () {
+    expect(translationsEn, isNotEmpty, reason: 'the translations are the subject of this test');
     final missing = translationsEn.keys.where((id) => !byId.containsKey(id));
     expect(missing, isEmpty, reason: 'no such question: ${missing.join(', ')}');
   });
 
   test('every translation keeps the answer where the Arabic put it', () {
+    expect(translationsEn, isNotEmpty, reason: 'the translations are the subject of this test');
     final wrong = <String>[];
     for (final e in translationsEn.entries) {
       final q = byId[e.key]!;
@@ -28,6 +30,7 @@ void main() {
   });
 
   test('no rendered field is empty and none is still Arabic', () {
+    expect(translationsEn, isNotEmpty, reason: 'the translations are the subject of this test');
     final bad = <String>[];
     final arabic = RegExp(r'[\u0621-\u064a]');
     for (final e in translationsEn.entries) {

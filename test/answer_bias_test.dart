@@ -44,6 +44,7 @@ void main() {
   });
 
   test('quiz: the key does not fall into a repeating cycle', () {
+    expect(cats, isNotEmpty, reason: 'the categories are the subject of this test');
     for (final cat in cats) {
       final answers = byCat(cat).map((q) => q.answer).toList();
       if (answers.length < 12) continue;

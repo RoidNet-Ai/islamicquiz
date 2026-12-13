@@ -93,6 +93,9 @@ void main() {
         'Learn Hindi',
         'تعلّم الهندية',
       ]..removeWhere((t) => brands.any((b) => b.contains(t) || t.contains(b)));
+      expect(locales, isNotEmpty, reason: 'the locale tables are the subject of this test');
+      expect(forbidden, isNotEmpty,
+          reason: 'every forbidden term was removed as this app own brand, so nothing is checked');
       for (final e in locales.entries) {
         expect(
           e.value.keys.any((k) => k.startsWith('cat_')),
@@ -113,6 +116,8 @@ void main() {
   );
 
   test('locale key parity (no untranslated drift)', () {
+    expect(locales.length, greaterThan(1),
+        reason: 'parity needs at least two locales, or the loop below compares nothing');
     final base = locales.entries.first;
     for (final e in locales.entries.skip(1)) {
       final missing = base.value.keys.toSet().difference(e.value.keys.toSet());

@@ -42,11 +42,13 @@ List<String> _linkNumbers(Uri uri) {
 
 void main() {
   test('every question links to a source', () {
+    expect(allQuestions, isNotEmpty, reason: 'the bank is the subject of this test');
     final missing = allQuestions.where((q) => q.sourceLinks.isEmpty).toList();
     expect(missing.map((q) => q.id).toList(), isEmpty);
   });
 
   test('each printed reference matches its link', () {
+    expect(allQuestions, isNotEmpty, reason: 'the bank is the subject of this test');
     final problems = <String>[];
     for (final q in allQuestions) {
       final printed = '${_digits(q.sourceAr)} ${_digits(q.sourceEn)}';

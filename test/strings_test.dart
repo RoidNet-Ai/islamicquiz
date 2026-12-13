@@ -7,6 +7,9 @@ void main() {
   test(
     'every locale covers exactly the English key set (no silent fallback)',
     () {
+      expect(table['en'], isNotEmpty, reason: 'the English table is the subject of this test');
+      expect(table.length, greaterThan(1),
+          reason: 'parity needs at least two locales, or the loop below compares nothing');
       final enKeys = table['en']!.keys.toSet();
       for (final code in table.keys) {
         final keys = table[code]!.keys.toSet();

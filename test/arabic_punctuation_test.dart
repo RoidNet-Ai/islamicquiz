@@ -39,6 +39,7 @@ List<String> strayDecimalSeparators(String value) {
 
 void main() {
   test('no UI string ends a sentence on a comma', () {
+    expect(S.debugTable['ar'], isNotEmpty, reason: 'the strings table is the subject of this test');
     final problems = <String>[];
     for (final locale in S.debugTable.entries) {
       for (final entry in locale.value.entries) {
@@ -51,6 +52,7 @@ void main() {
   });
 
   test('no UI string misuses the Arabic decimal separator', () {
+    expect(S.debugTable['ar'], isNotEmpty, reason: 'the strings table is the subject of this test');
     final problems = <String>[];
     for (final locale in S.debugTable.entries) {
       for (final entry in locale.value.entries) {
@@ -61,6 +63,7 @@ void main() {
   });
 
   test('no question, explanation, option or citation ends on a comma', () {
+    expect(allQuestions, isNotEmpty, reason: 'the bank is the subject of this test');
     final problems = <String>[];
     for (final q in allQuestions) {
       for (final text in [q.q, q.why, q.sourceAr, q.sourceEn, ...q.options]) {
@@ -71,6 +74,7 @@ void main() {
   });
 
   test('no question text misuses the Arabic decimal separator', () {
+    expect(allQuestions, isNotEmpty, reason: 'the bank is the subject of this test');
     final problems = <String>[];
     for (final q in allQuestions) {
       for (final text in [q.q, q.why, q.sourceAr, q.sourceEn, ...q.options]) {
@@ -81,6 +85,7 @@ void main() {
   });
 
   test('the guide and the store copy follow the same rules', () {
+    expect(guideSections, isNotEmpty, reason: 'the guide is the subject of this test');
     final problems = <String>[];
     for (final entry in guideSections) {
       for (final text in [

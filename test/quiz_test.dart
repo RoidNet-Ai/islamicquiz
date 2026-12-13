@@ -39,6 +39,7 @@ void main() {
   });
 
   test('playable prompts are distinct after Arabic text normalization', () {
+    expect(allQuestions, isNotEmpty, reason: 'the bank is the subject of this test');
     final seen = <String, String>{};
     for (final q in allQuestions) {
       final key = q.q
@@ -66,11 +67,13 @@ void main() {
         .replaceAll(RegExp(r'[\u00AB\u00BB".,\u060C\u061F?!:()\[\]]'), '')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
+    final generated = generatedQuranQuestions
+        .where((q) => q.id.startsWith('gen_before_') || q.id.startsWith('gen_after_'))
+        .toList();
+    expect(generated, isNotEmpty,
+        reason: 'no neighbour-verse question exists, so this test would pass over nothing');
     final problems = <String>[];
-    for (final q in generatedQuranQuestions) {
-      if (!q.id.startsWith('gen_before_') && !q.id.startsWith('gen_after_')) {
-        continue;
-      }
+    for (final q in generated) {
       final quote = RegExp(r'\u00AB([^\u00BB]+)\u00BB')
           .firstMatch(q.q)
           ?.group(1);
