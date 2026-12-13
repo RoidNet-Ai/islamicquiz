@@ -87,6 +87,12 @@ def dismiss_dialogs():
     return False
 
 
+# Label matching, swept: the category row merges its title and its count into
+# one node, so those taps are loose. 'التالي' stays exact on purpose, because a
+# loose match would also hit 'الجولة التالية' (next round) on another screen and
+# tap the wrong button. 'ابدأ جولة' and 'تذكير يومي' are single-node labels.
+
+
 def shot(name, label, *, exact=True):
     find(label, exact=exact)
     png = adb('exec-out', 'screencap', '-p')
