@@ -81,7 +81,9 @@ class _ReminderTileState extends State<ReminderTile> {
     final s = S(widget.lang);
     final hh = (_min ~/ 60).toString().padLeft(2, '0');
     final mm = (_min % 60).toString().padLeft(2, '0');
+    final theme = Theme.of(context);
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         SwitchListTile(
           key: const Key('reminder_switch'),
@@ -91,12 +93,66 @@ class _ReminderTileState extends State<ReminderTile> {
           value: _on,
           onChanged: _toggle,
         ),
-        if (_on)
-          ListTile(
-            title: Text(s.t('reminder_time')),
-            trailing: Text(s.numerals('$hh:$mm')),
-            onTap: _pickTime,
+        // The time shows even while the switch is off: it says when the
+        // reminder would arrive, and it can be set before turning it on.
+        ListTile(
+          key: const Key('reminder_time_row'),
+          leading: const SizedBox(width: 24),
+          title: Text(s.t('reminder_time')),
+          trailing: Text(s.numerals('$hh:$mm')),
+          onTap: _pickTime,
+        ),
+        const Divider(height: 1, indent: 16, endIndent: 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(s.t('reminder_preview'), style: theme.textTheme.labelLarge),
+              const SizedBox(height: 8),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.notifications_active_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.t('reminder_notif'),
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              s.t('reminder_body'),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(s.t('reminder_note'), style: theme.textTheme.bodySmall),
+            ],
           ),
+        ),
       ],
     );
   }

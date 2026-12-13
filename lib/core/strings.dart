@@ -60,6 +60,8 @@ class S {
     'reminder_notif': 'حان وقت الأسئلة',
     'reminder_channel': 'تذكيرات الأسئلة',
     'reminder_denied': 'الإشعارات غير مسموحة، لذلك يبقى التذكير متوقفًا.',
+    'reminder_preview': 'معاينة الإشعار',
+    'reminder_note': 'يصلك تذكير واحد في اليوم، ويمكنك إيقافه في أي وقت.',
     'tab_play': 'العب',
     'tab_daily': 'تحدي اليوم',
     'tab_duel': 'تحدي ثنائي',
@@ -127,6 +129,8 @@ class S {
     'reminder_channel': 'Quiz reminders',
     'reminder_denied':
         'Notifications are not allowed, so the reminder stays off.',
+    'reminder_preview': 'Notification preview',
+    'reminder_note': 'One reminder a day; you can turn it off anytime.',
     'tab_play': 'Play',
     'tab_daily': 'Daily',
     'tab_duel': 'Duel',
