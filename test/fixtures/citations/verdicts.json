@@ -98,7 +98,7 @@
     },
     "ak2_h2": {
       "ref": "h:bukhari:6018",
-      "digest": "dfee2c1aae5a9b677069e4cd8c0f28f9749d5b6b6fd41f8da361dddb45bffe31",
+      "digest": "6f39daa27de000ac0ad397d95425ed19788c8989d3a81b950f0700c48393dbf8",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -146,7 +146,7 @@
     },
     "ak3_m8": {
       "ref": "h:bukhari:13",
-      "digest": "33fd4da611761e93935d81c786aa06e4fb6632edc337e78f1810967ef072ce38",
+      "digest": "a908d1fd64e9ea52410cf2ffde7186c6ea152b6c7bb5db6f3305f7a76865fe2a",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -452,17 +452,11 @@
     },
     "ak_h5": {
       "ref": "h:bukhari:10",
-      "digest": "6f7e0397ebefd4878066646fe70ae8819e98d9f44de2c7f41b253c67f5891215",
-      "kind": "verified_quotation",
+      "digest": "636df36e1f10a780bade0fb2a51ffe5cb771b6f0d4720c962ccd1d8a54071ae5",
+      "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8",
-      "anchors": [
-        {
-          "text": "المسلم من سلم المسلمون من لسانه ويده",
-          "ref": "h:bukhari:10"
-        }
-      ]
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
     },
     "ak_m1": {
       "ref": "h:muslim:2589",
