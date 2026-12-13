@@ -76,4 +76,36 @@ void main() {
     expect(checked, greaterThan(90), reason: 'checked $checked lines');
     expect(wrong, isEmpty, reason: wrong.join('\n'));
   });
+
+  test(
+    'hadith source lines name the collection their reference belongs to',
+    () {
+      const names = {
+        'bukhari': 'صحيح البخاري',
+        'muslim': 'صحيح مسلم',
+        'tirmidhi': 'جامع الترمذي',
+        'abudawud': 'سنن أبي داود',
+      };
+      final seen = <String>{};
+      final wrong = <String>[];
+      for (final q in allQuestions) {
+        final ref = (items[q.id] as Map<String, dynamic>?)?['ref'] as String?;
+        if (ref == null || !ref.startsWith('h:')) continue;
+        final parts = ref.split(':');
+        if (parts.length != 3) continue;
+        final expected = names[parts[1]];
+        if (expected == null) {
+          wrong.add('${q.id}: unknown collection in $ref');
+          continue;
+        }
+        seen.add(expected);
+        if (!q.sourceAr.startsWith(expected)) {
+          wrong.add('${q.id}: «${q.sourceAr}» vs $ref');
+        }
+      }
+      // Every collection the app cites must actually appear, or this proves nothing.
+      expect(seen, hasLength(names.length), reason: 'saw $seen');
+      expect(wrong, isEmpty, reason: wrong.join('\n'));
+    },
+  );
 }
