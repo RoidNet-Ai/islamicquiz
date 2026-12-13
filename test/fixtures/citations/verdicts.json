@@ -232,7 +232,7 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "9b0445de688611d488a6eb461bf74f0d7fc795291d370d1c3422a20311034c33"
+      "sourceDigest": "905ed3187b1f5f534dfd6515233237381110bc5aefd327f95d823d365959b0e3"
     },
     "ak43_e2": {
       "ref": "31:18",
@@ -1240,7 +1240,7 @@
       "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "sourceDigest": "f02ee7607561028084cd99a3a9cd67b235a9d4ca4414beef80f1792a7a1ccd8b",
       "anchors": [
         {
           "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
@@ -1360,7 +1360,7 @@
       "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "sourceDigest": "f02ee7607561028084cd99a3a9cd67b235a9d4ca4414beef80f1792a7a1ccd8b",
       "anchors": [
         {
           "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
@@ -1548,7 +1548,7 @@
       "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "sourceDigest": "f02ee7607561028084cd99a3a9cd67b235a9d4ca4414beef80f1792a7a1ccd8b",
       "anchors": [
         {
           "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
@@ -1562,7 +1562,7 @@
       "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "sourceDigest": "f02ee7607561028084cd99a3a9cd67b235a9d4ca4414beef80f1792a7a1ccd8b",
       "anchors": [
         {
           "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
@@ -1618,7 +1618,7 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "88511458e4039a35037521172fda13d72a271dcce267b11dbf2480cc0326b433"
+      "sourceDigest": "de45aeb4ca170a005592ed0a7298e46ca6f16b30aa8e19b8105072a204c6da68"
     },
     "fi16_m4": {
       "ref": "h:tirmidhi:761",
@@ -1732,7 +1732,7 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "7a47984940338d4e778b92e0adffd905df5cfa2892eb83c7bccaab1779df4c18"
+      "sourceDigest": "560cd2161ef579d0027603ea85c4f4ee3d72060a54b8555e9b1569debd30e2bb"
     },
     "fi50_e2": {
       "ref": "h:tirmidhi:69",
@@ -1748,7 +1748,7 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "774bb8b4fcca6d8f18ea3325b57c64f8e0ae6880ac929604e37f9b9870af9645"
+      "sourceDigest": "ad59e539de243b4ed8dd8483c15c66fbe59bcece63904a8bd4623f4e2f0b6b3e"
     },
     "fi6_m7": {
       "ref": "h:muslim:1164a",
@@ -11302,7 +11302,7 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "4eda895d5e4401d016cc7b7022c556ce35f00ec89102a5124bc9f4a2b3240448"
+      "sourceDigest": "560cd2161ef579d0027603ea85c4f4ee3d72060a54b8555e9b1569debd30e2bb"
     },
     "si41_m2": {
       "ref": "h:bukhari:4986",

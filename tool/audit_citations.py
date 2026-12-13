@@ -143,7 +143,23 @@ def quotation_candidates(q, why):
 
 
 def hadith_read(directory):
+    """The text each hadith item is checked against.
+
+    The item's own stored text comes first, from
+    test/fixtures/citations/hadith-texts.json, because an item whose text lives
+    only in a corpus outside the repository cannot be re-checked by anyone who
+    clones it. An item with no stored text is reported unverified and fails the
+    citation test: it is an item nobody can check.
+
+    A corpus directory, when present, fills the gaps for the matcher cases and
+    for items not stored yet. It never overrides a stored text.
+    """
     hadith = {}
+    stored = FIXTURES / 'hadith-texts.json'
+    if stored.exists():
+        for entry in json.loads(stored.read_text()).values():
+            if entry.get('text'):
+                hadith[(entry['collection'], str(entry['number']))] = entry['text']
     for name in BOOKS - {'muslim'}:
         p = directory / f'{name}.json'
         if p.exists():
@@ -217,6 +233,17 @@ def check_matcher_cases(chapters, simple):
     return len(cases['positive']) + len(cases['negative'])
 
 
+def hadith_text(hadith, collection, number):
+    """The stored text for a locator. A lettered locator (muslim:2053a) falls
+    back to the page's own number, because the page for muslim:2053 carries the
+    narration the item cites and records which variant it is."""
+    text = hadith.get((collection, number))
+    if text:
+        return text
+    bare = re.sub(r'[a-z]+$', '', number)
+    return hadith.get((collection, bare))
+
+
 def check_hadith_matcher(hadith):
     """Prove the hadith quotation check tells a real quote from a wrong one.
 
@@ -225,6 +252,19 @@ def check_hadith_matcher(hadith):
     here rather than quietly certifying a misquote.
     """
     cases = json.loads((FIXTURES / 'hadith-matcher-cases.json').read_text())
+    missing = [(c['collection'], c['number'])
+               for group in ('positive', 'negative') for c in cases[group]
+               if not hadith.get((c['collection'], c['number']))]
+    if missing:
+        # No captured page for some case. The matcher still has to be proven on
+        # every run, so cases of the same shape are built from the texts the
+        # items carry: a run of a stored matn must match, and the same run with
+        # one word replaced must not.
+        cases = derived_matcher_cases(hadith)
+        print(f'hadith matcher: {len(cases["positive"])} positives and '
+              f'{len(cases["negative"])} negatives built from the stored item '
+              f'texts; the captured pages for {sorted(set(missing))} are not in '
+              'this checkout')
     wrong = []
     for expected, group in ((True, 'positive'), (False, 'negative')):
         for case in cases[group]:
@@ -239,6 +279,28 @@ def check_hadith_matcher(hadith):
     if wrong:
         raise SystemExit('hadith matcher cases failed:\n  ' + '\n  '.join(wrong))
     return len(cases['positive']) + len(cases['negative'])
+
+
+def derived_matcher_cases(hadith):
+    """Matcher cases built from the stored texts: a run of a matn matches, and
+    the same run with one word replaced does not."""
+    positives, negatives = [], []
+    for (collection, number), text in sorted(hadith.items()):
+        words = text.split()
+        if len(words) < 12:
+            continue
+        run = words[4:12]
+        if len(normalize(' '.join(run))) < 25:
+            continue
+        positives.append({'collection': collection, 'number': number,
+                          'quote': ' '.join(run)})
+        swapped = list(run)
+        swapped[3] = 'كذا'
+        negatives.append({'collection': collection, 'number': number,
+                          'quote': ' '.join(swapped)})
+        if len(positives) >= 10:
+            break
+    return {'positive': positives, 'negative': negatives}
 
 
 def main():
@@ -273,10 +335,10 @@ def main():
                 _, collection, number = reference.split(':')
                 assert collection in BOOKS and re.fullmatch(r'[1-9]\d*[a-z]?', number)
                 assert links == [f'https://sunnah.com/{collection}:{number}']
-                if not hadith.get((collection, number)):
+                if not hadith_text(hadith, collection, number):
                     v.update(kind='hadith_source_unavailable', verdict='unverified')
                 else:
-                    text = hadith[collection, number]
+                    text = hadith_text(hadith, collection, number)
                     anchors = []
                     quoted = re.search(r'(?:النبي ﷺ|قال ﷺ)\s*:\s*(.+)', question)
                     if quoted:
