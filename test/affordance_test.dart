@@ -28,7 +28,7 @@ void main() {
     final s = S('ar');
     expect(
       find.text(
-        s.t('hub_questions').replaceAll('{n}', s.digits(allQuestions.length)),
+        s.countLabel(allQuestions.length, 'hub_questions'),
       ),
       findsOneWidget,
     );
