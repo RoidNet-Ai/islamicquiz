@@ -78,7 +78,7 @@ def main():
     hadith_items = [i for i in bank
                     if not any('quran.com' in l for l in i['links'])]
 
-    counts = dict(defended=0, missing=0, key_missing=0, no_ref=0)
+    counts = dict(defended=0, missing=0, key_missing=0, no_ref=0, unverified=0)
     by_collection = {}
     missing, key_missing = [], []
     for item in hadith_items:
@@ -90,6 +90,12 @@ def main():
                 continue
             counts['missing'] += 1
             missing.append(item['id'])
+            continue
+        if entry.get('edition_numbering_unverified'):
+            # The edition's numbering does not match the cited locator, so the
+            # stored text is not evidence for this item. Counted apart and
+            # never as defended.
+            counts['unverified'] += 1
             continue
         coll = entry['collection']
         by_collection.setdefault(coll, dict(defended=0, key_missing=0))
@@ -104,7 +110,8 @@ def main():
 
     print(f'hadith items: {len(hadith_items)}; stored texts: {len(texts)}\n')
     print(f"defended {counts['defended']}   missing {counts['missing']}   "
-          f"key_missing {counts['key_missing']}   mushaf {counts['no_ref']}")
+          f"key_missing {counts['key_missing']}   mushaf {counts['no_ref']}   "
+          f"unverified {counts['unverified']}")
     print('\nby collection:')
     for coll in sorted(by_collection):
         c = by_collection[coll]
