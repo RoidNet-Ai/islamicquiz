@@ -1502,14 +1502,6 @@
         }
       ]
     },
-    "aq_e2": {
-      "ref": "h:muslim:8a",
-      "digest": "95fde1b3c45e4fba83409e3e45b4fb4b7307057dfbb8d13fee8bb560a30640eb",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
-    },
     "corpus_01": {
       "ref": "17:23",
       "digest": "8f599643e4b5da13c4eb123431ba81da2a662036ff092e77d183ec0fd08deaac",
