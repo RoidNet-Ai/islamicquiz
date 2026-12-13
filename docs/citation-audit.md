@@ -47,6 +47,27 @@ quoted verse text. `edition_reference` checks the known edition reference;
 it does not claim that all edition facts were independently recomputed by
 the test. Missing local hadith evidence is `unverified`, not a pass.
 
+### What "undefended" means, and what it does not mean
+
+`tool/verse_answer_gate.py` reports a count of undefended items per category. That
+number is not a count of wrong citations. Read against every one of them on the
+day it stood at 152, 150 answered their own citation and 2 did not. The list is
+mostly keys that restate the verse instead of quoting a word of it - «الإحسان
+إليهما» where the verse says «وبالوالدين إحسانا», «ثمانية» where at-Tawbah 60
+lists eight categories and never counts them, «٩٥٠ سنة» where al-Ankabut 14 says
+«ألف سنة إلا خمسين عاما». The gate cannot match a paraphrase or do arithmetic,
+so it puts them in undefended; a reader would call every one answered.
+
+Two things the count is for. It is the queue for the read-through, where each
+item is judged by whether the cited text answers the question asked. And it is
+the place where a paraphrase is allowed to sit only while someone has read it:
+an item whose citation genuinely does not carry the answer belongs on the list
+and stays there until it is re-cited or dropped.
+
+Premise containment is an assertion in the same pass, not a column: every «...»
+quotation in a stem must appear in the text the item cites, and the run exits
+non-zero if one does not.
+
 ### When verified_quotation falls, the bank did not get worse
 
 The verified_quotation count moves when a stem stops carrying a marked

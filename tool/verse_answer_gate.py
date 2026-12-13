@@ -139,10 +139,71 @@ def quoted_premise(stem):
 AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 
+_UNITS = {'واحد': 1, 'واحدة': 1, 'احد': 1, 'احدى': 1, 'اثنان': 2,
+          'اثنتان': 2, 'اثنين': 2, 'اثنتين': 2, 'ثلاث': 3, 'ثلاثة': 3,
+          'اربع': 4, 'اربعة': 4, 'خمس': 5, 'خمسة': 5, 'ست': 6, 'ستة': 6,
+          'سبع': 7, 'سبعة': 7, 'ثمان': 8, 'ثمانية': 8, 'تسع': 9,
+          'تسعة': 9, 'عشر': 10, 'عشرة': 10}
+_TENS = {'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30,
+         'اربعون': 40, 'اربعين': 40, 'خمسون': 50, 'خمسين': 50,
+         'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70,
+         'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90}
+_HUNDREDS = {'مئة': 100, 'مائة': 100, 'مئتان': 200, 'مائتان': 200,
+             'مئتين': 200, 'مائتين': 200, 'ثلاثمئة': 300, 'ثلاثمائة': 300,
+             'اربعمئة': 400, 'اربعمائة': 400, 'خمسمئة': 500,
+             'خمسمائة': 500, 'ستمئة': 600, 'ستمائة': 600, 'سبعمئة': 700,
+             'سبعمائة': 700, 'ثمانمئة': 800, 'ثمانمائة': 800,
+             'تسعمئة': 900, 'تسعمائة': 900}
+_THOUSANDS = {'الف', 'الاف', 'الفا'}
+
+
+def _word_tables():
+    """The number words under the same normalisation the gate uses."""
+    def normed(m):
+        out = {}
+        for k, v in m.items():
+            out.setdefault(norm(k), v)
+        return out
+    return (normed(_UNITS), normed(_TENS), normed(_HUNDREDS),
+            {norm(w) for w in _THOUSANDS})
+
+
+def word_int(text):
+    """A count written in Arabic words, as an integer.
+
+    The mushaf facts are counted from the corpus, and a key may state the count
+    in words - «ستة آلاف ومئتان وست وثلاثون آية». as_int used to read digits
+    only, so those keys fell through to undefended and the mushaf class looked
+    smaller than it is.
+    """
+    units, tens, hundreds, thousands = _word_tables()
+    total = 0
+    current = 0
+    for raw in norm(text).split():
+        w = raw
+        if len(w) > 1 and w.startswith('و') and (
+                w[1:] in units or w[1:] in tens or w[1:] in hundreds
+                or w[1:] in thousands):
+            w = w[1:]
+        if w in thousands:
+            total += (current or 1) * 1000
+            current = 0
+        elif w in hundreds:
+            current += hundreds[w]
+        elif w in tens:
+            current += tens[w]
+        elif w in units:
+            current += units[w]
+    return total + current
+
+
 def as_int(text):
     t = norm(text).translate(AR_DIGITS)
     m = re.search(r'\d+', t)
-    return int(m.group()) if m else None
+    if m:
+        return int(m.group())
+    value = word_int(text)
+    return value or None
 
 
 def mushaf_facts(verses):
@@ -204,6 +265,7 @@ def main():
 
     counts = {}
     undefended = {}
+    premise_bad = []
     for item in bank:
         cat = item['cat']
         counts.setdefault(cat, dict(defended=0, inflected=0, location=0,
@@ -265,6 +327,7 @@ def main():
                     premise_ok = False
         if not premise_ok:
             counts[cat]['premise_missing'] += 1
+            premise_bad.append(item['id'])
 
         # A key word counts as present when it is in the verse or inside one
         # of the verse's own words: the corpus writes داود as داوود, and an
@@ -331,6 +394,9 @@ def main():
           f"{total['undefended']:>11} {total['no_verse']:>9} "
           f"{total['premise_missing']:>9}")
 
+    if premise_bad:
+        print('\npremise not contained in the cited text: '
+              + ', '.join(premise_bad))
     print('\nundefended, by category:')
     for cat in sorted(undefended):
         ids = undefended[cat]
@@ -340,7 +406,10 @@ def main():
     if args.ids:
         print('\nall undefended ids: ' + ','.join(
             i for cat in sorted(undefended) for i in undefended[cat]))
-    return 0
+    # Premise containment is an assertion, not a column: an item that shows a
+    # quotation its own cited text does not contain is asking about something
+    # that is not there, and the run fails rather than reporting a count.
+    return 1 if premise_bad else 0
 
 
 if __name__ == '__main__':
