@@ -56,17 +56,30 @@ def back():
     adb('shell', 'input', 'keyevent', '4')
 
 
-def dismiss_dialogs():
-    """Clear a system dialog such as "Pixel Launcher isn't responding"."""
-    for label in ('Wait', 'Close app'):
-        try:
-            find(label, seconds=1)
-        except AssertionError:
-            continue
-        tap(label, seconds=2)
-        return True
-    return False
+LAUNCHER_DIALOGS = (
+    "Pixel Launcher isn't responding",
+    "System UI isn't responding",
+    "Launcher isn't responding",
+)
 
+
+def dismiss_dialogs():
+    """Clear a launcher or system ANR dialog, and nothing else.
+
+    Any other dialog is left alone, so a crash report from the app itself can
+    never be dismissed into a green run.
+    """
+    for node in candidates():
+        text = node.attrib.get('text') or ''
+        if any(known in text for known in LAUNCHER_DIALOGS):
+            print(f'Dismissing system dialog: {text!r}', flush=True)
+            try:
+                tap('Wait', seconds=3)
+            except AssertionError:
+                print('Dialog offered no Wait button; leaving it', flush=True)
+                return False
+            return True
+    return False
 
 
 def shot(name, label, *, exact=True):
