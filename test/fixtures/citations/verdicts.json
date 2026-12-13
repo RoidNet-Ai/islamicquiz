@@ -11384,7 +11384,7 @@
     },
     "si7_p1": {
       "ref": "9:40",
-      "digest": "be04d04e663ce3cbd23fadc98f92da43f4bc9a6e1a037fdd775eeda211d1909b",
+      "digest": "265151d8b4ca971abad4dc3b7013450d3ea86eeaad1d1a7a1fb2cc8975606f62",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11397,7 +11397,7 @@
           "ref": "9:40"
         },
         {
-          "text": "ثاني اثنين إذ هما في الغار",
+          "text": "لا تحزن إن الله معنا",
           "ref": "9:40"
         }
       ]
@@ -11500,7 +11500,7 @@
     },
     "si7_p7": {
       "ref": "33:10",
-      "digest": "60ebee32c3c3f3a5b01be46d2231d5e7d8ef07ec77ed6216fb607e6956f18125",
+      "digest": "adbab75b30c57fabb6ff696def3b775c7e9dcf2c6f01182c2b98f1a76067c71e",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11516,7 +11516,7 @@
     },
     "si7_p8": {
       "ref": "110:1",
-      "digest": "78d518c36eb1b1f298bfb23907f1b0f46e78cd84fdbc4dfcf469e7ff4feed8e0",
+      "digest": "91249195e36ad0e4d9ad63eb5ae3a28c0db6a92a9ec0ac50475093a1fb87c2e6",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11532,10 +11532,14 @@
     },
     "si7_p9": {
       "ref": "3:121",
-      "digest": "61b14d2e2969abfe9f4aa45bf4cf4e5f75d8ed56b623147f4f25df4584b56468",
+      "digest": "d2613ff1823f5803f20edebf3cae9460f34be8c2fca6b4b8ab9160a92982425b",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
+        {
+          "text": "«وإذ غدوت من أهلك تبوئ المؤمنين مقاعد للقتال»",
+          "ref": "3:121"
+        },
         {
           "text": "وإذ غدوت من أهلك تبوئ المؤمنين مقاعد للقتال",
           "ref": "3:121"
@@ -11876,7 +11880,7 @@
     },
     "si7_q29": {
       "ref": "53:13",
-      "digest": "e500b44ceb435b07122f8d7669e6c152ea4de2bfadff511983761a13da87cbdc",
+      "digest": "a2ec6bb50120ec38c6bb8b12463b3eb4c4e67520b97f937ef56f422dffc0d617",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -12568,16 +12572,16 @@
     },
     "si7_r31": {
       "ref": "9:52",
-      "digest": "f452a4935675b50ff1a45eab787ce57accd989820fcf2ec0fa803a03470753cd",
+      "digest": "387062abcbfc08ab6e311784c9713e8a4648c4a9802ebd51bc4f3f3c827c1685",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
         {
-          "text": "«إلا إحدى الحسنيين»",
+          "text": "«قل هل تربصون بنا إلا إحدى الحسنيين»",
           "ref": "9:52"
         },
         {
-          "text": "إلا إحدى الحسنيين",
+          "text": "قل هل تربصون بنا إلا إحدى الحسنيين",
           "ref": "9:52"
         }
       ]
