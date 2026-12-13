@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Verse-answer gate: does the cited verse actually say the answer?
+
+Every other gate in this repo checks that a citation resolves: the surah and
+ayah numbers are real, the quoted words are in the corpus, the source line
+agrees with the record. None of them checks the relation that a reader depends
+on - that the verse the item points at contains the answer the item keys.
+
+That is how an item can cite An-Nisa' 157-158, quote it correctly, pass every
+gate, and key the wrong prophet. This gate reads the verse and asks whether the
+answer is in it.
+
+    python3 tool/verse_answer_gate.py [--bank lib/core/questions.dart]
+                                      [--corpus test/fixtures/citations/quran-simple-clean.txt]
+                                      [--examples N]
+
+What it counts, per category:
+  defended   the key's words are in the cited verse (whole key, or every word
+             of it once honorifics are removed)
+  location   the key names a surah and the item's citation is in that surah,
+             which is the answer for a "which surah" item; the premise quoted
+             in the stem is also checked against the verse
+  undefended the verse does not contain the answer - the item is not defended
+             by its own citation
+  no_verse   the item cites no Quran verse (a hadith, or the Mushaf's own
+             structure), so there is no verse text to check
+
+A key that is a label rather than a word of the verse ("Ayat al-Kursi", "the
+longest ayah") is undefended here by design: the verse does not say its own
+nickname. Those need either a stored explanation of why the label applies, or
+a rewrite that keys a word the verse does contain.
+"""
+import argparse
+import re
+import sys
+
+TASHKEEL = re.compile(r'[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]')
+PUNCT = re.compile(r'[،؛:.,«»"\'()\[\]!?؟\-–—]')
+HONORIFICS = [
+    'عليه الصلاة والسلام', 'صلى الله عليه وسلم', 'عليهما السلام',
+    'عليه السلام', 'عليها السلام', 'رضي الله عنه', 'رضي الله عنها',
+    'رضي الله عنهم', 'ﷺ',
+]
+
+
+def norm(text):
+    """Rasm-level normalisation: the forms that differ between editions and
+    between a careful writer and a plain one."""
+    t = TASHKEEL.sub('', text)
+    t = PUNCT.sub(' ', t)
+    for a, b in (('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ٱ', 'ا'),
+                 ('ى', 'ي'), ('ة', 'ه'), ('ؤ', 'و'), ('ئ', 'ي'),
+                 ('ء', '')):
+        t = t.replace(a, b)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def core(answer):
+    a = answer
+    for h in HONORIFICS:
+        a = a.replace(h, ' ')
+    a = norm(a)
+    for prefix in ('سوره ', 'سورة '):
+        if a.startswith(prefix):
+            a = a[len(prefix):]
+    return a.strip()
+
+
+def load_corpus(path):
+    verses = {}
+    with open(path, encoding='utf-8') as fh:
+        for line in fh:
+            line = line.rstrip('\n')
+            if not line or line.startswith('#'):
+                continue
+            parts = line.split('|', 2)
+            if len(parts) != 3:
+                continue
+            s, a, text = parts
+            verses[(int(s), int(a))] = text
+    return verses
+
+
+def parse_bank(path):
+    """Read the Q(...) entries: id, category, stem, options, answer index,
+    explanation, Arabic source line and links."""
+    src = open(path, encoding='utf-8').read()
+    out = []
+    for block in re.split(r'\n  Q\(\n', src)[1:]:
+        body = block.split('\n  ),')[0]
+        lines = [l.strip() for l in body.split('\n')]
+        qid = lines[0].strip(',').strip("'")
+        cat = lines[1].strip(',').strip("'")
+        stem = lines[2].rstrip(',')
+        m = re.search(r'\[(.*?)\],\n    (\d),', body, re.S)
+        if not m:
+            continue
+        options = [o.strip().strip("',") for o in m.group(1).split("',")]
+        answer = int(m.group(2))
+        rest = body.split(m.group(0))[1]
+        why = rest.split('\n')[1].strip().rstrip(',')
+        links = re.findall(r"'(https://quran\.com/[^']+)'", body)
+        out.append(dict(id=qid, cat=cat, stem=stem, options=options,
+                        answer=answer, why=why, links=links))
+    return out
+
+
+def refs_of(links):
+    refs = []
+    for link in links:
+        m = re.search(r'quran\.com/(\d+)/(\d+)(?:-(\d+))?', link)
+        if not m:
+            continue
+        s = int(m.group(1))
+        a1 = int(m.group(2))
+        a2 = int(m.group(3)) if m.group(3) else a1
+        refs.append((s, a1, a2))
+    return refs
+
+
+def verse_text(refs, verses):
+    texts = []
+    for s, a1, a2 in refs:
+        for a in range(a1, a2 + 1):
+            if (s, a) in verses:
+                texts.append(verses[(s, a)])
+    return ' '.join(texts)
+
+
+def quoted_premise(stem):
+    """The words the stem asks about, if it quotes any."""
+    parts = re.findall(r'«([^»]+)»', stem)
+    return [p for p in parts if len(norm(p)) >= 8]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--bank', action='append', default=None)
+    ap.add_argument('--corpus',
+                    default='test/fixtures/citations/quran-simple-clean.txt')
+    ap.add_argument('--examples', type=int, default=6)
+    args = ap.parse_args()
+
+    verses = load_corpus(args.corpus)
+    banks = args.bank or ['lib/core/questions.dart',
+                          'lib/core/generated_quran_questions.dart']
+    bank = []
+    for path in banks:
+        bank.extend(parse_bank(path))
+    surah_names = {}
+    try:
+        import json
+        names = json.load(open('test/fixtures/citations/surah-names.json',
+                               encoding='utf-8'))
+        surah_names = {norm(v): int(k) for k, v in names.items()}
+    except Exception:
+        pass
+
+    counts = {}
+    undefended = {}
+    for item in bank:
+        cat = item['cat']
+        counts.setdefault(cat, dict(defended=0, inflected=0, location=0,
+                                    undefended=0, no_verse=0,
+                                    premise_missing=0))
+        refs = refs_of(item['links'])
+        if not refs:
+            counts[cat]['no_verse'] += 1
+            continue
+        text = verse_text(refs, verses)
+        if not text:
+            counts[cat]['no_verse'] += 1
+            continue
+        ntext = norm(text)
+        key = core(item['options'][item['answer']])
+        words = [w for w in key.split() if len(w) >= 3]
+
+        premise_ok = True
+        for q in quoted_premise(item['stem']):
+            nq = norm(q)
+            # A quotation may be a fragment with ellipsis; test its longest
+            # run of words.
+            runs = [r for r in nq.split('...') if len(r.split()) >= 3]
+            for r in runs:
+                if r not in ntext:
+                    premise_ok = False
+        if not premise_ok:
+            counts[cat]['premise_missing'] += 1
+
+        # A key word counts as present when it is in the verse or inside one
+        # of the verse's own words: the corpus writes داود as داوود, and an
+        # orthographic doubling is not a different answer.
+        def skel(text):
+            return re.sub(r'(.)\1+', r'\1', text)
+        nskel = skel(ntext)
+        tokens = set(ntext.split())
+
+        def stem(w):
+            for pre in ('ال', 'وال', 'بال'):
+                if w.startswith(pre) and len(w) > len(pre) + 2:
+                    w = w[len(pre):]
+                    break
+            for suf in ('ها', 'هم', 'ه', 'ات', 'ون', 'ين', 'ا'):
+                if w.endswith(suf) and len(w) > len(suf) + 2:
+                    w = w[:-len(suf)]
+                    break
+            return w
+
+        stems = {stem(t) for t in tokens}
+        def present_stem(w):
+            return stem(w) in stems or stem(w) in nskel
+        def present(w):
+            if w in ntext:
+                return True
+            if any(w in t for t in tokens if len(t) >= len(w)):
+                return True
+            return skel(w) in nskel
+        if key and key in ntext:
+            counts[cat]['defended'] += 1
+        elif words and all(present(w) for w in words):
+            counts[cat]['defended'] += 1
+        elif key in surah_names and any(surah_names[key] == s for s, _, _ in refs):
+            if premise_ok:
+                counts[cat]['location'] += 1
+            else:
+                counts[cat]['undefended'] += 1
+                undefended.setdefault(cat, []).append(item['id'])
+        elif words and all(present_stem(w) for w in words):
+            counts[cat]['inflected'] += 1
+        else:
+            counts[cat]['undefended'] += 1
+            undefended.setdefault(cat, []).append(item['id'])
+
+    print(f'bank: {len(bank)} items; corpus: {len(verses)} verses\n')
+    hdr = (f"{'category':10} {'defended':>9} {'inflected':>10} {'location':>9} "
+           f"{'undefended':>11} {'no_verse':>9} {'premise!':>9}")
+    print(hdr)
+    print('-' * len(hdr))
+    total = dict(defended=0, inflected=0, location=0, undefended=0,
+                 no_verse=0, premise_missing=0)
+    for cat in sorted(counts):
+        c = counts[cat]
+        for k in total:
+            total[k] += c[k]
+        print(f"{cat:10} {c['defended']:>9} {c['inflected']:>10} {c['location']:>9} "
+              f"{c['undefended']:>11} {c['no_verse']:>9} {c['premise_missing']:>9}")
+    print('-' * len(hdr))
+    print(f"{'TOTAL':10} {total['defended']:>9} {total['inflected']:>10} "
+          f"{total['location']:>9} {total['undefended']:>11} "
+          f"{total['no_verse']:>9} {total['premise_missing']:>9}")
+
+    print('\nundefended, by category:')
+    for cat in sorted(undefended):
+        ids = undefended[cat]
+        print(f'  {cat}: {len(ids)}  {", ".join(ids[:args.examples])}'
+              + (' ...' if len(ids) > args.examples else ''))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
