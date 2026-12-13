@@ -56,15 +56,19 @@ void main() {
         );
   });
 
-  testWidgets('the hub shows its counts in Arabic-Indic digits', (t) async {
+  testWidgets('the Arabic-only notice counts in Arabic-Indic digits', (
+    t,
+  ) async {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
+    // The notice moved to the category list, and it still names both numbers.
+    await tapVisible(t, find.text(S('ar').t('hub_start')));
+    await t.pumpAndSettle();
     expect(
-      // The hub chip and the Arabic-only notice both name the total now.
       find.textContaining(S('ar').digits(allQuestions.length)).first,
       findsOneWidget,
     );
-    expectNoLatinDigits(t, 'hub');
+    expectNoLatinDigits(t, 'category list');
   });
 
   testWidgets('the question screen counts in Arabic-Indic digits', (t) async {

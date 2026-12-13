@@ -56,17 +56,31 @@ void main() {
     );
   });
 
-  testWidgets('the hub notice shows the counted numbers', (tester) async {
+  testWidgets('the notice is one tap from home and shows counted numbers', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const App());
     await tester.pumpAndSettle();
     await tapVisible(tester, find.byKey(const Key('language_button')));
     await tester.pumpAndSettle();
-    final counted = '${rendered.length} of ${allQuestions.length}';
+    // One tap from the home: the screen where the reader picks a category.
+    await tapVisible(tester, find.text(S('en').t('hub_start')));
+    await tester.pumpAndSettle();
+    final line = '${unrendered.length} of ${allQuestions.length}';
     expect(
-      find.textContaining(counted),
+      find.textContaining(line),
       findsOneWidget,
-      reason: 'the notice must show $counted, the numbers counted from the bank',
+      reason: 'the notice line must show $line, counted from the bank',
+    );
+    // The full explanation carries the other number, and it is counted too.
+    await tapVisible(tester, find.byKey(const Key('arabic_notice')));
+    await tester.pumpAndSettle();
+    final body = '${rendered.length} of ${allQuestions.length}';
+    expect(
+      find.textContaining(body),
+      findsOneWidget,
+      reason: 'the notice must show $body, counted from the bank',
     );
   });
 

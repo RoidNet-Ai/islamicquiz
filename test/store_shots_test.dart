@@ -87,7 +87,7 @@ void main() {
         );
         await settle();
         if (lang == 'en') {
-          await tapVisible(tester, find.text('الإنجليزية'));
+          await tapVisible(tester, find.byKey(const Key('language_button')));
           await settle();
         }
         await shoot(lang, 1);

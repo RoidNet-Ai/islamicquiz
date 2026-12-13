@@ -44,30 +44,6 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  // The bank is Arabic-only while the interface can be English, so a first run
-  // says so once and the quiz keeps a quiet line above every question.
-  static const _noticeKey = 'arabic_notice_seen';
-  bool _notice = false;
-
-  @override
-  void initState() {
-    super.initState();
-    SharedPreferences.getInstance().then((p) {
-      if (!mounted) return;
-      setState(() => _notice = !(p.getBool(_noticeKey) ?? false));
-    }).catchError((_) {});
-  }
-
-  Future<void> _dismissNotice() async {
-    setState(() => _notice = false);
-    try {
-      final p = await SharedPreferences.getInstance();
-      await p.setBool(_noticeKey, true);
-    } catch (_) {
-      // The notice can return on a device with no storage; it never blocks.
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final s = S(widget.lang);
@@ -142,9 +118,8 @@ class _HomeState extends State<Home> {
         body: SafeArea(
           child: _QuizHub(
             s: s,
-            showNotice: _notice,
-            onDismissNotice: _dismissNotice,
             onStart: () => open(PlayPage(s: s), s.t('choose_cat')),
+            onDaily: () => open(DailyPage(s: s), s.t('tab_daily')),
           ),
         ),
       ),
@@ -596,220 +571,176 @@ class _QuizSessionState extends State<QuizSession> {
   }
 }
 
-/// A one-time notice that the bank is Arabic-only while the interface can be
-/// English. Dismissible, and remembered on the device.
+/// The Arabic-only notice, on the screen where a reader picks what to play:
+/// one tap from the home, above the categories, showing the counted numbers
+/// and opening the full explanation.
 class _ArabicNotice extends StatelessWidget {
   const _ArabicNotice({
     required this.s,
     required this.translated,
     required this.total,
-    required this.onDismiss,
   });
   final S s;
   final int translated, total;
-  final Future<void> Function() onDismiss;
 
   @override
-  Widget build(BuildContext context) => Directionality(
-    textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-    child: Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFF6DE),
-        border: Border.all(color: const Color(0xFFE6C57F)),
+  Widget build(BuildContext context) {
+    final unrendered = total - translated;
+    // The line counts what is Arabic only; the body counts what carries
+    // English. Both are counted here, neither is written down.
+    String fill(String text, {required int n}) => text
+        .replaceAll('{n}', s.digits(n))
+        .replaceAll('{total}', s.digits(total));
+    return Material(
+      color: const Color(0xFFFFF6DE),
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        key: const Key('arabic_notice'),
         borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            s.t('arabic_notice_title'),
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              color: _emerald,
+        onTap: () => showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(s.t('arabic_notice_title')),
+            content: Text(
+              fill(s.t('arabic_notice_body'), n: translated),
+              style: const TextStyle(height: 1.5),
             ),
+            actions: [
+              TextButton(
+                key: const Key('arabic_notice_dismiss'),
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(s.t('arabic_notice_ok')),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            s
-                .t('arabic_notice_body')
-                .replaceAll('{n}', s.digits(translated))
-                .replaceAll('{total}', s.digits(total)),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          child: Row(
+            children: [
+              const Icon(Icons.translate, size: 18, color: Color(0xFF76551D)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  fill(s.t('arabic_notice_line'), n: unrendered),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(height: 1.4),
+                ),
+              ),
+              Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right, size: 18),
+            ],
           ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: TextButton(
-              key: const Key('arabic_notice_dismiss'),
-              onPressed: onDismiss,
-              child: Text(s.t('arabic_notice_ok')),
-            ),
-          ),
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _QuizHub extends StatelessWidget {
   const _QuizHub({
     required this.s,
     required this.onStart,
-    required this.showNotice,
-    required this.onDismissNotice,
+    required this.onDaily,
   });
   final S s;
   final VoidCallback onStart;
-  final bool showNotice;
-  final Future<void> Function() onDismissNotice;
+  final VoidCallback onDaily;
 
+  /// One thing on screen: a ten-question round, chosen by category, or today's
+  /// round. Counts, the disclaimer and the Arabic-only notice are not here;
+  /// they live where they are used, so this screen is a choice and nothing
+  /// else, and it never has to scroll.
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final count = cats.where((cat) => byCat(cat).length >= 10).length;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 30, 24, 32),
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Container(
-                    width: 36,
-                    height: 4,
-                    color: const Color(0xFF9D7230),
-                  ),
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  color: const Color(0xFF9D7230),
                 ),
-                const SizedBox(height: 14),
-                Text(
-                  s.t('hub_title'),
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontSize: 34,
-                    height: 1.25,
-                    fontWeight: FontWeight.w800,
-                    color: _emerald,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  s.t('hub_caption'),
-                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
-                ),
-                const SizedBox(height: 28),
-                Material(
+              ),
+              const SizedBox(height: 14),
+              Text(
+                s.t('hub_title'),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontSize: 32,
+                  height: 1.25,
+                  fontWeight: FontWeight.w800,
                   color: _emerald,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Material(
+                color: _emerald,
+                borderRadius: BorderRadius.circular(12),
+                child: InkWell(
+                  key: const Key('home_round'),
                   borderRadius: BorderRadius.circular(12),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: onStart,
-                    child: Padding(
-                      padding: const EdgeInsets.all(22),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                border: Border.all(color: _gold),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: const Padding(
-                                padding: EdgeInsets.all(9),
-                                child: Icon(
-                                  Icons.menu_book_outlined,
-                                  color: _gold,
-                                  size: 24,
-                                ),
-                              ),
+                  onTap: onStart,
+                  child: Padding(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          s.t('hub_round'),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          s.t('hub_round_sub'),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            height: 1.5,
+                            color: const Color(0xFFEEF2E9),
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        FilledButton(
+                          onPressed: onStart,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: _gold,
+                            foregroundColor: _emerald,
+                            minimumSize: const Size.fromHeight(48),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(6),
                             ),
                           ),
-                          const SizedBox(height: 16),
-                          Text(
-                            s.t('hub_round'),
-                            style: theme.textTheme.titleLarge?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            s.t('hub_round_sub'),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.5,
-                              color: const Color(0xFFEEF2E9),
-                            ),
-                          ),
-                          const SizedBox(height: 22),
-                          FilledButton(
-                            onPressed: onStart,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: _gold,
-                              foregroundColor: _emerald,
-                              minimumSize: const Size.fromHeight(48),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                            ),
-                            child: Text(s.t('hub_start')),
-                          ),
-                        ],
-                      ),
+                          child: Text(s.t('hub_start')),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 18),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final label in [
-                      s.countLabel(count, 'hub_categories'),
-                      s.countLabel(allQuestions.length, 'hub_questions'),
-                    ])
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: theme.colorScheme.outlineVariant,
-                          ),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 8,
-                          ),
-                          child: Text(label),
-                        ),
-                      ),
-                  ],
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('home_daily'),
+                onPressed: onDaily,
+                icon: const Icon(Icons.today_outlined),
+                label: Text(s.t('daily_intro')),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
                 ),
-                const SizedBox(height: 22),
-                Text(
-                  s.t('disclaimer'),
-                  style: theme.textTheme.bodySmall?.copyWith(height: 1.65),
-                ),
-                // Below the start card on purpose: a first-run reader meets it
-                // after the main action, and adding it above moved that action
-                // off a small screen.
-                if (showNotice) ...[
-                  const SizedBox(height: 20),
-                  _ArabicNotice(
-                    s: s,
-                    translated: translationsEn.length,
-                    total: allQuestions.length,
-                    onDismiss: onDismissNotice,
-                  ),
-                ],
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -822,6 +753,12 @@ class PlayPage extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.all(16),
     children: [
+      _ArabicNotice(
+        s: s,
+        translated: translationsEn.length,
+        total: allQuestions.length,
+      ),
+      const SizedBox(height: 12),
       for (final cat in cats)
         if (byCat(cat).length >= 10) ...[
           ListTile(

@@ -21,15 +21,23 @@ void main() {
     expect(find.text(S('ar').t('choose_cat')), findsOneWidget);
   });
 
-  testWidgets('the counts on the hub are labels, not chips', (t) async {
+  testWidgets('the home is a choice, and the counts live on the list', (
+    t,
+  ) async {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
-    expect(find.byType(Chip), findsNothing);
+    // The home carries no counts: it is the choice, and nothing else.
     final s = S('ar');
+    expect(find.byType(Chip), findsNothing);
     expect(
-      find.text(
-        s.countLabel(allQuestions.length, 'hub_questions'),
-      ),
+      find.text(s.countLabel(allQuestions.length, 'hub_questions')),
+      findsNothing,
+    );
+    // The category list is where a count belongs: one row, one number.
+    await tapVisible(t, find.text(s.t('hub_start')));
+    await t.pumpAndSettle();
+    expect(
+      find.text(s.countLabel(byCat('quran').length, 'questions_count')),
       findsOneWidget,
     );
   });
