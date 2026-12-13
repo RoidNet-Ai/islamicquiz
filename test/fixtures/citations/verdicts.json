@@ -192,7 +192,7 @@
     },
     "ak39_e1": {
       "ref": "h:bukhari:6116",
-      "digest": "920d614d3537a534494ba52d2a661299ca2ae6957380bd5e975ad92ecb8df7ea",
+      "digest": "c8d35a0553777ea9fb444be28760cbfab5d83ad120e736d4a0bb6f05a7618218",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -296,7 +296,7 @@
     },
     "ak41_m1": {
       "ref": "h:muslim:2589",
-      "digest": "80ec4e0d762ccc1b9fa6f17bff197431e8930f568128cfd88ee28c2863fbab97",
+      "digest": "d6f6dc5bb4b7b6806088752bca605f5a51f1585bf36f2104c1eb642d013aaa07",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
@@ -504,7 +504,7 @@
     },
     "ak49_e2": {
       "ref": "4:36",
-      "digest": "92a35cb9000a75729300430eeebb9366287fe5e98778564c3b4acf827d0e99df",
+      "digest": "9ff13c88d794ca6854b5251b82e733fce331ee79ae777d20b09cd55553bc9cc5",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1536,9 +1536,19 @@
     },
     "aq14_m3": {
       "ref": "21:47",
-      "digest": "e5f3c52e4bf4aea27fa86c1eb614037f3673873abc315778473206eff5562f4d",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "digest": "c3619e0b0c8d04a5c4ed9a19266e5f77c679513fa0e74def041094b37a3219b1",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ونضع الموازين القسط ليوم القيامة»",
+          "ref": "21:47"
+        },
+        {
+          "text": "ونضع الموازين القسط ليوم القيامة",
+          "ref": "21:47"
+        }
+      ]
     },
     "aq15_e1": {
       "ref": "h:muslim:8a",
@@ -2160,7 +2170,7 @@
     },
     "fi6_m7": {
       "ref": "h:muslim:1164a",
-      "digest": "db2bf08bfab21d1cd6826037253c30586d4ff798061db1db87f2cb1d01bed199",
+      "digest": "290505f9299b54d405ff59b010833f53c7b2bfacfc7116a0c4892326211adb53",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
@@ -10664,7 +10674,7 @@
     },
     "si7_q1": {
       "ref": "3:144",
-      "digest": "21a73b16193427ee94137216271cb0b8c498fd626bbdddc863d27295518dd66c",
+      "digest": "14834875cc1a113357a3145989ca070de7cce3adcffb09b8e466b6bf98d0738a",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10680,14 +10690,10 @@
     },
     "si7_q10": {
       "ref": "24:11",
-      "digest": "7e91e3d820ca2b5f88e7277372788ebe5a21927dc7967fe94344fc9628117f69",
+      "digest": "925132231dc634e6d076ece32bb98353481ef3d28016eb14a8007fb4ce2cccd1",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
-        {
-          "text": "«لا تحسبوه شرا لكم بل هو خير لكم»",
-          "ref": "24:11"
-        },
         {
           "text": "لا تحسبوه شرا لكم بل هو خير لكم",
           "ref": "24:11"
@@ -10696,7 +10702,7 @@
     },
     "si7_q11": {
       "ref": "33:6",
-      "digest": "6cc019fbd2e9734a4187b82ba6c7adfa3cc2b6f2f1740a99b58f49a1b845c4d2",
+      "digest": "393f62b889f5e198c414894ecc3bfe375f40d2de5a93517feb16da4745fa4412",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10712,7 +10718,7 @@
     },
     "si7_q12": {
       "ref": "26:214",
-      "digest": "5d3843a235ae9f639a508b814042f0c1a5d9435b1e74dbac9ee18d101d73c777",
+      "digest": "b8d8f4ef5a9a82db2025aa762ce6cd4f1d83c98d9f7828b5239e2b5b4f678555",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10744,7 +10750,7 @@
     },
     "si7_q14": {
       "ref": "68:4",
-      "digest": "be85f996f213e1060ba1c44db7ad96c639eeee224e510ed54b5cf99fd3d11aff",
+      "digest": "c0b3d700b9afca9885f52f1fcfe8421ed1c6d7f51f4ed581eefa3893f4f8b019",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10792,7 +10798,7 @@
     },
     "si7_q17": {
       "ref": "39:30",
-      "digest": "f955e5d6068463a7e34278971e07a7ef35b5a4ea023b7abdf5bb09e9b0d1b6ba",
+      "digest": "b56df8f49d62b81ab938352c39bdcfd371cc18fac71b3a22f3ca6fab6cd79d1e",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10840,7 +10846,7 @@
     },
     "si7_q2": {
       "ref": "33:40",
-      "digest": "e9962445d0437135e9542cdc3f4a65310b39eb6960ad9df7870bcbd416e5d3ac",
+      "digest": "e5ded1815830309c1f00ad00499501801a75fea28412190fbf74d4b7ff661f00",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10856,7 +10862,7 @@
     },
     "si7_q20": {
       "ref": "33:21",
-      "digest": "519d7a2b153b7f0a361c2b356b2c947b0ba86f18c50dacbca0373545a4580be4",
+      "digest": "834d2736cf1fe81892c198ccb097c45581f2e5ada524d5a571bf457249aaee7f",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11032,7 +11038,7 @@
     },
     "si7_q30": {
       "ref": "73:15",
-      "digest": "69fc1003ef9a07f62de6cac168062fe63313a21c7323dceea3f29681a1b88de9",
+      "digest": "831dd309ad01d5a1a9df59f3e1670babf6e7da1c9b4e2422a80c77413ff6e267",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11080,7 +11086,7 @@
     },
     "si7_q33": {
       "ref": "33:45",
-      "digest": "9a3b13a087bd6069f9d09404ee1a93c5138517ffbedbca9845b5289f56894156",
+      "digest": "90892f6a96acce6e4716dcfe0c1ac13d84d34f95d0902bce0be57cb6b966fd48",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11144,7 +11150,7 @@
     },
     "si7_q37": {
       "ref": "2:143",
-      "digest": "5d1afcd3a2cc723f2742df5d8b8923ffa7d707e07bcd03dd2abbb49bd1b96d1a",
+      "digest": "add88d39197ceab74cadaad566d19a0d56f2491004e7d3b5431df52134d1e506",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11416,7 +11422,7 @@
     },
     "si7_r16": {
       "ref": "61:4",
-      "digest": "15e1f4227ff54d628353e12e7dfe83aadb700f926bcdb9420d059830fff27c86",
+      "digest": "2da0a539eeae0c68584d51cc191a2086017351c83b89fcc0b0322af4ccfb0dac",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11756,7 +11762,7 @@
     },
     "si7_r35": {
       "ref": "4:59",
-      "digest": "a24e073338b868813894c5da39f2404518731a9a9d7f742c54cfa71ddbcefe56",
+      "digest": "fcc0b05212e7f2cbf2f9c5e358d4d1d7219f870d826ac6ce9f517476b262991b",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11772,7 +11778,7 @@
     },
     "si7_r36": {
       "ref": "24:54",
-      "digest": "86b74893c26f04078e0d4fb26883d426411e0345368378ed4132ab0f8399af73",
+      "digest": "4a6624f797d42769567a2a7014365e81560459fefb0facd5e459e2f727f571a8",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -11948,7 +11954,7 @@
     },
     "si7_s1": {
       "ref": "4:65",
-      "digest": "ae3d346d67b14528b8951558cca986238f6884fa018d233f400a58cae343ff8b",
+      "digest": "85ba7d535c3cb4e29afcc6029f8c7f7e17845a2ce95d54a9e640ea17fb769a42",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -12124,7 +12130,7 @@
     },
     "si7_s2": {
       "ref": "4:80",
-      "digest": "dae7ebb12838a48975baff3da587bbc54e7340ac8e12aec554f8c3bced7d20c4",
+      "digest": "d5e0152459b225b3063f1425b95ac4868d5b19a9bba0bf4174652e5c5d827547",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [

@@ -81,3 +81,26 @@ python3 tool/audit_citations.py /tmp/compiled.json --write
 
 The audit tool regenerates `test/fixtures/citations/verdicts.json`; never edit
 that file by hand. It needs `.citation-corpora/`, which is not in the repo.
+
+## Ask versus key
+
+`test/question_form_test.dart`
+
+| Guard | Checked | What it proves |
+| --- | --- | --- |
+| The interrogative at the head of a question matches the shape of its key | 1,143 questions | A student who knows the verse finds the answer in the form the question asked for |
+
+The rules: «بم» needs a «بـ» or «كـ» answer, and a noun rather than a clause,
+unless the verb takes «بأن» (وصف، أخبر، جعل، شبّه، نبّأ، عرّف، بيّن، استجاب،
+وعد، أمر، طمأن); «علام» needs «على» or «أن»; «لماذا» needs «لأن» or «لـ»;
+«هل» needs «نعم» or «لا»; «كم» needs a number; «ما» must not be answered with a
+«بـ» phrase. The test asserts its denominator, so a scan that sees no questions
+fails instead of passing.
+
+What it does not prove is sense. si7_s1 asked «بم أقسم الله» (by what did He
+swear) and keyed what He swore to. The citation audit passed it because the
+quote is exact and the source line is right; only reading the ask against the
+key shows that a student looks for «بربك» and finds nothing. The item was
+rewritten to «ما الذي أقسم الله عليه», and 19 more items in the bank had the
+same relation wrong. The form rule and the manual read are two different passes
+and both are needed: the rule catches shapes, the read catches meaning.
