@@ -446,63 +446,65 @@ class _QuizHub extends StatelessWidget {
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
                 ),
                 const SizedBox(height: 28),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: _emerald,
+                Material(
+                  color: _emerald,
+                  borderRadius: BorderRadius.circular(12),
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(22),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: _gold),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: const Padding(
-                              padding: EdgeInsets.all(9),
-                              child: Icon(
-                                Icons.menu_book_outlined,
-                                color: _gold,
-                                size: 24,
+                    onTap: onStart,
+                    child: Padding(
+                      padding: const EdgeInsets.all(22),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: _gold),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: const Padding(
+                                padding: EdgeInsets.all(9),
+                                child: Icon(
+                                  Icons.menu_book_outlined,
+                                  color: _gold,
+                                  size: 24,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          s.t('hub_round'),
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          s.t('hub_round_sub'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            height: 1.5,
-                            color: const Color(0xFFEEF2E9),
-                          ),
-                        ),
-                        const SizedBox(height: 22),
-                        FilledButton(
-                          onPressed: onStart,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: _gold,
-                            foregroundColor: _emerald,
-                            minimumSize: const Size.fromHeight(48),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6),
+                          const SizedBox(height: 16),
+                          Text(
+                            s.t('hub_round'),
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
-                          child: Text(s.t('hub_start')),
-                        ),
-                      ],
+                          const SizedBox(height: 8),
+                          Text(
+                            s.t('hub_round_sub'),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              height: 1.5,
+                              color: const Color(0xFFEEF2E9),
+                            ),
+                          ),
+                          const SizedBox(height: 22),
+                          FilledButton(
+                            onPressed: onStart,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: _gold,
+                              foregroundColor: _emerald,
+                              minimumSize: const Size.fromHeight(48),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            child: Text(s.t('hub_start')),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -511,20 +513,27 @@ class _QuizHub extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    Chip(
-                      label: Text(
-                        s
-                            .t('hub_categories')
-                            .replaceAll('{n}', s.digits(count)),
+                    for (final label in [
+                      s.t('hub_categories').replaceAll('{n}', s.digits(count)),
+                      s
+                          .t('hub_questions')
+                          .replaceAll('{n}', s.digits(allQuestions.length)),
+                    ])
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: theme.colorScheme.outlineVariant,
+                          ),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          child: Text(label),
+                        ),
                       ),
-                    ),
-                    Chip(
-                      label: Text(
-                        s
-                            .t('hub_questions')
-                            .replaceAll('{n}', s.digits(allQuestions.length)),
-                      ),
-                    ),
                   ],
                 ),
                 const SizedBox(height: 22),

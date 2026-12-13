@@ -176,15 +176,21 @@ class RoidnetSettingsSection extends StatelessWidget {
           onTap: () => _roidnetLaunch(AppConfig.roidnetUrl),
         ),
       );
+      // Plain footer text: this row sits under a list of tappable rows, so it
+      // must not borrow their shape and invite a tap that does nothing.
       tiles.add(
-        ListTile(
-          leading: const Icon(Icons.info_outline),
-          title: Text(t('dev')),
-          subtitle: FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
-            builder: (c, snap) => Text(
-              '${t('version')}: ${S(code).numberIdentifier(snap.data?.version ?? '')}',
-            ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: Row(
+            children: [
+              Expanded(child: Text(t('dev'))),
+              FutureBuilder<PackageInfo>(
+                future: PackageInfo.fromPlatform(),
+                builder: (c, snap) => Text(
+                  '${t('version')}: ${S(code).numberIdentifier(snap.data?.version ?? '')}',
+                ),
+              ),
+            ],
           ),
         ),
       );
