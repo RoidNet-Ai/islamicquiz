@@ -251,10 +251,14 @@ class QuizSession extends StatefulWidget {
     required this.onDone,
     this.label,
     this.doneLabel,
+    this.contextLabel,
     this.onRoundComplete,
   });
   final S s;
   final List<Q> qs;
+  /// What this round was: the category name, or today's round. The result
+  /// screen says it back, so a result never arrives without its subject.
+  final String? contextLabel;
   final void Function(int score, int total) onDone;
   final String? label;
   final String? doneLabel;
@@ -344,32 +348,56 @@ class _QuizSessionState extends State<QuizSession> {
   Widget build(BuildContext context) {
     final s = widget.s;
     if (_i >= _qs.length) {
+      // A result is a moment, so the score stays centred; the actions are
+      // full-width bars like every other primary action in the app.
       return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            RoundCount(
-              strings: s,
-              label: 'finish',
-              current: _score,
-              total: _qs.length,
-              result: true,
-            ),
-            if (_missed.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text("${s.t('mistakes_count')}: ${s.digits(_missed.length)}"),
-              const SizedBox(height: 8),
-              FilledButton.tonal(
-                onPressed: _startReview,
-                child: Text(s.t('review_mistakes')),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RoundCount(
+                strings: s,
+                label: 'finish',
+                current: _score,
+                total: _qs.length,
+                result: true,
+              ),
+              if (widget.contextLabel != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  '${widget.contextLabel!} · '
+                  '${s.countLabel(_qs.length, 'questions_count')}',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey.shade700),
+                ),
+              ],
+              if (_missed.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(
+                  "${s.t('mistakes_count')}: ${s.digits(_missed.length)}",
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                FilledButton.tonal(
+                  onPressed: _startReview,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  child: Text(s.t('review_mistakes')),
+                ),
+              ],
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: () => widget.onDone(_score, _qs.length),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                child: Text(widget.doneLabel ?? s.t('restart')),
               ),
             ],
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => widget.onDone(_score, _qs.length),
-              child: Text(widget.doneLabel ?? s.t('restart')),
-            ),
-          ],
+          ),
         ),
       );
     }
@@ -901,6 +929,7 @@ class _CategoryRoundsState extends State<CategoryRounds> {
                     key: ValueKey(_round),
                     s: s,
                     qs: _questions,
+                    contextLabel: s.t(widget.cat),
                     label: _repeats ? s.t('review_round') : null,
                     doneLabel: s.t('next_round'),
                     onRoundComplete: _recordCompletedRound,
@@ -932,6 +961,7 @@ class DailyPage extends StatelessWidget {
       key: ValueKey(DateTime.now().day),
       s: s,
       qs: qs,
+      contextLabel: s.t('tab_daily'),
       label: s.t('daily_intro'),
       doneLabel: s.t('choose_cat'),
       onDone: (_, _) => Navigator.of(context).maybePop(),

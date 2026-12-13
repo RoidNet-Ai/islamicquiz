@@ -35,6 +35,11 @@ void main() {
       }
       expect(firstRound, hasLength(10));
       expect(find.text('${s.t('finish')}: ١٠ من ١٠'), findsOneWidget);
+      // A result says what it is the result of.
+      expect(
+        find.text('${s.t('anbiya')} · ${s.countLabel(10, 'questions_count')}'),
+        findsOneWidget,
+      );
       await tapVisible(
         tester,
         find.widgetWithText(FilledButton, s.t('next_round')),
