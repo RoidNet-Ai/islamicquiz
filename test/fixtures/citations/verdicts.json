@@ -10504,7 +10504,7 @@
     },
     "si7_p1": {
       "ref": "9:40",
-      "digest": "9645c5ab5df0e58dcd014ddeaffd453da6e5022666a82a5fdb36373fe7803c05",
+      "digest": "be04d04e663ce3cbd23fadc98f92da43f4bc9a6e1a037fdd775eeda211d1909b",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10524,7 +10524,7 @@
     },
     "si7_p10": {
       "ref": "9:118",
-      "digest": "ddd679ed03a91d282ff5bf37c46f89b488a4b22e70ea8fb6cbe7542bffdfc0d3",
+      "digest": "9cce96e6d76d7786b48bef09dac95693f4d01cd3763fa16fb5429fd6dee5fe91",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10572,7 +10572,7 @@
     },
     "si7_p4": {
       "ref": "93:6",
-      "digest": "98d78aea40dcab7b45ba802812955e0e4695ad29c361fd8fdfcf07906df6354e",
+      "digest": "2ac885642a2d07d68e95196b03d07ac38c5101cf8d8e46c928fde6b9fc7e84f5",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10588,7 +10588,7 @@
     },
     "si7_p5": {
       "ref": "105:1",
-      "digest": "926dc9ea18fd942ae0c1aa249183f0646df23defa8b9dd5168ff9975a327791e",
+      "digest": "ae65abc461b776bbeeb4d7bb394af9eacb0e90e72f7d3773f2c9670e9e6e5c59",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10604,7 +10604,7 @@
     },
     "si7_p6": {
       "ref": "2:144",
-      "digest": "a5c61919262e46a6b3a8ee766aff8108632f5a74cc05ca857640cee81aaf6612",
+      "digest": "37718c839d6a500d67e75558168e211ca4124d847d2c11d920c25cf95dfe3dce",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -10620,7 +10620,7 @@
     },
     "si7_p7": {
       "ref": "33:10",
-      "digest": "514f1b713e160138f11c4fd6b7eefb012c0d1e6d458fd333468fb439c46a7f44",
+      "digest": "60ebee32c3c3f3a5b01be46d2231d5e7d8ef07ec77ed6216fb607e6956f18125",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
