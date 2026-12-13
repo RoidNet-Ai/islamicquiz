@@ -206,6 +206,20 @@ def as_int(text):
     return value or None
 
 
+def count_facts(verses):
+    """Facts that are counts over the whole corpus rather than a verse.
+
+    «كم مرة ذكر اسم أحمد» cannot be answered by any single verse: it is a count
+    over all 6,236. Counting it here is what makes the item checkable, and the
+    item still names as-Saff 61:6 as the one occurrence.
+    """
+    def occurrences(word):
+        w = norm(word)
+        return sum(1 for _, _, text in verses if w in norm(text).split())
+    return {'ahmad_count': occurrences('أحمد'),
+            'muhammad_count': occurrences('محمد')}
+
+
 def mushaf_facts(verses):
     """The properties of the Mushaf that are facts about the corpus rather
     than statements inside a verse. Each is counted here, so an item that asks
@@ -213,7 +227,8 @@ def mushaf_facts(verses):
     by_s = {}
     for s, _, _ in verses:
         by_s[s] = by_s.get(s, 0) + 1
-    return {
+    facts = count_facts(verses)
+    facts.update({
         'surah_count': len(by_s),
         'ayah_count': len(verses),
         'first_surah': min(by_s),
@@ -221,7 +236,8 @@ def mushaf_facts(verses):
         'surah_after_first': min(by_s) + 1,
         'longest_surah': max(by_s, key=lambda k: by_s[k]),
         'longest_ayah': max(verses, key=lambda v: len(v[2].split()))[0],
-    }
+    })
+    return facts
 
 
 def main():
@@ -287,12 +303,16 @@ def main():
                 undefended.setdefault(cat, []).append(item['id'])
             continue
         refs = refs_of(item['links'])
-        if not refs:
+        # A declared fact is checked whether or not the item also cites a verse:
+        # «how often is the name أحمد used» is a count over the whole corpus and
+        # still names as-Saff 61:6 as the one place it occurs.
+        if not refs or item['id'] in declared:
             fact_name = declared.get(item['id'])
             if fact_name and fact_name in facts:
                 want = facts[fact_name]
                 raw = norm(item['options'][item['answer']])
-                if fact_name in ('surah_count', 'ayah_count', 'juz_count'):
+                if fact_name in ('surah_count', 'ayah_count', 'juz_count',
+                                 'ahmad_count', 'muhammad_count'):
                     ok = as_int(raw) == want
                 else:
                     # A surah fact: the key names that surah, or gives its

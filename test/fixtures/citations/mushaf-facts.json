@@ -1,5 +1,5 @@
 {
-  "_comment": "Which fact about the Madinah Mushaf each of these items asks for. tool/verse_answer_gate.py computes the fact from test/fixtures/citations/quran-simple-clean.txt and compares it with the item's key, so the item is defended by counting rather than by a locator. juz_count is declared because this corpus carries no juz marks: the gate reports it as not derivable instead of passing it.",
+  "_comment": "Which fact about the Madinah Mushaf each of these items asks for. tool/verse_answer_gate.py computes the fact from test/fixtures/citations/quran-simple-clean.txt and compares it with the item's key, so the item is defended by counting rather than by a locator. ahmad_count and muhammad_count are counts over the whole corpus, so an item asking how often a name occurs is defended by counting rather than by a verse. juz_count is declared because this corpus carries no juz marks: the gate reports it as not derivable instead of passing it.",
   "qu_e1": "first_surah",
   "qu_e2": "longest_surah",
   "qu_e3": "surah_count",
@@ -10,5 +10,6 @@
   "qu2_m5": "longest_ayah",
   "stated": {
     "qu_m4": "juz_count"
-  }
+  },
+  "qu14_h1": "ahmad_count"
 }
