@@ -161,7 +161,9 @@ def answer_until_source(category, needle, name, tries=10):
     a Quran verse reference or a hadith reference rather than a fixed string.
     """
     tap('ابدأ جولة')
-    tap(category)
+    # The category row now carries its own count, so its node text is
+    # "الأنبياء\n١١٥ سؤالا" and an exact match no longer finds it.
+    tap(category, exact=False)
     find('السؤال: ١ من ١٠', exact=False)
     for _ in range(tries):
         tap_first_option()
@@ -187,7 +189,7 @@ def main():
     home()
     shot('01-home', 'ابدأ جولة')
     tap('ابدأ جولة')
-    tap('الأنبياء')
+    tap('الأنبياء', exact=False)
     shot('02-question', 'السؤال: ١ من ١٠', exact=False)
     # Answer the first question, then bring the reveal card into view. The next
     # button only exists after an answer, so this fails if the tap did nothing.
