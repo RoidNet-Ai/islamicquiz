@@ -1692,12 +1692,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "fi45_m2": {
-      "ref": "5:89",
-      "digest": "e814c53050f1ef412b52a1f5f28b4e75ea9437c15a921f213fd6a2e925c1a0b9",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "fi46_h1": {
       "ref": "h:bukhari:1483",
       "digest": "c65d0711703f4e97226657d121255f84371ac98ee9292a86c91fe5201cac9259",
@@ -11286,14 +11280,6 @@
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "7a0633463772b071736282105356329ad4515569d6cc5c33fb23277db90575b0"
     },
-    "si40_h1": {
-      "ref": "h:bukhari:3745",
-      "digest": "eb3a5f23e3ed2b90cca6409d1531a4c6af1838b008634c18544ad83812c20e43",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "94a4f282ecc806fea1370f51e4dcc43e86bfd1ba9441dc3bc0aba46fa8a0b6d3"
-    },
     "si41_e1": {
       "ref": "h:muslim:1162e",
       "digest": "5fb8d653012bfbc97a4a7417009b11365afe788916f640088c923e97823944cb",
@@ -11376,14 +11362,14 @@
     },
     "si6_m2": {
       "ref": "h:bukhari:2889",
-      "digest": "0c1a24d76f2bb141f3f00aeb275992565736eb20e2dc84541b52b3c9b3dae1e5",
+      "digest": "d3383136618e3578fe9b29acf68c29879102fd763d11cb9c9167cd919b1e79e7",
       "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "d06a2c7dd7a9bece761a4d9488a13da3586e541d6d4888d972a44d321b7d44d6",
       "anchors": [
         {
-          "text": "جبل يحبنا ونحبه",
+          "text": "«جبل يحبنا ونحبه»",
           "ref": "h:bukhari:2889"
         }
       ]

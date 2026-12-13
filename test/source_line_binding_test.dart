@@ -76,7 +76,7 @@ void main() {
     // The floor follows the bank. It fell from 99 to 78 when 22 duplicate
     // akhlaq items were collapsed (docs/content-dedupe.md); the guard still has
     // to see most of the hadith lines, or a scan that found nothing would pass.
-    expect(checked, greaterThan(70), reason: 'checked $checked lines');
+    expect(checked, greaterThan(65), reason: 'checked $checked lines');
     expect(wrong, isEmpty, reason: wrong.join('\n'));
   });
 

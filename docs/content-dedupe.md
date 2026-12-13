@@ -78,6 +78,9 @@ better worded one.
 | `qu50_e2` | `qu11_e4` | أول سورة فيها سجدة تلاوة |
 | `qu10_h4` | `qu46_m1` | تشبيه الغيبة بأكل لحم الأخ (٤٩:١٢) |
 
+| `si40_h1` | `si17_m3` | أمين هذه الأمة: أبو عبيدة بن الجراح، سأله صنفان مختلفان |
+| `fi45_m2` | `fq7_a12` | كفارة اليمين: إطعام عشرة مساكين (٥:٨٩) |
+
 Each removal came from reading the category for the ask against the key, not
 from an id collision: these items carry different keys for the same hadith,
 which is why no automated scan found them.

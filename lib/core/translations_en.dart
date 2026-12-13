@@ -609,18 +609,6 @@ const translationsEn = <String, QEn>{
     'Al-Bukhari reports that Umar ibn al-Khattab mentioned the suggestion of the veil and the coming down of the verse.',
     provenance: 'hadith',
   ),
-  'si40_h1': QEn(
-    'Which Companion did the Prophet ﷺ name the trustworthy one of this community?',
-    [
-      'Hudhayfah ibn al-Yaman',
-      'Sa\'d ibn Muadh',
-      'Abu Ubaydah',
-      'Muadh ibn Jabal',
-    ],
-    2,
-    'The hadith names Abu Ubaydah the trustworthy one of this community.',
-    provenance: 'hadith',
-  ),
   'si41_e1': QEn(
     'Which day did the Prophet ﷺ say he was born on, in the hadith of Abu Qatadah?',
     [
