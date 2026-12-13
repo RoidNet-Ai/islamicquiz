@@ -3219,8 +3219,8 @@ const reviewedQuestions = <Q>[
     ['خمسة', 'سبعة', 'أربعة', 'ستة'],
     3,
     'قال النبي ﷺ في جوابه عن الإيمان: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره»، وهي ستة أمور.',
-    'صحيح مسلم، حديث ٨a',
-    'Sahih Muslim, hadith 8a',
+    'صحيح مسلم، حديث ٨a (رواية يحيى بن يعمر التي فيها حديث جبريل)',
+    'Sahih Muslim, hadith 8a (the Yahya ibn Yaʿmar narration, which contains the Jibril exchange)',
     ['https://sunnah.com/muslim:8a'],
   ),
   Q(
@@ -3235,8 +3235,8 @@ const reviewedQuestions = <Q>[
     ],
     0,
     'ذكر النبي ﷺ الملائكة في جوابه عن الإيمان: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره».',
-    'صحيح مسلم، حديث ٨a',
-    'Sahih Muslim, hadith 8a',
+    'صحيح مسلم، حديث ٨a (رواية يحيى بن يعمر التي فيها حديث جبريل)',
+    'Sahih Muslim, hadith 8a (the Yahya ibn Yaʿmar narration, which contains the Jibril exchange)',
     ['https://sunnah.com/muslim:8a'],
   ),
   Q(
@@ -3246,8 +3246,8 @@ const reviewedQuestions = <Q>[
     ['الإيمان بالكتب', 'الإيمان بالقدر', 'الإيمان بالله', 'الإيمان بالملائكة'],
     2,
     'بدأ النبي ﷺ جوابه عن الإيمان: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره». فذكر الإيمان بالله أولًا.',
-    'صحيح مسلم، حديث ٨a',
-    'Sahih Muslim, hadith 8a',
+    'صحيح مسلم، حديث ٨a (رواية يحيى بن يعمر التي فيها حديث جبريل)',
+    'Sahih Muslim, hadith 8a (the Yahya ibn Yaʿmar narration, which contains the Jibril exchange)',
     ['https://sunnah.com/muslim:8a'],
   ),
   Q(
@@ -3257,8 +3257,8 @@ const reviewedQuestions = <Q>[
     ['السادس', 'الثالث', 'الأول', 'الرابع'],
     0,
     'ختم النبي ﷺ جوابه عن الإيمان: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره». فذكر القدر سادسًا وآخرًا.',
-    'صحيح مسلم، حديث ٨a',
-    'Sahih Muslim, hadith 8a',
+    'صحيح مسلم، حديث ٨a (رواية يحيى بن يعمر التي فيها حديث جبريل)',
+    'Sahih Muslim, hadith 8a (the Yahya ibn Yaʿmar narration, which contains the Jibril exchange)',
     ['https://sunnah.com/muslim:8a'],
   ),
   Q(

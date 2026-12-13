@@ -10,15 +10,32 @@ copyright block. It is a test fixture, not a Flutter runtime asset.
 
 To refresh an audit: run `dart tool/export_citation_records.dart > /tmp/quiz-citations.json`,
 then `python3 tool/audit_citations.py /tmp/quiz-citations.json --write` and review
-all changes. Supply the locally authorized Arabic test inputs in the ignored
-`.citation-corpora/` directory, or point `--hadith` to an alternate private
-directory. Use the Arabic Hadith API v1 `bukhari.json`, `tirmidhi.json` and
-`abudawud.json` editions; their sequential numbering matches the audited
-cited locators. For `muslim-sunnah-exact.json`, use a JSON object keyed by
-exact Sunnah.com locator including any letter suffix. The Arabic Hadith API
-Muslim index uses different numbering; substituting it silently would be
-wrong. That text is never checked into the repository. Only verdicts and
-content hashes are stored for the hadith corpus.
+all changes.
+
+## Where a hadith item's text comes from
+
+The item's own text, checked into the repository, comes first:
+`test/fixtures/citations/hadith-texts.json`, one entry per item, holding the
+matn, the collection, the number, the page URL and the fetch date. An item with
+no stored text is reported `unverified` and fails the citation test. It is an
+item nobody can check, so it does not pass.
+
+`test/fixtures/citations/hadith-variants.json` holds the text of a lettered
+locator (`muslim:1162e`) under that locator, for items that cite one.
+
+**A locator matches only itself.** A lettered locator is a different report from
+the bare number, and the page's first variant can lack the clause the lettered
+item cites. There is no fallback from `1162e` to `1162`: a locator with no
+stored text of its own is unverified, whatever else is on the page. This rule
+exists because a fallback once turned a miscited item into a passing one.
+
+A private corpus directory (`.citation-corpus`/`--hadith`) only fills gaps, for
+example the Bukhari, Tirmidhi and Abu Dawud editions from the Arabic Hadith API
+v1, whose sequential numbering matches the audited locators, and for the
+matcher's own cases. It never overrides a stored text, and nothing passes
+because a corpus happens to be on the machine. For the Muslim edition use exact
+Sunnah.com locator pages, letter suffix included; the Arabic Hadith API's Muslim
+index uses different numbering and substituting it silently would be wrong.
 
 `verified_quotation` and `verified_range_quotation` require contiguous
 matching for text marked as a direct quotation under plain-to-Uthmani

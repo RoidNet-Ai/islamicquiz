@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Offline audit of the compiled quiz records. See docs/citation-audit.md."""
+"""Offline audit of the compiled quiz records. See docs/citation-audit.md.
+
+A locator matches only itself. A lettered locator (muslim:1162e) is a different
+report from the bare number (muslim:1162), and the page's first variant can lack
+the clause the lettered item cites. So a locator with no stored text of its own
+is unverified, whatever else is on the page - there is no fallback. That one
+rule is what keeps a green run from being a run that could not fail.
+"""
 import argparse
 import hashlib
 import json
@@ -165,7 +172,12 @@ def hadith_read(directory):
         if p.exists():
             for row in json.loads(p.read_text())['hadiths']:
                 hadith[(name, str(row['hadithnumber']))] = row['text']
-    exact = directory / 'muslim-sunnah-exact.json'
+    variants = FIXTURES / 'hadith-variants.json'
+    if variants.exists():
+        for entry in json.loads(variants.read_text()).values():
+            if entry.get('text'):
+                hadith[(entry['collection'], str(entry['number']))] = entry['text']
+    exact = FIXTURES / 'muslim-sunnah-exact.json'
     if exact.exists():
         for key, text in json.loads(exact.read_text()).items():
             hadith[('muslim', key)] = text
@@ -234,14 +246,15 @@ def check_matcher_cases(chapters, simple):
 
 
 def hadith_text(hadith, collection, number):
-    """The stored text for a locator. A lettered locator (muslim:2053a) falls
-    back to the page's own number, because the page for muslim:2053 carries the
-    narration the item cites and records which variant it is."""
-    text = hadith.get((collection, number))
-    if text:
-        return text
-    bare = re.sub(r'[a-z]+$', '', number)
-    return hadith.get((collection, bare))
+    """The stored text for a locator, and for that locator only.
+
+    A locator matches only itself. A lettered locator (muslim:1162e) is a
+    different report from the bare number (muslim:1162): the page's first
+    variant can lack the clause the lettered item cites, which is exactly how a
+    miscited item passed once. So there is no fallback here. An item whose own
+    locator has no stored text is unverified, whatever else is on the page.
+    """
+    return hadith.get((collection, number))
 
 
 def check_hadith_matcher(hadith):
