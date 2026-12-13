@@ -9468,7 +9468,7 @@
     },
     "qu17_h2": {
       "ref": "51:1",
-      "digest": "b4f65b8cae1b36ec71a5d437618a0b1f6f3c20177f64d5499f91eca1a03ea7ab",
+      "digest": "a10e0f97eae7d806fb2922169e0daeabab666f378c9e00e63ef72bbca1dfe043",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -9540,15 +9540,9 @@
     },
     "qu18_m4": {
       "ref": "23:1",
-      "digest": "45a2ab4e5f6012283c1e684d97a88917445d68f7fe0bd1f6d5fd726682a82bfb",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "قد أفلح المؤمنون",
-          "ref": "23:1"
-        }
-      ]
+      "digest": "9335a1220237c3012926b123557e5f182f30993b6289d60272301643bcdfaca9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "qu2_e2": {
       "ref": "m:aya-count",
@@ -9748,18 +9742,6 @@
       "kind": "edition_reference",
       "verdict": "pass"
     },
-    "qu43_e2": {
-      "ref": "23:1",
-      "digest": "46b6d24d82210810802a1b080e5a198032f04eb5e759a6d3a3636fa66cec5681",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "قد أفلح المؤمنون",
-          "ref": "23:1"
-        }
-      ]
-    },
     "qu43_e3": {
       "ref": "2:196",
       "digest": "56219ce415a41a4aa2fc22f1e4f4ee9c1b22e5b338b889e61345babf5b8dc412",
@@ -9780,15 +9762,9 @@
     },
     "qu43_h2": {
       "ref": "63:1",
-      "digest": "10628dbdba613bb90be72978ac1579beddf0500cb5981f3b0fefc82103f888bb",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "إذا جاءك المنافقون",
-          "ref": "63:1"
-        }
-      ]
+      "digest": "364e9855161845b1d7cc23d3bc2c3f25fa9c6ee14dce7b9e6771f0619c1f6b67",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "qu43_m1": {
       "ref": "12:1",

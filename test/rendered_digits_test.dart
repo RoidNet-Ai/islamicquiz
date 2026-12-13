@@ -57,7 +57,10 @@ void main() {
   testWidgets('the hub shows its counts in Arabic-Indic digits', (t) async {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
-    expect(find.textContaining('١٠١٨'), findsOneWidget);
+    expect(
+      find.textContaining(S('ar').digits(allQuestions.length)),
+      findsOneWidget,
+    );
     expectNoLatinDigits(t, 'hub');
   });
 
