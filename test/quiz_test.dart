@@ -60,6 +60,32 @@ void main() {
     expect(c.map((q) => q.id).toList(), isNot(a.map((q) => q.id).toList()));
   });
 
+  test('a neighbour-verse question never answers with the quoted verse', () {
+    String bare(String text) => text
+        .replaceAll(RegExp(r'[\u064B-\u0652\u0670\u06D6-\u06ED]'), '')
+        .replaceAll(RegExp(r'[\u00AB\u00BB".,\u060C\u061F?!:()\[\]]'), '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    final problems = <String>[];
+    for (final q in generatedQuranQuestions) {
+      if (!q.id.startsWith('gen_before_') && !q.id.startsWith('gen_after_')) {
+        continue;
+      }
+      final quote = RegExp(r'\u00AB([^\u00BB]+)\u00BB')
+          .firstMatch(q.q)
+          ?.group(1);
+      if (quote == null) continue;
+      final answer = bare(q.options[q.answer]);
+      final quoted = bare(quote);
+      // ثم كلا سوف تعلمون against كلا سوف تعلمون reads as the same verse twice.
+      if (answer == quoted ||
+          (quoted.endsWith(answer) && quoted.length - answer.length <= 3)) {
+        problems.add('${q.id}: answer repeats the quoted verse');
+      }
+    }
+    expect(problems, isEmpty, reason: problems.join('\n'));
+  });
+
   test('a daily set draws from every category, not one block of the bank', () {
     for (final day in [
       DateTime(2026, 12, 13),
