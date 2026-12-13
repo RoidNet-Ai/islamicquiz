@@ -48,7 +48,7 @@
     },
     "ak13_e1": {
       "ref": "68:4",
-      "digest": "3b05aab641600c0e96f3b909b8461e19107399c7daf7cdc5ba2178f80a79a15a",
+      "digest": "09adba15a2169ce79d50e12fc7c25babf5c4fd1ec09e8df37bb81d079e224dfb",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -70,7 +70,7 @@
     },
     "ak14_e1": {
       "ref": "17:23",
-      "digest": "a6408e29de3093f30ae831283acc7053617921e0f30d122b14e40f9835ce59d0",
+      "digest": "ffade38929246ff5a4dea8a9d26b37aae4507ec2c36aeb02d65f9ef3d8e46107",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -84,7 +84,7 @@
     },
     "ak14_e3": {
       "ref": "49:12",
-      "digest": "27011c5624578b7c66717c6ba0afd290501c66d192c2c038e67fab175572f048",
+      "digest": "08b900ab674457466296c6744ab3ae4c330840adcee7181caedbacbbf93a952b",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -128,7 +128,7 @@
     },
     "ak15_m1": {
       "ref": "18:39",
-      "digest": "e5402bc9dcd1768d24b104864c199ba956a5c15611bf1af23a8a6ba5db9aa864",
+      "digest": "989e7b52eefaa9c5aad42445d3fefa7a36b015fc2913f4fe436f5f67fa45c38a",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -248,7 +248,7 @@
     },
     "ak40_e1": {
       "ref": "68:4",
-      "digest": "62c77b730d8867d80a3d491bbeeb69b4780ac73b997d45f86cdbaba8f4cee9ce",
+      "digest": "bf4596142df856e1ff9098cec63d4a04a78cc28797a90cd39697f38400e3ce45",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -636,7 +636,7 @@
     },
     "an12_m4": {
       "ref": "7:73-78",
-      "digest": "3655eaf56ecb44b9f8b088283cb74d7f7e4add16ab723b3e7b2f10fc0585dbd1",
+      "digest": "1aed55fef488bdc51fca25f62888e6b7e72301f6dcd22918069f81b8b9f5432d",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -660,7 +660,7 @@
     },
     "an13_h1": {
       "ref": "4:125",
-      "digest": "d869c09ad6ca64f514c45abf9ee93aee8a017373d95dc3af63f86b1335a40a71",
+      "digest": "3ce60e21c92acc1e5cb7a8e6dcbbaa754fea40d7f568c16979666b7c134d68ac",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -714,7 +714,7 @@
     },
     "an14_m3": {
       "ref": "3:52",
-      "digest": "2ce0f6bedca39e8aafed0f62089221e1d2323be6d535ff3a95389406164bcd3e",
+      "digest": "e923c2d98a2b93d22d31f306f11c6874df1aeb2396bb41f90dc3e0b06538238b",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -822,7 +822,7 @@
     },
     "an18_e1": {
       "ref": "20:39",
-      "digest": "9fb0579ca10b80197f7faa18f4f34a05933988ba76af9204906bf395e2c8acb5",
+      "digest": "196b30729f2658202db19443abe4cef1c29cf03ab560da9e85677f730f2f3f36",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -840,7 +840,7 @@
     },
     "an18_m1": {
       "ref": "3:39",
-      "digest": "821ec9b802819512693ce45ed86f206d138d3cdcc6f77957066d464f7a9aa792",
+      "digest": "70a82c472d2ed3938d52f2259e40dc5d1c08df121eafeee5191f734795cf6d30",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -1066,7 +1066,7 @@
     },
     "an43_e1": {
       "ref": "11:37",
-      "digest": "92aaa667c5a09ec19577ffcf22f8b1b6d89573362542d0b7ebc6a7ce1052ae3b",
+      "digest": "c921abfad1f1b871e74327f51199519253d622563d0573716a7cb2b5fcda3a30",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -1306,7 +1306,7 @@
     },
     "an51_h1": {
       "ref": "21:83",
-      "digest": "6428a50e659dd38cfd9be3ec1d7b95d807d27d8cf19e9c36fd3c487c64064037",
+      "digest": "5d32bcb7e34d7f115af86a910948eff3eb828018e7f091cd40a46b79bb612135",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -1660,24 +1660,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "aq40_m3": {
-      "ref": "43:77",
-      "digest": "1f55e8593cd0f4f4d57059e10b3587b875e26b28d043a219a2c6369415b16951",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "aq41_m2": {
-      "ref": "15:44",
-      "digest": "b04c95913b0699f9c44a1c8b479ecb4d791be74ff6f1e55268b9ba55c1d4436f",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "لها سبعة أبواب لكل باب منهم جزء مقسوم",
-          "ref": "15:44"
-        }
-      ]
-    },
     "aq42_e1": {
       "ref": "82:10-12",
       "digest": "d62172a644b97e943df7fe7505f9b386539a86872eaae23a3bcfde82f25d6d98",
@@ -1687,18 +1669,6 @@
         {
           "text": "وإن عليكم لحافظين كراما كاتبين يعلمون ما تفعلون",
           "ref": "82:10-12"
-        }
-      ]
-    },
-    "aq42_e2": {
-      "ref": "69:17",
-      "digest": "9d22cb9d30c25b18186a79b53a7dfa65ec8aec4de3ad68d1bcb1fce4aef550a1",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "ويحمل عرش ربك فوقهم يومئذ ثمانية",
-          "ref": "69:17"
         }
       ]
     },
@@ -1752,21 +1722,9 @@
     },
     "aq43_m3": {
       "ref": "44:51-53",
-      "digest": "b837520ef548ce0b1c90ab1d1fdbbaf9c4a7e2a5ec95c98bbab39b2d11d49533",
+      "digest": "4577ad01dfc9e1213ae702d56f1a0a213cc3a6959d052ce761dc7256ff5f35b0",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "aq46_h2": {
-      "ref": "69:17",
-      "digest": "9d0a4bcd8f6ee6e2d885baa1d7f8bf96ceb211ba9d7b7879ce1e31abd723ee1f",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "ويحمل عرش ربك فوقهم يومئذ ثمانية",
-          "ref": "69:17"
-        }
-      ]
     },
     "aq47_e3": {
       "ref": "32:11",
@@ -1779,18 +1737,6 @@
       "digest": "1e6114af8be14b0daaa78186c494f0b9e752f1d35c57f6dfc4b24a8fd0c49a9f",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "aq49_m1": {
-      "ref": "15:44",
-      "digest": "b10a7f4683591a6a936ac8b02b5237eac5c1af4b813ea7c146075369a69e5e8b",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "لها سبعة أبواب لكل باب منهم جزء مقسوم",
-          "ref": "15:44"
-        }
-      ]
     },
     "aq50_e1": {
       "ref": "33:40",
@@ -1806,7 +1752,7 @@
     },
     "aq50_h1": {
       "ref": "61:6",
-      "digest": "37e645a290f8ddb89c0817a37e54fc7b20dc3b255620f548e4ebe3fb27483901",
+      "digest": "e8fbe3299ee92ca85c8a7e5510baf8b1cadf600c539962d843375ede02d06c03",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -1966,7 +1912,7 @@
     },
     "fi13_h2": {
       "ref": "5:6",
-      "digest": "0a209679fba6cd6dfe5aa3ced75de9bfb51e75f407eef3068837f23b4a754096",
+      "digest": "dce3edbdf8a1418562270c1bee74fea67266c988bd72bb5546fa78c2b1e6fe59",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -2043,12 +1989,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "04a1e0bc4dcdd92ae643017a08853c301057da40565008df0ca1cd9021018ba2"
-    },
-    "fi39_m3": {
-      "ref": "9:60",
-      "digest": "0c1942dbe12e2aca0bcc66039e621e658b603bd00a402f5ed2545a75329c31a8",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "fi40_e1": {
       "ref": "h:bukhari:1333",
@@ -2153,12 +2093,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "d858da1dbf1e73f05981ee23900b934e928b12734dd47027b41d26fa679d8b08"
-    },
-    "fi51_e1": {
-      "ref": "5:6",
-      "digest": "31159b29ca3d7cf350f1288395fdc1a9e70679516c398df1fcafb521b58e85d3",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "fi51_m1": {
       "ref": "h:muslim:752b",
@@ -12242,7 +12176,7 @@
     },
     "si7_s26": {
       "ref": "73:1",
-      "digest": "c1f408e56e7e736138940cf4af7fe712c8b7d3920274ad241755d2fd23419c8e",
+      "digest": "dea43016201fbc14fe35d07a715b2815a4ed099fbd6b4770b9d220c6f5f16855",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -12258,7 +12192,7 @@
     },
     "si7_s27": {
       "ref": "74:1",
-      "digest": "a8e2d6a82b6355820edcdee3e61729731b34e5c7bd797531de9af91e76812ab5",
+      "digest": "c960e5944029f0dd2eb8515bc1c4a8ca6207272608c916b02bb80fd7c1e6f21b",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -12386,7 +12320,7 @@
     },
     "si7_s34": {
       "ref": "96:1",
-      "digest": "b5237c981a603621dee2543dba1e804e4208c8e8689a6768d28632f3d129a7e4",
+      "digest": "cb657c12847cfc8f0485917cf2f86c1b4cb676104f3a2af1d48395c828647fb9",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [

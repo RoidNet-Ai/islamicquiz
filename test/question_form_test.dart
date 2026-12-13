@@ -70,6 +70,12 @@ String? formDefect(String question, String key) {
       return 'سؤال بـ«كم» ومفتاح بلا عدد';
     }
   }
+  if (q.startsWith('بأي')) {
+    // «بأي لقب/لفظ/نداء» asks for a «بـ» phrase, not the bare word.
+    if (!a.startsWith('ب')) {
+      return 'سؤال بـ«بأي» ومفتاح بلا «بـ»';
+    }
+  }
   if (q.startsWith('ما الذي') || q.startsWith('ما هي') || q.startsWith('ما ')) {
     if (a.startsWith('بأن') || a.startsWith('بال') || a.startsWith('بل')) {
       return 'سؤال بـ«ما» ومفتاح جره حرف لا يليق به';
