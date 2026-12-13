@@ -574,7 +574,7 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'si17_m3': QEn(
-    'Which Companion did the Prophet ﷺ call the trustworthy one of this community?',
+    'Which Companion did the Prophet ﷺ say of: «the trustworthy one of this community»?',
     [
       'Abd al-Rahman ibn Awf al-Zuhri',
       'Talhah ibn Ubayd Allah',
@@ -582,7 +582,7 @@ const translationsEn = <String, QEn>{
       'Muadh ibn Jabal',
     ],
     2,
-    'The hadith names Abu Ubaydah ibn al-Jarrah the trustworthy one of this community.',
+    'The Prophet ﷺ said: «for every community there is a trustworthy one, and the trustworthy one of this community is Abu Ubaydah ibn al-Jarrah».',
     provenance: 'hadith',
   ),
   'si17_h1': QEn(
@@ -706,15 +706,15 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'si45_m3': QEn(
-    'Who took the banner at Mutah after the killing of Zayd, Jafar and Ibn Rawahah, and whom the hadith calls a sword of the swords of Allah?',
+    'How did the Prophet ﷺ describe the one who took the banner at Mutah after the killing of Zayd, Jafar and Ibn Rawahah, as in the hadith?',
     [
-      'Abu Ubaydah Amir ibn al-Jarrah',
-      'Amr ibn al-As',
-      'Talhah ibn Ubayd Allah',
-      'Khalid ibn al-Walid',
+      'As a sword of the swords of Allah',
+      'As the trustworthy one of this community',
+      'As the lion of Allah',
+      'As the beloved of the Messenger of Allah',
     ],
-    3,
-    'The hadith mentions that the banner was taken by a sword of the swords of Allah, meaning Khalid ibn al-Walid.',
+    0,
+    'The Prophet ﷺ said: «until the banner was taken by a sword of the swords of Allah, until Allah gave them victory». The one who took it was Khalid ibn al-Walid, as in other reports.',
     provenance: 'hadith',
   ),
   'si51_m1': QEn(

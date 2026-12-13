@@ -11257,12 +11257,18 @@
       "sourceDigest": "1a082af67d85db4528016832bd64c5aaa03eeb887c93a99b0096a10ae3d1182d"
     },
     "si17_m3": {
-      "ref": "h:bukhari:3745",
-      "digest": "8227ea8282a61abb60cb78064762fc865503292d890921d29f586a0499feea39",
-      "kind": "editorial_paraphrase",
+      "ref": "h:bukhari:4382",
+      "digest": "f2aec42b1873645040426a04f3f0b58540e2f0f848494d572ab23908b4f9753b",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "94a4f282ecc806fea1370f51e4dcc43e86bfd1ba9441dc3bc0aba46fa8a0b6d3"
+      "sourceDigest": "b6c2044855defb821d01592456f0c3b639e6f2061f25050a13a30f06620b659d",
+      "anchors": [
+        {
+          "text": "«أمين هذه الأمة»",
+          "ref": "h:bukhari:4382"
+        }
+      ]
     },
     "si18_e1": {
       "ref": "h:abudawud:3607",
@@ -11322,7 +11328,7 @@
     },
     "si45_m3": {
       "ref": "h:bukhari:4262",
-      "digest": "5e0e7d7f7ef17202fddb13cc402b3f28129a15648aaafa827338988a71396109",
+      "digest": "9e42a012acfe30aae7761fd36298b094fcc6b48563fb05fa289626ee1a26724d",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
