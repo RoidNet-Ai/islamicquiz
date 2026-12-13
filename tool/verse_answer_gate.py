@@ -99,10 +99,12 @@ def parse_bank(path):
         options = [o.strip().strip("',") for o in m.group(1).split("',")]
         answer = int(m.group(2))
         rest = body.split(m.group(0))[1]
-        why = rest.split('\n')[1].strip().rstrip(',')
+        quoted = [l.strip() for l in rest.split('\n') if l.strip().startswith("'")]
+        why = quoted[0].rstrip(',') if quoted else ''
+        srcar = quoted[1].rstrip(',') if len(quoted) > 1 else ''
         links = re.findall(r"'(https://quran\.com/[^']+)'", body)
         out.append(dict(id=qid, cat=cat, stem=stem, options=options,
-                        answer=answer, why=why, links=links))
+                        answer=answer, why=why, srcar=srcar, links=links))
     return out
 
 

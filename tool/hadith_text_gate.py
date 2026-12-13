@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Hadith-text gate: does the hadith the item cites contain the answer?
+
+The verse gate asks this of Quran items. This asks it of the hadith items, and
+it asks it of a text the item carries rather than of a corpus outside the repo:
+test/fixtures/citations/hadith-texts.json holds, per item id, the matn of the
+single hadith that item cites, with its collection, its number, the sunnah.com
+URL and the date it was fetched.
+
+Why stored per item: the audit's hadith corpus is deliberately not in the repo,
+so an item whose text lives only outside cannot be re-checked by anyone who
+clones this repository. Sixty-three matns are a few kilobytes.
+
+    python3 tool/hadith_text_gate.py [--examples N]
+
+Per hadith item:
+  defended   the stored text contains the key's words
+  missing    no stored text - the item cannot be checked, which is the state
+             this gate exists to make visible
+  key_missing  a text is stored and does not contain the key: either the key is
+             a gloss of the hadith rather than its words, or the item is wrong
+"""
+import argparse
+import json
+import re
+import sys
+
+sys.path.insert(0, 'tool')
+from verse_answer_gate import core, norm, parse_bank  # noqa: E402
+
+TEXTS = 'test/fixtures/citations/hadith-texts.json'
+COLLECTIONS = {
+    'صحيح البخاري': 'bukhari',
+    'صحيح مسلم': 'muslim',
+    'جامع الترمذي': 'tirmidhi',
+    'سنن أبي داود': 'abudawud',
+}
+
+
+def stem(word):
+    for pre in ('ال', 'وال', 'بال'):
+        if word.startswith(pre) and len(word) > len(pre) + 2:
+            word = word[len(pre):]
+            break
+    for suf in ('ها', 'هم', 'ه', 'ات', 'ون', 'ين', 'ا'):
+        if word.endswith(suf) and len(word) > len(suf) + 2:
+            word = word[:-len(suf)]
+            break
+    return word
+
+
+def contains(text, key):
+    nt = norm(text)
+    tokens = set(nt.split())
+    stems = {stem(t) for t in tokens}
+    words = [w for w in key.split() if len(w) >= 3]
+    if key and key in nt:
+        return True
+    if not words:
+        return False
+    for w in words:
+        if w in nt or any(w in t for t in tokens if len(t) >= len(w)):
+            continue
+        if stem(w) in stems or stem(w) in nt:
+            continue
+        return False
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--examples', type=int, default=8)
+    args = ap.parse_args()
+
+    bank = parse_bank('lib/core/questions.dart')
+    texts = json.load(open(TEXTS, encoding='utf-8'))
+    hadith_items = [i for i in bank
+                    if not any('quran.com' in l for l in i['links'])]
+
+    counts = dict(defended=0, missing=0, key_missing=0, no_ref=0)
+    by_collection = {}
+    missing, key_missing = [], []
+    for item in hadith_items:
+        entry = texts.get(item['id'])
+        if not entry:
+            # A Mushaf item has no hadith to store.
+            if 'مصحف' in (item.get('srcar') or ''):
+                counts['no_ref'] += 1
+                continue
+            counts['missing'] += 1
+            missing.append(item['id'])
+            continue
+        coll = entry['collection']
+        by_collection.setdefault(coll, dict(defended=0, key_missing=0))
+        key = core(item['options'][item['answer']])
+        if contains(entry['text'], key):
+            counts['defended'] += 1
+            by_collection[coll]['defended'] += 1
+        else:
+            counts['key_missing'] += 1
+            by_collection[coll]['key_missing'] += 1
+            key_missing.append((item['id'], coll, entry['number'], key))
+
+    print(f'hadith items: {len(hadith_items)}; stored texts: {len(texts)}\n')
+    print(f"defended {counts['defended']}   missing {counts['missing']}   "
+          f"key_missing {counts['key_missing']}   mushaf {counts['no_ref']}")
+    print('\nby collection:')
+    for coll in sorted(by_collection):
+        c = by_collection[coll]
+        print(f"  {coll:10} defended {c['defended']:>3}  key_missing {c['key_missing']:>3}")
+    if missing:
+        print(f'\nno stored text ({len(missing)}): {", ".join(missing[:args.examples])}'
+              + (' ...' if len(missing) > args.examples else ''))
+    if key_missing:
+        print(f'\nstored text does not contain the key ({len(key_missing)}):')
+        for row in key_missing[:args.examples]:
+            print(f'  {row[0]}: {row[1]}:{row[2]}  key «{row[3]}»')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
