@@ -24,7 +24,7 @@ def candidates():
     return list(ElementTree.fromstring(data).iter('node'))
 
 
-def find(label, *, exact=True, seconds=32):
+def find(label, *, exact=True, seconds=32, _retry=True):
     deadline = time.monotonic() + seconds
     visible = []
     while time.monotonic() < deadline:
@@ -40,6 +40,10 @@ def find(label, *, exact=True, seconds=32):
         except (subprocess.SubprocessError, ElementTree.ParseError):
             pass
         time.sleep(0.7)
+    # One retry after clearing a launcher dialog; never for the dialog's own
+    # probe, which would loop.
+    if _retry and dismiss_dialogs():
+        return find(label, exact=exact, seconds=seconds, _retry=False)
     raise AssertionError(f'Screen did not contain {label!r}; visible: {visible!r}')
 
 
