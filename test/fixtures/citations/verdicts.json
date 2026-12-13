@@ -10661,6 +10661,646 @@
           "ref": "3:121"
         }
       ]
+    },
+    "si7_q1": {
+      "ref": "3:144",
+      "digest": "21a73b16193427ee94137216271cb0b8c498fd626bbdddc863d27295518dd66c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وما محمد إلا رسول قد خلت من قبله الرسل»",
+          "ref": "3:144"
+        },
+        {
+          "text": "وما محمد إلا رسول قد خلت من قبله الرسل",
+          "ref": "3:144"
+        }
+      ]
+    },
+    "si7_q10": {
+      "ref": "24:11",
+      "digest": "7e91e3d820ca2b5f88e7277372788ebe5a21927dc7967fe94344fc9628117f69",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«لا تحسبوه شرا لكم بل هو خير لكم»",
+          "ref": "24:11"
+        },
+        {
+          "text": "لا تحسبوه شرا لكم بل هو خير لكم",
+          "ref": "24:11"
+        }
+      ]
+    },
+    "si7_q11": {
+      "ref": "33:6",
+      "digest": "6cc019fbd2e9734a4187b82ba6c7adfa3cc2b6f2f1740a99b58f49a1b845c4d2",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأزواجه أمهاتهم»",
+          "ref": "33:6"
+        },
+        {
+          "text": "وأزواجه أمهاتهم",
+          "ref": "33:6"
+        }
+      ]
+    },
+    "si7_q12": {
+      "ref": "26:214",
+      "digest": "5d3843a235ae9f639a508b814042f0c1a5d9435b1e74dbac9ee18d101d73c777",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأنذر عشيرتك الأقربين»",
+          "ref": "26:214"
+        },
+        {
+          "text": "وأنذر عشيرتك الأقربين",
+          "ref": "26:214"
+        }
+      ]
+    },
+    "si7_q13": {
+      "ref": "54:1",
+      "digest": "cc7d7797e4bb213827b7abaf82087b5496b5069f52a2426ee58579806aa9f3c8",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«اقتربت الساعة وانشق القمر»",
+          "ref": "54:1"
+        },
+        {
+          "text": "اقتربت الساعة وانشق القمر",
+          "ref": "54:1"
+        }
+      ]
+    },
+    "si7_q14": {
+      "ref": "68:4",
+      "digest": "be85f996f213e1060ba1c44db7ad96c639eeee224e510ed54b5cf99fd3d11aff",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وإنك لعلى خلق عظيم»",
+          "ref": "68:4"
+        },
+        {
+          "text": "وإنك لعلى خلق عظيم",
+          "ref": "68:4"
+        }
+      ]
+    },
+    "si7_q15": {
+      "ref": "94:1",
+      "digest": "fd1f340db38c07b9a6a99d8e50d6390a341cdc02377cfd44fec659309f6cd1ee",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ألم نشرح لك صدرك»",
+          "ref": "94:1"
+        },
+        {
+          "text": "ألم نشرح لك صدرك",
+          "ref": "94:1"
+        }
+      ]
+    },
+    "si7_q16": {
+      "ref": "108:1",
+      "digest": "cecbc293316b7df0eb9124ea389be8cd3d0ad839a6c888577dab2e0fa13b0a6c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنا أعطيناك الكوثر»",
+          "ref": "108:1"
+        },
+        {
+          "text": "إنا أعطيناك الكوثر",
+          "ref": "108:1"
+        }
+      ]
+    },
+    "si7_q17": {
+      "ref": "39:30",
+      "digest": "f955e5d6068463a7e34278971e07a7ef35b5a4ea023b7abdf5bb09e9b0d1b6ba",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنك ميت وإنهم ميتون»",
+          "ref": "39:30"
+        },
+        {
+          "text": "إنك ميت وإنهم ميتون",
+          "ref": "39:30"
+        }
+      ]
+    },
+    "si7_q18": {
+      "ref": "61:6",
+      "digest": "5e1a44a11556af4d7a32f14f356abaf668811f80df2a773e9285f7116d7b26d1",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ومبشرا برسول يأتي من بعدي اسمه أحمد»",
+          "ref": "61:6"
+        },
+        {
+          "text": "ومبشرا برسول يأتي من بعدي اسمه أحمد",
+          "ref": "61:6"
+        }
+      ]
+    },
+    "si7_q19": {
+      "ref": "62:2",
+      "digest": "b72d53a9a8e07cffdb4d49db78473825b46d448b72cf100d3174c9a81ff22404",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«هو الذي بعث في الأميين رسولا منهم»",
+          "ref": "62:2"
+        },
+        {
+          "text": "هو الذي بعث في الأميين رسولا منهم",
+          "ref": "62:2"
+        }
+      ]
+    },
+    "si7_q2": {
+      "ref": "33:40",
+      "digest": "e9962445d0437135e9542cdc3f4a65310b39eb6960ad9df7870bcbd416e5d3ac",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولكن رسول الله وخاتم النبيين»",
+          "ref": "33:40"
+        },
+        {
+          "text": "ولكن رسول الله وخاتم النبيين",
+          "ref": "33:40"
+        }
+      ]
+    },
+    "si7_q20": {
+      "ref": "33:21",
+      "digest": "519d7a2b153b7f0a361c2b356b2c947b0ba86f18c50dacbca0373545a4580be4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«لقد كان لكم في رسول الله أسوة حسنة»",
+          "ref": "33:21"
+        },
+        {
+          "text": "لقد كان لكم في رسول الله أسوة حسنة",
+          "ref": "33:21"
+        }
+      ]
+    },
+    "si7_q21": {
+      "ref": "3:31",
+      "digest": "1dfa4f4d3e7c111a14ba251331725e7ddfb95cd6dc1314462cd5db92f3329bab",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«قل إن كنتم تحبون الله فاتبعوني يحببكم الله»",
+          "ref": "3:31"
+        },
+        {
+          "text": "قل إن كنتم تحبون الله فاتبعوني يحببكم الله",
+          "ref": "3:31"
+        }
+      ]
+    },
+    "si7_q22": {
+      "ref": "59:7",
+      "digest": "bd9923d7bf11e818fca3bc228722400781b4137288a67cadc1c0b8d3e9f27a9f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«كي لا يكون دولة بين الأغنياء منكم»",
+          "ref": "59:7"
+        },
+        {
+          "text": "كي لا يكون دولة بين الأغنياء منكم",
+          "ref": "59:7"
+        }
+      ]
+    },
+    "si7_q23": {
+      "ref": "48:27",
+      "digest": "43a87fd90e0349de36e3944252d99ee5be0cb41e15cd4ce4d9a5288ca04cfb19",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«لتدخلن المسجد الحرام إن شاء الله آمنين»",
+          "ref": "48:27"
+        },
+        {
+          "text": "لتدخلن المسجد الحرام إن شاء الله آمنين",
+          "ref": "48:27"
+        }
+      ]
+    },
+    "si7_q24": {
+      "ref": "48:24",
+      "digest": "76901f2e2a911d13c16a9cece3a463b6f2b73c9e9a75913eb16a94320df40f89",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وهو الذي كف أيديهم عنكم وأيديكم عنهم»",
+          "ref": "48:24"
+        },
+        {
+          "text": "وهو الذي كف أيديهم عنكم وأيديكم عنهم",
+          "ref": "48:24"
+        }
+      ]
+    },
+    "si7_q25": {
+      "ref": "59:6",
+      "digest": "8e967fab34ac2b868b928405cb3165b7810d17b7b97e54c729ca716b62919c24",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وما أفاء الله على رسوله منهم»",
+          "ref": "59:6"
+        },
+        {
+          "text": "وما أفاء الله على رسوله منهم",
+          "ref": "59:6"
+        }
+      ]
+    },
+    "si7_q26": {
+      "ref": "3:13",
+      "digest": "2a1bd2d8ac6fcd692ff11660673f16fac383883d7019fcf136c118a4dd4e5050",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«قد كان لكم آية في فئتين التقتا»",
+          "ref": "3:13"
+        },
+        {
+          "text": "قد كان لكم آية في فئتين التقتا",
+          "ref": "3:13"
+        }
+      ]
+    },
+    "si7_q27": {
+      "ref": "3:152",
+      "digest": "87e69fa24d7a363e6f50c007aaffe10f01352f7a80c8a53434ed5facda59041b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولقد صدقكم الله وعده إذ تحسونهم بإذنه»",
+          "ref": "3:152"
+        },
+        {
+          "text": "ولقد صدقكم الله وعده إذ تحسونهم بإذنه",
+          "ref": "3:152"
+        }
+      ]
+    },
+    "si7_q28": {
+      "ref": "33:22",
+      "digest": "389e7da8debfaaaf37d6f2b850813228cef3c6f0bb5908ac76f05d389ee439bb",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«هذا ما وعدنا الله ورسوله»",
+          "ref": "33:22"
+        },
+        {
+          "text": "هذا ما وعدنا الله ورسوله",
+          "ref": "33:22"
+        }
+      ]
+    },
+    "si7_q29": {
+      "ref": "53:13",
+      "digest": "e500b44ceb435b07122f8d7669e6c152ea4de2bfadff511983761a13da87cbdc",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولقد رآه نزلة أخرى»",
+          "ref": "53:13"
+        },
+        {
+          "text": "ولقد رآه نزلة أخرى",
+          "ref": "53:13"
+        }
+      ]
+    },
+    "si7_q3": {
+      "ref": "48:29",
+      "digest": "ab0111141227ef5b6c00c92d0ded2a76c393fec0f32b42d1ca6ef82a7c270ab0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«أشداء على الكفار رحماء بينهم»",
+          "ref": "48:29"
+        },
+        {
+          "text": "أشداء على الكفار رحماء بينهم",
+          "ref": "48:29"
+        }
+      ]
+    },
+    "si7_q30": {
+      "ref": "73:15",
+      "digest": "69fc1003ef9a07f62de6cac168062fe63313a21c7323dceea3f29681a1b88de9",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنا أرسلنا إليكم رسولا شاهدا عليكم»",
+          "ref": "73:15"
+        },
+        {
+          "text": "إنا أرسلنا إليكم رسولا شاهدا عليكم",
+          "ref": "73:15"
+        }
+      ]
+    },
+    "si7_q31": {
+      "ref": "5:67",
+      "digest": "08abdf6a112b60c695e8524f4f2b1d14b2231a3a39b4317ce87e52d3d74f1cc3",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«يا أيها الرسول بلغ ما أنزل إليك من ربك»",
+          "ref": "5:67"
+        },
+        {
+          "text": "يا أيها الرسول بلغ ما أنزل إليك من ربك",
+          "ref": "5:67"
+        }
+      ]
+    },
+    "si7_q32": {
+      "ref": "9:128",
+      "digest": "d67718e2148aca66cd79859baad99a44752a131a5009dc1bbb0304d18fc61e69",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«عزيز عليه ما عنتم»",
+          "ref": "9:128"
+        },
+        {
+          "text": "عزيز عليه ما عنتم",
+          "ref": "9:128"
+        }
+      ]
+    },
+    "si7_q33": {
+      "ref": "33:45",
+      "digest": "9a3b13a087bd6069f9d09404ee1a93c5138517ffbedbca9845b5289f56894156",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنا أرسلناك شاهدا ومبشرا ونذيرا»",
+          "ref": "33:45"
+        },
+        {
+          "text": "إنا أرسلناك شاهدا ومبشرا ونذيرا",
+          "ref": "33:45"
+        }
+      ]
+    },
+    "si7_q34": {
+      "ref": "48:10",
+      "digest": "9c5d7c44c17b216da466af7955ab1237a591d88bb92a86a25ef05bc58766bc70",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن الذين يبايعونك إنما يبايعون الله»",
+          "ref": "48:10"
+        },
+        {
+          "text": "إن الذين يبايعونك إنما يبايعون الله",
+          "ref": "48:10"
+        }
+      ]
+    },
+    "si7_q35": {
+      "ref": "9:120",
+      "digest": "9a43e358795c274e8d5ba0f82d10e4471fe552d277f5d7fcab8b1ab8c65115a8",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ما كان لأهل المدينة ومن حولهم من الأعراب أن يتخلفوا»",
+          "ref": "9:120"
+        },
+        {
+          "text": "ما كان لأهل المدينة ومن حولهم من الأعراب أن يتخلفوا",
+          "ref": "9:120"
+        }
+      ]
+    },
+    "si7_q36": {
+      "ref": "66:1",
+      "digest": "7de97a87fb174a5c5982c1a039f6f863f103ac52ee1674383c70b2929a91e7f3",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«يا أيها النبي لم تحرم ما أحل الله لك»",
+          "ref": "66:1"
+        },
+        {
+          "text": "يا أيها النبي لم تحرم ما أحل الله لك",
+          "ref": "66:1"
+        }
+      ]
+    },
+    "si7_q37": {
+      "ref": "2:143",
+      "digest": "5d1afcd3a2cc723f2742df5d8b8923ffa7d707e07bcd03dd2abbb49bd1b96d1a",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وكذلك جعلناكم أمة وسطا»",
+          "ref": "2:143"
+        },
+        {
+          "text": "وكذلك جعلناكم أمة وسطا",
+          "ref": "2:143"
+        }
+      ]
+    },
+    "si7_q38": {
+      "ref": "9:33",
+      "digest": "3e9a0d2d19cfadc310c8a4bab1800505586d4d0713a92523277b66838a5933e0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«هو الذي أرسل رسوله بالهدى ودين الحق»",
+          "ref": "9:33"
+        },
+        {
+          "text": "هو الذي أرسل رسوله بالهدى ودين الحق",
+          "ref": "9:33"
+        }
+      ]
+    },
+    "si7_q39": {
+      "ref": "2:151",
+      "digest": "0f6928a8c6bf8d0fea3d0e32c770991dd30a676aaaf12e7a439e981f9abbce33",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«كما أرسلنا فيكم رسولا منكم»",
+          "ref": "2:151"
+        },
+        {
+          "text": "كما أرسلنا فيكم رسولا منكم",
+          "ref": "2:151"
+        }
+      ]
+    },
+    "si7_q4": {
+      "ref": "8:41",
+      "digest": "5d78ba16cbffca38999d2f30f9182facc5dccc46827e8816ebaca1e34389f8d6",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«واعلموا أنما غنمتم من شيء فأن لله خمسه»",
+          "ref": "8:41"
+        },
+        {
+          "text": "واعلموا أنما غنمتم من شيء فأن لله خمسه",
+          "ref": "8:41"
+        }
+      ]
+    },
+    "si7_q40": {
+      "ref": "33:7",
+      "digest": "dc67e674b26d06eecbb38e8b56ae131029da28f522a7694c82314723245f784e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وإذ أخذنا من النبيين ميثاقهم»",
+          "ref": "33:7"
+        },
+        {
+          "text": "وإذ أخذنا من النبيين ميثاقهم",
+          "ref": "33:7"
+        }
+      ]
+    },
+    "si7_q5": {
+      "ref": "33:26",
+      "digest": "f45ab389df867da1045604b1d47d817a906468d2a014ba395e373ef1d3018010",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأنزل الذين ظاهروهم من أهل الكتاب من صياصيهم»",
+          "ref": "33:26"
+        },
+        {
+          "text": "وأنزل الذين ظاهروهم من أهل الكتاب من صياصيهم",
+          "ref": "33:26"
+        }
+      ]
+    },
+    "si7_q6": {
+      "ref": "59:2",
+      "digest": "99a829d1dd3f475378a7ab31ca55742ac97a5c077599b24bbdc64cb5ebefac76",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«هو الذي أخرج الذين كفروا من أهل الكتاب من ديارهم»",
+          "ref": "59:2"
+        },
+        {
+          "text": "هو الذي أخرج الذين كفروا من أهل الكتاب من ديارهم",
+          "ref": "59:2"
+        }
+      ]
+    },
+    "si7_q7": {
+      "ref": "48:18",
+      "digest": "b646226e365e15a1e3a9cc1f88ba1ea84aca1754ceff1f6d2d753f0e4278256e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إذ يبايعونك تحت الشجرة»",
+          "ref": "48:18"
+        },
+        {
+          "text": "إذ يبايعونك تحت الشجرة",
+          "ref": "48:18"
+        }
+      ]
+    },
+    "si7_q8": {
+      "ref": "9:25",
+      "digest": "92d1b1057a1e3519ee3530049795716235f022eac0855795639ceaa51ed48b15",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ويوم حنين إذ أعجبتكم كثرتكم»",
+          "ref": "9:25"
+        },
+        {
+          "text": "ويوم حنين إذ أعجبتكم كثرتكم",
+          "ref": "9:25"
+        }
+      ]
+    },
+    "si7_q9": {
+      "ref": "9:38",
+      "digest": "5c2b2ce78cdd0d677f5dc79d694c706c8d1be380b3d75c52eb467439f308ca40",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ما لكم إذا قيل لكم انفروا في سبيل الله اثاقلتم إلى الأرض»",
+          "ref": "9:38"
+        },
+        {
+          "text": "ما لكم إذا قيل لكم انفروا في سبيل الله اثاقلتم إلى الأرض",
+          "ref": "9:38"
+        }
+      ]
     }
   }
 }
