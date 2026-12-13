@@ -3294,18 +3294,6 @@
         "surahName": "العاديات"
       }
     },
-    "gen_before_102_4": {
-      "ref": "102:3-4",
-      "digest": "7217991ec19d322fabb0f2c1d84a901a749484b041973adb17895b497987d336",
-      "kind": "generated_before",
-      "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "102:4",
-        "answer": "102:3",
-        "surahName": "التكاثر"
-      }
-    },
     "gen_before_104_9": {
       "ref": "104:8-9",
       "digest": "9d535b45cac2c05523c1ffbfaa5b8dd2cb1584f2f6d785199633581a79fc20f6",
