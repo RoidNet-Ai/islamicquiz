@@ -323,7 +323,7 @@ class _QuizSessionState extends State<QuizSession> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: (height * 0.10).clamp(14.0, 92.0)),
+          SizedBox(height: (height * 0.04).clamp(10.0, 40.0)),
           for (var o = 0; o < q.options.length; o++)
             Padding(
               padding: EdgeInsets.only(
@@ -342,7 +342,7 @@ class _QuizSessionState extends State<QuizSession> {
                       .colorScheme
                       .onSurface,
                   padding: const EdgeInsets.symmetric(
-                    vertical: 20,
+                    vertical: 26,
                     horizontal: 16,
                   ),
                 ),

@@ -16,6 +16,8 @@ import 'package:islamicquiz/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/taps.dart';
+
 const _sizes = [Size(320, 568), Size(360, 640)];
 const _scales = [1.0, 1.3, 1.6, 2.0];
 
@@ -95,11 +97,11 @@ void main() {
     for (final q in qs) {
       final wrong = find.text(q.options[(q.answer + 1) % q.options.length]);
       await t.ensureVisible(wrong);
-      await t.tap(wrong);
+      await tapVisible(t, wrong);
       await t.pumpAndSettle();
       final next = find.text(S('ar').t('next'));
       await t.ensureVisible(next);
-      await t.tap(next);
+      await tapVisible(t, next);
       await t.pumpAndSettle();
     }
   }
@@ -144,7 +146,7 @@ void main() {
       longest.options[(longest.answer + 1) % longest.options.length],
     );
     await t.ensureVisible(wrong);
-    await t.tap(wrong);
+    await tapVisible(t, wrong);
     await t.pumpAndSettle();
     expect(find.text(longest.sourceAr), findsOneWidget);
     expect(t.takeException(), isNull);

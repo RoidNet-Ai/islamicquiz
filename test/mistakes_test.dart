@@ -4,16 +4,7 @@ import 'package:islamicquiz/core/questions.dart';
 import 'package:islamicquiz/core/strings.dart';
 import 'package:islamicquiz/main.dart';
 
-// The question screen scrolls, and a tap on a widget below the fold only
-// warns: the tap misses and the test carries on as if it landed. So every tap
-// here scrolls its target into view first.
-Future<void> tapVisible(WidgetTester tester, Finder finder) async {
-  final target = finder.first;
-  await tester.ensureVisible(target);
-  await tester.pump();
-  await tester.tap(target);
-  await tester.pump();
-}
+import 'support/taps.dart';
 
 void main() {
   testWidgets('mistakes are collected and can be reviewed', (tester) async {

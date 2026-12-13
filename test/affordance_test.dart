@@ -7,6 +7,8 @@ import 'package:islamicquiz/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/taps.dart';
+
 void main() {
   setUpAll(() => SharedPreferences.setMockInitialValues({}));
 
@@ -14,7 +16,7 @@ void main() {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
     // The card looks like one big control, so it has to behave like one.
-    await t.tap(find.text(S('ar').t('hub_round')));
+    await tapVisible(t, find.text(S('ar').t('hub_round')));
     await t.pumpAndSettle();
     expect(find.text(S('ar').t('choose_cat')), findsOneWidget);
   });

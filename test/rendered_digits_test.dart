@@ -14,6 +14,8 @@ import 'package:islamicquiz/reminder_tile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/taps.dart';
+
 final _latinDigit = RegExp(r'[0-9]');
 
 void expectNoLatinDigits(WidgetTester t, String screen) {
@@ -72,7 +74,7 @@ void main() {
     await t.pumpAndSettle();
     final wrong = find.text(qs.first.options[(qs.first.answer + 1) % 4]);
     await t.ensureVisible(wrong);
-    await t.tap(wrong);
+    await tapVisible(t, wrong);
     await t.pumpAndSettle();
     expectNoLatinDigits(t, 'question with feedback');
   });
@@ -86,11 +88,11 @@ void main() {
     for (final q in qs) {
       final wrong = find.text(q.options[(q.answer + 1) % 4]);
       await t.ensureVisible(wrong);
-      await t.tap(wrong);
+      await tapVisible(t, wrong);
       await t.pumpAndSettle();
       final next = find.text(S('ar').t('next'));
       await t.ensureVisible(next);
-      await t.tap(next);
+      await tapVisible(t, next);
       await t.pumpAndSettle();
     }
     expectNoLatinDigits(t, 'round result');
@@ -102,7 +104,7 @@ void main() {
     final q = dailyChallenge(DateTime(2026, 12, 13)).first;
     final wrong = find.text(q.options[(q.answer + 1) % 4]);
     await t.ensureVisible(wrong);
-    await t.tap(wrong);
+    await tapVisible(t, wrong);
     await t.pumpAndSettle();
     expectNoLatinDigits(t, 'duel');
   });
@@ -146,7 +148,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const Key('reminder_switch')));
+    await tapVisible(t, find.byKey(const Key('reminder_switch')));
     await t.pumpAndSettle();
     expectNoLatinDigits(t, 'reminder sheet');
   });

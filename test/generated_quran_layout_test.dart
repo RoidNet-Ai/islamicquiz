@@ -9,6 +9,8 @@ import 'package:islamicquiz/core/strings.dart';
 import 'package:islamicquiz/main.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/taps.dart';
+
 void main() {
   testWidgets('five generated formats remain readable at small screen width', (
     t,
@@ -73,7 +75,7 @@ void main() {
       }
       final correct = find.text(q.options[q.answer]);
       await t.ensureVisible(correct);
-      await t.tap(correct);
+      await tapVisible(t, correct);
       await t.pumpAndSettle();
       final source = find.text(q.sourceAr);
       await t.ensureVisible(source);

@@ -14,6 +14,8 @@ import 'package:islamicquiz/reminder_tile.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/taps.dart';
+
 /// Controls that carry only an icon, and so must declare a tooltip.
 const _iconOnly = [
   'IconButton(',
@@ -63,9 +65,9 @@ void main() {
   testWidgets('the category screen icon buttons are all named', (t) async {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
-    await t.tap(find.text(S('ar').t('hub_start')));
+    await tapVisible(t, find.text(S('ar').t('hub_start')));
     await t.pumpAndSettle();
-    await t.tap(find.text(S('ar').t('quran')));
+    await tapVisible(t, find.text(S('ar').t('quran')));
     await t.pumpAndSettle();
     expect(find.byType(IconButton), findsWidgets);
     expectNamedControls(t, 'category screen');

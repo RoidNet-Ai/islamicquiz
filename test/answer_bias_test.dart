@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
 
@@ -9,10 +10,17 @@ void main() {
     var flagged = 0;
     for (final q in allQuestions) {
       final lens = q.options.map((o) => o.length).toList();
-      final others = [for (var i = 0; i < lens.length; i++) if (i != q.answer) lens[i]];
+      final others = [
+        for (var i = 0; i < lens.length; i++)
+          if (i != q.answer) lens[i],
+      ];
       if (lens[q.answer] > others.reduce(max)) flagged++;
     }
-    expect(flagged / allQuestions.length, lessThanOrEqualTo(0.45),
-        reason: '$flagged of ${allQuestions.length} correct answers are the longest option');
+    expect(
+      flagged / allQuestions.length,
+      lessThanOrEqualTo(0.45),
+      reason:
+          '$flagged of ${allQuestions.length} correct answers are the longest option',
+    );
   });
 }

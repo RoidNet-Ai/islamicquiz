@@ -14,6 +14,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:islamicquiz/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/taps.dart';
+
 Future<void> _font(String family, List<String> paths) async {
   final loader = FontLoader(family);
   for (final p in paths) {
@@ -85,25 +87,26 @@ void main() {
         );
         await settle();
         if (lang == 'en') {
-          await tester.tap(find.text('الإنجليزية'));
+          await tapVisible(tester, find.text('الإنجليزية'));
           await settle();
         }
         await shoot(lang, 1);
-        await tester.tap(
+        await tapVisible(
+          tester,
           find.text(lang == 'ar' ? 'ابدأ جولة' : 'Start a round'),
         );
         await settle();
-        await tester.tap(find.byType(ListTile).first);
+        await tapVisible(tester, find.byType(ListTile).first);
         await settle();
         await shoot(lang, 2);
-        await tester.tap(find.byType(ElevatedButton).first);
+        await tapVisible(tester, find.byType(ElevatedButton).first);
         await settle();
         await shoot(lang, 3);
         final next = find.widgetWithText(
           FilledButton,
           lang == 'ar' ? 'التالي' : 'Next',
         );
-        await tester.tap(next);
+        await tapVisible(tester, next);
         await settle();
         await shoot(lang, 4);
       }

@@ -2,6 +2,7 @@
 // apps (wrong branding, CDL/FMCSA wording, dead cat_* keys) and locale key
 // drift between the app's own locale maps.
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, String> entriesOf(String text) {
@@ -49,8 +50,11 @@ void main() {
     expect(locales.length, greaterThan(1));
     for (final e in locales.entries) {
       final name = e.value[nameKey];
-      expect(name != null && name.isNotEmpty, isTrue,
-          reason: '${e.key} missing $nameKey');
+      expect(
+        name != null && name.isNotEmpty,
+        isTrue,
+        reason: '${e.key} missing $nameKey',
+      );
     }
   });
 
@@ -59,28 +63,54 @@ void main() {
     expect(brands.any((b) => name.contains(b)), isTrue, reason: name);
   });
 
-  test('no template leftovers: other apps branding, CDL/FMCSA, dead cat_* keys', () {
-    final forbidden = <String>[
-      'CDL', 'FMCSA', 'HazMat', 'Air Brakes', 'commercial driver',
-      'Islamic Quiz', 'أسئلة دينية', 'İlmihal', 'Ilmihal', 'إلم الحال',
-      'Peygamber Kıssaları', 'Prophet Stories', 'قصص الأنبياء',
-      'Turkish Baby Names', 'Bebek İsimleri', 'أسماء أطفال تركية',
-      'Arabic Baby Names', 'Nama Bayi', 'Prénoms arabes',
-      'Dream Interpretation', 'تفسير الأحلام',
-      'RRB NTPC', 'CTET', 'Learn Hindi', 'تعلّم الهندية',
-    ]..removeWhere(
-        (t) => brands.any((b) => b.contains(t) || t.contains(b)));
-    for (final e in locales.entries) {
-      expect(e.value.keys.any((k) => k.startsWith('cat_')), isFalse,
-          reason: '${e.key} has dead cat_* keys');
-      for (final kv in e.value.entries) {
-        for (final f in forbidden) {
-          expect(kv.value.contains(f), isFalse,
-              reason: '${e.key}.${kv.key} contains "$f"');
+  test(
+    'no template leftovers: other apps branding, CDL/FMCSA, dead cat_* keys',
+    () {
+      final forbidden = <String>[
+        'CDL',
+        'FMCSA',
+        'HazMat',
+        'Air Brakes',
+        'commercial driver',
+        'Islamic Quiz',
+        'أسئلة دينية',
+        'İlmihal',
+        'Ilmihal',
+        'إلم الحال',
+        'Peygamber Kıssaları',
+        'Prophet Stories',
+        'قصص الأنبياء',
+        'Turkish Baby Names',
+        'Bebek İsimleri',
+        'أسماء أطفال تركية',
+        'Arabic Baby Names',
+        'Nama Bayi',
+        'Prénoms arabes',
+        'Dream Interpretation',
+        'تفسير الأحلام',
+        'RRB NTPC',
+        'CTET',
+        'Learn Hindi',
+        'تعلّم الهندية',
+      ]..removeWhere((t) => brands.any((b) => b.contains(t) || t.contains(b)));
+      for (final e in locales.entries) {
+        expect(
+          e.value.keys.any((k) => k.startsWith('cat_')),
+          isFalse,
+          reason: '${e.key} has dead cat_* keys',
+        );
+        for (final kv in e.value.entries) {
+          for (final f in forbidden) {
+            expect(
+              kv.value.contains(f),
+              isFalse,
+              reason: '${e.key}.${kv.key} contains "$f"',
+            );
+          }
         }
       }
-    }
-  });
+    },
+  );
 
   test('locale key parity (no untranslated drift)', () {
     final base = locales.entries.first;
