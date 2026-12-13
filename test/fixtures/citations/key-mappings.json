@@ -1,171 +1,147 @@
 {
- "_comment": "How a hadith item's key relates to the report it cites, where the key's own words are not in the text. Read one item at a time against its stored matn; nothing here is inferred.\nidentity: the key names what the text names by a shorter form. THIS IS THE ONE CLASS THE GATE CANNOT PROVE: whether «عمر» is «عمر بن الخطاب» is a fact about the world, not a string relation, so the gate only checks that the text's short form is present and that this entry carries a source. When something in this class looks wrong, the entry to check by hand is the source written next to it.\nwording: the same words in another inflection, so the key needs rewriting into the report's words.\nsummary: the key is a gloss of the report and is nowhere in it; rewrite the key or replace the item.\nmiscited: the stored report does not carry the answer at all, so the item cites the wrong hadith.",
- "si18_e2": {
-  "class": "identity",
-  "text_has": "قال عمر",
-  "key_says": "عمر بن الخطاب",
-  "source": "Bukhari 402 opens «قال عمر وافقت ربي في ثلاث»; the item keys the full name of the same man."
- },
- "si7_e5": {
-  "class": "identity",
-  "text_has": "رسول الله",
-  "key_says": "النبي محمد ﷺ",
-  "source": "Bukhari 3 names him «رسول الله» throughout; the item keys the same person by name."
- },
- "si42_h1": {
-  "class": "identity",
-  "text_has": "سعدا",
-  "key_says": "سعد بن أبي وقاص",
-  "source": "Bukhari 3728 says «سمعت سعدا يقول»; the item keys the full name."
- },
- "si51_m1": {
-  "class": "identity",
-  "text_has": "المقداد بن الأسود",
-  "key_says": "المقداد بن عمرو",
-  "source": "Bukhari 3952 names him «المقداد بن الأسود»; al-Miqdad ibn Amr was known by that nasab after al-Aswad adopted him, so the two names are one man."
- },
- "si6_e9": {
-  "class": "identity",
-  "text_has": "أبي أيوب الأنصاري",
-  "key_says": "أبو أيوب الأنصاري",
-  "source": "Muslim 2053 names him «أبا أيوب»; the item adds the nisbah."
- },
- "qu_e4": {
-  "class": "identity",
-  "text_has": "قل هو الله أحد",
-  "key_says": "الإخلاص",
-  "source": "Bukhari 5013 reports the man reciting «قل هو الله أحد» and the Prophet saying it equals a third of the Quran; the item keys the surah by its name."
- },
- "qu_m1": {
-  "class": "identity",
-  "text_has": "لا إله إلا هو الحي القيوم",
-  "key_says": "آية الكرسي",
-  "source": "Muslim 810 quotes the ayah and asks which is greatest; the item keys the ayah by its name."
- },
- "si6_e1": {
-  "class": "wording",
-  "text_has": "ابن أربعين",
-  "key_says": "أربعين سنة",
-  "source": "Bukhari 3547 says «وهو ابن أربعين»; the key adds the unit. Rewrite to the report's words."
- },
- "si15_h1": {
-  "class": "wording",
-  "text_has": "ألفا وأربعمائة",
-  "key_says": "نحو ألف وأربعمئة",
-  "source": "Bukhari 4154 says «كنا ألفا وأربعمائة»; the key adds «نحو». Rewrite to «ألف وأربعمائة»."
- },
- "ak_e3": {
-  "class": "wording",
-  "text_has": "أمك",
-  "key_says": "الأم",
-  "source": "Bukhari 5971 answers «أمك» three times; the key's «الأم» is the same word in another form. Rewrite to «أمك»."
- },
- "si45_m3": {
-  "class": "wording",
-  "text_has": "سيف من سيوف الله",
-  "key_says": "بأنه سيف من سيوف الله",
-  "source": "Bukhari 4262 says «حتى أخذ الراية سيف من سيوف الله»; the key adds the framing «بأنه»."
- },
- "fi13_m3": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "صاع من طعام",
-  "source": "Bukhari 1503 says «صاعا من تمر أو صاعا من شعير»; the key generalises to «طعام», which the report does not say."
- },
- "ak_h5": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "كمال الإسلام بكف الأذى قولا وفعلا عن الناس",
-  "source": "Bukhari 10 says «المسلم من سلم المسلمون من لسانه ويده»; the key is a gloss."
- },
- "ak2_h2": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "الحث على حسن الكلام وترك السيئ",
-  "source": "Bukhari 6018 says «فليقل خيرا أو ليصمت»; the key is a gloss."
- },
- "ak3_m8": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "كمال الإيمان بمحبة الخير للآخرين",
-  "source": "Bukhari 13 says «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»; the key is a summary."
- },
- "fi16_m4": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "الثالث عشر والرابع عشر والخامس عشر من كل شهر هجري",
-  "source": "Tirmidhi 761 says «من صام ثلاثة أيام من كل شهر»; the specific days are not in this narration."
- },
- "fi14_m2": {
-  "class": "wording",
-  "text_has": "صلاتكم بالليل وترا",
-  "key_says": "الوتر",
-  "source": "Bukhari 998 says «اجعلوا آخر صلاتكم بالليل وترا»; the key names the same prayer as a noun. Rewrite to «وترا»."
- },
- "fi4_m7": {
-  "class": "wording",
-  "text_has": "يكفر السنه التي قبله",
-  "key_says": "يكفر ذنوب سنة ماضية",
-  "source": "Muslim 1162 says «صيام يوم عاشوراء احتسب على الله أن يكفر السنة التي قبله»; the key adds «ذنوب» and changes the case. Rewrite to the report words."
- },
- "fi51_m1": {
-  "class": "wording",
-  "text_has": "الوتر ركعه",
-  "key_says": "ركعة واحدة",
-  "source": "Muslim 752 says «الوتر ركعة من آخر الليل»; the key adds «واحدة». Rewrite to «ركعة من آخر الليل»."
- },
- "ak_m2": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "البهتان ذكر ما ليس في المسلم والغيبة ما فيه",
-  "source": "Muslim 2589 defines both by their cases: «إن كان فيه ما تقول فقد اغتبته وإن لم يكن فيه فقد بهته». The key restates them as a definition the report does not give."
- },
- "aq5_e7": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "ركن من أركان الإيمان",
-  "source": "Muslim 8 lists what faith is («أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر والقدر») and never calls any of them a pillar. The key is the app’s summary."
- },
- "fi40_e3": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "الصلاة",
-  "source": "Tirmidhi 413 as stored ends in the isnad discussion; the words the key needs («أول ما يحاسب به العبد صلاته») are not in this text, so either the citation or the key is wrong. Needs the page checked."
- },
- "si41_e1": {
-  "class": "miscited",
-  "text_has": "",
-  "key_says": "الاثنين",
-  "source": "The item asks which day the Prophet said he was born on and keys Monday. The stored muslim:1162 matn is Abu Qatada on fasting Arafah and Ashura and names no day of the week, so the citation does not carry the answer at all."
- },
- "fi46_h1": {
-  "class": "miscited",
-  "text_has": "",
-  "key_says": "العشر كاملًا",
-  "source": "The item asks the zakat of rain-watered land and keys a tenth. The stored bukhari:1483 matn is about praying inside the Kaba, so the citation is the wrong report for this question."
- },
- "ak_m1": {
-  "class": "wording",
-  "text_has": "ذكرك اخاك بما يكره",
-  "key_says": "ذكر أخيك بما يكره",
-  "source": "Muslim 2589 says «ذكرك أخاك بما يكره» - the same words in the second person. The key turns them into a noun phrase. Rewrite to the report words."
- },
- "si51_h2": {
-  "class": "miscited",
-  "text_has": "",
-  "key_says": "خبيب بن عدي",
-  "source": "The stored bukhari:3045 matn is about Asim ibn Thabit, whose body the bees guarded; Khubayb ibn Adi is not named in it. The citation does not carry the answer."
- },
- "aq_e1": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "ستة",
-  "source": "Muslim 8 lists the six things faith is, and never counts them. The key supplies the number the app derived."
- },
- "aq40_e2": {
-  "class": "summary",
-  "text_has": "",
-  "key_says": "السادس",
-  "source": "Muslim 8 lists belief in the decree last but never numbers it sixth. The key supplies the position."
- }
+  "_comment": "How a hadith item's key relates to the report it cites, where the key's own words are not in the text. Read one item at a time against its stored matn; nothing here is inferred.\nidentity: the key names what the text names by a shorter form. THIS IS THE ONE CLASS THE GATE CANNOT PROVE: whether «عمر» is «عمر بن الخطاب» is a fact about the world, not a string relation, so the gate only checks that the text's short form is present and that this entry carries a source. When something in this class looks wrong, the entry to check by hand is the source written next to it.\nwording: the same words in another inflection, so the key needs rewriting into the report's words.\nsummary: the key is a gloss of the report and is nowhere in it; rewrite the key or replace the item.\nmiscited: the stored report does not carry the answer at all, so the item cites the wrong hadith.",
+  "si18_e2": {
+    "class": "identity",
+    "text_has": "قال عمر",
+    "key_says": "عمر بن الخطاب",
+    "source": "Bukhari 402 opens «قال عمر وافقت ربي في ثلاث»; the item keys the full name of the same man."
+  },
+  "si7_e5": {
+    "class": "identity",
+    "text_has": "رسول الله",
+    "key_says": "النبي محمد ﷺ",
+    "source": "Bukhari 3 names him «رسول الله» throughout; the item keys the same person by name."
+  },
+  "si42_h1": {
+    "class": "identity",
+    "text_has": "سعدا",
+    "key_says": "سعد بن أبي وقاص",
+    "source": "Bukhari 3728 says «سمعت سعدا يقول»; the item keys the full name."
+  },
+  "si51_m1": {
+    "class": "identity",
+    "text_has": "المقداد بن الأسود",
+    "key_says": "المقداد بن عمرو",
+    "source": "Bukhari 3952 names him «المقداد بن الأسود»; al-Miqdad ibn Amr was known by that nasab after al-Aswad adopted him, so the two names are one man."
+  },
+  "si6_e9": {
+    "class": "identity",
+    "text_has": "أبي أيوب الأنصاري",
+    "key_says": "أبو أيوب الأنصاري",
+    "source": "Muslim 2053 names him «أبا أيوب»; the item adds the nisbah."
+  },
+  "qu_e4": {
+    "class": "identity",
+    "text_has": "قل هو الله أحد",
+    "key_says": "الإخلاص",
+    "source": "Bukhari 5013 reports the man reciting «قل هو الله أحد» and the Prophet saying it equals a third of the Quran; the item keys the surah by its name."
+  },
+  "qu_m1": {
+    "class": "identity",
+    "text_has": "لا إله إلا هو الحي القيوم",
+    "key_says": "آية الكرسي",
+    "source": "Muslim 810 quotes the ayah and asks which is greatest; the item keys the ayah by its name."
+  },
+  "fi13_m3": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "صاع من طعام",
+    "source": "Bukhari 1503 says «صاعا من تمر أو صاعا من شعير»; the key generalises to «طعام», which the report does not say."
+  },
+  "ak_h5": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "كمال الإسلام بكف الأذى قولا وفعلا عن الناس",
+    "source": "Bukhari 10 says «المسلم من سلم المسلمون من لسانه ويده»; the key is a gloss."
+  },
+  "ak2_h2": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "الحث على حسن الكلام وترك السيئ",
+    "source": "Bukhari 6018 says «فليقل خيرا أو ليصمت»; the key is a gloss."
+  },
+  "ak3_m8": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "كمال الإيمان بمحبة الخير للآخرين",
+    "source": "Bukhari 13 says «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»; the key is a summary."
+  },
+  "fi16_m4": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "الثالث عشر والرابع عشر والخامس عشر من كل شهر هجري",
+    "source": "Tirmidhi 761 says «من صام ثلاثة أيام من كل شهر»; the specific days are not in this narration."
+  },
+  "fi14_m2": {
+    "class": "wording",
+    "text_has": "صلاتكم بالليل وترا",
+    "key_says": "الوتر",
+    "source": "Bukhari 998 says «اجعلوا آخر صلاتكم بالليل وترا»; the key names the same prayer as a noun. Rewrite to «وترا»."
+  },
+  "fi4_m7": {
+    "class": "wording",
+    "text_has": "يكفر السنه التي قبله",
+    "key_says": "يكفر ذنوب سنة ماضية",
+    "source": "Muslim 1162 says «صيام يوم عاشوراء احتسب على الله أن يكفر السنة التي قبله»; the key adds «ذنوب» and changes the case. Rewrite to the report words."
+  },
+  "fi51_m1": {
+    "class": "wording",
+    "text_has": "الوتر ركعه",
+    "key_says": "ركعة واحدة",
+    "source": "Muslim 752 says «الوتر ركعة من آخر الليل»; the key adds «واحدة». Rewrite to «ركعة من آخر الليل»."
+  },
+  "ak_m2": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "البهتان ذكر ما ليس في المسلم والغيبة ما فيه",
+    "source": "Muslim 2589 defines both by their cases: «إن كان فيه ما تقول فقد اغتبته وإن لم يكن فيه فقد بهته». The key restates them as a definition the report does not give."
+  },
+  "aq5_e7": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "ركن من أركان الإيمان",
+    "source": "Muslim 8 lists what faith is («أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر والقدر») and never calls any of them a pillar. The key is the app’s summary."
+  },
+  "fi40_e3": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "الصلاة",
+    "source": "Tirmidhi 413 as stored ends in the isnad discussion; the words the key needs («أول ما يحاسب به العبد صلاته») are not in this text, so either the citation or the key is wrong. Needs the page checked."
+  },
+  "si41_e1": {
+    "class": "miscited",
+    "text_has": "",
+    "key_says": "الاثنين",
+    "source": "The item asks which day the Prophet said he was born on and keys Monday. The stored muslim:1162 matn is Abu Qatada on fasting Arafah and Ashura and names no day of the week, so the citation does not carry the answer at all."
+  },
+  "fi46_h1": {
+    "class": "miscited",
+    "text_has": "",
+    "key_says": "العشر كاملًا",
+    "source": "The item asks the zakat of rain-watered land and keys a tenth. The stored bukhari:1483 matn is about praying inside the Kaba, so the citation is the wrong report for this question."
+  },
+  "ak_m1": {
+    "class": "wording",
+    "text_has": "ذكرك اخاك بما يكره",
+    "key_says": "ذكر أخيك بما يكره",
+    "source": "Muslim 2589 says «ذكرك أخاك بما يكره» - the same words in the second person. The key turns them into a noun phrase. Rewrite to the report words."
+  },
+  "si51_h2": {
+    "class": "miscited",
+    "text_has": "",
+    "key_says": "خبيب بن عدي",
+    "source": "The stored bukhari:3045 matn is about Asim ibn Thabit, whose body the bees guarded; Khubayb ibn Adi is not named in it. The citation does not carry the answer."
+  },
+  "aq_e1": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "ستة",
+    "source": "Muslim 8 lists the six things faith is, and never counts them. The key supplies the number the app derived."
+  },
+  "aq40_e2": {
+    "class": "summary",
+    "text_has": "",
+    "key_says": "السادس",
+    "source": "Muslim 8 lists belief in the decree last but never numbers it sixth. The key supplies the position."
+  }
 }

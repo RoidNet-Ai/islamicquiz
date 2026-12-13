@@ -516,7 +516,7 @@ const translationsEn = <String, QEn>{
   'si6_e1': QEn(
     'How old was the Prophet ﷺ when Allah sent him as a prophet?',
     [
-      'Forty years',
+      'Forty years old',
       'Thirty-three years',
       'Thirty-five years',
       'Forty-five years',
@@ -552,7 +552,7 @@ const translationsEn = <String, QEn>{
   'si15_h1': QEn(
     'Roughly how many Companions were with the Prophet ﷺ at the treaty of Hudaybiyah?',
     [
-      'About one thousand four hundred',
+      'One thousand four hundred',
       'About seven hundred',
       'About one thousand five hundred',
       'About three hundred',
@@ -708,7 +708,7 @@ const translationsEn = <String, QEn>{
   'si45_m3': QEn(
     'How did the Prophet ﷺ describe the one who took the banner at Mutah after the killing of Zayd, Jafar and Ibn Rawahah, as in the hadith?',
     [
-      'As a sword of the swords of Allah',
+      'A sword of the swords of Allah',
       'As the trustworthy one of this community',
       'As the lion of Allah',
       'As the beloved of the Messenger of Allah',
@@ -2785,7 +2785,7 @@ const translationsEn = <String, QEn>{
     'Who is most entitled to good companionship?',
     [
       'The father',
-      'The mother',
+      'Your mother',
       'The brother',
       'The friend',
     ],
