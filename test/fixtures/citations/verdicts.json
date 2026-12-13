@@ -11301,6 +11301,650 @@
           "ref": "9:38"
         }
       ]
+    },
+    "si7_r1": {
+      "ref": "2:129",
+      "digest": "3192e4a35c8112a777594b4be97029c2fa0a1d2d62ce3a5ed95ac5d909de5eee",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ربنا وابعث فيهم رسولا منهم»",
+          "ref": "2:129"
+        },
+        {
+          "text": "ربنا وابعث فيهم رسولا منهم",
+          "ref": "2:129"
+        }
+      ]
+    },
+    "si7_r10": {
+      "ref": "9:40",
+      "digest": "9114659d291c26bba8c073ceaafe9d75bd6627ff1db10ea915ac24300c3dafaf",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ثاني اثنين»",
+          "ref": "9:40"
+        },
+        {
+          "text": "ثاني اثنين",
+          "ref": "9:40"
+        }
+      ]
+    },
+    "si7_r11": {
+      "ref": "3:159",
+      "digest": "d6d1229f084a5ee70726955a823e7b37a89833d106583347c70c79a49083f306",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فبما رحمة من الله لنت لهم»",
+          "ref": "3:159"
+        },
+        {
+          "text": "فبما رحمة من الله لنت لهم",
+          "ref": "3:159"
+        }
+      ]
+    },
+    "si7_r12": {
+      "ref": "3:161",
+      "digest": "05ec177f9e55c7b54b112cede2a178276a52d61668f0709d984ff5020469dd88",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وما كان لنبي أن يغل»",
+          "ref": "3:161"
+        },
+        {
+          "text": "وما كان لنبي أن يغل",
+          "ref": "3:161"
+        }
+      ]
+    },
+    "si7_r13": {
+      "ref": "8:67",
+      "digest": "ac617233deeed504157f3737fb35392e32e190841c4b180c6b98213f2c26430b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ما كان لنبي أن يكون له أسرى»",
+          "ref": "8:67"
+        },
+        {
+          "text": "ما كان لنبي أن يكون له أسرى",
+          "ref": "8:67"
+        }
+      ]
+    },
+    "si7_r14": {
+      "ref": "8:70",
+      "digest": "5d528f964a7caae5e9aa7d597b79ec7cb7afaa727a73e64b49a43b0864f80598",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«قل لمن في أيديكم من الأسرى»",
+          "ref": "8:70"
+        },
+        {
+          "text": "قل لمن في أيديكم من الأسرى",
+          "ref": "8:70"
+        }
+      ]
+    },
+    "si7_r15": {
+      "ref": "47:4",
+      "digest": "ac5d96ac3cf3e5875f5e953fc6caf0ef7026c539da9bd0301e65c9f340fb42db",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فإذا لقيتم الذين كفروا فضرب الرقاب»",
+          "ref": "47:4"
+        },
+        {
+          "text": "فإذا لقيتم الذين كفروا فضرب الرقاب",
+          "ref": "47:4"
+        }
+      ]
+    },
+    "si7_r16": {
+      "ref": "61:4",
+      "digest": "15e1f4227ff54d628353e12e7dfe83aadb700f926bcdb9420d059830fff27c86",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«يقاتلون في سبيله صفا كأنهم بنيان مرصوص»",
+          "ref": "61:4"
+        },
+        {
+          "text": "يقاتلون في سبيله صفا كأنهم بنيان مرصوص",
+          "ref": "61:4"
+        }
+      ]
+    },
+    "si7_r17": {
+      "ref": "9:111",
+      "digest": "3aab7186cb2fc31fc253b0cc78935fc3ac4d6fc7ee97577c396cc2e245d61fc7",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن الله اشترى من المؤمنين أنفسهم وأموالهم»",
+          "ref": "9:111"
+        },
+        {
+          "text": "إن الله اشترى من المؤمنين أنفسهم وأموالهم",
+          "ref": "9:111"
+        }
+      ]
+    },
+    "si7_r18": {
+      "ref": "9:20",
+      "digest": "ecc3b2dec8402b36a8c576d5a10262f66159c13154df2f2d55e4352ad536c6d4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«الذين آمنوا وهاجروا وجاهدوا»",
+          "ref": "9:20"
+        },
+        {
+          "text": "الذين آمنوا وهاجروا وجاهدوا",
+          "ref": "9:20"
+        }
+      ]
+    },
+    "si7_r19": {
+      "ref": "59:9",
+      "digest": "0267fa53c6484303bb04efc92628a3bcb4ba10979d91ca187e5c64fbf5cda8f4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ويؤثرون على أنفسهم ولو كان بهم خصاصة»",
+          "ref": "59:9"
+        },
+        {
+          "text": "ويؤثرون على أنفسهم ولو كان بهم خصاصة",
+          "ref": "59:9"
+        }
+      ]
+    },
+    "si7_r2": {
+      "ref": "3:68",
+      "digest": "fa3bb65c49c93fb3cf16a5cfa9bb16d589b71541f3fb8cf6569bb1317b074c1f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن أولى الناس بإبراهيم للذين اتبعوه وهذا النبي»",
+          "ref": "3:68"
+        },
+        {
+          "text": "إن أولى الناس بإبراهيم للذين اتبعوه وهذا النبي",
+          "ref": "3:68"
+        }
+      ]
+    },
+    "si7_r20": {
+      "ref": "59:8",
+      "digest": "9e8a8893a02f893679cde09bfa8757893ed333b0e6f6449ea8f1f550a35d516f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«للفقراء المهاجرين»",
+          "ref": "59:8"
+        },
+        {
+          "text": "للفقراء المهاجرين",
+          "ref": "59:8"
+        }
+      ]
+    },
+    "si7_r21": {
+      "ref": "24:62",
+      "digest": "7d04e2474e4724321249e552dabafe9c1c37a0816c8b47bb7cb441f1ce16c335",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنما المؤمنون الذين آمنوا بالله ورسوله»",
+          "ref": "24:62"
+        },
+        {
+          "text": "إنما المؤمنون الذين آمنوا بالله ورسوله",
+          "ref": "24:62"
+        }
+      ]
+    },
+    "si7_r22": {
+      "ref": "49:2",
+      "digest": "ac7620b1202a3fd1bdcf0ea934db24272296eca5d109311db19992880c709e1e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«لا ترفعوا أصواتكم فوق صوت النبي»",
+          "ref": "49:2"
+        },
+        {
+          "text": "لا ترفعوا أصواتكم فوق صوت النبي",
+          "ref": "49:2"
+        }
+      ]
+    },
+    "si7_r23": {
+      "ref": "49:1",
+      "digest": "8340a0002e99ddc311b9e60e5d74099403ff3b57e2b50fcf802e5305f1971952",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«لا تقدموا بين يدي الله ورسوله»",
+          "ref": "49:1"
+        },
+        {
+          "text": "لا تقدموا بين يدي الله ورسوله",
+          "ref": "49:1"
+        }
+      ]
+    },
+    "si7_r24": {
+      "ref": "58:22",
+      "digest": "2ce77cd7ae817dff407bb4e0ab43c298cb7c7c9b65091ccef3e5cb3a81d1a63b",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«لا تجد قوما يؤمنون بالله واليوم الآخر يوادون من حاد الله ورسوله»",
+          "ref": "58:22"
+        },
+        {
+          "text": "لا تجد قوما يؤمنون بالله واليوم الآخر يوادون من حاد الله ورسوله",
+          "ref": "58:22"
+        }
+      ]
+    },
+    "si7_r25": {
+      "ref": "47:33",
+      "digest": "11a11bc90745459bd7dcbeca351d179eb8ce7f0d8916d9fcfe59a6a613caff1c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«أطيعوا الله وأطيعوا الرسول ولا تبطلوا أعمالكم»",
+          "ref": "47:33"
+        },
+        {
+          "text": "أطيعوا الله وأطيعوا الرسول ولا تبطلوا أعمالكم",
+          "ref": "47:33"
+        }
+      ]
+    },
+    "si7_r26": {
+      "ref": "9:40",
+      "digest": "70707e4118c1f0770650eeb4d138cbe560b50cd931e54f6fce435892e0b37719",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن الله معنا»",
+          "ref": "9:40"
+        },
+        {
+          "text": "إن الله معنا",
+          "ref": "9:40"
+        },
+        {
+          "text": "لا تحزن إن الله معنا",
+          "ref": "9:40"
+        }
+      ]
+    },
+    "si7_r27": {
+      "ref": "2:157",
+      "digest": "3babdaad9a9b657fdecbe575cf5db9b66ed366edf9161d863ba4b6313179e122",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«أولئك عليهم صلوات من ربهم»",
+          "ref": "2:157"
+        },
+        {
+          "text": "أولئك عليهم صلوات من ربهم",
+          "ref": "2:157"
+        }
+      ]
+    },
+    "si7_r28": {
+      "ref": "3:169",
+      "digest": "07dda5518c2a58a92e7e02a70a12460a250f0f3fbfe858b3ffc9ed9944b15727",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«بل أحياء عند ربهم يرزقون»",
+          "ref": "3:169"
+        },
+        {
+          "text": "بل أحياء عند ربهم يرزقون",
+          "ref": "3:169"
+        }
+      ]
+    },
+    "si7_r29": {
+      "ref": "3:200",
+      "digest": "205d951c4b6ce49004674b257cf75fec5bcc5f34fc71e88207e1a50d95ba2262",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«اصبروا وصابروا ورابطوا»",
+          "ref": "3:200"
+        },
+        {
+          "text": "اصبروا وصابروا ورابطوا",
+          "ref": "3:200"
+        }
+      ]
+    },
+    "si7_r3": {
+      "ref": "33:56",
+      "digest": "c9d36086d4faf6c70e06ab89efcf0d319294e9c3d922e2803b50eac53a8ddee6",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن الله وملائكته يصلون على النبي»",
+          "ref": "33:56"
+        },
+        {
+          "text": "إن الله وملائكته يصلون على النبي",
+          "ref": "33:56"
+        }
+      ]
+    },
+    "si7_r30": {
+      "ref": "61:13",
+      "digest": "250e738c33975e9a689a851aeefa0569fb1a1b09f756207475d0cf68e0846cc7",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«نصر من الله وفتح قريب»",
+          "ref": "61:13"
+        },
+        {
+          "text": "نصر من الله وفتح قريب",
+          "ref": "61:13"
+        }
+      ]
+    },
+    "si7_r31": {
+      "ref": "9:52",
+      "digest": "f452a4935675b50ff1a45eab787ce57accd989820fcf2ec0fa803a03470753cd",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إلا إحدى الحسنيين»",
+          "ref": "9:52"
+        },
+        {
+          "text": "إلا إحدى الحسنيين",
+          "ref": "9:52"
+        }
+      ]
+    },
+    "si7_r32": {
+      "ref": "47:7",
+      "digest": "069092ddd891be394f8f88d3f75e58124a3c535d30f44bea4d6e8c6ee44e0c37",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن تنصروا الله ينصركم»",
+          "ref": "47:7"
+        },
+        {
+          "text": "إن تنصروا الله ينصركم",
+          "ref": "47:7"
+        }
+      ]
+    },
+    "si7_r33": {
+      "ref": "8:46",
+      "digest": "5d026fd825c4bb0a745e6c7a8dc215d25956ef4cd2e2e70fbf469008c4f92c0f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولا تنازعوا فتفشلوا»",
+          "ref": "8:46"
+        },
+        {
+          "text": "ولا تنازعوا فتفشلوا",
+          "ref": "8:46"
+        }
+      ]
+    },
+    "si7_r34": {
+      "ref": "3:103",
+      "digest": "a84b86519aa4899a0bbdad101d990555dfc492f30ce2023f59d2f4e3eeb8caa9",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«واعتصموا بحبل الله جميعا ولا تفرقوا»",
+          "ref": "3:103"
+        },
+        {
+          "text": "واعتصموا بحبل الله جميعا ولا تفرقوا",
+          "ref": "3:103"
+        }
+      ]
+    },
+    "si7_r35": {
+      "ref": "4:59",
+      "digest": "a24e073338b868813894c5da39f2404518731a9a9d7f742c54cfa71ddbcefe56",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأولي الأمر منكم»",
+          "ref": "4:59"
+        },
+        {
+          "text": "وأولي الأمر منكم",
+          "ref": "4:59"
+        }
+      ]
+    },
+    "si7_r36": {
+      "ref": "24:54",
+      "digest": "86b74893c26f04078e0d4fb26883d426411e0345368378ed4132ab0f8399af73",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فإنما عليه ما حمل»",
+          "ref": "24:54"
+        },
+        {
+          "text": "فإنما عليه ما حمل",
+          "ref": "24:54"
+        }
+      ]
+    },
+    "si7_r37": {
+      "ref": "5:92",
+      "digest": "24c0476f5c7c2b04acc9301612be4615513d6b1de8870bab4aa5450661e3e565",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأطيعوا الله وأطيعوا الرسول واحذروا»",
+          "ref": "5:92"
+        },
+        {
+          "text": "وأطيعوا الله وأطيعوا الرسول واحذروا",
+          "ref": "5:92"
+        }
+      ]
+    },
+    "si7_r38": {
+      "ref": "64:12",
+      "digest": "5be15b0b33cedbbe6c7f226b74a648bb28d960e84e7701713952d70ea2c51e75",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأطيعوا الله وأطيعوا الرسول»",
+          "ref": "64:12"
+        },
+        {
+          "text": "وأطيعوا الله وأطيعوا الرسول",
+          "ref": "64:12"
+        }
+      ]
+    },
+    "si7_r39": {
+      "ref": "58:5",
+      "digest": "ec208344837f2b0d7007fea7cce8b83018035ff3f8a0e10cf1528b016bb2973f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«كبتوا كما كبت الذين من قبلهم»",
+          "ref": "58:5"
+        },
+        {
+          "text": "كبتوا كما كبت الذين من قبلهم",
+          "ref": "58:5"
+        }
+      ]
+    },
+    "si7_r4": {
+      "ref": "8:9",
+      "digest": "2485344ef3ad44f7e193d000f075d77f6aa3130de905810e708a9a56f450d789",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إذ تستغيثون ربكم فاستجاب لكم»",
+          "ref": "8:9"
+        },
+        {
+          "text": "إذ تستغيثون ربكم فاستجاب لكم",
+          "ref": "8:9"
+        }
+      ]
+    },
+    "si7_r40": {
+      "ref": "9:14",
+      "digest": "dd628497cc63542d8820437f49983b38e66ed6848225b55799afdd335b401adb",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ويشف صدور قوم مؤمنين»",
+          "ref": "9:14"
+        },
+        {
+          "text": "ويشف صدور قوم مؤمنين",
+          "ref": "9:14"
+        }
+      ]
+    },
+    "si7_r5": {
+      "ref": "3:125",
+      "digest": "d3be4be1f95204322dfa48c527d8edb87bad14ccf219ec003f44625e273d27de",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«بلى إن تصبروا وتتقوا»",
+          "ref": "3:125"
+        },
+        {
+          "text": "بلى إن تصبروا وتتقوا",
+          "ref": "3:125"
+        }
+      ]
+    },
+    "si7_r6": {
+      "ref": "33:9",
+      "digest": "911dbe09a08d16a0ee0af99596bf5a6fa89b2aac197ee22bf9529fd96772038e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فأرسلنا عليهم ريحا»",
+          "ref": "33:9"
+        },
+        {
+          "text": "فأرسلنا عليهم ريحا",
+          "ref": "33:9"
+        }
+      ]
+    },
+    "si7_r7": {
+      "ref": "33:20",
+      "digest": "81e58124f6c34266f9311ebbe8a93d6e209dad33c142aa9839f31fa0b026edc2",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«يحسبون الأحزاب لم يذهبوا»",
+          "ref": "33:20"
+        },
+        {
+          "text": "يحسبون الأحزاب لم يذهبوا",
+          "ref": "33:20"
+        }
+      ]
+    },
+    "si7_r8": {
+      "ref": "48:1",
+      "digest": "5a7dba1d48e0463fbd04866bf0571760030fb369eac24ea77055981446b39af2",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنا فتحنا لك فتحا مبينا»",
+          "ref": "48:1"
+        },
+        {
+          "text": "إنا فتحنا لك فتحا مبينا",
+          "ref": "48:1"
+        }
+      ]
+    },
+    "si7_r9": {
+      "ref": "48:25",
+      "digest": "22d9b1ca07fbfe6a172d5ed07a55f57a700965f762d0880b9fab2b816e97fdb8",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وصدوكم عن المسجد الحرام»",
+          "ref": "48:25"
+        },
+        {
+          "text": "وصدوكم عن المسجد الحرام",
+          "ref": "48:25"
+        }
+      ]
     }
   }
 }
