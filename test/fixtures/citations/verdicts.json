@@ -9340,18 +9340,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "qu15_e1": {
-      "ref": "75:1",
-      "digest": "772ec493aa9d87f41fc4528b6c63afaa81c7bdbbf1420e1ada7df99a96ab661b",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "لا أقسم بيوم القيامة",
-          "ref": "75:1"
-        }
-      ]
-    },
     "qu15_h2": {
       "ref": "3:144",
       "digest": "ecc114e6c6bab116a90df81dbdaa80bcc198d86c5b0cd8f91f19cee0c56d8200",
@@ -9394,18 +9382,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "qu16_h1": {
-      "ref": "57:25",
-      "digest": "7956d62eefa4ecb842eb84b83f2dfd2c049c5e62ed64ec5279b3a05222cda956",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "وأنزلنا الحديد فيه بأس شديد ومنافع للناس",
-          "ref": "57:25"
-        }
-      ]
-    },
     "qu16_h2": {
       "ref": "6:151",
       "digest": "4b6ffb5da18374debcbfdc16ed746bd4af8529dcaca7dbb495a2f0ce783d3158",
@@ -9435,18 +9411,6 @@
       "digest": "2ee6a034f482e227551f4b47dba0e4069f9ac23d304cc837d2461697d0f4e153",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "qu17_e1": {
-      "ref": "25:1",
-      "digest": "aa7d9dd7a9418453ac9476f6dad182f5f94e5442026079a1e912822be8519424",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "تبارك الذي نزل الفرقان على عبده ليكون للعالمين نذيراً",
-          "ref": "25:1"
-        }
-      ]
     },
     "qu17_e3": {
       "ref": "114:6",
@@ -9651,12 +9615,6 @@
           "ref": "96:1"
         }
       ]
-    },
-    "qu3_m4": {
-      "ref": "108:1",
-      "digest": "569573ce6e492ce66706e506f69541e7c88c7c73c95b18c54184717a4c863e3b",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "qu40_e1": {
       "ref": "17:1",
@@ -10130,13 +10088,7 @@
     },
     "qu5_h5": {
       "ref": "64:9",
-      "digest": "45e7cd7cc32a8b1ccb61d754036b88d88f31d80dc0340500c6fc9d347f1c26c3",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "qu5_m10": {
-      "ref": "88:1",
-      "digest": "f44949b55b5725e32f511f0f50cc6e597147e860efd3fdb20ba589212abcc9fe",
+      "digest": "d8b796091e6a62aa87537c7292846deeb012103a35f747d6413253887e5aa2c4",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -10154,9 +10106,15 @@
     },
     "qu5_m9": {
       "ref": "87:1",
-      "digest": "e5129c4b68a5c8603a534b48ec9594b3953dc301db1da7357cc65932a13c3dd6",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "digest": "66e6c3b0435669cb26330b04a99c1f6778206895e54a93fd54d0f261ae50f470",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "سبح اسم ربك",
+          "ref": "87:1"
+        }
+      ]
     },
     "qu6_e3": {
       "ref": "50:1",
