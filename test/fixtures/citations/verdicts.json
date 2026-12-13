@@ -10501,6 +10501,166 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "b20de2142c81ea0ec3984cd0ad768f64ec6e6bc9798127b1ca4d841fc6120c4d"
+    },
+    "si7_p1": {
+      "ref": "9:40",
+      "digest": "9645c5ab5df0e58dcd014ddeaffd453da6e5022666a82a5fdb36373fe7803c05",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إذ يقول لصاحبه لا تحزن إن الله معنا»",
+          "ref": "9:40"
+        },
+        {
+          "text": "إذ يقول لصاحبه لا تحزن إن الله معنا",
+          "ref": "9:40"
+        },
+        {
+          "text": "ثاني اثنين إذ هما في الغار",
+          "ref": "9:40"
+        }
+      ]
+    },
+    "si7_p10": {
+      "ref": "9:118",
+      "digest": "ddd679ed03a91d282ff5bf37c46f89b488a4b22e70ea8fb6cbe7542bffdfc0d3",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وعلى الثلاثة الذين خلفوا»",
+          "ref": "9:118"
+        },
+        {
+          "text": "وعلى الثلاثة الذين خلفوا",
+          "ref": "9:118"
+        }
+      ]
+    },
+    "si7_p2": {
+      "ref": "3:123",
+      "digest": "4179699d056a7b25155fe30bb9f83e3687a06adcd314c8ba1805669f31546981",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولقد نصركم الله ببدر وأنتم أذلة»",
+          "ref": "3:123"
+        },
+        {
+          "text": "ولقد نصركم الله ببدر وأنتم أذلة",
+          "ref": "3:123"
+        }
+      ]
+    },
+    "si7_p3": {
+      "ref": "17:1",
+      "digest": "0d54a0348f9836fb2304fb6d14e9c48fdc1016d300223950834189fe9010010d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«سبحان الذي أسرى بعبده ليلا من المسجد الحرام»",
+          "ref": "17:1"
+        },
+        {
+          "text": "سبحان الذي أسرى بعبده ليلا من المسجد الحرام",
+          "ref": "17:1"
+        }
+      ]
+    },
+    "si7_p4": {
+      "ref": "93:6",
+      "digest": "98d78aea40dcab7b45ba802812955e0e4695ad29c361fd8fdfcf07906df6354e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ألم يجدك يتيما فآوى»",
+          "ref": "93:6"
+        },
+        {
+          "text": "ألم يجدك يتيما فآوى",
+          "ref": "93:6"
+        }
+      ]
+    },
+    "si7_p5": {
+      "ref": "105:1",
+      "digest": "926dc9ea18fd942ae0c1aa249183f0646df23defa8b9dd5168ff9975a327791e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ألم تر كيف فعل ربك بأصحاب الفيل»",
+          "ref": "105:1"
+        },
+        {
+          "text": "ألم تر كيف فعل ربك بأصحاب الفيل",
+          "ref": "105:1"
+        }
+      ]
+    },
+    "si7_p6": {
+      "ref": "2:144",
+      "digest": "a5c61919262e46a6b3a8ee766aff8108632f5a74cc05ca857640cee81aaf6612",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فول وجهك شطر المسجد الحرام»",
+          "ref": "2:144"
+        },
+        {
+          "text": "فول وجهك شطر المسجد الحرام",
+          "ref": "2:144"
+        }
+      ]
+    },
+    "si7_p7": {
+      "ref": "33:10",
+      "digest": "514f1b713e160138f11c4fd6b7eefb012c0d1e6d458fd333468fb439c46a7f44",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إذ جاءوكم من فوقكم ومن أسفل منكم»",
+          "ref": "33:10"
+        },
+        {
+          "text": "إذ جاءوكم من فوقكم ومن أسفل منكم",
+          "ref": "33:10"
+        }
+      ]
+    },
+    "si7_p8": {
+      "ref": "110:1",
+      "digest": "78d518c36eb1b1f298bfb23907f1b0f46e78cd84fdbc4dfcf469e7ff4feed8e0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إذا جاء نصر الله والفتح»",
+          "ref": "110:1"
+        },
+        {
+          "text": "إذا جاء نصر الله والفتح",
+          "ref": "110:1"
+        }
+      ]
+    },
+    "si7_p9": {
+      "ref": "3:121",
+      "digest": "61b14d2e2969abfe9f4aa45bf4cf4e5f75d8ed56b623147f4f25df4584b56468",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وإذ غدوت من أهلك تبوئ المؤمنين مقاعد للقتال",
+          "ref": "3:121"
+        }
+      ]
     }
   }
 }
