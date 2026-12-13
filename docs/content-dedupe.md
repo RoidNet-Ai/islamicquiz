@@ -84,3 +84,21 @@ better worded one.
 Each removal came from reading the category for the ask against the key, not
 from an id collision: these items carry different keys for the same hadith,
 which is why no automated scan found them.
+
+## Removed for a key their source does not carry
+
+Not duplicates. These aqida items keyed a word the text they cite does not say,
+so no faithful rendering was possible. The ruling was to drop them rather than
+reword them into something the report does not state.
+
+| Removed | Key it asked for | Why it could not stand |
+| --- | --- | --- |
+| `aq2_e1` | فرض وهو أول أركان الإيمان | «فرض» is a legal category; the report of Jibril lists belief in Allah first but does not call it an obligation in that word |
+| `aq2_e6` | فرض من أركان الإيمان | same, for belief in the books |
+| `aq15_e1` | فرض من أركان الإيمان | same, for belief in the messengers |
+| `aq40_h1` | التنزيه | «ليس كمثله شيء» negates likeness; transcendence is our label for the negation, not its word |
+| `aq_e7` | الإيمان بالقدر خيره وشره | the same fact `aq40_e2` already keys, the decree being sixth and last |
+| `aq7_h2` | ركن من أركان الإيمان الستة | the same fact again, from the same report |
+
+`aq_e1` (the six), `aq13_e1` (the first) and `aq40_e2` (the sixth) survive: three
+different facts from the one report, each carried by its own enumeration.

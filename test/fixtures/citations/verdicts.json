@@ -1182,27 +1182,19 @@
     },
     "aq14_m3": {
       "ref": "21:47",
-      "digest": "c3619e0b0c8d04a5c4ed9a19266e5f77c679513fa0e74def041094b37a3219b1",
+      "digest": "ade99d3c30e44c8fb83cd905b5a2db9de6ddad8a442c6becf57e6a5fdddb5add",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
         {
-          "text": "«ونضع الموازين القسط ليوم القيامة»",
+          "text": "«ونضع الموازين القسط ليوم القيامة فلا تظلم نفس شيئا»",
           "ref": "21:47"
         },
         {
-          "text": "ونضع الموازين القسط ليوم القيامة",
+          "text": "ونضع الموازين القسط ليوم القيامة فلا تظلم نفس شيئا",
           "ref": "21:47"
         }
       ]
-    },
-    "aq15_e1": {
-      "ref": "h:muslim:8a",
-      "digest": "d66149290cb45390e13a40d5857dd177eeba33bc5d5e60fc1a0738016453863b",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
     },
     "aq15_e2": {
       "ref": "37:62-64,44:43-46",
@@ -1270,27 +1262,17 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "aq2_e1": {
-      "ref": "h:muslim:8a",
-      "digest": "43746025aeb9010f137c344d1f33c2be2d1defd69c232f73ce75645413eaca22",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
-    },
-    "aq2_e6": {
-      "ref": "h:muslim:8a",
-      "digest": "83167cb72844d17874e86ee11ba5957bec64c8a79730add5a0647e23905654bc",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
-    },
     "aq39_e2": {
-      "ref": "44:56",
-      "digest": "9dd7cbd65e4c27364c0a8415aeeae0dd9431fae62437b60e3b4c14aa2054f37c",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "ref": "44:51-56",
+      "digest": "014be658976c126b545a9dccc4967cad09d37d338f7a37a5cdc56b005f5c9eaa",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "لا يذوقون فيها الموت إلا الموتة الأولى",
+          "ref": "44:51-56"
+        }
+      ]
     },
     "aq40_e2": {
       "ref": "h:muslim:8a",
@@ -1299,12 +1281,6 @@
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
       "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
-    },
-    "aq40_h1": {
-      "ref": "42:11",
-      "digest": "ea9ada17286384b5ed974d687025500cc4d49244988abb10725c4450a8fc848f",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "aq42_e1": {
       "ref": "82:10-12",
@@ -1331,10 +1307,16 @@
       ]
     },
     "aq42_m1": {
-      "ref": "7:44-46",
-      "digest": "55c775af398255382123fa680a2f92106a5d8f477b9320a8547a77ada32b102b",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "ref": "7:44-49",
+      "digest": "8b7e411e6f87cec2bf7c27302edb7f3e10db1675daec82771befa206a0cc7911",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "وبينهما حجاب وعلى الأعراف رجال يعرفون كلا بسيماهم",
+          "ref": "7:44-49"
+        }
+      ]
     },
     "aq43_h1": {
       "ref": "39:73",
@@ -1380,9 +1362,23 @@
     },
     "aq49_e1": {
       "ref": "51:58",
-      "digest": "1e6114af8be14b0daaa78186c494f0b9e752f1d35c57f6dfc4b24a8fd0c49a9f",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "digest": "079d5363b588068d56d1aab5291f11770549a5b055f016087dfbed95163913ad",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن الله هو الرزاق ذو القوة المتين»",
+          "ref": "51:58"
+        },
+        {
+          "text": "إن الله هو الرزاق ذو القوة المتين",
+          "ref": "51:58"
+        },
+        {
+          "text": "ذو القوة المتين",
+          "ref": "51:58"
+        }
+      ]
     },
     "aq50_e1": {
       "ref": "33:40",
@@ -1410,12 +1406,16 @@
     },
     "aq50_m3": {
       "ref": "4:48",
-      "digest": "be84807134fbb4a5795b38834876beb251094eec85250f22941b7d710e4286bd",
+      "digest": "3df842a8cc60de0dc5c8613c438ac542962618728fb45ca08edf86c04d49bfe8",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
         {
-          "text": "إن الله لا يغفر أن يشرك به",
+          "text": "«إن الله لا يغفر أن يشرك به ويغفر ما دون ذلك لمن يشاء»",
+          "ref": "4:48"
+        },
+        {
+          "text": "إن الله لا يغفر أن يشرك به ويغفر ما دون ذلك لمن يشاء",
           "ref": "4:48"
         }
       ]
@@ -1464,14 +1464,6 @@
       "hadithLocator": "exact_sunnah_page",
       "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
     },
-    "aq7_h2": {
-      "ref": "h:muslim:8a",
-      "digest": "03a282813b8949d514ed45f2b10f4fc90709e9c88c0d3fb5393e84032670b277",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
-    },
     "aq_e1": {
       "ref": "h:muslim:8a",
       "digest": "e871fdc39764fef6a27c6fa0c1c6033cd4473b473fb0248a79f2f935a74e5502",
@@ -1483,14 +1475,6 @@
     "aq_e2": {
       "ref": "h:muslim:8a",
       "digest": "95fde1b3c45e4fba83409e3e45b4fb4b7307057dfbb8d13fee8bb560a30640eb",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
-    },
-    "aq_e7": {
-      "ref": "h:muslim:8a",
-      "digest": "c209888bca870c7d9c8a8082edad48c1b279eb5fd4179af76948981f838f6aaa",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
