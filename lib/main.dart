@@ -285,6 +285,10 @@ class _QuizSessionState extends State<QuizSession> {
       );
     }
     final q = _qs[_i];
+    // The options are the only thing anyone touches here, so they take the room
+    // the header does not need: taller buttons and a gap that grows with the
+    // screen, which puts the last option where the thumb already rests.
+    final height = MediaQuery.sizeOf(context).height;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -319,10 +323,12 @@ class _QuizSessionState extends State<QuizSession> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: (height * 0.10).clamp(14.0, 92.0)),
           for (var o = 0; o < q.options.length; o++)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: EdgeInsets.only(
+                top: o == 0 ? 0 : (height * 0.055).clamp(10.0, 52.0),
+              ),
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   disabledBackgroundColor: _picked == null
@@ -336,7 +342,7 @@ class _QuizSessionState extends State<QuizSession> {
                       .colorScheme
                       .onSurface,
                   padding: const EdgeInsets.symmetric(
-                    vertical: 12,
+                    vertical: 20,
                     horizontal: 16,
                   ),
                 ),
