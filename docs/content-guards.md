@@ -104,3 +104,26 @@ key shows that a student looks for «بربك» and finds nothing. The item was
 rewritten to «ما الذي أقسم الله عليه», and 19 more items in the bank had the
 same relation wrong. The form rule and the manual read are two different passes
 and both are needed: the rule catches shapes, the read catches meaning.
+
+## Generated items
+
+`test/generated_template_test.dart`
+
+| Guard | Checked | What it proves |
+| --- | --- | --- |
+| Every generated item keys what its template asks for | 589 generated items | The key is the right completion, the right neighbouring ayah, or the right surah name |
+
+The citation audit proves each generated quote exists in the Uthmani corpus. It
+does not prove the key answers the template: a completion item whose key is a
+different ayah, or a "which surah" item keyed to the neighbouring surah, passes
+an existence check and fails a reader. This guard reads the plain-text corpus
+and checks the relation:
+
+- `gen_complete` — the stem plus the key is the whole ayah
+- `gen_surah` — the key is the canonical name of the surah the ayah belongs to
+- `gen_after` / `gen_before` — the key is the ayah that follows or precedes it in
+  the same surah, and that neighbour exists
+- `gen_member` — the key is a run of the ayah's own words
+
+All 589 pass. Changing one generated item's key to a neighbouring surah fails
+the guard with the id, the key and the wanted name.
