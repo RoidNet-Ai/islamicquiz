@@ -141,6 +141,8 @@ def answer_until_source(category, needle, name, tries=10):
 
 def main():
     start('com.roidnet.islamicquiz')
+    # The emulator sometimes shows a launcher ANR dialog over a fresh app.
+    home()
     shot('01-home', 'ابدأ جولة')
     # The language switch is the icon button that replaced the old text button.
     tap('الإنجليزية')
