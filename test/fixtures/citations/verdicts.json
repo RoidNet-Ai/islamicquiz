@@ -474,7 +474,7 @@
     },
     "ak_m2": {
       "ref": "h:muslim:2589",
-      "digest": "e216ab1fb98122a858e80ef6190b9f62b08ef83b158e9d6fc6137bb10451c5e4",
+      "digest": "d392d96ee1683e7f0d22a0b6b9b4c69e9ea56c69cd3a8adb18ba57a4ef19fbfd",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
@@ -1578,7 +1578,7 @@
     },
     "fi13_m3": {
       "ref": "h:bukhari:1503",
-      "digest": "bf39cd54513510565fb37d0a005ec14e68e300147a3cb6320d33e2fe58d70f8b",
+      "digest": "189a607ababfe31ff1f7868e2fe44d21aea5914cf321b0875c946f04be45e6a4",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -1622,11 +1622,17 @@
     },
     "fi16_m4": {
       "ref": "h:tirmidhi:761",
-      "digest": "2505199fd0ea1ddb10af2052529832b5f9c9dbd9842dcc9c6d0937bd623d6d95",
-      "kind": "editorial_paraphrase",
+      "digest": "47cb965e7ac10218ae4f37a66974b52bd21c1d72c2e06f21ba68fa278b45fb27",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "7e80d7b3ce26abeb300e79d0d58b0b3eb623b4dbff0d2fd755f8fac548e98e44"
+      "sourceDigest": "7e80d7b3ce26abeb300e79d0d58b0b3eb623b4dbff0d2fd755f8fac548e98e44",
+      "anchors": [
+        {
+          "text": "إذا صمت من الشهر ثلاثة أيام فصم ثلاث عشرة وأربع عشرة وخمس عشرة",
+          "ref": "h:tirmidhi:761"
+        }
+      ]
     },
     "fi18_e1": {
       "ref": "h:bukhari:2236",

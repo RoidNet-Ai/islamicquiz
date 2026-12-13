@@ -3074,7 +3074,7 @@ const translationsEn = <String, QEn>{
     [
       'Slander is lighter',
       'Backbiting is only in a person\'s presence',
-      'Slander is mentioning what is not in a Muslim, and backbiting what is in him',
+      'If what you say is in him you have backbitten him, and if it is not you have slandered him',
       'There is no difference',
     ],
     2,
@@ -4513,7 +4513,7 @@ const translationsEn = <String, QEn>{
     'What is the amount of zakat al-fitr per person in the hadith?',
     [
       'A dinar of silver',
-      'A sa of food',
+      'A sa of dates or barley',
       'A mudd of dates',
       'Half a sa only',
     ],
@@ -4608,13 +4608,13 @@ const translationsEn = <String, QEn>{
   'fi16_m4': QEn(
     'Which days of the month did the Prophet ﷺ advise Abu Dharr to fast if he fasts three days of it?',
     [
-      'The thirteenth, fourteenth and fifteenth of every Hijri month',
+      'Thirteen, fourteen and fifteen',
       'The tenth to the thirteenth of Muharram',
       'The first three days of every Hijri month',
       'The last three days of Ramadan',
     ],
     0,
-    'In the hadith of Abu Dharr: the thirteenth, the fourteenth and the fifteenth.',
+    'In the hadith of Abu Dharr: if you fast three days of the month, fast the thirteenth, fourteenth and fifteenth.',
     provenance: 'hadith',
   ),
   'fi16_h2': QEn(
