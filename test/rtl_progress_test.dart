@@ -53,9 +53,9 @@ void main() {
         ),
       ),
     );
-    // The progress line carries the Arabic-only notice as a suffix, on the same
-    // line so it costs no height on a short screen.
-    const progress = 'السؤال: ١ من ١٠٠ · الأسئلة بالعربية';
+    // The Arabic UI carries no language note: every question is Arabic, so a
+    // line saying so would tell the reader nothing.
+    const progress = 'السؤال: ١ من ١٠٠';
     expect(find.text('النتيجة: ٠ من ١٠٠'), findsOneWidget);
     final finder = find.text(progress);
     expect(finder, findsOneWidget);

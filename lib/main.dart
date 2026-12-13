@@ -430,15 +430,43 @@ class _QuizSessionState extends State<QuizSession> {
                   total: _qs.length,
                 ),
                 const SizedBox(height: 3),
-                RoundCount(
-                  strings: s,
-                  label: 'question',
-                  current: _i + 1,
-                  total: _qs.length,
-                  // Says what this item is, not what the bank was this morning.
-                  suffix: en == null
-                      ? s.t('questions_in_arabic')
-                      : s.t('questions_arabic_and_english'),
+                // The note exists to explain a language switch, so it shows
+                // only where there is one: in the Arabic UI every question is
+                // Arabic, and a line saying so would tell the reader nothing.
+                Row(
+                  children: [
+                    Flexible(
+                      child: RoundCount(
+                        strings: s,
+                        label: 'question',
+                        current: _i + 1,
+                        total: _qs.length,
+                        // Says what this item is, not what the bank was.
+                        suffix: s.rtl
+                            ? null
+                            : en == null
+                            ? s.t('questions_in_arabic')
+                            : s.t('questions_arabic_and_english'),
+                      ),
+                    ),
+                    if (!s.rtl && en == null)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 4),
+                        child: InkWell(
+                          key: const Key('question_notice'),
+                          borderRadius: BorderRadius.circular(999),
+                          onTap: () => showArabicNotice(context, s),
+                          child: const Padding(
+                            padding: EdgeInsets.all(2),
+                            child: Icon(
+                              Icons.info_outline,
+                              size: 16,
+                              color: Colors.black45,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -571,6 +599,29 @@ class _QuizSessionState extends State<QuizSession> {
   }
 }
 
+/// The one notice, opened from the category list and from a question that
+/// carries no English. Both call this, so the numbers can never disagree.
+Future<void> showArabicNotice(BuildContext context, S s) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(s.t('arabic_notice_title')),
+    content: Text(
+      s
+          .t('arabic_notice_body')
+          .replaceAll('{n}', s.digits(translationsEn.length))
+          .replaceAll('{total}', s.digits(allQuestions.length)),
+      style: const TextStyle(height: 1.5),
+    ),
+    actions: [
+      TextButton(
+        key: const Key('arabic_notice_dismiss'),
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(s.t('arabic_notice_ok')),
+      ),
+    ],
+  ),
+);
+
 /// The Arabic-only notice, on the screen where a reader picks what to play:
 /// one tap from the home, above the categories, showing the counted numbers
 /// and opening the full explanation.
@@ -597,23 +648,7 @@ class _ArabicNotice extends StatelessWidget {
       child: InkWell(
         key: const Key('arabic_notice'),
         borderRadius: BorderRadius.circular(12),
-        onTap: () => showDialog<void>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Text(s.t('arabic_notice_title')),
-            content: Text(
-              fill(s.t('arabic_notice_body'), n: translated),
-              style: const TextStyle(height: 1.5),
-            ),
-            actions: [
-              TextButton(
-                key: const Key('arabic_notice_dismiss'),
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(s.t('arabic_notice_ok')),
-              ),
-            ],
-          ),
-        ),
+        onTap: () => showArabicNotice(context, s),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           child: Row(

@@ -102,8 +102,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining(s.t('questions_in_arabic')), findsOneWidget,
           reason: '${q.id} must be marked Arabic only');
+      expect(find.byKey(const Key('question_notice')), findsOneWidget,
+          reason: '${q.id} must open the notice from its own line');
       expect(find.textContaining(s.t('questions_arabic_and_english')),
           findsNothing, reason: '${q.id} claims an English rendering');
+      expect(find.byKey(const Key('question_notice')), findsOneWidget);
     }
   });
 
@@ -124,6 +127,26 @@ void main() {
           findsOneWidget, reason: '${q.id} must be marked as rendered');
       expect(find.text(en.stem), findsOneWidget,
           reason: '${q.id} must show its English stem');
+    }
+  });
+
+  testWidgets('the Arabic UI carries no language note', (tester) async {
+    final s = S('ar');
+    final sample = <Q>[
+      unrendered.first,
+      rendered.firstWhere((q) => q.cat == 'quran'),
+    ];
+    for (final q in sample) {
+      await tester.pumpWidget(hosted(
+        QuizSession(key: ValueKey(q.id), s: s, qs: [q], onDone: (_, _) {}),
+        rtl: true,
+      ));
+      await tester.pumpAndSettle();
+      expect(find.textContaining(s.t('questions_in_arabic')), findsNothing,
+          reason: '${q.id} carries a note the Arabic UI cannot use');
+      expect(find.textContaining(s.t('questions_arabic_and_english')),
+          findsNothing, reason: '${q.id} carries a note the Arabic UI cannot use');
+      expect(find.byKey(const Key('question_notice')), findsNothing);
     }
   });
 }
