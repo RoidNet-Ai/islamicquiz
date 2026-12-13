@@ -649,95 +649,96 @@ class _QuizHub extends StatelessWidget {
 
   /// One thing on screen: a ten-question round, chosen by category, or today's
   /// round. Counts, the disclaimer and the Arabic-only notice are not here;
-  /// they live where they are used, so this screen is a choice and nothing
-  /// else, and it never has to scroll.
+  /// they live where they are used.
+  ///
+  /// The block is centred on purpose, not by accident: two choices on an empty
+  /// screen read as a deliberate stop, where a top-aligned block leaves half
+  /// the screen blank below it. The centre is measured against the viewport so
+  /// it holds on a tall phone and on a short one, and it still scrolls when
+  /// accessibility text makes the block taller than the screen.
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  color: const Color(0xFF9D7230),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                s.t('hub_title'),
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontSize: 32,
-                  height: 1.25,
-                  fontWeight: FontWeight.w800,
-                  color: _emerald,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Material(
-                color: _emerald,
-                borderRadius: BorderRadius.circular(12),
-                child: InkWell(
-                  key: const Key('home_round'),
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: onStart,
-                  child: Padding(
-                    padding: const EdgeInsets.all(22),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          s.t('hub_round'),
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          s.t('hub_round_sub'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            height: 1.5,
-                            color: const Color(0xFFEEF2E9),
-                          ),
-                        ),
-                        const SizedBox(height: 22),
-                        FilledButton(
-                          onPressed: onStart,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: _gold,
-                            foregroundColor: _emerald,
-                            minimumSize: const Size.fromHeight(48),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                          ),
-                          child: Text(s.t('hub_start')),
-                        ),
-                      ],
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    s.t('hub_title'),
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontSize: 32,
+                      height: 1.25,
+                      fontWeight: FontWeight.w800,
+                      color: _emerald,
                     ),
                   ),
-                ),
+                  const SizedBox(height: 20),
+                  Material(
+                    color: _emerald,
+                    borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      key: const Key('home_round'),
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: onStart,
+                      child: Padding(
+                        padding: const EdgeInsets.all(22),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              s.t('hub_round'),
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              s.t('hub_round_sub'),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                height: 1.5,
+                                color: const Color(0xFFEEF2E9),
+                              ),
+                            ),
+                            const SizedBox(height: 22),
+                            FilledButton(
+                              onPressed: onStart,
+                              style: FilledButton.styleFrom(
+                                backgroundColor: _gold,
+                                foregroundColor: _emerald,
+                                minimumSize: const Size.fromHeight(48),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                              ),
+                              child: Text(s.t('hub_start')),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    key: const Key('home_daily'),
+                    onPressed: onDaily,
+                    icon: const Icon(Icons.today_outlined),
+                    label: Text(s.t('daily_intro')),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                key: const Key('home_daily'),
-                onPressed: onDaily,
-                icon: const Icon(Icons.today_outlined),
-                label: Text(s.t('daily_intro')),
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),
