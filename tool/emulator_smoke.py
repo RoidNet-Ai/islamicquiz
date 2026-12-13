@@ -120,24 +120,33 @@ def home():
     find('ابدأ جولة', seconds=45)
 
 
-def tap_first_option():
-    """Tap the topmost clickable row below the app bar: the first answer."""
-    seen = []
+def answer_buttons():
+    """Clickable rows below the app bar, top first: the answer buttons."""
+    found = []
     for node in candidates():
         bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
-        if len(bounds) != 4:
+        if len(bounds) != 4 or node.attrib.get('clickable') != 'true':
             continue
         width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
-        seen.append((node.attrib.get('clickable'), width, height,
-                     node.attrib.get('text') or node.attrib.get('content-desc') or ''))
-        if node.attrib.get('clickable') != 'true':
+        if bounds[1] < 600 or width < 600 or not 60 < height < 400:
             continue
-        if bounds[1] < 500 or width < 600 or height < 60:
-            continue
-        adb('shell', 'input', 'tap', str((bounds[0] + bounds[2]) // 2),
-            str((bounds[1] + bounds[3]) // 2))
-        return
-    raise AssertionError(f'No answer button on screen; nodes={seen[:12]}')
+        found.append((bounds[1], bounds, node.attrib.get('text') or ''))
+    return sorted(found)
+
+
+def tap_first_option():
+    """Tap the top answer button and say which node it was.
+
+    A coordinate tap can miss without any error, so the caller checks that the
+    answer registered and calls this again rather than trusting one tap.
+    """
+    buttons = answer_buttons()
+    if not buttons:
+        raise AssertionError('No answer button on screen')
+    _, bounds, label = buttons[0]
+    print(f'Tapping answer node {label!r} at {bounds}', flush=True)
+    adb('shell', 'input', 'tap', str((bounds[0] + bounds[2]) // 2),
+        str((bounds[1] + bounds[3]) // 2))
 
 
 def answer_until_source(category, needle, name, tries=10):
@@ -177,8 +186,15 @@ def main():
     shot('02-question', 'السؤال: ١ من ١٠', exact=False)
     # Answer the first question, then bring the reveal card into view. The next
     # button only exists after an answer, so this fails if the tap did nothing.
-    tap_first_option()
-    find('التالي')
+    for attempt in (1, 2):
+        tap_first_option()
+        try:
+            find('التالي', seconds=12)
+            break
+        except AssertionError:
+            if attempt == 2:
+                raise
+            print('Answer did not register; tapping again', flush=True)
     adb('shell', 'input', 'swipe', '540', '1900', '540', '700', '300')
     time.sleep(1.0)
     shot('03-answer', 'التالي')
