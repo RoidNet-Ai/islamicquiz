@@ -1674,12 +1674,6 @@
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "a8064af862485786ed92a962fd65fd4fd30d9e06fb89f1310e2d25bda4943243"
     },
-    "fi40_m1": {
-      "ref": "5:6",
-      "digest": "7c3bdcb272038d6e11b62d8e64eff86a9bba17d4fe8ffea8f3b841852448bc4f",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "fi41_m3": {
       "ref": "h:tirmidhi:696",
       "digest": "3bd9c8035d39b91a653295fec9372890c8563cc2684625230ef8445405684456",
@@ -1771,12 +1765,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "67d8b677bc90f68f4e1ce24565b34025c0184f8740fc4bec1bdc44cad3406cf1"
-    },
-    "fi_h5": {
-      "ref": "9:60",
-      "digest": "344b8636de55f7b6a9638c56783795e6d439954c24b606fc140720dcddc77571",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "fi_m4": {
       "ref": "3:97",

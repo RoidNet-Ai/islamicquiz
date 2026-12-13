@@ -101,5 +101,8 @@ reword them into something the report does not state.
 | `aq7_h2` | ركن من أركان الإيمان الستة | the same fact again, from the same report |
 | `aq_e2` | الإيمان بالله | the fact `aq13_e1` keys: belief in Allah opens the answer |
 
+| `fi_h5` | `fi45_h2` | أول صنفَي الزكاة: الفقراء والمساكين، آية التوبة ٦٠ |
+| `fi40_m1` | `fi13_h2` | التيمم بالصعيد الطيب عند فقد الماء، آية المائدة ٦ |
+
 `aq_e1` (the six), `aq13_e1` (the first) and `aq40_e2` (the sixth) survive: three
 different facts from the one report, each carried by its own enumeration.

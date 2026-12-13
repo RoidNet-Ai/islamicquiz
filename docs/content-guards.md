@@ -127,3 +127,22 @@ and checks the relation:
 
 All 589 pass. Changing one generated item's key to a neighbouring surah fails
 the guard with the id, the key and the wanted name.
+
+## What a generated Quran item must carry
+
+Every generated item is built from the Tanzil simple-clean corpus, and it counts
+as verified only when the audit recomputes all four of these from that corpus on
+every run: the ayah the stem quotes appears in the corpus exactly, after rasm
+normalization; the keyed answer is stated by the corpus for the item's own form,
+an ayah of the same surah for the surah, member, before and after forms, and the
+exact continuation of the quoted ayah for the completion form; every distractor
+is excluded by the corpus rather than by opinion, because it belongs to another
+surah or completes a different ayah; and the source line names the surah and the
+ayah numbers the item relies on. A generated item that cannot be checked this
+way is dropped, not softened, and the count reported is the verified one.
+
+Current state: 589 of 589 generated items pass. Five hundred and one pass the
+generated checks directly (surah 145, completion 134, before 75, after 72,
+membership 75) and 88 pass the quotation path, because their stems quote the
+ayah and the matcher verifies those words. Nothing in the generated block is
+unverified.
