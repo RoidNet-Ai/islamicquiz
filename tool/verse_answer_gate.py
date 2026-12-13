@@ -134,6 +134,33 @@ def quoted_premise(stem):
     return [p for p in parts if len(norm(p)) >= 8]
 
 
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
+def as_int(text):
+    t = norm(text).translate(AR_DIGITS)
+    m = re.search(r'\d+', t)
+    return int(m.group()) if m else None
+
+
+def mushaf_facts(verses):
+    """The properties of the Mushaf that are facts about the corpus rather
+    than statements inside a verse. Each is counted here, so an item that asks
+    for one is defended by arithmetic on the corpus, not by a locator."""
+    by_s = {}
+    for s, _, _ in verses:
+        by_s[s] = by_s.get(s, 0) + 1
+    return {
+        'surah_count': len(by_s),
+        'ayah_count': len(verses),
+        'first_surah': min(by_s),
+        'last_surah': max(by_s),
+        'surah_after_first': min(by_s) + 1,
+        'longest_surah': max(by_s, key=lambda k: by_s[k]),
+        'longest_ayah': max(verses, key=lambda v: len(v[2].split()))[0],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--bank', action='append', default=None)
@@ -157,15 +184,60 @@ def main():
     except Exception:
         pass
 
+    facts = mushaf_facts([(s, a, t) for (s, a), t in verses.items()])
+    declared = {}
+    try:
+        import json
+        raw = json.load(open('test/fixtures/citations/mushaf-facts.json',
+                             encoding='utf-8'))
+        declared = {k: v for k, v in raw.items()
+                    if not k.startswith('_') and k != 'stated'}
+        stated = raw.get('stated', {})
+    except Exception:
+        declared, stated = {}, {}
+
     counts = {}
     undefended = {}
     for item in bank:
         cat = item['cat']
         counts.setdefault(cat, dict(defended=0, inflected=0, location=0,
-                                    undefended=0, no_verse=0,
+                                    mushaf=0, stated=0, undefended=0,
+                                    no_verse=0,
                                     premise_missing=0))
+        if item['id'] in stated:
+            # A fact the corpus cannot derive (the ajza' count needs juz
+            # marks). The item is kept only while its explanation states the
+            # fact itself, and the class is capped so it cannot grow into the
+            # place where hard items go to die.
+            key = core(item['options'][item['answer']])
+            why = norm(item['why'])
+            stem = lambda w: w[:-2] if len(w) > 4 and w.endswith(('ون', 'ين')) else w
+            if len(stated) <= 10 and stem(key) and stem(key) in why:
+                counts[cat]['stated'] += 1
+            else:
+                counts[cat]['undefended'] += 1
+                undefended.setdefault(cat, []).append(item['id'])
+            continue
         refs = refs_of(item['links'])
         if not refs:
+            fact_name = declared.get(item['id'])
+            if fact_name and fact_name in facts:
+                want = facts[fact_name]
+                raw = norm(item['options'][item['answer']])
+                if fact_name in ('surah_count', 'ayah_count', 'juz_count'):
+                    ok = as_int(raw) == want
+                else:
+                    # A surah fact: the key names that surah, or gives its
+                    # number. Both are checked against the counted fact.
+                    ok = as_int(raw) == want or any(
+                        n == want and name and name in raw
+                        for name, n in surah_names.items())
+                if ok:
+                    counts[cat]['mushaf'] += 1
+                else:
+                    counts[cat]['undefended'] += 1
+                    undefended.setdefault(cat, []).append(item['id'])
+                continue
             counts[cat]['no_verse'] += 1
             continue
         text = verse_text(refs, verses)
@@ -234,21 +306,24 @@ def main():
 
     print(f'bank: {len(bank)} items; corpus: {len(verses)} verses\n')
     hdr = (f"{'category':10} {'defended':>9} {'inflected':>10} {'location':>9} "
-           f"{'undefended':>11} {'no_verse':>9} {'premise!':>9}")
+           f"{'mushaf':>7} {'stated':>7} {'undefended':>11} {'no_verse':>9} "
+           f"{'premise!':>9}")
     print(hdr)
     print('-' * len(hdr))
-    total = dict(defended=0, inflected=0, location=0, undefended=0,
-                 no_verse=0, premise_missing=0)
+    total = dict(defended=0, inflected=0, location=0, mushaf=0, stated=0,
+                 undefended=0, no_verse=0, premise_missing=0)
     for cat in sorted(counts):
         c = counts[cat]
         for k in total:
             total[k] += c[k]
         print(f"{cat:10} {c['defended']:>9} {c['inflected']:>10} {c['location']:>9} "
-              f"{c['undefended']:>11} {c['no_verse']:>9} {c['premise_missing']:>9}")
+              f"{c['mushaf']:>7} {c['stated']:>7} {c['undefended']:>11} "
+              f"{c['no_verse']:>9} {c['premise_missing']:>9}")
     print('-' * len(hdr))
     print(f"{'TOTAL':10} {total['defended']:>9} {total['inflected']:>10} "
-          f"{total['location']:>9} {total['undefended']:>11} "
-          f"{total['no_verse']:>9} {total['premise_missing']:>9}")
+          f"{total['location']:>9} {total['mushaf']:>7} {total['stated']:>7} "
+          f"{total['undefended']:>11} {total['no_verse']:>9} "
+          f"{total['premise_missing']:>9}")
 
     print('\nundefended, by category:')
     for cat in sorted(undefended):
