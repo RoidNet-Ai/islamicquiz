@@ -116,6 +116,23 @@ def home():
     find('ابدأ جولة', seconds=45)
 
 
+def tap_first_option():
+    """Tap the first answer button, whose label changes with every question."""
+    for node in candidates():
+        text = node.attrib.get('text') or ''
+        if not text:
+            continue
+        bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
+        if len(bounds) != 4:
+            continue
+        width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
+        if width > 700 and 90 < height < 260 and bounds[1] > 700:
+            adb('shell', 'input', 'tap', str((bounds[0] + bounds[2]) // 2),
+                str((bounds[1] + bounds[3]) // 2))
+            return
+    raise AssertionError('No answer button on screen')
+
+
 def answer_until_source(category, needle, name, tries=10):
     """Answer questions in a category until the card cites what we want.
 
