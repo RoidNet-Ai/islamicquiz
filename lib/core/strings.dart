@@ -17,6 +17,23 @@ class S {
       ? '$current / $total'
       : '$current/$total';
 
+  /// Arabic counts a noun in different forms: one, two, three to ten, and
+  /// eleven and up. A number concatenated with one fixed noun is wrong at most
+  /// values, so every counted noun asks for the form it needs.
+  String countLabel(int n, String key) {
+    final raw = t('${key}_${_countForm(n)}');
+    return raw.replaceAll('{n}', digits(n));
+  }
+
+  String _countForm(int n) {
+    if (!rtl) return n == 1 ? 'one' : 'many';
+    if (n == 1) return 'one';
+    if (n == 2) return 'two';
+    final lastTwo = n % 100;
+    if (lastTwo >= 3 && lastTwo <= 10) return 'few';
+    return 'many';
+  }
+
   String numerals(String value, {bool decimal = false}) {
     if (!rtl) return value;
     final text = decimal
@@ -37,8 +54,14 @@ class S {
     'hub_round': 'جولة من عشرة أسئلة',
     'hub_round_sub': 'اختر فئة، وأجب عن سؤال واحد في كل مرة.',
     'hub_start': 'ابدأ جولة',
-    'hub_categories': '{n} فئات',
-    'hub_questions': '{n} سؤالًا موثّقًا',
+    'hub_categories_one': 'فئة واحدة',
+    'hub_categories_two': 'فئتان',
+    'hub_categories_few': '{n} فئات',
+    'hub_categories_many': '{n} فئة',
+    'hub_questions_one': 'سؤال موثّق واحد',
+    'hub_questions_two': 'سؤالان موثّقان',
+    'hub_questions_few': '{n} أسئلة موثّقة',
+    'hub_questions_many': '{n} سؤالًا موثّقًا',
     'correct_answer': 'الإجابة الصحيحة',
     'wrong_answer': 'إجابة خاطئة',
 
@@ -90,13 +113,16 @@ class S {
     'review_mistakes': 'مراجعة الأخطاء',
     'review_round': 'جولة مراجعة: أكملت أسئلة هذه الفئة',
     'mistakes_count': 'أخطاء',
-    'player1': 'اللاعب ١',
-    'player2': 'اللاعب ٢',
+    'player1': 'اللاعب الأول',
+    'player2': 'اللاعب الثاني',
     'turn_of': 'الدور على',
     'wins': 'فاز',
     'draw': 'تعادل',
     'daily_intro': 'عشرة أسئلة للمراجعة اليومية',
-    'questions_count': 'سؤالا',
+    'questions_count_one': 'سؤال واحد',
+    'questions_count_two': 'سؤالان',
+    'questions_count_few': '{n} أسئلة',
+    'questions_count_many': '{n} سؤالًا',
   };
   static const _en = {
     'hub_title': 'Learn and review',
@@ -104,8 +130,14 @@ class S {
     'hub_round': 'A ten-question round',
     'hub_round_sub': 'Choose a category, then take one question at a time.',
     'hub_start': 'Start a round',
-    'hub_categories': '{n} categories',
-    'hub_questions': '{n} sourced questions',
+    'hub_categories_one': '{n} category',
+    'hub_categories_two': '{n} categories',
+    'hub_categories_few': '{n} categories',
+    'hub_categories_many': '{n} categories',
+    'hub_questions_one': '{n} sourced question',
+    'hub_questions_two': '{n} sourced questions',
+    'hub_questions_few': '{n} sourced questions',
+    'hub_questions_many': '{n} sourced questions',
     'correct_answer': 'Correct answer',
     'wrong_answer': 'Incorrect answer',
 
@@ -166,7 +198,10 @@ class S {
     'wins': 'wins',
     'draw': 'Draw',
     'daily_intro': 'Ten questions for daily review',
-    'questions_count': 'questions',
+    'questions_count_one': '{n} question',
+    'questions_count_two': '{n} questions',
+    'questions_count_few': '{n} questions',
+    'questions_count_many': '{n} questions',
   };
 
   /// Raw locale tables, exposed for tests so coverage checks bypass the

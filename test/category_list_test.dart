@@ -23,7 +23,7 @@ void main() {
       final count = byCat(cat).length;
       if (count < 10) continue;
       expect(
-        find.text('${s.digits(count)} ${s.t('questions_count')}'),
+        find.text(s.countLabel(count, 'questions_count')),
         findsOneWidget,
         reason: '$cat should show $count',
       );

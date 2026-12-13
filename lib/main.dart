@@ -287,8 +287,19 @@ class _QuizSessionState extends State<QuizSession> {
     final q = _qs[_i];
     // The options are the only thing anyone touches here, so they take the room
     // the header does not need: taller buttons and a gap that grows with the
-    // screen, which puts the last option where the thumb already rests.
+    // screen, which puts the last option where the thumb already rests. On a
+    // short screen the same spacing has to give way instead of pushing the last
+    // answer off the bottom.
     final height = MediaQuery.sizeOf(context).height;
+    final tall = height >= 800;
+    final medium = height >= 640;
+    final pad = tall ? 26.0 : (medium ? 18.0 : 12.0);
+    final gap = tall
+        ? (height * 0.055).clamp(10.0, 52.0)
+        : (medium ? 20.0 : 8.0);
+    final lead = tall
+        ? (height * 0.04).clamp(10.0, 40.0)
+        : (medium ? 16.0 : 8.0);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -323,12 +334,10 @@ class _QuizSessionState extends State<QuizSession> {
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: (height * 0.04).clamp(10.0, 40.0)),
+          SizedBox(height: lead),
           for (var o = 0; o < q.options.length; o++)
             Padding(
-              padding: EdgeInsets.only(
-                top: o == 0 ? 0 : (height * 0.055).clamp(10.0, 52.0),
-              ),
+              padding: EdgeInsets.only(top: o == 0 ? 0 : gap),
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   disabledBackgroundColor: _picked == null
@@ -341,10 +350,7 @@ class _QuizSessionState extends State<QuizSession> {
                   disabledForegroundColor: Theme.of(context)
                       .colorScheme
                       .onSurface,
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 26,
-                    horizontal: 16,
-                  ),
+                  padding: EdgeInsets.symmetric(vertical: pad, horizontal: 16),
                 ),
                 onPressed: _picked != null
                     ? null
@@ -520,10 +526,8 @@ class _QuizHub extends StatelessWidget {
                   runSpacing: 8,
                   children: [
                     for (final label in [
-                      s.t('hub_categories').replaceAll('{n}', s.digits(count)),
-                      s
-                          .t('hub_questions')
-                          .replaceAll('{n}', s.digits(allQuestions.length)),
+                      s.countLabel(count, 'hub_categories'),
+                      s.countLabel(allQuestions.length, 'hub_questions'),
                     ])
                       DecoratedBox(
                         decoration: BoxDecoration(
@@ -569,9 +573,7 @@ class PlayPage extends StatelessWidget {
           ListTile(
             title: Text(s.t(cat)),
             // The hub gives a total; each row should say how much it holds.
-            subtitle: Text(
-              '${s.digits(byCat(cat).length)} ${s.t('questions_count')}',
-            ),
+            subtitle: Text(s.countLabel(byCat(cat).length, 'questions_count')),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
