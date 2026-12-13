@@ -278,14 +278,25 @@ class _QuizSessionState extends State<QuizSession> {
       if (card == null || !_scroll.hasClients) return;
       final position = _scroll.position;
       final viewport = RenderAbstractViewport.of(card);
-      final toCardTop = viewport.getOffsetToReveal(card, 0.0).offset;
-      var target = toCardTop;
+      // Scroll only if the whole explanation fits while the answered options
+      // stay on screen. A card sliced by the bottom edge is worse than one that
+      // is plainly below the fold.
+      final toCardBottom = viewport.getOffsetToReveal(card, 1.0).offset;
+      final cardBottom = card.localToGlobal(Offset.zero).dy + card.size.height;
+      final viewportBottom =
+          position.context.storageContext.size!.height + position.pixels;
+      if (cardBottom <= viewportBottom) return;
       if (last != null) {
-        // Never scroll the answered options out of the way.
+        // Scroll only when the whole card can come up while the answered
+        // options stay whole. Otherwise leave everything where it is: a card
+        // sliced by an edge is worse than one plainly below the fold.
         final keepLastOption = viewport.getOffsetToReveal(last, 1.0).offset;
-        if (keepLastOption < target) target = keepLastOption;
+        if (keepLastOption < toCardBottom) return;
       }
-      target = target.clamp(position.pixels, position.maxScrollExtent);
+      final target = toCardBottom.clamp(
+        position.pixels,
+        position.maxScrollExtent,
+      );
       if (target > position.pixels) {
         _scroll.animateTo(
           target,
@@ -347,11 +358,23 @@ class _QuizSessionState extends State<QuizSession> {
     final height = MediaQuery.sizeOf(context).height;
     final tall = height >= 800;
     final medium = height >= 640;
-    final pad = tall ? 26.0 : (medium ? 18.0 : 9.0);
-    final gap = tall
+    // Spacing that fills an empty screen must yield once there is something to
+    // read: after an answer the explanation gets the room the gaps were using.
+    // Compacting only helps where the gaps were generous to begin with. On a
+    // short screen the spacing is already tight, and tightening it further
+    // would only push the last answer into the edge.
+    final revealed = _picked != null;
+    final pad = revealed
+        ? (tall ? 10.0 : 7.0)
+        : (tall ? 26.0 : (medium ? 18.0 : 9.0));
+    final gap = revealed
+        ? (tall ? 8.0 : 4.0)
+        : tall
         ? (height * 0.055).clamp(10.0, 52.0)
         : (medium ? 20.0 : 5.0);
-    final lead = tall
+    final lead = revealed
+        ? (tall ? 10.0 : 0.0)
+        : tall
         ? (height * 0.04).clamp(10.0, 40.0)
         : (medium ? 16.0 : 5.0);
     return Column(
@@ -359,7 +382,7 @@ class _QuizSessionState extends State<QuizSession> {
         Expanded(
           child: SingleChildScrollView(
             controller: _scroll,
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
