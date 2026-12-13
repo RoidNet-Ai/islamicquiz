@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/questions.dart';
 
 String _norm(String text) {
   final out = StringBuffer();
@@ -41,6 +42,36 @@ void main() {
       expect(a, isNotNull, reason: 'app is missing surah $i');
       if (_norm(a!) != _norm(c!)) wrong.add('$i: app «$a» vs canonical «$c»');
     }
+    expect(wrong, isEmpty, reason: wrong.join('\n'));
+  });
+
+  test('every Quran source line names the surah its reference belongs to', () {
+    final items =
+        (_read('test/fixtures/citations/verdicts.json')['items']
+            as Map<String, dynamic>);
+    final byName = {
+      for (final e in app.entries) _norm(e.value as String): int.parse(e.key),
+    };
+    var checked = 0;
+    final wrong = <String>[];
+    for (final q in allQuestions) {
+      final entry = items[q.id] as Map<String, dynamic>?;
+      final ref = entry?['ref'] as String?;
+      if (ref == null || !ref.contains(':')) continue;
+      if (ref.startsWith('m:') || ref.startsWith('h:')) continue;
+      final m = RegExp(r'سورة\s+(.+?)[،,]').firstMatch(q.sourceAr);
+      if (m == null) continue;
+      final surah = byName[_norm(m.group(1)!)];
+      if (surah == null) continue;
+      checked++;
+      final reference = int.parse(ref.split(':').first);
+      if (surah != reference) {
+        wrong.add(
+          '${q.id}: «${m.group(1)}» is surah $surah, reference is $ref',
+        );
+      }
+    }
+    expect(checked, greaterThan(800), reason: 'checked $checked source lines');
     expect(wrong, isEmpty, reason: wrong.join('\n'));
   });
 }
