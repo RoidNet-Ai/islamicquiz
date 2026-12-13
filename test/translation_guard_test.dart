@@ -59,12 +59,12 @@ void main() {
     final hadith = translationsEn.values
         .where((e) => e.provenance == 'hadith')
         .length;
-    expect(verse, 41);
+    expect(verse, 66);
     expect(hadith, 19);
   });
 
   test('the rendered set is what we think it is', () {
     // This number moves only when items are translated, so a silent drop shows.
-    expect(translationsEn.length, 60);
+    expect(translationsEn.length, 85);
   });
 }
