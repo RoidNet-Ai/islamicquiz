@@ -607,8 +607,8 @@
       "verdict": "pass"
     },
     "an16_m3": {
-      "ref": "12:36-41",
-      "digest": "7c000d3567ea79c4573a8fb92ed57b7bfb92af0bb377f1c9a94c07ffa6766484",
+      "ref": "12:36-46",
+      "digest": "8caa8e918dd3884e3a190c24d81fd9b4ec7e5309f066e3dfec46567f18516638",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -936,9 +936,15 @@
     },
     "an44_e2": {
       "ref": "46:29-32",
-      "digest": "243df49211bdac92ce0dc9e87a5e056f3c5185e758c0f22fd1f3657a47173134",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "digest": "55f0ccd589c783cfaea63b42dab5a3b2ff02ea05f0b7c6cad584ccdbd55b2248",
+      "kind": "verified_range_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "يا قومنا أجيبوا داعي الله وآمنوا به",
+          "ref": "46:29-32"
+        }
+      ]
     },
     "an44_m1": {
       "ref": "12:4-6,12:83-86",
@@ -1079,8 +1085,8 @@
       "verdict": "pass"
     },
     "an51_m1": {
-      "ref": "48:2",
-      "digest": "3541392773bb3f1a41e287dd52756ef57058b5757414776f2257d6f4ae6dbc1d",
+      "ref": "48:2,48:29",
+      "digest": "9f99a6dc681653866d25507a4e7ee099e48d038c145466ad4651c0eeed43ee9d",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
