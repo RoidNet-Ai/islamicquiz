@@ -466,7 +466,7 @@
     },
     "ak_m1": {
       "ref": "h:muslim:2589",
-      "digest": "74f590d0f5b053b23b16d7003d91387c9272b7a9576aa86e10586cb58265c823",
+      "digest": "421d419145b4831577310edd38c7b2c01f94b5fb02e7aa50775cc9c73e0c5416",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
@@ -1728,7 +1728,7 @@
     },
     "fi4_m7": {
       "ref": "h:muslim:1162b",
-      "digest": "6df3d6000fea4da061829dbf18225baaf3a95a70fbedb9966ea49723ecb01090",
+      "digest": "fa9adcd41db0f7207944dd0e3a791735c645e1ccd2e9e950e0e10af2ea90a26d",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
@@ -1744,7 +1744,7 @@
     },
     "fi51_m1": {
       "ref": "h:muslim:752b",
-      "digest": "8a188d9a571d3c62c477a2fbfbec15821de1559a0e9d4d726e296f5e99821703",
+      "digest": "f509e42b87399897c52c79a6a1caeed731be03e255ad07e72f4fe46850bd3877",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
