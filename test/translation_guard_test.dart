@@ -51,15 +51,20 @@ void main() {
       }
     }
     expect(bad, isEmpty, reason: bad.join('\n'));
-    // The pilot is all verse fragments; a hadith or a summary would change this.
-    expect(
-      translationsEn.values.every((e) => e.provenance == 'verse'),
-      isTrue,
-    );
+    // Fiqh is verse-stated and the sira pilot is hadith-based; a summary
+    // appearing here without its own decision would change this split.
+    final verse = translationsEn.values
+        .where((e) => e.provenance == 'verse')
+        .length;
+    final hadith = translationsEn.values
+        .where((e) => e.provenance == 'hadith')
+        .length;
+    expect(verse, 41);
+    expect(hadith, 20);
   });
 
   test('the rendered set is what we think it is', () {
     // This number moves only when items are translated, so a silent drop shows.
-    expect(translationsEn.length, 41);
+    expect(translationsEn.length, 61);
   });
 }

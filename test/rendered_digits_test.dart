@@ -60,7 +60,8 @@ void main() {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
     expect(
-      find.textContaining(S('ar').digits(allQuestions.length)),
+      // The hub chip and the Arabic-only notice both name the total now.
+      find.textContaining(S('ar').digits(allQuestions.length)).first,
       findsOneWidget,
     );
     expectNoLatinDigits(t, 'hub');

@@ -53,7 +53,8 @@ class S {
     'hub_caption': 'راجع معلوماتك الدينية، واقرأ مصدر كل إجابة.',
     'arabic_notice_title': 'الأسئلة بالعربية',
     'arabic_notice_body':
-        'كل سؤال وخيار وشرح في هذا التطبيق مكتوب بالعربية. الأزرار والقوائم تتبع لغة التطبيق، أما الأسئلة نفسها فلم تُترجم بعد.',
+        'الأسئلة في هذا التطبيق مكتوبة بالعربية. ويُضاف إليها ترجمة إنجليزية تدريجيًّا: {n} من {total} سؤالًا تحمل ترجمة إنجليزية اليوم، والباقي بالعربية وحده.',
+    'questions_arabic_and_english': 'بالعربية والإنجليزية',
     'arabic_notice_ok': 'فهمت',
     'questions_in_arabic': 'الأسئلة بالعربية',
     'hub_round': 'جولة من عشرة أسئلة',
@@ -138,7 +139,8 @@ class S {
     'hub_caption': 'Test what you know and read the source behind each answer.',
     'arabic_notice_title': 'The questions are in Arabic',
     'arabic_notice_body':
-        'Every question, option and explanation in this app is written in Arabic. The buttons and menus follow the app language, but the questions themselves are not translated yet.',
+        'The questions in this app are in Arabic. English renderings are being added: {n} of {total} questions carry English today, and the rest are Arabic only.',
+    'questions_arabic_and_english': 'Arabic with English',
     'arabic_notice_ok': 'Got it',
     'questions_in_arabic': 'Questions in Arabic',
     'hub_round': 'A ten-question round',

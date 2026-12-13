@@ -460,7 +460,10 @@ class _QuizSessionState extends State<QuizSession> {
                   label: 'question',
                   current: _i + 1,
                   total: _qs.length,
-                  suffix: s.t('questions_in_arabic'),
+                  // Says what this item is, not what the bank was this morning.
+                  suffix: en == null
+                      ? s.t('questions_in_arabic')
+                      : s.t('questions_arabic_and_english'),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -596,8 +599,14 @@ class _QuizSessionState extends State<QuizSession> {
 /// A one-time notice that the bank is Arabic-only while the interface can be
 /// English. Dismissible, and remembered on the device.
 class _ArabicNotice extends StatelessWidget {
-  const _ArabicNotice({required this.s, required this.onDismiss});
+  const _ArabicNotice({
+    required this.s,
+    required this.translated,
+    required this.total,
+    required this.onDismiss,
+  });
   final S s;
+  final int translated, total;
   final Future<void> Function() onDismiss;
 
   @override
@@ -622,7 +631,10 @@ class _ArabicNotice extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            s.t('arabic_notice_body'),
+            s
+                .t('arabic_notice_body')
+                .replaceAll('{n}', s.digits(translated))
+                .replaceAll('{total}', s.digits(total)),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
           ),
           Align(
@@ -687,10 +699,6 @@ class _QuizHub extends StatelessWidget {
                   s.t('hub_caption'),
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
                 ),
-                if (showNotice) ...[
-                  const SizedBox(height: 18),
-                  _ArabicNotice(s: s, onDismiss: onDismissNotice),
-                ],
                 const SizedBox(height: 28),
                 Material(
                   color: _emerald,
@@ -785,6 +793,18 @@ class _QuizHub extends StatelessWidget {
                   s.t('disclaimer'),
                   style: theme.textTheme.bodySmall?.copyWith(height: 1.65),
                 ),
+                // Below the start card on purpose: a first-run reader meets it
+                // after the main action, and adding it above moved that action
+                // off a small screen.
+                if (showNotice) ...[
+                  const SizedBox(height: 20),
+                  _ArabicNotice(
+                    s: s,
+                    translated: translationsEn.length,
+                    total: allQuestions.length,
+                    onDismiss: onDismissNotice,
+                  ),
+                ],
               ],
             ),
           ),
