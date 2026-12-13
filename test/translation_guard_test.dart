@@ -67,8 +67,8 @@ void main() {
     final summary = translationsEn.values
         .where((e) => e.provenance == 'summary')
         .length;
-    expect(verse, 622);
-    expect(hadith, 63);
+    expect(verse, 621);
+    expect(hadith, 64);
     expect(summary, 17);
   });
 

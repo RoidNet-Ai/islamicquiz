@@ -970,16 +970,16 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q10': QEn(
-    'In which event was the verse shown above revealed?',
+    'Which event did the eleventh ayah of Surat an-Nur come down about?',
     [
       'The spoils of Badr',
-      'The treaty of Hudaybiyah',
+      'The treaty of Hudaybiyyah',
       'The conquest of Khaybar',
       'The report of the slander',
     ],
     3,
-    'The verse concerns the report of the slander, and makes clear that it should not be counted bad.',
-    provenance: 'verse',
+    'The passage belongs to the report of the slander, which al-Bukhari narrates in his commentary on Surat an-Nur: it came down about those who spoke of Aisha, and Allah declared her innocent.',
+    provenance: 'hadith',
   ),
   'si7_q11': QEn(
     'How does Allah describe the wives of the Prophet ﷺ in the passage shown above?',

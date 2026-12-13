@@ -11335,16 +11335,12 @@
       "verdict": "pass"
     },
     "si7_q10": {
-      "ref": "24:11",
-      "digest": "925132231dc634e6d076ece32bb98353481ef3d28016eb14a8007fb4ce2cccd1",
-      "kind": "verified_quotation",
+      "ref": "h:bukhari:4750",
+      "digest": "a93a3c0f72dc4dfdc2343b02e69f331e15564bdc18775bd9c82b074e37a743cd",
+      "kind": "editorial_paraphrase",
       "verdict": "pass",
-      "anchors": [
-        {
-          "text": "لا تحسبوه شرا لكم بل هو خير لكم",
-          "ref": "24:11"
-        }
-      ]
+      "hadithLocator": "arabic_hadith_api_number",
+      "sourceDigest": "63d66ded7e8394b5542b46a88cc648327acb10f72a0348fa8c702c6b3149ab5f"
     },
     "si7_q11": {
       "ref": "33:6",
