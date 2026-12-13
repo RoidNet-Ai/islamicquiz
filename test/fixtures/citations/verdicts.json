@@ -1630,7 +1630,7 @@
     },
     "fi18_e1": {
       "ref": "h:bukhari:2236",
-      "digest": "7dfdb987f86101c739891f47d7fce6c8f3aacbe5da796a1e617cb20eea00499e",
+      "digest": "e60e99576a40794c761ca770d592b1d4f428711f3126a0c369ed1ca803c3f4ac",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -1644,7 +1644,7 @@
     },
     "fi18_m3": {
       "ref": "h:bukhari:1454",
-      "digest": "b9cc2047e9c5217eba8039b106673c967aa176ab7bb2c459cd17f652a12c9286",
+      "digest": "1a66c72fd2d0d9184e2ee4eb2b54ea60723f2118bcb3e24864460499ccc631eb",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -1660,7 +1660,7 @@
     },
     "fi40_e2": {
       "ref": "h:bukhari:349",
-      "digest": "67d162a687c5a12df893d42b44da168a764cd5e556577c0fa00dfd7c22ac8e15",
+      "digest": "dfbed8a9f27ccf42cd734aa44aad60086b04520c2e8ce9961d0b7aba9eb84dee",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -1760,7 +1760,7 @@
     },
     "fi_e1": {
       "ref": "h:bukhari:8",
-      "digest": "a33ffeca8174688eab572c61bace6de0962f9f80f13e185887b98aae0620383d",
+      "digest": "0fe79d3ce8d5cb0585b7e1ea4c83a2cc4f5b4e4d6a1430a28496430be2932ebf",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -1784,7 +1784,7 @@
     },
     "fi_m8": {
       "ref": "9:60",
-      "digest": "03cb658782ba1a617048a13752da649d5f1414a818be5973f02ea4fcb6195414",
+      "digest": "41f73832e76368eb655c7dcab578869eaeaabb05b5e7ba04ed886e4e0ebf6327",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
