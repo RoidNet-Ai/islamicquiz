@@ -78,7 +78,10 @@ def main():
     hadith_items = [i for i in bank
                     if not any('quran.com' in l for l in i['links'])]
 
-    counts = dict(defended=0, missing=0, key_missing=0, no_ref=0, unverified=0)
+    mappings = json.load(open('test/fixtures/citations/key-mappings.json',
+                              encoding='utf-8'))
+    counts = dict(defended=0, identity=0, wording=0, summary=0, unclassified=0,
+                  missing=0, no_ref=0, unverified=0)
     by_collection = {}
     missing, key_missing = [], []
     for item in hadith_items:
@@ -104,14 +107,33 @@ def main():
             counts['defended'] += 1
             by_collection[coll]['defended'] += 1
         else:
-            counts['key_missing'] += 1
-            by_collection[coll]['key_missing'] += 1
-            key_missing.append((item['id'], coll, entry['number'], key))
+            m = mappings.get(item['id'])
+            if not m:
+                counts['unclassified'] += 1
+                key_missing.append((item['id'], coll, entry['number'], key))
+            elif m['class'] == 'identity':
+                # Accepted only when the text carries the documented short
+                # form and the key names that same thing.
+                has = norm(m.get('text_has') or '')
+                ntext = norm(entry['text'])
+                in_text = all(w in ntext for w in has.split() if len(w) >= 3)
+                shared = [w for w in has.split() if len(w) >= 3 and w in key]
+                if has and in_text and shared:
+                    counts['identity'] += 1
+                else:
+                    counts['unclassified'] += 1
+                    key_missing.append((item['id'], coll, entry['number'], key))
+            elif m['class'] in ('wording', 'summary'):
+                counts[m['class']] += 1
+            else:
+                counts['unclassified'] += 1
+                key_missing.append((item['id'], coll, entry['number'], key))
 
     print(f'hadith items: {len(hadith_items)}; stored texts: {len(texts)}\n')
-    print(f"defended {counts['defended']}   missing {counts['missing']}   "
-          f"key_missing {counts['key_missing']}   mushaf {counts['no_ref']}   "
-          f"unverified {counts['unverified']}")
+    print(f"defended {counts['defended']}   identity {counts['identity']}   "
+          f"wording {counts['wording']}   summary {counts['summary']}   "
+          f"unclassified {counts['unclassified']}   missing {counts['missing']}   "
+          f"unverified {counts['unverified']}   mushaf {counts['no_ref']}")
     print('\nby collection:')
     for coll in sorted(by_collection):
         c = by_collection[coll]
