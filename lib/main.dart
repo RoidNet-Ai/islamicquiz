@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'core/questions.dart';
 import 'core/round_progress.dart';
 import 'core/strings.dart';
+import 'core/translations_en.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
 
@@ -169,10 +170,15 @@ ThemeData quizTheme({required bool arabic}) => ThemeData(
 const _arabicStyle = TextStyle(fontFamily: 'Almarai');
 
 class _QuestionFeedback extends StatelessWidget {
-  const _QuestionFeedback({required this.question, required this.strings});
+  const _QuestionFeedback({
+    required this.question,
+    required this.strings,
+    this.en,
+  });
 
   final Q question;
   final S strings;
+  final QEn? en;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -180,6 +186,15 @@ class _QuestionFeedback extends StatelessWidget {
     children: [
       Text(strings.t('explanation')),
       Text(question.why, style: _arabicStyle, textDirection: TextDirection.rtl),
+      if (en != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            en!.why,
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(fontSize: 13, height: 1.4),
+          ),
+        ),
       const SizedBox(height: 8),
       Text(strings.rtl ? question.sourceAr : question.sourceEn),
       for (var i = 0; i < question.sourceLinks.length; i++)
@@ -384,6 +399,9 @@ class _QuizSessionState extends State<QuizSession> {
       );
     }
     final q = _qs[_i];
+    // English is shown beside the Arabic, never instead of it: the Arabic item
+    // is the source of record, and the rendering follows its option order.
+    final en = s.rtl ? null : translationsEn[q.id];
     // The options are the only thing anyone touches here, so they take the room
     // the header does not need: taller buttons and a gap that grows with the
     // screen, which puts the last option where the thumb already rests. On a
@@ -453,6 +471,19 @@ class _QuizSessionState extends State<QuizSession> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (en != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      en.stem,
+                      textDirection: TextDirection.ltr,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        height: 1.4,
+                        color: Colors.black54,
+                      ),
+                    ),
+                  ),
                 SizedBox(height: lead),
                 for (var o = 0; o < q.options.length; o++)
                   Padding(
@@ -505,11 +536,27 @@ class _QuizSessionState extends State<QuizSession> {
                             const SizedBox(width: 8),
                           ],
                           Flexible(
-                            child: Text(
-                              q.options[o],
-                              textAlign: TextAlign.center,
-                              textDirection: TextDirection.rtl,
-                              style: _arabicStyle,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(
+                                  q.options[o],
+                                  textAlign: TextAlign.center,
+                                  textDirection: TextDirection.rtl,
+                                  style: _arabicStyle,
+                                ),
+                                if (en != null && o < en.options.length)
+                                  Text(
+                                    en.options[o],
+                                    textAlign: TextAlign.center,
+                                    textDirection: TextDirection.ltr,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      height: 1.35,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ],
@@ -523,7 +570,7 @@ class _QuizSessionState extends State<QuizSession> {
                     color: const Color(0xFFFFF8E1),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: _QuestionFeedback(question: q, strings: s),
+                      child: _QuestionFeedback(question: q, strings: s, en: en),
                     ),
                   ),
                 ],
@@ -952,6 +999,9 @@ class _DuelPageState extends State<DuelPage> {
       );
     }
     final q = qs[_i];
+    // English is shown beside the Arabic, never instead of it: the Arabic item
+    // is the source of record, and the rendering follows its option order.
+    final en = s.rtl ? null : translationsEn[q.id];
     final p1 = _i.isEven;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -1036,7 +1086,7 @@ class _DuelPageState extends State<DuelPage> {
               color: const Color(0xFFFFF8E1),
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: _QuestionFeedback(question: q, strings: s),
+                child: _QuestionFeedback(question: q, strings: s, en: en),
               ),
             ),
             const SizedBox(height: 12),

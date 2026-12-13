@@ -42,8 +42,24 @@ void main() {
     expect(bad, isEmpty, reason: bad.join('\n'));
   });
 
+  test('every entry says what its stem is made of', () {
+    const allowed = {'verse', 'hadith', 'summary'};
+    final bad = <String>[];
+    for (final e in translationsEn.entries) {
+      if (!allowed.contains(e.value.provenance)) {
+        bad.add('${e.key}: ${e.value.provenance}');
+      }
+    }
+    expect(bad, isEmpty, reason: bad.join('\n'));
+    // The pilot is all verse fragments; a hadith or a summary would change this.
+    expect(
+      translationsEn.values.every((e) => e.provenance == 'verse'),
+      isTrue,
+    );
+  });
+
   test('the rendered set is what we think it is', () {
     // This number moves only when items are translated, so a silent drop shows.
-    expect(translationsEn.length, 20);
+    expect(translationsEn.length, 41);
   });
 }
