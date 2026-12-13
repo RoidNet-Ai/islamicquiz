@@ -165,6 +165,10 @@ def mushaf_facts(verses):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--all', action='store_true',
+                    help='list every undefended id, not just the examples')
+    ap.add_argument('--ids', action='store_true',
+                    help='print all undefended ids on one line, for a batch read')
     ap.add_argument('--bank', action='append', default=None)
     ap.add_argument('--corpus',
                     default='test/fixtures/citations/quran-simple-clean.txt')
@@ -330,8 +334,12 @@ def main():
     print('\nundefended, by category:')
     for cat in sorted(undefended):
         ids = undefended[cat]
-        print(f'  {cat}: {len(ids)}  {", ".join(ids[:args.examples])}'
-              + (' ...' if len(ids) > args.examples else ''))
+        shown = ids if args.all else ids[:args.examples]
+        print(f'  {cat}: {len(ids)}  {", ".join(shown)}'
+              + ('' if args.all or len(ids) <= args.examples else ' ...'))
+    if args.ids:
+        print('\nall undefended ids: ' + ','.join(
+            i for cat in sorted(undefended) for i in undefended[cat]))
     return 0
 
 
