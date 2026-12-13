@@ -33,7 +33,14 @@ jobs:
           python3 tool/count_claims_gate.py
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --debug --target-platform android-x64 --no-pub
+      - name: flutter build apk --debug --target-platform android-x64 --no-pub
+        run: |
+          if ! flutter build apk --debug --target-platform android-x64 --no-pub; then
+            echo "first attempt failed, waiting 30s, then running it once more"
+            sleep 30
+            echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
+            flutter build apk --debug --target-platform android-x64 --no-pub
+          fi
       - name: Enable KVM
         run: |
           test -e /dev/kvm
