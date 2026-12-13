@@ -1,0 +1,150 @@
+// In the Arabic UI every number a player sees must be Arabic-Indic.
+//
+// A count interpolated straight into an Arabic string renders as a Latin digit
+// in the middle of Arabic text. This walks the screens and fails on any Latin
+// digit in a rendered label, so the guard covers the pattern and not only the
+// screens that happen to have a number today.
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/questions.dart';
+import 'package:islamicquiz/core/strings.dart';
+import 'package:islamicquiz/features/settings/settings_page.dart';
+import 'package:islamicquiz/main.dart';
+import 'package:islamicquiz/reminder_tile.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final _latinDigit = RegExp(r'[0-9]');
+
+void expectNoLatinDigits(WidgetTester t, String screen) {
+  final offenders = <String>[];
+  for (final widget in t.widgetList<Text>(find.byType(Text))) {
+    final data = widget.data ?? widget.textSpan?.toPlainText() ?? '';
+    if (_latinDigit.hasMatch(data)) offenders.add(data);
+  }
+  expect(offenders, isEmpty, reason: '$screen shows Latin digits: $offenders');
+}
+
+Widget hosted(Widget child) => MaterialApp(
+  debugShowCheckedModeBanner: false,
+  theme: quizTheme(arabic: true),
+  home: Directionality(
+    textDirection: TextDirection.rtl,
+    child: Scaffold(
+      appBar: AppBar(title: const Text('x')),
+      body: child,
+    ),
+  ),
+);
+
+void main() {
+  setUpAll(() {
+    SharedPreferences.setMockInitialValues({});
+    // The settings page reads the real package version.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('dev.fluttercommunity.plus/package_info'),
+          (call) async => <String, dynamic>{
+            'appName': 'أسئلة دينية',
+            'packageName': 'com.roidnet.islamicquiz',
+            'version': '1.0.0',
+            'buildNumber': '1',
+            'buildSignature': '',
+          },
+        );
+  });
+
+  testWidgets('the hub shows its counts in Arabic-Indic digits', (t) async {
+    await t.pumpWidget(const App());
+    await t.pumpAndSettle();
+    expect(find.textContaining('١٠١٨'), findsOneWidget);
+    expectNoLatinDigits(t, 'hub');
+  });
+
+  testWidgets('the question screen counts in Arabic-Indic digits', (t) async {
+    final qs = byCat('anbiya').take(3).toList();
+    await t.pumpWidget(
+      hosted(QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {})),
+    );
+    await t.pumpAndSettle();
+    final wrong = find.text(qs.first.options[(qs.first.answer + 1) % 4]);
+    await t.ensureVisible(wrong);
+    await t.tap(wrong);
+    await t.pumpAndSettle();
+    expectNoLatinDigits(t, 'question with feedback');
+  });
+
+  testWidgets('the round result counts in Arabic-Indic digits', (t) async {
+    final qs = byCat('anbiya').take(3).toList();
+    await t.pumpWidget(
+      hosted(QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {})),
+    );
+    await t.pumpAndSettle();
+    for (final q in qs) {
+      final wrong = find.text(q.options[(q.answer + 1) % 4]);
+      await t.ensureVisible(wrong);
+      await t.tap(wrong);
+      await t.pumpAndSettle();
+      final next = find.text(S('ar').t('next'));
+      await t.ensureVisible(next);
+      await t.tap(next);
+      await t.pumpAndSettle();
+    }
+    expectNoLatinDigits(t, 'round result');
+  });
+
+  testWidgets('the duel shows both scores in Arabic-Indic digits', (t) async {
+    await t.pumpWidget(hosted(DuelPage(s: S('ar'))));
+    await t.pumpAndSettle();
+    final q = dailyChallenge(DateTime(2026, 12, 13)).first;
+    final wrong = find.text(q.options[(q.answer + 1) % 4]);
+    await t.ensureVisible(wrong);
+    await t.tap(wrong);
+    await t.pumpAndSettle();
+    expectNoLatinDigits(t, 'duel');
+  });
+
+  testWidgets('the daily screen counts in Arabic-Indic digits', (t) async {
+    await t.pumpWidget(hosted(DailyPage(s: S('ar'))));
+    await t.pumpAndSettle();
+    expectNoLatinDigits(t, 'daily');
+  });
+
+  testWidgets('the category list has no Latin digits', (t) async {
+    await t.pumpWidget(hosted(PlayPage(s: S('ar'))));
+    await t.pumpAndSettle();
+    expectNoLatinDigits(t, 'category list');
+  });
+
+  testWidgets('settings shows the version in Arabic-Indic digits', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: quizTheme(arabic: true),
+        locale: const Locale('ar'),
+        supportedLocales: const [Locale('ar'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: const RoidnetSettingsPage(),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.textContaining('١.٠.٠'), findsOneWidget);
+    expectNoLatinDigits(t, 'settings');
+  });
+
+  testWidgets('the reminder sheet counts in Arabic-Indic digits', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        theme: quizTheme(arabic: true),
+        home: const Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(body: ReminderTile(lang: 'ar')),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('reminder_switch')));
+    await t.pumpAndSettle();
+    expectNoLatinDigits(t, 'reminder sheet');
+  });
+}
