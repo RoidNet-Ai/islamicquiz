@@ -742,7 +742,7 @@ const translationsEn = <String, QEn>{
     provenance: 'hadith',
   ),
   'si7_p1': QEn(
-    'What did the Prophet ﷺ say to his companion in the cave, as in His saying shown above?',
+    'What did the Prophet ﷺ say to his companion in the cave, in the verse of At-Taubah?',
     [
       'Do not tell anyone where we are',
       'Do not grieve, Allah is with us',
@@ -802,7 +802,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p6': QEn(
-    'Toward what did Allah command His Prophet to turn his face in the passage shown above?',
+    'Toward what did Allah command His Prophet to turn his face in the verse of Al-Baqarah?',
     [
       'Al-Aqsa Mosque',
       'The Prophet\'s Mosque',
@@ -826,7 +826,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_p8': QEn(
-    'What does the surah give glad tidings of in His saying shown above?',
+    'What does the surah give glad tidings of in the verse of An-Naṣr?',
     [
       'The defeat of the Muslims',
       'The victory of Allah and the conquest',
@@ -862,7 +862,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q1': QEn(
-    'How does the Quran describe Muhammad ﷺ in the passage shown above?',
+    'How does the Quran describe Muhammad ﷺ in the verse of Āl-‘Imrān?',
     [
       'An angel',
       'A messenger before whom messengers have passed',
@@ -886,7 +886,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q3': QEn(
-    'How does Allah describe the Companions of the Prophet ﷺ in the passage shown above?',
+    'How does Allah describe the Companions of the Prophet ﷺ in the verse of Al-Fatḥ?',
     [
       'Merciful to the disbelievers, severe among themselves',
       'Cut off from people',
@@ -922,7 +922,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q6': QEn(
-    'Whom did Allah drive from their homes in the passage shown above?',
+    'Whom did Allah drive from their homes in the verse of Al-Ḥashr?',
     [
       'The hypocrites',
       'Those who disbelieved among the People of the Book',
@@ -934,7 +934,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q7': QEn(
-    'Where did the believers pledge allegiance to the Prophet ﷺ, as in the passage shown above?',
+    'Where did the believers pledge allegiance to the Prophet ﷺ, in the verse of Al-Fatḥ?',
     [
       'At the Kaaba',
       'Under the tree',
@@ -1018,7 +1018,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q14': QEn(
-    'How does Allah describe the character of His Prophet in the passage shown above?',
+    'How does Allah describe the character of His Prophet in the verse of Al-Qalam?',
     [
       'A weak character',
       'A sharp character',
@@ -1042,15 +1042,15 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q16': QEn(
-    'What did Allah give His Prophet in the passage shown above?',
+    'What did Allah command His Prophet to do after giving him al-Kawthar in the surah?',
     [
-      'Kingship',
-      'Al-Kawthar',
-      'Wealth',
-      'A son',
+      'Pray to your Lord and sacrifice',
+      'Be patient with what they say',
+      'Glorify your Lord',
+      'Pardon them',
     ],
-    1,
-    'The surah states the giving of al-Kawthar, which is abundant good, and among it the river.',
+    0,
+    'After giving al-Kawthar, Allah commanded him to pray and sacrifice.',
     provenance: 'verse',
   ),
   'si7_q17': QEn(
@@ -1066,7 +1066,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q18': QEn(
-    'Of whom did Isa give glad tidings, as in the passage shown above?',
+    'Of whom did Isa give glad tidings, in the verse of Aṣ-Ṣaff?',
     [
       'Yahya',
       'Musa',
@@ -1078,7 +1078,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q19': QEn(
-    'Among whom did Allah send His messenger, as in the passage shown above?',
+    'Among whom did Allah send His messenger, in the verse of Al-Jumuʿah?',
     [
       'The unlettered',
       'The People of the Book',
@@ -1090,7 +1090,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q20': QEn(
-    'How does Allah describe the Prophet ﷺ in the passage shown above?',
+    'How does Allah describe the Prophet ﷺ in the verse of Al-Aḥzāb?',
     [
       'A good example',
       'A near angel',
@@ -1162,7 +1162,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q26': QEn(
-    'What does Allah mention in the passage shown above?',
+    'What does Allah mention in the verse of Āl-‘Imrān?',
     [
       'A sign in the creation of the heavens',
       'A sign in the night and the day',
@@ -1186,7 +1186,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q28': QEn(
-    'What did the believers say when they saw the confederates, as in the passage shown above?',
+    'What did the believers say when they saw the confederates, in the verse of Al-Aḥzāb?',
     [
       'This is what Allah and His messenger promised us',
       'This is what we feared',
@@ -1210,7 +1210,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q30': QEn(
-    'Whom did Allah send to you, as in the passage shown above?',
+    'Whom did Allah send to you, in the verse of Al-Muzzammil?',
     [
       'A noble angel',
       'A warner from the jinn',
@@ -1246,7 +1246,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q33': QEn(
-    'How does Allah describe His Prophet in the passage shown above?',
+    'How does Allah describe His Prophet in the verse of Al-Aḥzāb?',
     [
       'A poet and a soothsayer',
       'A near angel',
@@ -1258,7 +1258,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q34': QEn(
-    'To whom did the believers pledge when they pledged to the Prophet ﷺ, as in the passage shown above?',
+    'To whom did the believers pledge when they pledged to the Prophet ﷺ, in the verse of Al-Fatḥ?',
     [
       'The Prophet alone',
       'His successors',
@@ -1294,7 +1294,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q37': QEn(
-    'How does Allah describe the community of the Prophet ﷺ in the passage shown above?',
+    'How does Allah describe the community of the Prophet ﷺ in the verse of Al-Baqarah?',
     [
       'A strong community',
       'A middle community',
@@ -1306,7 +1306,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q38': QEn(
-    'With what did Allah send His messenger, as in the passage shown above?',
+    'With what did Allah send His messenger, in the verse of At-Taubah?',
     [
       'With wealth and children',
       'With strength and authority',
@@ -1330,7 +1330,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q40': QEn(
-    'From whom did Allah take the covenant, in the passage shown above?',
+    'From whom did Allah take the covenant, in the verse of Al-Aḥzāb?',
     [
       'From the angels',
       'From the Companions',
@@ -1366,7 +1366,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r3': QEn(
-    'Who sends blessings upon the Prophet ﷺ, as in the passage shown above?',
+    'Who sends blessings upon the Prophet ﷺ, in the verse of Al-Aḥzāb?',
     [
       'Allah and His angels',
       'The prophets alone',
@@ -1402,7 +1402,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r6': QEn(
-    'What did Allah send against the soldiers in the passage shown above?',
+    'What did Allah send against the soldiers in the verse of Al-Aḥzāb?',
     [
       'Rain',
       'Thunder',
@@ -1522,7 +1522,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r16': QEn(
-    'How does Allah describe those who strive in the passage shown above?',
+    'How does Allah describe those who strive in the verse of Aṣ-Ṣaff?',
     [
       'A row as if they were a solid structure',
       'Scattered across the lands',
@@ -1546,7 +1546,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r18': QEn(
-    'Whom does the verse name the highest in rank with Allah, in the passage shown above?',
+    'Whom does the verse name the highest in rank with Allah, in the verse of At-Taubah?',
     [
       'Those who gathered wealth',
       'Those who withdrew from people',
@@ -1570,7 +1570,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r20': QEn(
-    'For whom does the verse assign the fay in the passage shown above?',
+    'For whom does the verse assign the fay in the verse of Al-Ḥashr?',
     [
       'For the rich of Quraysh',
       'For the poor migrants',
@@ -1642,7 +1642,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r26': QEn(
-    'What did the Prophet ﷺ say to his companion in the cave, as in the passage shown above?',
+    'What did the Prophet ﷺ say to his companion in the cave, in the verse of At-Taubah?',
     [
       'That Allah will help us tomorrow',
       'That Allah is with us',
@@ -1810,7 +1810,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_r40': QEn(
-    'What does Allah heal in the passage shown above?',
+    'What does Allah heal in the verse of At-Taubah?',
     [
       'The bodies of the believers',
       'The breasts of a believing people',
@@ -1858,7 +1858,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s4': QEn(
-    'To whom is the address directed in the passage shown above?',
+    'To whom is the address directed in the verse of Al-Mā’idah?',
     [
       'The People of the Book',
       'The people of Makkah',
@@ -1930,7 +1930,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s10': QEn(
-    'Upon whom did Allah turn in the passage shown above?',
+    'Upon whom did Allah turn in the verse of At-Taubah?',
     [
       'To the Prophet, the migrants and the helpers',
       'To the hypocrites',
@@ -1942,7 +1942,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s11': QEn(
-    'What is the believers\' word when called to Allah and His messenger, as in the passage shown above?',
+    'What is the believers\' word when called to Allah and His messenger, in the verse of An-Nūr?',
     [
       'We hear and disobey',
       'We shall consider',
@@ -1966,7 +1966,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s13': QEn(
-    'What did the hypocrites say in the passage shown above?',
+    'What did the hypocrites say in the verse of Al-Aḥzāb?',
     [
       'What Allah and His messenger promised us was nothing but delusion',
       'Allah and His messenger promised us truth',
@@ -1978,7 +1978,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s14': QEn(
-    'What is the recompense of those who harm Allah and His messenger, as in the passage shown above?',
+    'What is the recompense of those who harm Allah and His messenger, in the verse of Al-Aḥzāb?',
     [
       'He gave them wealth',
       'He raised their ranks',
@@ -2002,7 +2002,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s16': QEn(
-    'Who are the ones the Prophet ﷺ will be addressed by, as in the passage shown above?',
+    'Who are the ones the Prophet ﷺ will be addressed by, in the verse of Al-Fatḥ?',
     [
       'The migrants',
       'Those who stayed behind among the desert Arabs',
@@ -2026,7 +2026,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s18': QEn(
-    'What did those who disbelieved place in their hearts, as in the passage shown above?',
+    'What did those who disbelieved place in their hearts, in the verse of Al-Fatḥ?',
     [
       'Zealotry',
       'Mercy',
@@ -2098,7 +2098,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s24': QEn(
-    'What did the hypocrites say when they came to the Prophet ﷺ, as in the passage shown above?',
+    'What did the hypocrites say when they came to the Prophet ﷺ, in the verse of Al-Munāfiqūn?',
     [
       'We bear witness that you are the messenger of Allah',
       'We bear witness that you are a king',
@@ -2110,7 +2110,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s25': QEn(
-    'To whom did the Prophet ﷺ confide a report, as in the passage shown above?',
+    'To whom did the Prophet ﷺ confide a report, in the verse of At-Taḥrīm?',
     [
       'To some of his Companions',
       'To his uncle',
@@ -2122,7 +2122,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s26': QEn(
-    'What address does Surat al-Muzzammil begin with, in the passage shown above?',
+    'What address does Surat al-Muzzammil begin with, in the verse of Al-Muzzammil?',
     [
       'O you who covers himself',
       'O you who wraps himself',
@@ -2134,7 +2134,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s27': QEn(
-    'What address does Surat al-Muddaththir begin with, in the passage shown above?',
+    'What address does Surat al-Muddaththir begin with, in the verse of Al-Muddaththir?',
     [
       'O you who wraps himself',
       'O you who covers himself',
@@ -2218,7 +2218,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s34': QEn(
-    'With what command does Surat al-Alaq begin, in the passage shown above?',
+    'With what command does Surat al-Alaq begin, in the verse of Al-‘Alaq?',
     [
       'Prostrate',
       'Warn',
@@ -7539,15 +7539,15 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'qu17_m4': QEn(
-    'Which surah opens with the ayah shown above?',
+    'What did Allah create to test which of people is best in deed, in Surat Al-Mulk?',
     [
-      'Ar-Raḥmān',
-      'Al-Ḥijr',
-      'Al-Mulk',
-      'Al-Qalam',
+      'Death and life',
+      'Night and day',
+      'Jinn and mankind',
+      'Heaven and earth',
     ],
-    2,
-    'Surat Al-Mulk opens with this passage, ayah 1.',
+    0,
+    'The ayah says Allah created death and life to test which of people is best in deed.',
     provenance: 'verse',
   ),
   'qu18_e2': QEn(
@@ -8139,15 +8139,15 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'qu16_m4': QEn(
-    'Which surah opens by mentioning a group of jinn listening to the Quran?',
+    'What was revealed to the Prophet ﷺ about the jinn at the start of Surat Al-Jinn?',
     [
-      'Yā-Sīn',
-      'Al-Aḥqāf',
-      'Ar-Raḥmān',
-      'Al-Jinn',
+      'That a group of jinn listened',
+      'That they all believed',
+      'That they do not hear the Quran',
+      'That they were created from light',
     ],
-    3,
-    'Surat Al-Jinn opens with this mention, ayah 1.',
+    0,
+    'The surah opens by mentioning that a group of jinn listened to the recitation.',
     provenance: 'verse',
   ),
   'qu17_e3': QEn(
@@ -8283,15 +8283,15 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'qu51_m3': QEn(
-    'In which surah is Ayat an-Nur, in which Allah likens His light to a niche holding a lamp?',
+    'What did Allah liken His light to in Ayat an-Nur?',
     [
-      'Al-Wāqi‘ah',
-      'An-Nūr',
-      'Yā-Sīn',
-      'Al-Mulk',
+      'A niche holding a lamp',
+      'A blessed tree',
+      'A shining star',
+      'An olive tree neither of the east nor the west',
     ],
-    1,
-    'Ayat an-Nur is in ayah 35 of Surat An-Nur.',
+    0,
+    'In Ayat an-Nur Allah likens His light to a niche holding a lamp.',
     provenance: 'verse',
   ),
   'qu51_h3': QEn(

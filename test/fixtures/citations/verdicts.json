@@ -10260,9 +10260,19 @@
     },
     "qu16_m4": {
       "ref": "72:1",
-      "digest": "2ee6a034f482e227551f4b47dba0e4069f9ac23d304cc837d2461697d0f4e153",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
+      "digest": "03de81b5ac1c73b6c6f111cc540331e376b3f97d260d62140e9d27ca220d745c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«قل أوحي إلي أنه استمع نفر من الجن»",
+          "ref": "72:1"
+        },
+        {
+          "text": "قل أوحي إلي أنه استمع نفر من الجن",
+          "ref": "72:1"
+        }
+      ]
     },
     "qu17_e1": {
       "ref": "25:1",
@@ -10325,16 +10335,10 @@
       ]
     },
     "qu17_m4": {
-      "ref": "67:1",
-      "digest": "d81c11bca9cbaa14c0e170ca08328186c1776a955d2ecc8e765543697d8959cc",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "تبارك الذي بيده الملك وهو على كل شيء قدير",
-          "ref": "67:1"
-        }
-      ]
+      "ref": "67:2",
+      "digest": "4f40d9e764b225501c43177d828eae12c97bb8baa62c849bf8f0edd7d50859ec",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "qu18_e2": {
       "ref": "21:1",
@@ -10770,7 +10774,7 @@
     },
     "qu51_m3": {
       "ref": "24:35",
-      "digest": "8478330474990b588ebff2d8c199b038c220e134b112f8999076aa7a694b7e2c",
+      "digest": "ff1ba69d14e46ee4af5d9e84829e12122e8bb6139915944ef674f3bfcb81af1b",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -11190,18 +11194,10 @@
     },
     "si7_p1": {
       "ref": "9:40",
-      "digest": "265151d8b4ca971abad4dc3b7013450d3ea86eeaad1d1a7a1fb2cc8975606f62",
+      "digest": "190647817ad26c1a0cba425de194b1768fa6cc92fc13424cdf88cd1bdfcb7632",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
-        {
-          "text": "«إذ يقول لصاحبه لا تحزن إن الله معنا»",
-          "ref": "9:40"
-        },
-        {
-          "text": "إذ يقول لصاحبه لا تحزن إن الله معنا",
-          "ref": "9:40"
-        },
         {
           "text": "لا تحزن إن الله معنا",
           "ref": "9:40"
@@ -11290,19 +11286,9 @@
     },
     "si7_p6": {
       "ref": "2:144",
-      "digest": "37718c839d6a500d67e75558168e211ca4124d847d2c11d920c25cf95dfe3dce",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«فول وجهك شطر المسجد الحرام»",
-          "ref": "2:144"
-        },
-        {
-          "text": "فول وجهك شطر المسجد الحرام",
-          "ref": "2:144"
-        }
-      ]
+      "digest": "0f7277718fc5bfb04cad6e6c7b3acd783dd10c2f3bb1ba4ba1c6cb4b7f85099c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_p7": {
       "ref": "33:10",
@@ -11322,19 +11308,9 @@
     },
     "si7_p8": {
       "ref": "110:1",
-      "digest": "91249195e36ad0e4d9ad63eb5ae3a28c0db6a92a9ec0ac50475093a1fb87c2e6",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إذا جاء نصر الله والفتح»",
-          "ref": "110:1"
-        },
-        {
-          "text": "إذا جاء نصر الله والفتح",
-          "ref": "110:1"
-        }
-      ]
+      "digest": "cdc74eef0c1034eaf5e890cf223f8cae9e71376d02bcae1fcb9c0fd30aadee4e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_p9": {
       "ref": "3:121",
@@ -11354,19 +11330,9 @@
     },
     "si7_q1": {
       "ref": "3:144",
-      "digest": "14834875cc1a113357a3145989ca070de7cce3adcffb09b8e466b6bf98d0738a",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وما محمد إلا رسول قد خلت من قبله الرسل»",
-          "ref": "3:144"
-        },
-        {
-          "text": "وما محمد إلا رسول قد خلت من قبله الرسل",
-          "ref": "3:144"
-        }
-      ]
+      "digest": "0f5dd34708ff3038f3ee20322651bcbf8c44c07bb06c6774215769a5f56b23d7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q10": {
       "ref": "24:11",
@@ -11430,19 +11396,9 @@
     },
     "si7_q14": {
       "ref": "68:4",
-      "digest": "c0b3d700b9afca9885f52f1fcfe8421ed1c6d7f51f4ed581eefa3893f4f8b019",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وإنك لعلى خلق عظيم»",
-          "ref": "68:4"
-        },
-        {
-          "text": "وإنك لعلى خلق عظيم",
-          "ref": "68:4"
-        }
-      ]
+      "digest": "b793b35a9f5eda7d1a4bb450aef74366081fbf940852b0b7bdd230ab694298c5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q15": {
       "ref": "94:1",
@@ -11461,20 +11417,10 @@
       ]
     },
     "si7_q16": {
-      "ref": "108:1",
-      "digest": "cecbc293316b7df0eb9124ea389be8cd3d0ad839a6c888577dab2e0fa13b0a6c",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إنا أعطيناك الكوثر»",
-          "ref": "108:1"
-        },
-        {
-          "text": "إنا أعطيناك الكوثر",
-          "ref": "108:1"
-        }
-      ]
+      "ref": "108:2",
+      "digest": "147fbd02583df5c3f8319276142fc7c4d1acd02632b0f972054e8ab68f4cb028",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q17": {
       "ref": "39:30",
@@ -11494,35 +11440,15 @@
     },
     "si7_q18": {
       "ref": "61:6",
-      "digest": "5e1a44a11556af4d7a32f14f356abaf668811f80df2a773e9285f7116d7b26d1",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«ومبشرا برسول يأتي من بعدي اسمه أحمد»",
-          "ref": "61:6"
-        },
-        {
-          "text": "ومبشرا برسول يأتي من بعدي اسمه أحمد",
-          "ref": "61:6"
-        }
-      ]
+      "digest": "b993427f1fdba823b5d1e5f1d1c95995075994b046ee03ebb9f90c82d1b383ca",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q19": {
       "ref": "62:2",
-      "digest": "b72d53a9a8e07cffdb4d49db78473825b46d448b72cf100d3174c9a81ff22404",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«هو الذي بعث في الأميين رسولا منهم»",
-          "ref": "62:2"
-        },
-        {
-          "text": "هو الذي بعث في الأميين رسولا منهم",
-          "ref": "62:2"
-        }
-      ]
+      "digest": "04464653fa181531f49873548afbd2ab9eb5856d757fdd6a1160b255ad2bde9c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q2": {
       "ref": "33:40",
@@ -11542,19 +11468,9 @@
     },
     "si7_q20": {
       "ref": "33:21",
-      "digest": "834d2736cf1fe81892c198ccb097c45581f2e5ada524d5a571bf457249aaee7f",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«لقد كان لكم في رسول الله أسوة حسنة»",
-          "ref": "33:21"
-        },
-        {
-          "text": "لقد كان لكم في رسول الله أسوة حسنة",
-          "ref": "33:21"
-        }
-      ]
+      "digest": "d9411bae8c6eb9b82ccdba415715024abac4682450d1a073511f0c08d050fa2a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q21": {
       "ref": "3:31",
@@ -11638,19 +11554,9 @@
     },
     "si7_q26": {
       "ref": "3:13",
-      "digest": "2a1bd2d8ac6fcd692ff11660673f16fac383883d7019fcf136c118a4dd4e5050",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«قد كان لكم آية في فئتين التقتا»",
-          "ref": "3:13"
-        },
-        {
-          "text": "قد كان لكم آية في فئتين التقتا",
-          "ref": "3:13"
-        }
-      ]
+      "digest": "e383cde620a0c21490668515bbd08f41f98e71d02bcf98ebdd1361ba24f7b86b",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q27": {
       "ref": "3:152",
@@ -11670,19 +11576,9 @@
     },
     "si7_q28": {
       "ref": "33:22",
-      "digest": "389e7da8debfaaaf37d6f2b850813228cef3c6f0bb5908ac76f05d389ee439bb",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«هذا ما وعدنا الله ورسوله»",
-          "ref": "33:22"
-        },
-        {
-          "text": "هذا ما وعدنا الله ورسوله",
-          "ref": "33:22"
-        }
-      ]
+      "digest": "5964e7edabf3387706cb527fc5f905c778c554fba2ee1db49f4cd2d0fd62e3d7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q29": {
       "ref": "53:13",
@@ -11702,35 +11598,15 @@
     },
     "si7_q3": {
       "ref": "48:29",
-      "digest": "ab0111141227ef5b6c00c92d0ded2a76c393fec0f32b42d1ca6ef82a7c270ab0",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«أشداء على الكفار رحماء بينهم»",
-          "ref": "48:29"
-        },
-        {
-          "text": "أشداء على الكفار رحماء بينهم",
-          "ref": "48:29"
-        }
-      ]
+      "digest": "658b865f89baf7617ea43c11d02def25b909d4308553e4baeae630b3e3dd2545",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q30": {
       "ref": "73:15",
-      "digest": "831dd309ad01d5a1a9df59f3e1670babf6e7da1c9b4e2422a80c77413ff6e267",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إنا أرسلنا إليكم رسولا شاهدا عليكم»",
-          "ref": "73:15"
-        },
-        {
-          "text": "إنا أرسلنا إليكم رسولا شاهدا عليكم",
-          "ref": "73:15"
-        }
-      ]
+      "digest": "5d86f600cfc140c639f90a878e2ffd062f20b724c8d01a2460e6a3bb1ece95c1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q31": {
       "ref": "5:67",
@@ -11766,35 +11642,15 @@
     },
     "si7_q33": {
       "ref": "33:45",
-      "digest": "90892f6a96acce6e4716dcfe0c1ac13d84d34f95d0902bce0be57cb6b966fd48",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إنا أرسلناك شاهدا ومبشرا ونذيرا»",
-          "ref": "33:45"
-        },
-        {
-          "text": "إنا أرسلناك شاهدا ومبشرا ونذيرا",
-          "ref": "33:45"
-        }
-      ]
+      "digest": "41fecae2a37f133202e2702a4a998e1b63c23c167f86830616f17e5b4f6657f2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q34": {
       "ref": "48:10",
-      "digest": "9c5d7c44c17b216da466af7955ab1237a591d88bb92a86a25ef05bc58766bc70",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إن الذين يبايعونك إنما يبايعون الله»",
-          "ref": "48:10"
-        },
-        {
-          "text": "إن الذين يبايعونك إنما يبايعون الله",
-          "ref": "48:10"
-        }
-      ]
+      "digest": "6455f0e2ccded28ec6f993814ed87168c6601e59a345316d7b0071fe8e15e614",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q35": {
       "ref": "9:120",
@@ -11830,35 +11686,15 @@
     },
     "si7_q37": {
       "ref": "2:143",
-      "digest": "add88d39197ceab74cadaad566d19a0d56f2491004e7d3b5431df52134d1e506",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وكذلك جعلناكم أمة وسطا»",
-          "ref": "2:143"
-        },
-        {
-          "text": "وكذلك جعلناكم أمة وسطا",
-          "ref": "2:143"
-        }
-      ]
+      "digest": "0bf0a8d32927c1f2f0c1c41c1ecaba6e71585dcf66b55165793fee34b55d1da2",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q38": {
       "ref": "9:33",
-      "digest": "3e9a0d2d19cfadc310c8a4bab1800505586d4d0713a92523277b66838a5933e0",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«هو الذي أرسل رسوله بالهدى ودين الحق»",
-          "ref": "9:33"
-        },
-        {
-          "text": "هو الذي أرسل رسوله بالهدى ودين الحق",
-          "ref": "9:33"
-        }
-      ]
+      "digest": "79ba5661e75eb5dde2380dc88fd2fe25010a4b768415dd7cf05a8cde9c209184",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q39": {
       "ref": "2:151",
@@ -11894,19 +11730,9 @@
     },
     "si7_q40": {
       "ref": "33:7",
-      "digest": "dc67e674b26d06eecbb38e8b56ae131029da28f522a7694c82314723245f784e",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وإذ أخذنا من النبيين ميثاقهم»",
-          "ref": "33:7"
-        },
-        {
-          "text": "وإذ أخذنا من النبيين ميثاقهم",
-          "ref": "33:7"
-        }
-      ]
+      "digest": "ce6a293c044dae9ef31f156b0af2ca685e82fe90002af32f5fefc09f4e8e7a60",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q5": {
       "ref": "33:26",
@@ -11926,35 +11752,15 @@
     },
     "si7_q6": {
       "ref": "59:2",
-      "digest": "99a829d1dd3f475378a7ab31ca55742ac97a5c077599b24bbdc64cb5ebefac76",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«هو الذي أخرج الذين كفروا من أهل الكتاب من ديارهم»",
-          "ref": "59:2"
-        },
-        {
-          "text": "هو الذي أخرج الذين كفروا من أهل الكتاب من ديارهم",
-          "ref": "59:2"
-        }
-      ]
+      "digest": "3e26e115b4c03187587ab8a0c17477d8210d95c59d1f0794a5a8f399c19179f9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q7": {
       "ref": "48:18",
-      "digest": "b646226e365e15a1e3a9cc1f88ba1ea84aca1754ceff1f6d2d753f0e4278256e",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إذ يبايعونك تحت الشجرة»",
-          "ref": "48:18"
-        },
-        {
-          "text": "إذ يبايعونك تحت الشجرة",
-          "ref": "48:18"
-        }
-      ]
+      "digest": "6de3ebe44f251fe17f3e9ae36e223a9d70562a01fc62c4739736d6507f87bfcf",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_q8": {
       "ref": "9:25",
@@ -12102,19 +11908,9 @@
     },
     "si7_r16": {
       "ref": "61:4",
-      "digest": "2da0a539eeae0c68584d51cc191a2086017351c83b89fcc0b0322af4ccfb0dac",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«يقاتلون في سبيله صفا كأنهم بنيان مرصوص»",
-          "ref": "61:4"
-        },
-        {
-          "text": "يقاتلون في سبيله صفا كأنهم بنيان مرصوص",
-          "ref": "61:4"
-        }
-      ]
+      "digest": "9c92a8cf6e1dc10bf6f86fc74cf89fb602832a5a2dad08018e111b326f6aca29",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_r17": {
       "ref": "9:111",
@@ -12134,19 +11930,9 @@
     },
     "si7_r18": {
       "ref": "9:20",
-      "digest": "ecc3b2dec8402b36a8c576d5a10262f66159c13154df2f2d55e4352ad536c6d4",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«الذين آمنوا وهاجروا وجاهدوا»",
-          "ref": "9:20"
-        },
-        {
-          "text": "الذين آمنوا وهاجروا وجاهدوا",
-          "ref": "9:20"
-        }
-      ]
+      "digest": "45a29209d8d60a0574642391bd22606a1bbc49cd68339be00788093284863b40",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_r19": {
       "ref": "59:9",
@@ -12182,19 +11968,9 @@
     },
     "si7_r20": {
       "ref": "59:8",
-      "digest": "9e8a8893a02f893679cde09bfa8757893ed333b0e6f6449ea8f1f550a35d516f",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«للفقراء المهاجرين»",
-          "ref": "59:8"
-        },
-        {
-          "text": "للفقراء المهاجرين",
-          "ref": "59:8"
-        }
-      ]
+      "digest": "061015228c7af4b47853d0706ad479daf964035bebbac1b41c67566c03d7015f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_r21": {
       "ref": "24:62",
@@ -12278,18 +12054,10 @@
     },
     "si7_r26": {
       "ref": "9:40",
-      "digest": "70707e4118c1f0770650eeb4d138cbe560b50cd931e54f6fce435892e0b37719",
+      "digest": "941e75c95c3cd5756d9bac2c7bc42551f1256cd937e773971d4d2ea493fb7f3e",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
-        {
-          "text": "«إن الله معنا»",
-          "ref": "9:40"
-        },
-        {
-          "text": "إن الله معنا",
-          "ref": "9:40"
-        },
         {
           "text": "لا تحزن إن الله معنا",
           "ref": "9:40"
@@ -12346,19 +12114,9 @@
     },
     "si7_r3": {
       "ref": "33:56",
-      "digest": "c9d36086d4faf6c70e06ab89efcf0d319294e9c3d922e2803b50eac53a8ddee6",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إن الله وملائكته يصلون على النبي»",
-          "ref": "33:56"
-        },
-        {
-          "text": "إن الله وملائكته يصلون على النبي",
-          "ref": "33:56"
-        }
-      ]
+      "digest": "96fb836fb664a4acc8810bedf0f46236673d074db25bffec31fdd8105fdea99a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_r30": {
       "ref": "61:13",
@@ -12538,19 +12296,9 @@
     },
     "si7_r40": {
       "ref": "9:14",
-      "digest": "dd628497cc63542d8820437f49983b38e66ed6848225b55799afdd335b401adb",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«ويشف صدور قوم مؤمنين»",
-          "ref": "9:14"
-        },
-        {
-          "text": "ويشف صدور قوم مؤمنين",
-          "ref": "9:14"
-        }
-      ]
+      "digest": "a0e1510567b91b069f29185cca115959507a3c2c90883640e9a0675805f1163f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_r5": {
       "ref": "3:125",
@@ -12570,19 +12318,9 @@
     },
     "si7_r6": {
       "ref": "33:9",
-      "digest": "911dbe09a08d16a0ee0af99596bf5a6fa89b2aac197ee22bf9529fd96772038e",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«فأرسلنا عليهم ريحا»",
-          "ref": "33:9"
-        },
-        {
-          "text": "فأرسلنا عليهم ريحا",
-          "ref": "33:9"
-        }
-      ]
+      "digest": "a426410b4963e751bf39b04685a513f2ead3dcf5ba75ff34d4b3ddec35fd8652",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_r7": {
       "ref": "33:20",
@@ -12650,35 +12388,15 @@
     },
     "si7_s10": {
       "ref": "9:117",
-      "digest": "41703ada1efcddca8312cb3a9341d3307d423d0c43797e806628d2cbe46b2f03",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«لقد تاب الله على النبي والمهاجرين والأنصار»",
-          "ref": "9:117"
-        },
-        {
-          "text": "لقد تاب الله على النبي والمهاجرين والأنصار",
-          "ref": "9:117"
-        }
-      ]
+      "digest": "20d331a7fed2f81fd0853e567f5c9142fb689396e8fcf5d816827ac6aa11a4a4",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s11": {
       "ref": "24:51",
-      "digest": "2761ca5ba3eccf3177471c87962d0a57d6fa7aa3cf7b61c0f220715aabd5ab5a",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«أن يقولوا سمعنا وأطعنا»",
-          "ref": "24:51"
-        },
-        {
-          "text": "أن يقولوا سمعنا وأطعنا",
-          "ref": "24:51"
-        }
-      ]
+      "digest": "7b656bebe53e687b9426ecd92fda63000ef1173f8a3485e9818f3da2587d43e0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s12": {
       "ref": "33:23",
@@ -12698,35 +12416,15 @@
     },
     "si7_s13": {
       "ref": "33:12",
-      "digest": "278a6ed14bec83fe005e8d27d0015be7eee208404a3418687ec4309de92045d5",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«ما وعدنا الله ورسوله إلا غرورا»",
-          "ref": "33:12"
-        },
-        {
-          "text": "ما وعدنا الله ورسوله إلا غرورا",
-          "ref": "33:12"
-        }
-      ]
+      "digest": "d257bd422fe9bafd3a7685a760c3e669b2405e59be3ed16343838e33d9c01917",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s14": {
       "ref": "33:57",
-      "digest": "1002fd93ba03cdcd2cb665ab9da8cffb31fdb8eff0539f58f05f1cfebbc5387e",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«لعنهم الله في الدنيا والآخرة»",
-          "ref": "33:57"
-        },
-        {
-          "text": "لعنهم الله في الدنيا والآخرة",
-          "ref": "33:57"
-        }
-      ]
+      "digest": "c095f052c18e763b93915ee30adbee57070d640d07bd8a721253aaf707509824",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s15": {
       "ref": "48:9",
@@ -12746,19 +12444,9 @@
     },
     "si7_s16": {
       "ref": "48:11",
-      "digest": "2aa142cbe1e6692e55a4bdcdca02a99d937b487a8e78ae01ac231e7410d69b6c",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«سيقول لك المخلفون من الأعراب»",
-          "ref": "48:11"
-        },
-        {
-          "text": "سيقول لك المخلفون من الأعراب",
-          "ref": "48:11"
-        }
-      ]
+      "digest": "89a3275ceb8a6b6efaf9adf663e663a5b712a6f6fb2e34f658a9024a9a5d7549",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s17": {
       "ref": "48:20",
@@ -12778,19 +12466,9 @@
     },
     "si7_s18": {
       "ref": "48:26",
-      "digest": "c87966ac6e7c2e1e04a6c9aac36fae8f4cb9ce0b8e3a7d7f4be7aaec7479b615",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إذ جعل الذين كفروا في قلوبهم الحمية»",
-          "ref": "48:26"
-        },
-        {
-          "text": "إذ جعل الذين كفروا في قلوبهم الحمية",
-          "ref": "48:26"
-        }
-      ]
+      "digest": "68a5d327bc4707089bd0f8dccf5dae18e71237ba0984b94331090314250514b1",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s19": {
       "ref": "49:15",
@@ -12890,67 +12568,27 @@
     },
     "si7_s24": {
       "ref": "63:1",
-      "digest": "bf991d8926f66f50dbdb8a1476a7e51d367d124e5db7ea7fec7edb548f2678c5",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«قالوا نشهد إنك لرسول الله»",
-          "ref": "63:1"
-        },
-        {
-          "text": "قالوا نشهد إنك لرسول الله",
-          "ref": "63:1"
-        }
-      ]
+      "digest": "0f8422a0c3338c457c4aa41a70e9ddc5e735d9ee1b8dc81c91331194085ee971",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s25": {
       "ref": "66:3",
-      "digest": "bc1371385bf98a298005ef3643e3604222d2ada8ec89db5709445b88d8760f93",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وإذ أسر النبي إلى بعض أزواجه حديثا»",
-          "ref": "66:3"
-        },
-        {
-          "text": "وإذ أسر النبي إلى بعض أزواجه حديثا",
-          "ref": "66:3"
-        }
-      ]
+      "digest": "99b6b594aac3f59f17b71d63191848d2b4992feae0a3b8506de1b83843a3ad45",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s26": {
       "ref": "73:1",
-      "digest": "dea43016201fbc14fe35d07a715b2815a4ed099fbd6b4770b9d220c6f5f16855",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«يا أيها المزمل»",
-          "ref": "73:1"
-        },
-        {
-          "text": "يا أيها المزمل",
-          "ref": "73:1"
-        }
-      ]
+      "digest": "72229e9a831d2eabe4485513eb4499c6a681e7b91e1b39697723149f9e6299c4",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s27": {
       "ref": "74:1",
-      "digest": "c960e5944029f0dd2eb8515bc1c4a8ca6207272608c916b02bb80fd7c1e6f21b",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«يا أيها المدثر»",
-          "ref": "74:1"
-        },
-        {
-          "text": "يا أيها المدثر",
-          "ref": "74:1"
-        }
-      ]
+      "digest": "4e5ef91a62fed4f426c3cb8fcfd477b5e3ca3fd5b3f471f218c3cb4f30c098eb",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s28": {
       "ref": "80:1",
@@ -13066,19 +12704,9 @@
     },
     "si7_s34": {
       "ref": "96:1",
-      "digest": "cb657c12847cfc8f0485917cf2f86c1b4cb676104f3a2af1d48395c828647fb9",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«اقرأ باسم ربك الذي خلق»",
-          "ref": "96:1"
-        },
-        {
-          "text": "اقرأ باسم ربك الذي خلق",
-          "ref": "96:1"
-        }
-      ]
+      "digest": "8ba3d4179a2ad8c08216e3aeaef5486ddc986aaf56bd88d2501249097e3c1616",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s35": {
       "ref": "108:2",
@@ -13130,19 +12758,9 @@
     },
     "si7_s4": {
       "ref": "5:19",
-      "digest": "e4401ac09d73d1428410e3c6a783c046999d921af55be37214d5730486daf440",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«يا أهل الكتاب قد جاءكم رسولنا»",
-          "ref": "5:19"
-        },
-        {
-          "text": "يا أهل الكتاب قد جاءكم رسولنا",
-          "ref": "5:19"
-        }
-      ]
+      "digest": "b42bf3117dc9f14ea9a9804cc107fe27809ad57d6b77dfd716cdfd107208e9a5",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s5": {
       "ref": "7:157",
