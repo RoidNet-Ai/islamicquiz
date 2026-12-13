@@ -2304,6 +2304,70 @@
         }
       ]
     },
+    "fq7_b1": {
+      "ref": "2:238",
+      "digest": "b2d8fe5aa401a6685f97323dd48dfac8f69c4424da5f5295ac81bea78305b9b0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«حافظوا على الصلوات والصلاة الوسطى»",
+          "ref": "2:238"
+        },
+        {
+          "text": "حافظوا على الصلوات والصلاة الوسطى",
+          "ref": "2:238"
+        }
+      ]
+    },
+    "fq7_b2": {
+      "ref": "4:101",
+      "digest": "050b4eef79fa4220e995638731ce0ddab83f16cd22ea543442e8c069d17033dc",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فليس عليكم جناح أن تقصروا من الصلاة»",
+          "ref": "4:101"
+        },
+        {
+          "text": "فليس عليكم جناح أن تقصروا من الصلاة",
+          "ref": "4:101"
+        }
+      ]
+    },
+    "fq7_b3": {
+      "ref": "4:11",
+      "digest": "c97ebea151e10b18b7c39e8cee4a1e624dcfac4150464fb06abdb8f88300cad5",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«للذكر مثل حظ الأنثيين»",
+          "ref": "4:11"
+        },
+        {
+          "text": "للذكر مثل حظ الأنثيين",
+          "ref": "4:11"
+        }
+      ]
+    },
+    "fq7_b4": {
+      "ref": "2:275",
+      "digest": "e41407cf33543592d51f16bf56eec3b4b7c9f932822b6058812c50f63c02cbfe",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأحل الله البيع وحرم الربا»",
+          "ref": "2:275"
+        },
+        {
+          "text": "وأحل الله البيع وحرم الربا",
+          "ref": "2:275"
+        }
+      ]
+    },
     "gen_after_100_5": {
       "ref": "100:5-6",
       "digest": "16703d1e93d3d3c05d5afaf0e65ad46e1efc04edf88d2dc1e9826edd93d8df5f",
