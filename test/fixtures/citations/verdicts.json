@@ -965,20 +965,20 @@
       ]
     },
     "an45_e3": {
-      "ref": "19:27-33",
-      "digest": "b558605353f2d8be17b8fbe5e1a89e82825bafacec6a093dc15fbf579f0414a5",
+      "ref": "19:27-34",
+      "digest": "228a34e460980850857afe767a6b9143efefb147867298d63f3bdd98689de694",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
     "an45_m1": {
       "ref": "11:77-80",
-      "digest": "397574090856d4374a11fc220ab199b1677273728c350a68bce24461717dff81",
+      "digest": "6a8050e17372bbbbb73e88cb3365f5e834efd22a70f603c4adb76b59e638e512",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
     "an45_m3": {
       "ref": "34:10-11",
-      "digest": "45654f5210fb488c7e0c573a01d34d47c3855df9ebcb89129396bb2b62c15963",
+      "digest": "4b2e4a83c555d2fb9dff42b949a62017b58dbf1363e151cc8cb69804d3136dc8",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
