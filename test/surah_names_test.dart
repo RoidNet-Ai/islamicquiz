@@ -74,4 +74,25 @@ void main() {
     expect(checked, greaterThan(800), reason: 'checked $checked source lines');
     expect(wrong, isEmpty, reason: wrong.join('\n'));
   });
+
+  test('every surah has an English name, and no two share one', () {
+    final ar = jsonDecode(File('test/fixtures/citations/surah-names.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final en = jsonDecode(File('test/fixtures/citations/surah-names-en.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final missing = ar.values.where((name) => !en.containsKey(name)).toList();
+    expect(missing, isEmpty, reason: 'no English name for: ${missing.join(', ')}');
+    final seen = <String, String>{};
+    final collisions = <String>[];
+    en.forEach((arabic, english) {
+      final name = english as String;
+      final other = seen[name];
+      if (other != null) collisions.add('$name: $other and $arabic');
+      seen[name] = arabic;
+    });
+    expect(collisions, isEmpty, reason: collisions.join('\n'));
+    // A surah name is a label, not scripture: the table must stay a one-to-one
+    // transliteration list, so a reader can never be handed two names for one.
+    expect(en.length, ar.length);
+  });
 }
