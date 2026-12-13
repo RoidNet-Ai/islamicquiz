@@ -613,8 +613,8 @@
       "verdict": "pass"
     },
     "an17_e1": {
-      "ref": "3:49",
-      "digest": "cf94ef68e46f871869bfbd38c63d4270487566afa44685b017e351b9e019ae39",
+      "ref": "3:45-49",
+      "digest": "ca2b66c28bc8e532bee5118d3b39f1541e7e66c3a7884e5bb4380457c701fed9",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -721,26 +721,26 @@
       ]
     },
     "an39_h3": {
-      "ref": "27:38-42",
-      "digest": "4a3416770f3f2e0e46f1c0a381484e185cd3c9e8aa08af3ddaec576ed6457694",
+      "ref": "27:22-42",
+      "digest": "6d04b5e92100a69b59ae48b2822ceb8a4087d44005cf0a8e67f5cca7e454e702",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
     "an39_m2": {
-      "ref": "28:22-24",
-      "digest": "3aece939d473f62b84b70e463abce7a6d44ced4936ca5e85442c58e3bab92c45",
+      "ref": "28:15-24",
+      "digest": "64bbc5849a8fe3874bb225640293b222f61504c4e8dbaa24bb43e4abe158d012",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
     "an39_m3": {
-      "ref": "20:41",
-      "digest": "2a6659f0b37f04d2325cc1b8de78eb3eba7b0418856df59d004878a68afa537d",
-      "kind": "verified_quotation",
+      "ref": "20:36-41",
+      "digest": "87e45d3db42a3a1ee5362caf435f68245e04c4521b768331a944fec9f089b064",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
       "anchors": [
         {
           "text": "واصطنعتك لنفسي",
-          "ref": "20:41"
+          "ref": "20:36-41"
         }
       ]
     },
@@ -775,20 +775,20 @@
       ]
     },
     "an40_m2": {
-      "ref": "3:41",
-      "digest": "3ef0ea754f691c142561ad232ac7437a0b908b747c53bca6cc9b106d6c79a184",
-      "kind": "verified_quotation",
+      "ref": "3:38-41",
+      "digest": "e254da48343fb4083c19f15d5c644a23a402aa4ef6db993110bf5421eb931dd5",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
       "anchors": [
         {
           "text": "آيتك ألا تكلم الناس ثلاثة أيام إلا رمزا",
-          "ref": "3:41"
+          "ref": "3:38-41"
         }
       ]
     },
     "an41_e3": {
-      "ref": "27:38-40",
-      "digest": "31656cacd812dedb655ed998dfeab8e4a13fd44ccc6a46d7a459d6b6050bbf17",
+      "ref": "27:36-40",
+      "digest": "69e4872dcb6202c11b3544085bf183eeba2f8a85d639c70ad90bad657d8a37d3",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -845,14 +845,14 @@
       "verdict": "pass"
     },
     "an42_h1": {
-      "ref": "3:39",
-      "digest": "df72cf7e78284f2d441976739111a480e4d43175d5875af35e59ea8d1498b83c",
-      "kind": "verified_quotation",
+      "ref": "3:38-39",
+      "digest": "9b3456f6e018bdf96edf397fb9f4a14c85a4ee259a0305e9885a12f5063205b3",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
       "anchors": [
         {
           "text": "فنادته الملائكة وهو قائم يصلي في المحراب أن الله يبشرك بيحيى",
-          "ref": "3:39"
+          "ref": "3:38-39"
         }
       ]
     },
@@ -965,8 +965,8 @@
       "verdict": "pass"
     },
     "an45_m1": {
-      "ref": "11:80",
-      "digest": "462e20371d1617f6437fd42d2d2741d1c5b5d88e67fee7d72bdcb0ce18c7677a",
+      "ref": "11:77-80",
+      "digest": "397574090856d4374a11fc220ab199b1677273728c350a68bce24461717dff81",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -989,8 +989,8 @@
       "verdict": "pass"
     },
     "an46_m3": {
-      "ref": "38:42",
-      "digest": "f4caa352769b507435be66c91576b4a28cdcd854180cba073556738bfe4c0d01",
+      "ref": "38:41-42",
+      "digest": "a4ddfbdccda42fb1836ca08859c071605d837ad55ba8d99c201f92765af3adc0",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1001,14 +1001,14 @@
       "verdict": "pass"
     },
     "an47_m3": {
-      "ref": "3:49",
-      "digest": "5e19513f84b1f934f7ebfb5c08b143436cb51ab2833f8f15ea9c2593fc0761f1",
+      "ref": "3:45-49",
+      "digest": "5eb07402599a57df7f7103b3880f01887d215e6c0ece8da9e650d6e0e028d061",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
     "an48_e3": {
-      "ref": "10:90-92",
-      "digest": "ebb42a198d48469c8fab9179b674e836b838258cbe05a0b38a634c52c25272eb",
+      "ref": "10:84-92",
+      "digest": "4c51b130afcb3b2332cc99d080c8287fb75f06309fbf407b7762f44a7db6ae07",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1085,8 +1085,8 @@
       "verdict": "pass"
     },
     "an52_e2": {
-      "ref": "38:35-40",
-      "digest": "eb916b39c1f234dbddcd1951c8a5eb19e12593921b7483e2cf5fb82248459922",
+      "ref": "38:30-40",
+      "digest": "40952064216e64f2889e26fc5c7c5b5adcae1899b0a99471b42e5c44ccc69653",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1115,8 +1115,8 @@
       "verdict": "pass"
     },
     "an7_e10": {
-      "ref": "12:92",
-      "digest": "ec1aa395882296c8591da8571233e32f7aa1de3d317670e57179cdc54d15d217",
+      "ref": "12:90-92",
+      "digest": "0f20f4797cbe11430b67cb00170a7f105fac2056f50f9e33e2bdcdb834bc727d",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
