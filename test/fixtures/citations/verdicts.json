@@ -24,63 +24,17 @@
     }
   },
   "items": {
-    "ak11_e4": {
-      "ref": "h:bukhari:6018",
-      "digest": "7b589d14a09075861504d9d5eca5fdec150541fd260332bb4bf88a67a1862d24",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
-    },
     "ak12_e2": {
       "ref": "17:23",
       "digest": "e7ac741a654a65994e062f9d40a51fb25be7e344f3da1b5a45ece6bea622c01a",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "ak12_m2": {
-      "ref": "h:muslim:2589",
-      "digest": "dd44229e2183c5647c3e8de1585ac614f3aff6803872a85a97fbc82e7a2422b0",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
-    },
-    "ak13_e1": {
-      "ref": "68:4",
-      "digest": "09adba15a2169ce79d50e12fc7c25babf5c4fd1ec09e8df37bb81d079e224dfb",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "ak13_e2": {
-      "ref": "h:bukhari:13",
-      "digest": "1b6b1215e5c61c92c9e1aa74302ee4f9faee3864034f7c95ea0b3892c19d3a15",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5"
-    },
-    "ak13_m1": {
-      "ref": "h:bukhari:10",
-      "digest": "74a539ae43182b30394308fd06458e46ad13fd7a2bba7b50ec31d2c712d29c30",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
-    },
     "ak14_e1": {
       "ref": "17:23",
       "digest": "ffade38929246ff5a4dea8a9d26b37aae4507ec2c36aeb02d65f9ef3d8e46107",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "ak14_e2": {
-      "ref": "h:bukhari:33",
-      "digest": "e17913607103ce5515d0e7f44e35b2ddc85285edaa97ef8d2097ffe48c256f31",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "0eff38f709cc2ec2ff4316cc979841d207cf821811d6fe105a0866ba492cfddf"
     },
     "ak14_e3": {
       "ref": "49:12",
@@ -105,22 +59,6 @@
     "ak14_m1": {
       "ref": "h:bukhari:6014",
       "digest": "fee03e1e7e5d2c77313c77d777078e339d80b03a53b494d5b76f3fe1a901a1a7",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
-    },
-    "ak14_m3": {
-      "ref": "h:bukhari:6018",
-      "digest": "05909dfbb7dab285afc19d2aaf0a5fb8d92aa26ec3848d953d7fe282ceab2001",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
-    },
-    "ak15_e2": {
-      "ref": "h:bukhari:6014",
-      "digest": "9d6dd5f6ee69c6c124c9c40c24f0c3b2029aeed2d377d0795dd59ce2761a6ca9",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
@@ -158,14 +96,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "ak2_e5": {
-      "ref": "h:muslim:2589",
-      "digest": "7241ad8b0dc9687e22be18bbb754cc4644dc332eca7cd39dfa369631001498b3",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
-    },
     "ak2_h2": {
       "ref": "h:bukhari:6018",
       "digest": "dfee2c1aae5a9b677069e4cd8c0f28f9749d5b6b6fd41f8da361dddb45bffe31",
@@ -173,14 +103,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
-    },
-    "ak2_m7": {
-      "ref": "h:bukhari:10",
-      "digest": "bf38ee61536a5c3e95a24e55d35e254520ed63947c3b95b7b9a742e43e0bcb6a",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
     },
     "ak2_m9": {
       "ref": "h:muslim:2594a",
@@ -221,14 +143,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "3e483a24095b09a242b335136e2e1b0255c391eca21263b0cacb9b6769a14ba9"
-    },
-    "ak3_e7": {
-      "ref": "h:bukhari:6224",
-      "digest": "8a3f587c7bd3bc2bb3ac7c82ca3a93a67ffcad114c64190aca04fcaaede11d39",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
     },
     "ak3_m1": {
       "ref": "h:bukhari:33",
@@ -302,14 +216,6 @@
       "hadithLocator": "exact_sunnah_page",
       "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
     },
-    "ak42_e2": {
-      "ref": "h:bukhari:6224",
-      "digest": "ad0bee1e3b0176f76fc1242684585348903f879a7b24554aa046c76208c16f92",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
-    },
     "ak42_h2": {
       "ref": "2:283",
       "digest": "9913031f13c71a08b17f9e643ce87d4dbc2b47af42501248442f2ffc1da1a36e",
@@ -360,14 +266,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "ak43_m1": {
-      "ref": "h:bukhari:6014",
-      "digest": "29287a3f0547a25702ee8712ee6d1c495364a431b0c764e954a801805139cd14",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
-    },
     "ak43_m2": {
       "ref": "49:12",
       "digest": "36e311d99b7c2b804f59c7c5107c02cc2276d27b102b4b9bbde963565c9d1057",
@@ -393,62 +291,6 @@
         {
           "text": "ولا تجسسوا ولا يغتب بعضكم بعضا",
           "ref": "49:12"
-        }
-      ]
-    },
-    "ak44_e1": {
-      "ref": "h:bukhari:6018",
-      "digest": "04b494b9b5bfd27fdcd976d64d4162a6556c5a4f92a04204e4eebbef1b59dceb",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a",
-      "anchors": [
-        {
-          "text": "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو",
-          "ref": "h:bukhari:6018"
-        }
-      ]
-    },
-    "ak44_e2": {
-      "ref": "h:bukhari:13",
-      "digest": "33028ae1062c29f4beaeeb1c1c648ef32db2f58b00b452505cfd14da7d12c9b4",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5",
-      "anchors": [
-        {
-          "text": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب",
-          "ref": "h:bukhari:13"
-        }
-      ]
-    },
-    "ak44_m1": {
-      "ref": "h:bukhari:6114",
-      "digest": "6892ac65aa7575600eb151fef7a9de9f6afafaf6ff3df94f93ebc7f62b9e9a9d",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "7c0e8861fd8a9abe9565ba4dfa4c81ec8b67091a010d67129390bb9ede091627",
-      "anchors": [
-        {
-          "text": "ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند",
-          "ref": "h:bukhari:6114"
-        }
-      ]
-    },
-    "ak44_m3": {
-      "ref": "h:bukhari:10",
-      "digest": "5c3e641f1919ed5792595d2ab678e0976ae958b322a9d1c86559573b8dc02c73",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8",
-      "anchors": [
-        {
-          "text": "المسلم من سلم المسلمون من لسانه و",
-          "ref": "h:bukhari:10"
         }
       ]
     },
@@ -494,57 +336,17 @@
         }
       ]
     },
-    "ak49_e1": {
-      "ref": "h:bukhari:13",
-      "digest": "86b57ac6f124a01b98aea5e464bf538ae553803e832569519624b27abab91edb",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "f68795dd829332bba5f9ad18a9323931892dae4d3838118b5f5b337d20ee62d5"
-    },
     "ak49_e2": {
       "ref": "4:36",
       "digest": "9ff13c88d794ca6854b5251b82e733fce331ee79ae777d20b09cd55553bc9cc5",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "ak49_h1": {
-      "ref": "h:bukhari:6014",
-      "digest": "7788d8824720412478b66418a5132f0d453fe34c87ba1af50c09906fd2bc6d9d",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "49ca0180b5aa09123e3bab2b5f1b30b8aa9f5b3f48cdef3e63061741b9d6dd50"
-    },
-    "ak49_m2": {
-      "ref": "h:bukhari:10",
-      "digest": "d323d9bbc6fe5e809305f9e39ed052ab60f7558ca9327b6e00639b2548de01a2",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
-    },
     "ak4_e2": {
       "ref": "17:24",
       "digest": "50a064b4cbffbf11a79e079ec44dbb117ddc7befeb9a086c41531a2418206c23",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "ak50_e2": {
-      "ref": "h:bukhari:6224",
-      "digest": "61f1906d5d5ba0128ddfa89e1072b1aa6435afab026f1122e8c74bf26cf603a3",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "328b0d598df9b5fa26ab3477ab4b9a948da93dd1f9c66c1a27a329a49e1f7369"
-    },
-    "ak52_e2": {
-      "ref": "h:muslim:2699a",
-      "digest": "b4e2361fc337dae390fe6324a05a7fa8992fddeee45579da950ef15976bf5157",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "5edba86e15430b512d97ccad9b78adea28b0cdb9fa1752ecc2ab526e580217e8"
     },
     "ak52_h1": {
       "ref": "49:12",
