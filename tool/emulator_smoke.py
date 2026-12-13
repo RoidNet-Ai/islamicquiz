@@ -24,7 +24,7 @@ def candidates():
     return list(ElementTree.fromstring(data).iter('node'))
 
 
-def find(label, *, exact=True, seconds=32, _retry=True):
+def find(label, *, exact=True, seconds=32, retries=2):
     deadline = time.monotonic() + seconds
     visible = []
     while time.monotonic() < deadline:
@@ -40,15 +40,16 @@ def find(label, *, exact=True, seconds=32, _retry=True):
         except (subprocess.SubprocessError, ElementTree.ParseError):
             pass
         time.sleep(0.7)
-    # One retry after clearing a launcher dialog; never for the dialog's own
-    # probe, which would loop.
-    if _retry and dismiss_dialogs():
-        return find(label, exact=exact, seconds=seconds, _retry=False)
+    # Clear a launcher dialog and look again. A cold emulator can ANR its
+    # launcher more than once, so this retries a couple of times; the dialog's
+    # own probe passes retries=0 so it can never loop.
+    if retries > 0 and dismiss_dialogs():
+        return find(label, exact=exact, seconds=seconds, retries=retries - 1)
     raise AssertionError(f'Screen did not contain {label!r}; visible: {visible!r}')
 
 
-def tap(label, *, exact=True, seconds=32):
-    node = find(label, exact=exact, seconds=seconds)
+def tap(label, *, exact=True, seconds=32, retries=2):
+    node = find(label, exact=exact, seconds=seconds, retries=retries)
     bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
     if len(bounds) != 4 or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
         raise AssertionError(f'Invalid tap bounds for {label!r}: {bounds!r}')
@@ -78,7 +79,7 @@ def dismiss_dialogs():
         if any(known in text for known in LAUNCHER_DIALOGS):
             print(f'Dismissing system dialog: {text!r}', flush=True)
             try:
-                tap('Wait', seconds=3)
+                tap('Wait', seconds=3, retries=0)
             except AssertionError:
                 print('Dialog offered no Wait button; leaving it', flush=True)
                 return False
@@ -98,6 +99,10 @@ def shot(name, label, *, exact=True):
 def start(package):
     OUT.mkdir(parents=True, exist_ok=True)
     adb('wait-for-device')
+    # A cold emulator ANRs its own launcher, and that dialog sits over the app
+    # and swallows taps. Suppress the dialogs at the platform level; a missing
+    # screen label still fails the walk, so this hides noise, not failures.
+    adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
     print(adb('install', '-r', str(APK), timeout=120).decode(), flush=True)
     run = adb('shell', 'am', 'start', '-W', '-n', f'{package}/.MainActivity').decode()
     if 'Status: ok' not in run and 'Status: timeout' not in run:
