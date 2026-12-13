@@ -2466,7 +2466,7 @@ const translationsEn = <String, QEn>{
       'Six',
     ],
     3,
-    'The report of Jibril lists six things in answer to the question about faith: Allah, His angels, His books, His messengers, the Last Day, and the decree, its good and its evil.',
+    'The Prophet ﷺ said in his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil», which is six matters.',
     provenance: 'hadith',
   ),
   'aq13_e1': QEn(
@@ -2478,7 +2478,7 @@ const translationsEn = <String, QEn>{
       'Belief in the angels',
     ],
     2,
-    'Belief in Allah is mentioned first in the answer of the Prophet ﷺ about faith to Jibril.',
+    'The Prophet ﷺ began his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil». He named belief in Allah first.',
     provenance: 'hadith',
   ),
   'aq40_e2': QEn(
@@ -2490,7 +2490,7 @@ const translationsEn = <String, QEn>{
       'The fourth',
     ],
     0,
-    'Belief in the decree comes sixth and last of those mentioned in the answer.',
+    'The Prophet ﷺ closed his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil». He named the decree sixth and last.',
     provenance: 'hadith',
   ),
   'aq5_e7': QEn(
@@ -2502,7 +2502,7 @@ const translationsEn = <String, QEn>{
       'Optional for whoever wishes',
     ],
     0,
-    'The Prophet ﷺ mentioned belief in the angels together with belief in Allah, His books, His messengers, the Last Day and the decree.',
+    'The Prophet ﷺ named the angels in his answer about faith: «that you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil».',
     provenance: 'hadith',
   ),
   'aq13_m2': QEn(

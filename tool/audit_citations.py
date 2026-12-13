@@ -217,6 +217,30 @@ def check_matcher_cases(chapters, simple):
     return len(cases['positive']) + len(cases['negative'])
 
 
+def check_hadith_matcher(hadith):
+    """Prove the hadith quotation check tells a real quote from a wrong one.
+
+    The positives are quotations copied from the captured page. The negatives
+    change one word each, so a check loosened until everything passes fails
+    here rather than quietly certifying a misquote.
+    """
+    cases = json.loads((FIXTURES / 'hadith-matcher-cases.json').read_text())
+    wrong = []
+    for expected, group in ((True, 'positive'), (False, 'negative')):
+        for case in cases[group]:
+            text = hadith.get((case['collection'], case['number']))
+            if not text:
+                raise SystemExit('hadith matcher case has no source: ' + case['number'])
+            got = normalize(case['quote']) in normalize(text)
+            if got != expected:
+                wrong.append(
+                    ('should match but did not: ' if expected else 'should not match but did: ')
+                    + case['quote'])
+    if wrong:
+        raise SystemExit('hadith matcher cases failed:\n  ' + '\n  '.join(wrong))
+    return len(cases['positive']) + len(cases['negative'])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('compiled', type=Path, help='JSON records with ref and compiled Q constructor fields in order')
@@ -228,6 +252,7 @@ def main():
     from generate_quran_questions import read_simple, SIMPLE_HASH, KING_FAHD_HASH
     simple = read_simple()
     check_matcher_cases(chapters, simple)
+    check_hadith_matcher(hadith)
     names_file = FIXTURES / 'surah-names.json'
     names = json.loads(names_file.read_text())
     relatives = {}
@@ -260,6 +285,18 @@ def main():
                             if normalize(anchor) not in normalize(text):
                                 raise ValueError('Marked hadith quotation not matched: ' + anchor)
                             anchors.append({'text': anchor, 'ref': reference})
+                    # A «...» anywhere in the stem or the explanation is a claim
+                    # that the report says those words, so it is checked against
+                    # the report itself, the same way a verse quotation is.
+                    body = normalize(text)
+                    for quotation in sorted(set(quotation_candidates(question, explanation))):
+                        key = normalize(quotation)
+                        if len(key) < 5:
+                            continue
+                        if key not in body:
+                            raise ValueError('Marked hadith quotation not matched: ' + quotation)
+                        if quotation not in [a['text'] for a in anchors]:
+                            anchors.append({'text': quotation, 'ref': reference})
                     v.update(kind='verified_quotation' if anchors else 'editorial_paraphrase', verdict='pass', hadithLocator='exact_sunnah_page' if collection == 'muslim' else 'arabic_hadith_api_number', sourceDigest=hashlib.sha256(text.encode()).hexdigest())
                     if anchors:
                         v['anchors'] = anchors

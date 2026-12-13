@@ -30,6 +30,16 @@ quoted verse text. `edition_reference` checks the known edition reference;
 it does not claim that all edition facts were independently recomputed by
 the test. Missing local hadith evidence is `unverified`, not a pass.
 
+A hadith item is held to the same rule as a verse item: any «...» in its stem
+or its explanation is a claim that the report says those words, so the audit
+checks it against the report's own text with the same normalization. The
+`sunnah-exact` page for the cited locator is the source for every Muslim item,
+so a quotation can be verified there even though the bulk Muslim edition cannot
+be keyed by sunnah.com's lettered numbers. `hadith-matcher-cases.json` holds
+positives copied from the captured pages and negatives that change one word
+each; the audit reads it before auditing anything, so a check loosened until
+everything passes fails there first.
+
 The gate detected two omitted parts of direct Quran quotations (`an13_e1`,
 `an41_m3`) and a hadith wording/locator mismatch (`ak47_e2`). The quotations
 were repaired; the hadith item now uses the wording and order of al-Bukhari

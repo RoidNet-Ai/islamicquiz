@@ -391,10 +391,16 @@
     "ak_h5": {
       "ref": "h:bukhari:10",
       "digest": "6f7e0397ebefd4878066646fe70ae8819e98d9f44de2c7f41b253c67f5891215",
-      "kind": "editorial_paraphrase",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8"
+      "sourceDigest": "25ba68d80baaff17128281c997036241a994926188a375ec47ff5147b1d7f5f8",
+      "anchors": [
+        {
+          "text": "المسلم من سلم المسلمون من لسانه ويده",
+          "ref": "h:bukhari:10"
+        }
+      ]
     },
     "ak_m1": {
       "ref": "h:muslim:2589",
@@ -1162,11 +1168,17 @@
     },
     "aq13_e1": {
       "ref": "h:muslim:8a",
-      "digest": "bb3a45dbd2ae880868fd065485358c401b4842e8dab674adfe256d85de55f413",
-      "kind": "editorial_paraphrase",
+      "digest": "13c503b1e5a7fcbcc1aff044bc9c709675f75d1586812cec17e1c09ae9a096e7",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "anchors": [
+        {
+          "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
+          "ref": "h:muslim:8a"
+        }
+      ]
     },
     "aq13_m2": {
       "ref": "21:25",
@@ -1276,11 +1288,17 @@
     },
     "aq40_e2": {
       "ref": "h:muslim:8a",
-      "digest": "0ed41f101d28ac745f961cdb078e4d238a0d978f0a2767be40dca0b175894fe1",
-      "kind": "editorial_paraphrase",
+      "digest": "0fe3ed679414320737b8c946576dbae58114b0465b97d174cdbc9cc280d8c537",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "anchors": [
+        {
+          "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
+          "ref": "h:muslim:8a"
+        }
+      ]
     },
     "aq42_e1": {
       "ref": "82:10-12",
@@ -1458,19 +1476,31 @@
     },
     "aq5_e7": {
       "ref": "h:muslim:8a",
-      "digest": "7877bf73bc2571611a8b310d551eb842c46c7b7b9af9113f6f96a3a168d0ba9e",
-      "kind": "editorial_paraphrase",
+      "digest": "06211f662eea9ab5cb33e21cb367798d07c3b453a81c2a2d6d790d9d04105487",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "anchors": [
+        {
+          "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
+          "ref": "h:muslim:8a"
+        }
+      ]
     },
     "aq_e1": {
       "ref": "h:muslim:8a",
-      "digest": "e871fdc39764fef6a27c6fa0c1c6033cd4473b473fb0248a79f2f935a74e5502",
-      "kind": "editorial_paraphrase",
+      "digest": "53d76a0c8e6b1048c999f71f6b77256fe0223301d6ca4bc0f7cfb651da6a89bb",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a"
+      "sourceDigest": "58aa2347ea1c614620c3a9d1ea63f1a47083b2a59d20a6f4e647d0c5b12c6e0a",
+      "anchors": [
+        {
+          "text": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
+          "ref": "h:muslim:8a"
+        }
+      ]
     },
     "aq_e2": {
       "ref": "h:muslim:8a",
@@ -11251,6 +11281,14 @@
         {
           "text": "«أمين هذه الأمة»",
           "ref": "h:bukhari:4382"
+        },
+        {
+          "text": "أمين هذه الأمة",
+          "ref": "h:bukhari:4382"
+        },
+        {
+          "text": "لكل أمة أمين، وأمين هذه الأمة أبو عبيدة بن الجراح",
+          "ref": "h:bukhari:4382"
         }
       ]
     },
@@ -11313,10 +11351,16 @@
     "si45_m3": {
       "ref": "h:bukhari:4262",
       "digest": "9e42a012acfe30aae7761fd36298b094fcc6b48563fb05fa289626ee1a26724d",
-      "kind": "editorial_paraphrase",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "038dbd4a029e4774139bd40ebc553eb6ae5eaaba9c4e0715b76ee30f84e553b6"
+      "sourceDigest": "038dbd4a029e4774139bd40ebc553eb6ae5eaaba9c4e0715b76ee30f84e553b6",
+      "anchors": [
+        {
+          "text": "حتى أخذ الراية سيف من سيوف الله حتى فتح الله عليهم",
+          "ref": "h:bukhari:4262"
+        }
+      ]
     },
     "si51_h2": {
       "ref": "h:bukhari:3045",
@@ -11360,6 +11404,10 @@
       "anchors": [
         {
           "text": "«جبل يحبنا ونحبه»",
+          "ref": "h:bukhari:2889"
+        },
+        {
+          "text": "جبل يحبنا ونحبه",
           "ref": "h:bukhari:2889"
         }
       ]
