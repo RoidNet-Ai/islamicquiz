@@ -1,0 +1,49 @@
+// The English rendering may never move a correct answer, and may never be
+// written for an item that does not exist.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/questions.dart';
+import 'package:islamicquiz/core/translations_en.dart';
+
+void main() {
+  final byId = {for (final q in allQuestions) q.id: q};
+
+  test('every translation belongs to a real question', () {
+    final missing = translationsEn.keys.where((id) => !byId.containsKey(id));
+    expect(missing, isEmpty, reason: 'no such question: ${missing.join(', ')}');
+  });
+
+  test('every translation keeps the answer where the Arabic put it', () {
+    final wrong = <String>[];
+    for (final e in translationsEn.entries) {
+      final q = byId[e.key]!;
+      if (e.value.answer != q.answer) {
+        wrong.add('${e.key}: Arabic ${q.answer}, English ${e.value.answer}');
+      }
+      if (e.value.options.length != q.options.length) {
+        wrong.add('${e.key}: ${q.options.length} options, '
+            '${e.value.options.length} rendered');
+      }
+    }
+    expect(wrong, isEmpty, reason: wrong.join('\n'));
+  });
+
+  test('no rendered field is empty and none is still Arabic', () {
+    final bad = <String>[];
+    final arabic = RegExp(r'[\u0621-\u064a]');
+    for (final e in translationsEn.entries) {
+      final fields = [e.value.stem, e.value.why, ...e.value.options];
+      for (final f in fields) {
+        if (f.trim().isEmpty) bad.add('${e.key}: empty field');
+        if (arabic.hasMatch(f)) {
+          bad.add('${e.key}: Arabic left in an English field: $f');
+        }
+      }
+    }
+    expect(bad, isEmpty, reason: bad.join('\n'));
+  });
+
+  test('the rendered set is what we think it is', () {
+    // This number moves only when items are translated, so a silent drop shows.
+    expect(translationsEn.length, 20);
+  });
+}
