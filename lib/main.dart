@@ -636,7 +636,10 @@ Future<void> showArabicNotice(BuildContext context, S s) => showDialog<void>(
     content: Text(
       s
           .t('arabic_notice_body')
-          .replaceAll('{n}', s.digits(translationsEn.length))
+          .replaceAll(
+            '{n}',
+            s.digits(allQuestions.length - translationsEn.length),
+          )
           .replaceAll('{total}', s.digits(allQuestions.length)),
       style: const TextStyle(height: 1.5),
     ),

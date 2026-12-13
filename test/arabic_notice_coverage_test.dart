@@ -73,14 +73,17 @@ void main() {
       findsOneWidget,
       reason: 'the notice line must show $line, counted from the bank',
     );
-    // The full explanation carries the other number, and it is counted too.
+    // The explanation leads with the same number, so the reader does no
+    // arithmetic: what they tapped is what the dialog says.
     await tapVisible(tester, find.byKey(const Key('arabic_notice')));
     await tester.pumpAndSettle();
-    final body = '${rendered.length} of ${allQuestions.length}';
     expect(
-      find.textContaining(body),
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.textContaining(line),
+      ),
       findsOneWidget,
-      reason: 'the notice must show $body, counted from the bank',
+      reason: 'the notice must lead with $line, the number they tapped',
     );
   });
 

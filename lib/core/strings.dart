@@ -51,9 +51,9 @@ class S {
   static const _ar = {
     'hub_title': 'تعلّم وتذكّر',
     'hub_caption': 'راجع معلوماتك الدينية، واقرأ مصدر كل إجابة.',
-    'arabic_notice_title': 'الأسئلة بالعربية',
+    'arabic_notice_title': 'بعض الأسئلة بالعربية وحدها',
     'arabic_notice_body':
-        'الأسئلة في هذا التطبيق مكتوبة بالعربية. ويُضاف إليها ترجمة إنجليزية تدريجيًّا: {n} من {total} سؤالًا تحمل ترجمة إنجليزية اليوم، والباقي بالعربية وحده.',
+        '{n} من {total} سؤالًا بالعربية وحدها، والباقي يحمل ترجمة إنجليزية اليوم. الأسئلة العربية وحدها تبقى بالعربية لأن جوابها نص قرآني أو كلمة منه.',
     'questions_arabic_and_english': 'بالعربية والإنجليزية',
     'arabic_notice_ok': 'فهمت',
     'arabic_notice_line': '{n} من {total} سؤالًا بالعربية وحدها',
@@ -138,9 +138,9 @@ class S {
   static const _en = {
     'hub_title': 'Learn and review',
     'hub_caption': 'Test what you know and read the source behind each answer.',
-    'arabic_notice_title': 'The questions are in Arabic',
+    'arabic_notice_title': 'Some questions are in Arabic only',
     'arabic_notice_body':
-        'The questions in this app are in Arabic. English renderings are being added: {n} of {total} questions carry English today, and the rest are Arabic only.',
+        '{n} of {total} questions are Arabic only, and the rest carry English today. The Arabic-only ones stay Arabic because their answer is a verse or a word of one.',
     'questions_arabic_and_english': 'Arabic with English',
     'arabic_notice_ok': 'Got it',
     'arabic_notice_line': '{n} of {total} questions are Arabic only',
