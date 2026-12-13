@@ -1,0 +1,83 @@
+# Content guards
+
+The bank is religious content, so the tests that matter most are the ones that
+tie what a reader sees to the citation behind it. Each guard below states what
+it checks, how many items it checked, and what it does not prove. A count
+without its denominator is not a clean bill of health.
+
+## Source line binding
+
+`test/source_line_binding_test.dart`
+
+| Guard | Checked | What it proves |
+| --- | --- | --- |
+| Quran source lines carry the ayah numbers of their reference | 906 lines | The numbers a reader sees are the numbers of the citation record |
+| Hadith source lines carry the number of their reference | 99 lines | Same, for the hadith number |
+| Hadith source lines name the collection of their reference | 99 lines, all four collections | Bukhari, Muslim, Tirmidhi and Abu Dawud are never swapped |
+
+Each test asserts its denominator, so a scan that finds nothing fails instead of
+passing quietly. Breaking one line from ٣٧-٣٨ to ٣٧-٣٩ fails the first guard
+with the question id and both values.
+
+## Surah names
+
+`test/surah_names_test.dart`
+
+- Every one of the 114 names is compared with `surah-names-canonical.json`,
+  taken from the Quran.com chapters API. Alef forms are normalised because
+  editions differ there; ى and ي never are, because that difference is the
+  defect the guard exists for.
+- Every Quran source line must name the surah its reference belongs to, 882
+  lines checked. Right spelling on the wrong number is the same failure to a
+  reader, and this is the guard that catches it.
+
+## An upstream spelling fact
+
+The King Fahd Hafs dataset spells a final alif maqsura as ya, so its own name
+for surah 42 is الشوري. That is a fact about the dataset, not about this app,
+and any project reading it inherits the spelling. The generator overrides the
+name with a comment saying why; do not remove the override, and do not "fix"
+the dataset spelling by relaxing the guard.
+
+## The ﷺ ligature: scanned, deliberately not guarded
+
+A scan for the Prophet named in the app's own prose without ﷺ returns 118 raw
+hits. All of them are legitimate, in four groups:
+
+1. «النبي» in questions that ask which prophet is meant, where the answer is the
+   name, and in stems that name another prophet (هود، صالح، يحيى، زكريا).
+2. «محمد» inside a Quranic quotation, where the ligature must not appear.
+3. «محمد» as the name of the surah, in lists of surah names.
+4. App prose where the ligature is already there; those hits came from a
+   three-character window that was too short, not from a missing ligature.
+
+I tried to classify these by machine and the classifier put 74 of them in a
+bucket that turned out to be "which prophet" riddles, so the grouping above was
+read by hand rather than computed.
+
+This is not a guard on purpose. To make it pass, a rule would have to exclude
+quotations and surah names, and a rule that fuzzy would either fail on good copy
+until someone added exceptions, or push someone to insert ﷺ inside a verse. In
+Quranic text a well-meaning guard is more dangerous than no guard. If you run
+this scan and find 118, nothing is wrong.
+
+## What none of this proves
+
+These guards tie the visible line to the citation record. They do not prove that
+the record points at the verse containing the quoted words. That is covered
+elsewhere: `tool/audit_citations.py` re-finds every marked quotation in the
+corpus and fails when the locator disagrees, and each generated question carries
+a proof of both its prompt verse and its answer verse. Nothing here replaces
+reading the verse against the prompt, the answer and the explanation.
+
+## Running them
+
+```
+flutter analyze
+flutter test
+dart run tool/export_citation_records.dart > /tmp/compiled.json
+python3 tool/audit_citations.py /tmp/compiled.json --write
+```
+
+The audit tool regenerates `test/fixtures/citations/verdicts.json`; never edit
+that file by hand. It needs `.citation-corpora/`, which is not in the repo.

@@ -1,6 +1,11 @@
 # islamicquiz
 
-A new Flutter project.
+A quiz app for learning and review, with the source of every answer shown after
+it.
+
+Content guards: [docs/content-guards.md](docs/content-guards.md) lists the tests
+that bind each source line to its citation, the counts behind them, and the one
+scan that is deliberately not a guard.
 
 ## Getting Started
 
