@@ -1838,19 +1838,9 @@
     },
     "fq7_a12": {
       "ref": "5:89",
-      "digest": "a9ae54708e3be48bd581022a9a67bfe96bdf88fd161d0d76bd96b43af92ba8c4",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إطعام عشرة مساكين من أوسط ما تطعمون أهليكم»",
-          "ref": "5:89"
-        },
-        {
-          "text": "إطعام عشرة مساكين من أوسط ما تطعمون أهليكم",
-          "ref": "5:89"
-        }
-      ]
+      "digest": "c7eeacb1d59288c61a06f452ce28830369e6d0e49e6f806338c54e3d6cfab974",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a13": {
       "ref": "5:89",
@@ -1886,83 +1876,33 @@
     },
     "fq7_a15": {
       "ref": "4:12",
-      "digest": "fb263b4dd112bd2fde049adc451af0310675bd38f64f58b3fe6e4e2749822a6e",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«ولهن الربع مما تركتم إن لم يكن لكم ولد»",
-          "ref": "4:12"
-        },
-        {
-          "text": "ولهن الربع مما تركتم إن لم يكن لكم ولد",
-          "ref": "4:12"
-        }
-      ]
+      "digest": "b62ec1a701f4c6f0c54fa0db72575cb3ea58df0a13dca7a430e5303513c7bb34",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a16": {
       "ref": "2:228",
-      "digest": "97a2a0d6a486191034fa366eb8822a093de7edf9a5fc52f412be5f3bcfc6a94f",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«والمطلقات يتربصن بأنفسهن ثلاثة قروء»",
-          "ref": "2:228"
-        },
-        {
-          "text": "والمطلقات يتربصن بأنفسهن ثلاثة قروء",
-          "ref": "2:228"
-        }
-      ]
+      "digest": "7d2e53b4c923b96ded6c7831d57c734beec62f90464e2fd21b93a037bcea08d8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a17": {
       "ref": "2:234",
-      "digest": "1ffef89c88e67d2fa6ba79fd6895f4c1330711b78d5751b92619542d90911342",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«يتربصن بأنفسهن أربعة أشهر وعشرا»",
-          "ref": "2:234"
-        },
-        {
-          "text": "يتربصن بأنفسهن أربعة أشهر وعشرا",
-          "ref": "2:234"
-        }
-      ]
+      "digest": "34ec0039d65c171273c2e4560cb55f050440029d30028c9cf3ac48d5599efef6",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a18": {
       "ref": "2:229",
-      "digest": "7e3b397ffc4cf6898fbed078c6122b5f8699a757dffe23e709b29a6e4dbcb204",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«الطلاق مرتان»",
-          "ref": "2:229"
-        },
-        {
-          "text": "الطلاق مرتان",
-          "ref": "2:229"
-        }
-      ]
+      "digest": "957eea8b8dee953486b6e818eac6687afe231cd67be4ac226c257dc1444443f9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a19": {
       "ref": "2:230",
-      "digest": "d74c151d7dd71ed5c24744f66c149e848350bcf56274a024a0f3d6b7ad29aad6",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«حتى تنكح زوجا غيره»",
-          "ref": "2:230"
-        },
-        {
-          "text": "حتى تنكح زوجا غيره",
-          "ref": "2:230"
-        }
-      ]
+      "digest": "cfb0e0acdee4c67823ecd7279a2d38795bcdd30ff80d9e3c27a92f43fd7fda31",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a2": {
       "ref": "5:6",
@@ -1982,35 +1922,15 @@
     },
     "fq7_a20": {
       "ref": "2:233",
-      "digest": "7218ed28e9004795adc7e70a661173570e582839a514c693551c8e207e373576",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«والوالدات يرضعن أولادهن حولين كاملين»",
-          "ref": "2:233"
-        },
-        {
-          "text": "والوالدات يرضعن أولادهن حولين كاملين",
-          "ref": "2:233"
-        }
-      ]
+      "digest": "17e106faa8a883529599af374d4e4151b2ef967274b395bebfdd7fe0533b78f7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a21": {
       "ref": "2:226",
-      "digest": "dafa4034dfa70ad176576ad3f60a9089cd2f120cbabf20086e8cc74343db81d0",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«للذين يؤلون من نسائهم تربص أربعة أشهر»",
-          "ref": "2:226"
-        },
-        {
-          "text": "للذين يؤلون من نسائهم تربص أربعة أشهر",
-          "ref": "2:226"
-        }
-      ]
+      "digest": "35fa5b7488dd919382f3f8a6ddd93c35081156ec4c21dae469c67f789757e9b9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a22": {
       "ref": "4:4",
@@ -2030,19 +1950,9 @@
     },
     "fq7_a23": {
       "ref": "24:2",
-      "digest": "ccc5d4959b9ac590634aea200db0192d8a79544f692dca7b85b22f490b92b205",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«فاجلدوا كل واحد منهما مائة جلدة»",
-          "ref": "24:2"
-        },
-        {
-          "text": "فاجلدوا كل واحد منهما مائة جلدة",
-          "ref": "24:2"
-        }
-      ]
+      "digest": "cef23ba005500a47434cb737913cef499112a6d8ab922b764a6450837e5dab5c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a24": {
       "ref": "24:4",
@@ -2110,35 +2020,15 @@
     },
     "fq7_a28": {
       "ref": "2:173",
-      "digest": "7f7ef6a886b584ccabb5d138a363d88fca714a5c61194581044134867ecaa2e9",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إنما حرم عليكم الميتة والدم ولحم الخنزير»",
-          "ref": "2:173"
-        },
-        {
-          "text": "إنما حرم عليكم الميتة والدم ولحم الخنزير",
-          "ref": "2:173"
-        }
-      ]
+      "digest": "0b6b4aebda148dec664c2db13767390740e97ffaadd75708e71a462ffd067177",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a29": {
       "ref": "5:3",
-      "digest": "9442a0e5182234f30e45ff2d6a4e2115c67ccbbd000cb2f191645ba17e46522d",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«حرمت عليكم الميتة والدم ولحم الخنزير»",
-          "ref": "5:3"
-        },
-        {
-          "text": "حرمت عليكم الميتة والدم ولحم الخنزير",
-          "ref": "5:3"
-        }
-      ]
+      "digest": "c2a8b9a04d6639cbf94440d4175e0baa8e2f891133c1fa9a70c619fe57282327",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a3": {
       "ref": "2:187",
@@ -2206,19 +2096,9 @@
     },
     "fq7_a4": {
       "ref": "2:184",
-      "digest": "49e39b0b11ffdfd1e5eee02c07c8bd0ca3ebd7f05e412240b0567b24d0118fa7",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وعلى الذين يطيقونه فدية طعام مسكين»",
-          "ref": "2:184"
-        },
-        {
-          "text": "وعلى الذين يطيقونه فدية طعام مسكين",
-          "ref": "2:184"
-        }
-      ]
+      "digest": "e5e25237e5cc733588853834ad955001ca109aceed8f1a590ea0f9deb6ca0b54",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a5": {
       "ref": "2:196",
@@ -2334,19 +2214,9 @@
     },
     "fq7_b3": {
       "ref": "4:11",
-      "digest": "c97ebea151e10b18b7c39e8cee4a1e624dcfac4150464fb06abdb8f88300cad5",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«للذكر مثل حظ الأنثيين»",
-          "ref": "4:11"
-        },
-        {
-          "text": "للذكر مثل حظ الأنثيين",
-          "ref": "4:11"
-        }
-      ]
+      "digest": "f467fd19fc5c312daa686442584b455c6ab83820f86c114b626d1be41c4a1a98",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_b4": {
       "ref": "2:275",
@@ -2366,19 +2236,9 @@
     },
     "fq7_c1": {
       "ref": "2:187",
-      "digest": "07862575b2759ce484e5e281ec8ecd82f8401b0075ebf80c2857e218d94fe792",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«ثم أتموا الصيام إلى الليل»",
-          "ref": "2:187"
-        },
-        {
-          "text": "ثم أتموا الصيام إلى الليل",
-          "ref": "2:187"
-        }
-      ]
+      "digest": "9657f09ee66d4f337b23aedc60f940a27a14dc0c03f145b245c77a5bbb2049fe",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_c2": {
       "ref": "17:78",
@@ -2494,19 +2354,9 @@
     },
     "fq8_a15": {
       "ref": "4:6",
-      "digest": "7c5a53c67c37206ff63bdd4bea29a1aa735cb40e82e493c1c47cd74bff9f604a",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«حتى إذا بلغوا النكاح»",
-          "ref": "4:6"
-        },
-        {
-          "text": "حتى إذا بلغوا النكاح",
-          "ref": "4:6"
-        }
-      ]
+      "digest": "ceb2d60cb5715398cb85dd221fe93e47fd4b4a4e87ef7201e8a6c62f7add0598",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a16": {
       "ref": "4:7",
@@ -2654,19 +2504,9 @@
     },
     "fq8_a24": {
       "ref": "5:45",
-      "digest": "595a583bb6b9f25212f109fd8c081a14a64a259bb962de25fe9533a57a8f2b7e",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«النفس بالنفس والعين بالعين»",
-          "ref": "5:45"
-        },
-        {
-          "text": "النفس بالنفس والعين بالعين",
-          "ref": "5:45"
-        }
-      ]
+      "digest": "a7eece3e937eb4638ccd7ed2778920fd5a7312929d6b3b83f30a1237a24c3fe9",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a25": {
       "ref": "5:87",
@@ -2750,19 +2590,9 @@
     },
     "fq8_a3": {
       "ref": "2:180",
-      "digest": "3ed20a5de2325d79fc958b50a0f885195765cd9f4e776ac8676200d94af4aa0a",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«الوصية للوالدين والأقربين»",
-          "ref": "2:180"
-        },
-        {
-          "text": "الوصية للوالدين والأقربين",
-          "ref": "2:180"
-        }
-      ]
+      "digest": "8cc684cffb1b1ae7fc53e2175a5423d43913d06a3882ac0403eb3daf3de82dac",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a30": {
       "ref": "24:32",
@@ -2894,19 +2724,9 @@
     },
     "fq8_a38": {
       "ref": "17:34",
-      "digest": "e77b7018753827256b7c733cd0b1ef658974a12dd4d766d4b2feab9f3deb386d",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«حتى يبلغ أشده»",
-          "ref": "17:34"
-        },
-        {
-          "text": "حتى يبلغ أشده",
-          "ref": "17:34"
-        }
-      ]
+      "digest": "1d8491da47eb8ec8b20d0d849cc50dbff62d390a0449da2cbd8567c475ccbf5e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a39": {
       "ref": "17:35",
@@ -2926,19 +2746,9 @@
     },
     "fq8_a4": {
       "ref": "2:181",
-      "digest": "0ea3306bd49f5bd948e0a3755575eeaadca1251daea66bc9449ca45969b2abf4",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«فمن بدله بعد ما سمعه فإنما إثمه على الذين يبدلونه»",
-          "ref": "2:181"
-        },
-        {
-          "text": "فمن بدله بعد ما سمعه فإنما إثمه على الذين يبدلونه",
-          "ref": "2:181"
-        }
-      ]
+      "digest": "4b1a5d0c9ec4694aec981b8fb8924a4cd881d6ed7e8027518185f6851587c5f3",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a40": {
       "ref": "4:135",
@@ -2990,51 +2800,21 @@
     },
     "fq8_a6": {
       "ref": "2:235",
-      "digest": "14e0b960dfe056bbb4df7fa2661e242be6a15463fd0e61f375958047b95a8537",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«ولا تعزموا عقدة النكاح حتى يبلغ الكتاب أجله»",
-          "ref": "2:235"
-        },
-        {
-          "text": "ولا تعزموا عقدة النكاح حتى يبلغ الكتاب أجله",
-          "ref": "2:235"
-        }
-      ]
+      "digest": "139ac98c324810049b993d5df10a9ff9e33d91d69e5ccd6ffe24620f2ffdfcb0",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a7": {
       "ref": "2:264",
-      "digest": "db26e0e2cd6595de1cc95ec2e053928cf2f5a1240bf27abdf193f307b0a99565",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«لا تبطلوا صدقاتكم بالمن والأذى»",
-          "ref": "2:264"
-        },
-        {
-          "text": "لا تبطلوا صدقاتكم بالمن والأذى",
-          "ref": "2:264"
-        }
-      ]
+      "digest": "5176087a0f3ec6dc879503851676c23756d2574be1157ea94dbc623d29e55a21",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a8": {
       "ref": "2:267",
-      "digest": "b5c9702469365bdf35d3d4798849b090aa1ae7b3a7887a7debbb4902397271d1",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«أنفقوا من طيبات ما كسبتم»",
-          "ref": "2:267"
-        },
-        {
-          "text": "أنفقوا من طيبات ما كسبتم",
-          "ref": "2:267"
-        }
-      ]
+      "digest": "424dc41a29d4e0ce9f48a6154ee50c1f7c18bef87c7118d84af69f710033e91e",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq8_a9": {
       "ref": "2:276",

@@ -51,7 +51,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a3': QEn(
-    'What has Allah prescribed at the approach of death for one who leaves wealth, as in the passage shown above?',
+    'What has Allah prescribed at the approach of death for one who leaves wealth, as in the verse of Al-Baqarah?',
     [
       'A bequest to strangers',
       'A bequest to neighbours only',
@@ -63,7 +63,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a4': QEn(
-    'On whom falls the sin of altering a bequest, as in the passage shown above?',
+    'On whom falls the sin of altering a bequest, as in the verse of Al-Baqarah?',
     [
       'On the one who made the bequest',
       'On the executor alone',
@@ -87,7 +87,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a6': QEn(
-    'When may the marriage tie be concluded, as in the passage shown above?',
+    'When may the marriage tie be concluded, as in the verse of Al-Baqarah?',
     [
       'At the start of the waiting period',
       'At any time during the waiting period',
@@ -99,7 +99,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a7': QEn(
-    'What nullifies charity, as in the passage shown above?',
+    'What nullifies charity, as in the verse of Al-Baqarah?',
     [
       'Concealment',
       'Reminders and injury',
@@ -111,7 +111,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a8': QEn(
-    'From what does Allah command spending in the passage shown above?',
+    'From what does Allah command spending in the verse of Al-Baqarah?',
     [
       'From the bad',
       'From all that you earn',
@@ -190,7 +190,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a15': QEn(
-    'When is the orphans\' wealth handed over, as in the passage shown above?',
+    'When is the orphans\' wealth handed over, as in the verse of An-Nisā’?',
     [
       'At seven years of age',
       'Only when they marry',
@@ -298,7 +298,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a24': QEn(
-    'What does Allah state about retaliation in the passage shown above?',
+    'What does Allah state about retaliation in the verse of Al-Mā’idah?',
     [
       'An eye for a life',
       'Blood money for every life',
@@ -466,7 +466,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a38': QEn(
-    'Until when is it permitted to draw near an orphan\'s wealth, as in the passage shown above?',
+    'Until when is it permitted to draw near an orphan\'s wealth, as in the verse of Al-Isrā’?',
     [
       'Until he reaches his strength',
       'Until he is seven years old',
@@ -4786,7 +4786,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a4': QEn(
-    'What does Allah mention for those who are able to fast, in His saying shown above?',
+    'What does Allah mention for those who are able to fast, in the verse of Al-Baqarah?',
     [
       'Fasting two months',
       'Freeing a slave',
@@ -4882,7 +4882,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a12': QEn(
-    'What is the expiation of an oath as the verse mentions in His saying shown above?',
+    'What is the expiation of an oath as the verse mentions in the verse of Al-Mā’idah?',
     [
       'Feeding three poor people',
       'Feeding twenty poor people',
@@ -4918,7 +4918,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a15': QEn(
-    'What is the share of the wife when there is no child, as in His saying shown above?',
+    'What is the share of the wife when there is no child, in the verse of An-Nisā’?',
     [
       'An eighth',
       'A quarter',
@@ -4930,7 +4930,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a16': QEn(
-    'How long does the divorced woman wait, as in His saying shown above?',
+    'How long does the divorced woman wait, in the verse of Al-Baqarah?',
     [
       'Three periods',
       'Four months and ten days',
@@ -4942,7 +4942,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a17': QEn(
-    'How long is the waiting period of a woman whose husband dies, as in His saying shown above?',
+    'How long is the waiting period of a woman whose husband dies, in the verse of Al-Baqarah?',
     [
       'Three periods',
       'Two months',
@@ -4954,7 +4954,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a18': QEn(
-    'How many divorces does the verse mention in His saying shown above?',
+    'How many divorces does the verse mention in the verse of Al-Baqarah?',
     [
       'Three times',
       'Once',
@@ -4966,7 +4966,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a19': QEn(
-    'When does the thrice-divorced woman become lawful to her first husband, as in His saying shown above?',
+    'When does the thrice-divorced woman become lawful to her first husband, in the verse of Al-Baqarah?',
     [
       'Until a year passes',
       'Until she marries a husband other than him',
@@ -4978,7 +4978,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a20': QEn(
-    'What is the period of nursing the verse mentions in His saying shown above?',
+    'What is the period of nursing the verse mentions in the verse of Al-Baqarah?',
     [
       'One year',
       'Two full years',
@@ -4990,7 +4990,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a21': QEn(
-    'What is the period of ila as in His saying shown above?',
+    'What is the period of ila in the verse of Al-Baqarah?',
     [
       'Two months',
       'Six months',
@@ -5014,7 +5014,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a23': QEn(
-    'What is the punishment the verse mentions in His saying shown above?',
+    'What is the punishment the verse mentions in the verse of An-Nūr?',
     [
       'Eighty lashes',
       'A hundred lashes',
@@ -5074,7 +5074,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a28': QEn(
-    'What has Allah forbidden in His saying shown above?',
+    'What has Allah forbidden in the verse of Al-Baqarah?',
     [
       'The dead animal alone',
       'The blood alone',
@@ -5086,7 +5086,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a29': QEn(
-    'What is the first thing the verse mentions among the forbidden in His saying shown above?',
+    'What is the first thing the verse mentions among the forbidden in the verse of Al-Mā’idah?',
     [
       'The blood',
       'The flesh of swine',
@@ -5158,7 +5158,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_b3': QEn(
-    'What is the share of the male with the female in inheritance, as in His saying shown above?',
+    'What is the share of the male with the female in inheritance, in the verse of An-Nisā’?',
     [
       'The like of the share of two females',
       'The like of the share of one female',
@@ -5182,7 +5182,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_c1': QEn(
-    'Until what time is the fast completed, as in His saying shown above?',
+    'Until what time is the fast completed, in the verse of Al-Baqarah?',
     [
       'Until noon',
       'Until sunset',
