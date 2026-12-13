@@ -33,11 +33,13 @@ void main() {
 
     // Finish screen shows 2/3 and one mistake with a review button.
     expect(find.text('${S('ar').t('finish')}: ٢ من ٣'), findsOneWidget);
-    expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsOneWidget);
-    expect(find.text(S('ar').t('review_mistakes')), findsWidgets);
+    // The count is in the button, not on a line of its own.
+    expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsNothing);
+    final review = S('ar').countLabel(1, 'review_mistakes');
+    expect(find.text(review), findsOneWidget);
 
     // Review replays only the missed question.
-    await tapVisible(tester, find.text(S('ar').t('review_mistakes')));
+    await tapVisible(tester, find.text(review));
     expect(find.text(qs[0].q), findsOneWidget);
     expect(find.textContaining("١ من ١"), findsOneWidget);
 
@@ -45,6 +47,6 @@ void main() {
     await tapVisible(tester, find.text(qs[0].options[qs[0].answer]));
     await tapVisible(tester, find.text(S('ar').t('next')));
     expect(find.text('${S('ar').t('finish')}: ١ من ١'), findsOneWidget);
-    expect(find.text('${S('ar').t('mistakes_count')}: ١'), findsNothing);
+    expect(find.text(S('ar').countLabel(1, 'review_mistakes')), findsNothing);
   });
 }

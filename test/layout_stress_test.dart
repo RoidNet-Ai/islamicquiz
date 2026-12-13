@@ -161,7 +161,7 @@ void main() {
     );
     await t.pumpAndSettle();
     await playThroughWrong(t, round);
-    expect(find.text(S('ar').t('review_mistakes')), findsOneWidget);
+    expect(find.text(S('ar').countLabel(round.length, 'review_mistakes')), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'result'));
 
@@ -235,7 +235,7 @@ void main() {
         await t.pumpWidget(session(round));
         await t.pumpAndSettle();
         await playThroughWrong(t, round);
-        expect(find.text(S('ar').t('review_mistakes')), findsOneWidget);
+        expect(find.text(S('ar').countLabel(round.length, 'review_mistakes')), findsOneWidget);
         expect(t.takeException(), isNull);
       });
 

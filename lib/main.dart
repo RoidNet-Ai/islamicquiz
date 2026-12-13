@@ -373,19 +373,19 @@ class _QuizSessionState extends State<QuizSession> {
                   style: TextStyle(color: Colors.grey.shade700),
                 ),
               ],
+              // The count lives in the button: "Review 3 mistakes" says what
+              // the bar does, where a separate "Mistakes: 3" line said it
+              // twice and made the stack one element deeper.
               if (_missed.isNotEmpty) ...[
                 const SizedBox(height: 14),
-                Text(
-                  "${s.t('mistakes_count')}: ${s.digits(_missed.length)}",
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 10),
                 FilledButton.tonal(
                   onPressed: _startReview,
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                   ),
-                  child: Text(s.t('review_mistakes')),
+                  child: Text(
+                    s.countLabel(_missed.length, 'review_mistakes'),
+                  ),
                 ),
               ],
               const SizedBox(height: 12),
