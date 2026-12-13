@@ -1870,7 +1870,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s5': QEn(
-    'How does Allah describe the messenger in the passage shown above?',
+    'How does Allah describe the Messenger in the ayah that mentions following him?',
     [
       'As the near angel',
       'As the unlettered prophet',
@@ -2014,7 +2014,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_s17': QEn(
-    'What did Allah promise the believers in the passage shown above?',
+    'What did Allah promise the believers in Surat al-Fath?',
     [
       'Much spoil',
       'Wealth and children',
@@ -5122,7 +5122,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a32': QEn(
-    'What exception does the verse mention in eating wealth, in His saying shown above?',
+    'What exception does the verse mention for consuming wealth, in Surat an-Nisa?',
     [
       'Inheritance',
       'Trade by mutual consent',
@@ -8415,7 +8415,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'qu17_h1': QEn(
-    'In which surah does the ayah shown above occur?',
+    'In which surah does the ayah about the nations kneeling before Allah occur?',
     [
       'Ibrāhīm',
       'Ar-Ra‘d',

@@ -2080,19 +2080,9 @@
     },
     "fq7_a32": {
       "ref": "4:29",
-      "digest": "52570d1ce820281d6c619a63b572fad57dfb51bf4a3a6e0641ddabb107b5f0c3",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«إلا أن تكون تجارة عن تراض منكم»",
-          "ref": "4:29"
-        },
-        {
-          "text": "إلا أن تكون تجارة عن تراض منكم",
-          "ref": "4:29"
-        }
-      ]
+      "digest": "69731c1f7913c00c0fcce7b72d9b63e24a90505b889aa2db1679f5bad4279652",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "fq7_a4": {
       "ref": "2:184",
@@ -10294,15 +10284,9 @@
     },
     "qu17_h1": {
       "ref": "45:28",
-      "digest": "512c53aa9b918325c0a064d18a5aec1f4680601f7cb3520002f52f5366d02135",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "وترى كل أمة جاثية",
-          "ref": "45:28"
-        }
-      ]
+      "digest": "803646986022cb64ac3bdfcff1eac60c6c7bb58c029aa820aea11423d44c895c",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "qu17_h2": {
       "ref": "51:1",
@@ -12446,19 +12430,9 @@
     },
     "si7_s17": {
       "ref": "48:20",
-      "digest": "497873f52f176813b6e7134e30b36a6d20cbf6774db2ad2d8f27599423672dee",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«وعدكم الله مغانم كثيرة تأخذونها»",
-          "ref": "48:20"
-        },
-        {
-          "text": "وعدكم الله مغانم كثيرة تأخذونها",
-          "ref": "48:20"
-        }
-      ]
+      "digest": "64f077c0e0c41efe09169d0390d136d764499ef129212b122e08c3d374c1d82a",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s18": {
       "ref": "48:26",
@@ -12760,19 +12734,9 @@
     },
     "si7_s5": {
       "ref": "7:157",
-      "digest": "c482fa10c069263e8a6ab13d27b774e7467fbd3e5106eb968a5cbb1178e3f335",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "«الذين يتبعون الرسول النبي الأمي»",
-          "ref": "7:157"
-        },
-        {
-          "text": "الذين يتبعون الرسول النبي الأمي",
-          "ref": "7:157"
-        }
-      ]
+      "digest": "79737be853f74701b01d8b2b32882a10dd8d0f5a9ac191d580f81d2507d31753",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
     },
     "si7_s6": {
       "ref": "7:158",

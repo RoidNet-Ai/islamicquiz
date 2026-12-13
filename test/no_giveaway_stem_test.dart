@@ -28,14 +28,34 @@ final _marks = RegExp(r'[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]');
 
 String _norm(String s) => s.replaceAll(_marks, '');
 
-bool _keyInStem(String key, String stem) {
+/// A key may carry a preposition or an article the stem does not: «بالنبي
+/// الأمي» against a stem that says «الرسول النبي الأمي», «التجارة عن تراض»
+/// against «إلا أن تكون تجارة عن تراض». Comparing only the key as written left
+/// that hole open, so the same answer is tried with its first word stripped.
+List<String> _forms(String key) {
   final k = _norm(key).trim();
-  if (k.length < 4) return false;
-  // Whole word only: «النمل» inside «النملة» is a different word, and «الملك»
-  // inside «الملكوت» is not the same answer.
-  final pattern = RegExp(
-      '(?<![\\u0621-\\u064A])${RegExp.escape(k)}(?![\\u0621-\\u064A])');
-  return pattern.hasMatch(_norm(stem));
+  final forms = <String>[k];
+  final words = k.split(' ');
+  const prefixes = ['وبال', 'وب', 'كال', 'بال', 'لل', 'ال', 'ب', 'ل', 'ك'];
+  for (final p in prefixes) {
+    if (words.first.startsWith(p) && words.first.length > p.length + 2) {
+      forms.add([words.first.substring(p.length), ...words.skip(1)].join(' '));
+      break;
+    }
+  }
+  return forms.where((f) => f.length >= 4).toList();
+}
+
+bool _keyInStem(String key, String stem) {
+  final s = _norm(stem);
+  for (final k in _forms(key)) {
+    // Whole word only: «النمل» inside «النملة» is a different word, and «الملك»
+    // inside «الملكوت» is not the same answer.
+    final pattern = RegExp(
+        '(?<![\u0621-\u064A])${RegExp.escape(k)}(?![\u0621-\u064A])');
+    if (pattern.hasMatch(s)) return true;
+  }
+  return false;
 }
 
 void main() {
