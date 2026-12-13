@@ -61,6 +61,35 @@ until someone added exceptions, or push someone to insert ﷺ inside a verse. In
 Quranic text a well-meaning guard is more dangerous than no guard. If you run
 this scan and find 118, nothing is wrong.
 
+## The English side
+
+`test/english_scripture_guard_test.dart`
+
+| Guard | Checked | What it proves |
+| --- | --- | --- |
+| No answer key is a quotation | 2,808 option fields | No key is presented as «...», so no human rendering of a verse stands where the answer goes |
+| No Quran item's English field quotes a verse | 270 rendered Quran items | The ayah stays in the Arabic stem; the English line only names the surah |
+| An English gloss sits beside its Arabic quotation | 218 glossed stems | The English line never introduces scripture the Arabic item does not show |
+
+The third guard is the one that matters most, and it is also the narrowest.
+Two hundred and eighteen English stems quote the passage their question is
+about, in the other five categories, beside the Arabic quotation the reader
+also sees. The guard requires that pairing; it does not judge the rendering.
+Turning those glosses off is a decision about the app's English, not a defect
+this guard can settle.
+
+`test/arabic_notice_coverage_test.dart`
+
+| Guard | Checked | What it proves |
+| --- | --- | --- |
+| The notice counts the bank | 1,136 items, 702 rendered, 434 Arabic only | The two numbers in the notice are the counted sets, and every unrendered item is a Quran item |
+| An Arabic-only item says so on its screen | 10 sampled items, all 5 hand-written ones included | The question screen puts the item on the side the notice claims |
+
+The counts are recomputed from the bank, so a hardcoded or stale number fails.
+The five hand-written Quran items whose key is scripture are the reason the
+second column exists: their key is a Quranic word or verse, so they carry no
+English field at all.
+
 ## What none of this proves
 
 These guards tie the visible line to the citation record. They do not prove that
