@@ -92,7 +92,7 @@
     },
     "ak2_e2": {
       "ref": "17:23",
-      "digest": "c82cebcf241135c336b1b89cde56f1d0cf944c0d8f8bc70a0448e73c71f42d8c",
+      "digest": "f3c06bd0cc8b0418057ff941abdce30980408851b0b77a330d438ac44442f64f",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -103,14 +103,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "a0471b81285c57f2c8b4dee09e668a4e3363d55a355f030953d14648fc3fb00a"
-    },
-    "ak2_m9": {
-      "ref": "h:muslim:2594a",
-      "digest": "3c6f2aabc253f6dd94b9fb57c80dfd8bf41084834f14b75059d10221eadd5dd8",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "9b0445de688611d488a6eb461bf74f0d7fc795291d370d1c3422a20311034c33"
     },
     "ak39_e1": {
       "ref": "h:bukhari:6116",
@@ -210,11 +202,17 @@
     },
     "ak41_m1": {
       "ref": "h:muslim:2589",
-      "digest": "d6f6dc5bb4b7b6806088752bca605f5a51f1585bf36f2104c1eb642d013aaa07",
-      "kind": "editorial_paraphrase",
+      "digest": "6d3f93e026a392d5543a05126fbd82f785a063f7e392e350f1d247accf817fa8",
+      "kind": "verified_quotation",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d"
+      "sourceDigest": "99222b1d994ad80cd7e232cb4c0e7974e50fc1564b7a68268b41dc015638595d",
+      "anchors": [
+        {
+          "text": "إن كان فيه ما تقول فقد اغتبته وإن لم يكن فيه فقد بهته",
+          "ref": "h:muslim:2589"
+        }
+      ]
     },
     "ak42_h2": {
       "ref": "2:283",
@@ -238,12 +236,16 @@
     },
     "ak43_e2": {
       "ref": "31:18",
-      "digest": "8f13901586d30ba73ab41fa29419e02995d1e137af3eb124463b1c21b348804c",
+      "digest": "554cfe17159a5fbb6576315935166d8c1bb13521ec6b255b9997cea90e2c1e1b",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
         {
           "text": "ولا تصعر خدك للناس",
+          "ref": "31:18"
+        },
+        {
+          "text": "ولا تصعر خدك للناس ولا تمش في الأرض مرحا إن الله لا يحب كل مختال فخور",
           "ref": "31:18"
         }
       ]
@@ -262,7 +264,7 @@
     },
     "ak43_h3": {
       "ref": "23:1-3",
-      "digest": "b4a7add3edfb2f92480d76e6e0ceb3d6c9dd3df8951ea3d3a43442510158ced6",
+      "digest": "3b8db25c4b7e6589ba4ecdaf46a091d39889621a68ff16b9f60df6bc32527879",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -363,6 +365,66 @@
     "ak52_m1": {
       "ref": "23:1-8",
       "digest": "f10cf522c980a23048749a4e5d24c6339668b1ef984512865012b2675e7a2489",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e1": {
+      "ref": "17:23",
+      "digest": "72c859270fc75b22122aa9b04b3abed37d5175b5d395e1ef027b52a5772009d7",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e10": {
+      "ref": "49:12",
+      "digest": "4ee40d81607c43d9fc5d95e8fdea121a5509aa35b668d22994aff915533d99a8",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e2": {
+      "ref": "5:8",
+      "digest": "27dd0eafebfe01af88d84166f4fdf02e662605982bfec29d19007ad422166341",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e3": {
+      "ref": "24:27",
+      "digest": "9de79d30210a4a574ef217832bd16ea5fa5956a21f41d59d0985215558debc75",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e4": {
+      "ref": "4:58",
+      "digest": "fdf82cd8fade8ec14320b50bc661ce43c3673d9200948c40de2a2703a648b406",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e5": {
+      "ref": "49:10",
+      "digest": "26b72a9e8b8af7af72af37a6c2d4050547ffb0c8e4600940d0814ea3295c822f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e6": {
+      "ref": "17:34",
+      "digest": "344bff0b22f35a4fe28166ac3c6cfdff9dab1fcf64494f851dbf13f316b45497",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e7": {
+      "ref": "4:86",
+      "digest": "ea123e837488686a10e8e7ae322e7fef22a27a194e959abdc025c32f14ddde02",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e8": {
+      "ref": "31:19",
+      "digest": "3a404862bc1fb92b75587c66d1dca9b284bf019f8e7d6f5833808d62c4686a5f",
+      "kind": "editorial_paraphrase",
+      "verdict": "pass"
+    },
+    "ak53_e9": {
+      "ref": "17:53",
+      "digest": "0935ac1d880d6e8a4438da4d83d3caa5f4c97c042021b205ad363e0f87cdde6a",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1501,66 +1563,6 @@
           "ref": "h:muslim:8a"
         }
       ]
-    },
-    "corpus_01": {
-      "ref": "17:23",
-      "digest": "8f599643e4b5da13c4eb123431ba81da2a662036ff092e77d183ec0fd08deaac",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_02": {
-      "ref": "5:8",
-      "digest": "370d8d4c9bfa026ec9fb97004e0be7e44a8ada86b865cc4b7e76f3c521bb2b80",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_03": {
-      "ref": "24:27",
-      "digest": "b1dc2ada17b931fffd116cd8f2f9993ca963fcbd23d29da9c83fc2ec049ee228",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_04": {
-      "ref": "4:58",
-      "digest": "6943301bbabbec86dc071c0315f03c0068ebd9bd89dbfdf7cf541fa3f631a2e9",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_05": {
-      "ref": "49:10",
-      "digest": "cf2a08eb7154681feb624db542b4837b09a74e3acc7ffeaaaf32ca779a4490bb",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_06": {
-      "ref": "17:34",
-      "digest": "aff69f38eb1bc9493e3e7538b4e22bd116abca048f72daee7f12073a5c139cb2",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_07": {
-      "ref": "4:86",
-      "digest": "8cc513c60f823fd38495b5f7327986cc1c2810b73dc13627e734d354ff9cde1a",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_08": {
-      "ref": "31:19",
-      "digest": "4d6e898c0ded1085a16b76ca88506db2ee8736feec9b440ae1657d623dc772ea",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_09": {
-      "ref": "17:53",
-      "digest": "b353eecec4f34a5f3f1e6d59a0cd492ab9dcb57736eae9524fad62380714f5d4",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "corpus_10": {
-      "ref": "49:12",
-      "digest": "cf078382980ae8a065808b386f82c93375d22b602a9562d85f2fcc95ed598593",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "fi13_h2": {
       "ref": "5:6",

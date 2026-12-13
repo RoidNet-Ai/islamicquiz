@@ -88,7 +88,7 @@ that file by hand. It needs `.citation-corpora/`, which is not in the repo.
 
 | Guard | Checked | What it proves |
 | --- | --- | --- |
-| The interrogative at the head of a question matches the shape of its key | 1,143 questions | A student who knows the verse finds the answer in the form the question asked for |
+| The interrogative at the head of a question matches the shape of its key | 1,138 questions | A student who knows the verse finds the answer in the form the question asked for |
 
 The rules: «بم» needs a «بـ» or «كـ» answer, and a noun rather than a clause,
 unless the verb takes «بأن» (وصف، أخبر، جعل، شبّه، نبّأ، عرّف، بيّن، استجاب،
