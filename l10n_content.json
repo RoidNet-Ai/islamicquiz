@@ -1,0 +1,11 @@
+{
+  "locales": ["ar", "en"],
+  "min_coverage": 1.0,
+  "known_gaps": {"en": "todo-01M9Q98DEKQZHZ80YERFF3WX82: question bank is Arabic only"},
+  "sources": [
+    {"kind": "dart_single_language", "path": "lib/core/questions.dart",
+     "pattern": "\\n  Q\\(", "language": "ar"},
+    {"kind": "dart_single_language", "path": "lib/core/generated_quran_questions.dart",
+     "pattern": "\\n  Q\\(", "language": "ar"}
+  ]
+}
