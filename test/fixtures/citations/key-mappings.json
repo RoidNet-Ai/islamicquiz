@@ -108,18 +108,6 @@
     "key_says": "الصلاة",
     "source": "Tirmidhi 413 as stored ends in the isnad discussion; the words the key needs («أول ما يحاسب به العبد صلاته») are not in this text, so either the citation or the key is wrong. Needs the page checked."
   },
-  "si41_e1": {
-    "class": "miscited",
-    "text_has": "",
-    "key_says": "الاثنين",
-    "source": "The item asks which day the Prophet said he was born on and keys Monday. The stored muslim:1162 matn is Abu Qatada on fasting Arafah and Ashura and names no day of the week, so the citation does not carry the answer at all."
-  },
-  "fi46_h1": {
-    "class": "miscited",
-    "text_has": "",
-    "key_says": "العشر كاملًا",
-    "source": "The item asks the zakat of rain-watered land and keys a tenth. The stored bukhari:1483 matn is about praying inside the Kaba, so the citation is the wrong report for this question."
-  },
   "ak_m1": {
     "class": "wording",
     "text_has": "ذكرك اخاك بما يكره",
@@ -127,10 +115,10 @@
     "source": "Muslim 2589 says «ذكرك أخاك بما يكره» - the same words in the second person. The key turns them into a noun phrase. Rewrite to the report words."
   },
   "si51_h2": {
-    "class": "miscited",
-    "text_has": "",
+    "class": "identity",
+    "text_has": "خبيب الأنصاري",
     "key_says": "خبيب بن عدي",
-    "source": "The stored bukhari:3045 matn is about Asim ibn Thabit, whose body the bees guarded; Khubayb ibn Adi is not named in it. The citation does not carry the answer."
+    "source": "Bukhari 3045 is Abu Hurayra's account of the ar-Raji' expedition; it names «خبيب الأنصاري» among the three taken at the covenant, and has him ask «ذروني أركع ركعتين» before he is killed. The item keys the same man by his full name."
   },
   "aq_e1": {
     "class": "summary",

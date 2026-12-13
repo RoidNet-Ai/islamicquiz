@@ -4656,7 +4656,7 @@ const translationsEn = <String, QEn>{
   'fi46_h1': QEn(
     'What is the amount of zakat in what is watered by the sky and the springs, in the hadith of Ibn Umar?',
     [
-      'A full tenth',
+      'One tenth',
       'Half a tenth only',
       'A full fifth',
       'A quarter of a tenth always',
