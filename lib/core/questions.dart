@@ -5249,6 +5249,52 @@ const reviewedQuestions = <Q>[
     'Quran: Al-Ḥujurāt 12',
     ['https://quran.com/49/12'],
   ),
+  // The five surahs whose names their opening verse contains: the question gives
+  // the name and asks for the opening word, which is quoted rather than glossed.
+  Q(
+    'qu3_m4',
+    'quran',
+    'ما أول كلمة بعد البسملة في سورة الكوثر؟',
+    ['تبارك', 'إنا', 'هل', 'سبح'],
+    1,
+    'تبدأ سورة الكوثر بقوله تعالى: إنا أعطيناك الكوثر.',
+    'القرآن الكريم: سورة الكوثر، ١',
+    'Quran: Al-Kauthar 1',
+    ['https://quran.com/108/1'],
+  ),
+  Q(
+    'qu15_e1',
+    'quran',
+    'ما أول كلمة بعد البسملة في سورة القيامة؟',
+    ['سبح', 'هل', 'لا', 'تبارك'],
+    2,
+    'تبدأ سورة القيامة بقوله تعالى: لا أقسم بيوم القيامة.',
+    'القرآن الكريم: سورة القيامة، ١',
+    'Quran: Al-Qiyāmah 1',
+    ['https://quran.com/75/1'],
+  ),
+  Q(
+    'qu16_h1',
+    'quran',
+    'ما أول كلمة بعد البسملة في سورة الحديد؟',
+    ['تبارك', 'لا', 'إنا', 'سبح'],
+    3,
+    'تبدأ سورة الحديد بقوله تعالى: سبح لله ما في السماوات والأرض.',
+    'القرآن الكريم: سورة الحديد، ١',
+    'Quran: Al-Ḥadīd 1',
+    ['https://quran.com/57/1'],
+  ),
+  Q(
+    'qu17_e1',
+    'quran',
+    'ما أول كلمة بعد البسملة في سورة الفرقان؟',
+    ['إنا', 'سبح', 'تبارك', 'هل'],
+    2,
+    'تبدأ سورة الفرقان بقوله تعالى: تبارك الذي نزل الفرقان على عبده.',
+    'القرآن الكريم: سورة الفرقان، ١',
+    'Quran: Al-Furqān 1',
+    ['https://quran.com/25/1'],
+  ),
 ];
 
 const allQuestions = <Q>[...reviewedQuestions, ...generatedQuranQuestions];

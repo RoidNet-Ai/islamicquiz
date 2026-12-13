@@ -9340,6 +9340,18 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
+    "qu15_e1": {
+      "ref": "75:1",
+      "digest": "7600b3513f6e77fce6e0871b2421c2fdab2088d29b93fbbdf6623125e3f68008",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "لا أقسم بيوم القيامة",
+          "ref": "75:1"
+        }
+      ]
+    },
     "qu15_h2": {
       "ref": "3:144",
       "digest": "ecc114e6c6bab116a90df81dbdaa80bcc198d86c5b0cd8f91f19cee0c56d8200",
@@ -9382,6 +9394,18 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
+    "qu16_h1": {
+      "ref": "57:1",
+      "digest": "c530c3aa3ad9d545afbade5ee7601aaeb56878e6e7780ef5d16f1b9301b90a4c",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "سبح لله ما في السماوات والأرض",
+          "ref": "57:1"
+        }
+      ]
+    },
     "qu16_h2": {
       "ref": "6:151",
       "digest": "4b6ffb5da18374debcbfdc16ed746bd4af8529dcaca7dbb495a2f0ce783d3158",
@@ -9411,6 +9435,18 @@
       "digest": "2ee6a034f482e227551f4b47dba0e4069f9ac23d304cc837d2461697d0f4e153",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
+    },
+    "qu17_e1": {
+      "ref": "25:1",
+      "digest": "c02057a5b1de41d01f0047d670c105087ee9aa42cb5e0a89cb7ced7d5eed4c53",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "تبارك الذي نزل الفرقان على عبده",
+          "ref": "25:1"
+        }
+      ]
     },
     "qu17_e3": {
       "ref": "114:6",
@@ -9613,6 +9649,18 @@
         {
           "text": "اقرأ باسم ربك",
           "ref": "96:1"
+        }
+      ]
+    },
+    "qu3_m4": {
+      "ref": "108:1",
+      "digest": "cb3b93af0f7254215daac4a156f5dd398a6e5234fc98b27b73780c29c5f4b737",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "إنا أعطيناك الكوثر",
+          "ref": "108:1"
         }
       ]
     },
