@@ -148,6 +148,10 @@ def answer_until_source(category, needle, name, tries=10):
     for _ in range(tries):
         tap_first_option()
         find('التالي')
+        # The card with the source sits below the answer buttons, so scroll it
+        # into view before looking for the citation.
+        adb('shell', 'input', 'swipe', '540', '1900', '540', '900', '300')
+        time.sleep(1.0)
         visible = [node.attrib.get('text') or '' for node in candidates()]
         if any(needle in text for text in visible):
             shot(name, needle, exact=False)
