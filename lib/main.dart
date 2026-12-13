@@ -562,6 +562,10 @@ class PlayPage extends StatelessWidget {
         if (byCat(cat).length >= 10) ...[
           ListTile(
             title: Text(s.t(cat)),
+            // The hub gives a total; each row should say how much it holds.
+            subtitle: Text(
+              '${s.digits(byCat(cat).length)} ${s.t('questions_count')}',
+            ),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
