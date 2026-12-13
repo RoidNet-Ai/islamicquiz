@@ -20,6 +20,7 @@ const _numberWords = <String>[
   'واحد', 'اثن', 'ثلاث', 'أربع', 'خمس', 'ست', 'سبع', 'ثمان', 'تسع', 'عشر',
   'مائة', 'مئة', 'ألف', 'نصف', 'ربع', 'ثمن', 'ثلث', 'صفر', 'يوم', 'ليلة',
   'شهر', 'سنة', 'حول', 'قرء', 'قروء', 'أيام', 'أشهر', 'سنوات',
+  'مرت', 'مرة', 'طلقت',
 ];
 
 /// Verbs that idiomatically take «بأن» and so may be answered with a clause.
@@ -69,6 +70,10 @@ String? formDefect(String question, String key) {
     if (!hasDigit && !hasWord) {
       return 'سؤال بـ«كم» ومفتاح بلا عدد';
     }
+  }
+  if (q.startsWith('عمّ') || q.startsWith('عم ')) {
+    // «عمّ نهى» asks for the thing forbidden, so the answer is an «عن» phrase.
+    if (!a.startsWith('عن')) return 'سؤال بـ«عمّ» ومفتاح بلا «عن»';
   }
   if (q.startsWith('بأي')) {
     // «بأي لقب/لفظ/نداء» asks for a «بـ» phrase, not the bare word.

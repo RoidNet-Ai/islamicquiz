@@ -262,7 +262,7 @@
     },
     "ak43_h3": {
       "ref": "23:1-3",
-      "digest": "51866818f5924bb98aa244fafe94d465c6e3c55ff2364bd5d977c12f908ef9a9",
+      "digest": "b4a7add3edfb2f92480d76e6e0ceb3d6c9dd3df8951ea3d3a43442510158ced6",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1791,6 +1791,518 @@
       "digest": "03cb658782ba1a617048a13752da649d5f1414a818be5973f02ea4fcb6195414",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
+    },
+    "fq7_a1": {
+      "ref": "5:6",
+      "digest": "0a6d8c1946d674e10281b40cb6cb3d62b2c818f611f9206ea01215c6540d1fc7",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فاغسلوا وجوهكم وأيديكم إلى المرافق»",
+          "ref": "5:6"
+        },
+        {
+          "text": "فاغسلوا وجوهكم وأيديكم إلى المرافق",
+          "ref": "5:6"
+        }
+      ]
+    },
+    "fq7_a10": {
+      "ref": "9:60",
+      "digest": "064536dad117c2777be7875681c36e71cc1d22cce791f22ad3e8682e82cd5b0d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنما الصدقات للفقراء والمساكين»",
+          "ref": "9:60"
+        },
+        {
+          "text": "إنما الصدقات للفقراء والمساكين",
+          "ref": "9:60"
+        }
+      ]
+    },
+    "fq7_a11": {
+      "ref": "9:103",
+      "digest": "866e4ab066e4fe27935b394aba5a31cc167f2ad705a8332574c7b6b11adce8ef",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«تطهرهم وتزكيهم بها»",
+          "ref": "9:103"
+        },
+        {
+          "text": "تطهرهم وتزكيهم بها",
+          "ref": "9:103"
+        }
+      ]
+    },
+    "fq7_a12": {
+      "ref": "5:89",
+      "digest": "a9ae54708e3be48bd581022a9a67bfe96bdf88fd161d0d76bd96b43af92ba8c4",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إطعام عشرة مساكين من أوسط ما تطعمون أهليكم»",
+          "ref": "5:89"
+        },
+        {
+          "text": "إطعام عشرة مساكين من أوسط ما تطعمون أهليكم",
+          "ref": "5:89"
+        }
+      ]
+    },
+    "fq7_a13": {
+      "ref": "5:89",
+      "digest": "2d3b6e11631cdfbaec41ef902adbd856307bc7101b003e83d1872b94258b27d2",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فمن لم يجد فصيام ثلاثة أيام»",
+          "ref": "5:89"
+        },
+        {
+          "text": "فمن لم يجد فصيام ثلاثة أيام",
+          "ref": "5:89"
+        }
+      ]
+    },
+    "fq7_a14": {
+      "ref": "4:11",
+      "digest": "517618a0f92653e89b0dfc55fb73715816228cc866a73fd45606cde3e1e321df",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فلهن ثلثا ما ترك»",
+          "ref": "4:11"
+        },
+        {
+          "text": "فلهن ثلثا ما ترك",
+          "ref": "4:11"
+        }
+      ]
+    },
+    "fq7_a15": {
+      "ref": "4:12",
+      "digest": "fb263b4dd112bd2fde049adc451af0310675bd38f64f58b3fe6e4e2749822a6e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولهن الربع مما تركتم إن لم يكن لكم ولد»",
+          "ref": "4:12"
+        },
+        {
+          "text": "ولهن الربع مما تركتم إن لم يكن لكم ولد",
+          "ref": "4:12"
+        }
+      ]
+    },
+    "fq7_a16": {
+      "ref": "2:228",
+      "digest": "97a2a0d6a486191034fa366eb8822a093de7edf9a5fc52f412be5f3bcfc6a94f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«والمطلقات يتربصن بأنفسهن ثلاثة قروء»",
+          "ref": "2:228"
+        },
+        {
+          "text": "والمطلقات يتربصن بأنفسهن ثلاثة قروء",
+          "ref": "2:228"
+        }
+      ]
+    },
+    "fq7_a17": {
+      "ref": "2:234",
+      "digest": "1ffef89c88e67d2fa6ba79fd6895f4c1330711b78d5751b92619542d90911342",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«يتربصن بأنفسهن أربعة أشهر وعشرا»",
+          "ref": "2:234"
+        },
+        {
+          "text": "يتربصن بأنفسهن أربعة أشهر وعشرا",
+          "ref": "2:234"
+        }
+      ]
+    },
+    "fq7_a18": {
+      "ref": "2:229",
+      "digest": "7e3b397ffc4cf6898fbed078c6122b5f8699a757dffe23e709b29a6e4dbcb204",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«الطلاق مرتان»",
+          "ref": "2:229"
+        },
+        {
+          "text": "الطلاق مرتان",
+          "ref": "2:229"
+        }
+      ]
+    },
+    "fq7_a19": {
+      "ref": "2:230",
+      "digest": "d74c151d7dd71ed5c24744f66c149e848350bcf56274a024a0f3d6b7ad29aad6",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«حتى تنكح زوجا غيره»",
+          "ref": "2:230"
+        },
+        {
+          "text": "حتى تنكح زوجا غيره",
+          "ref": "2:230"
+        }
+      ]
+    },
+    "fq7_a2": {
+      "ref": "5:6",
+      "digest": "084adc5a50438fb86cde93e1d8a28d61e51c0aa2f8a63a603ccc713f6a179970",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فامسحوا بوجوهكم وأيديكم منه»",
+          "ref": "5:6"
+        },
+        {
+          "text": "فامسحوا بوجوهكم وأيديكم منه",
+          "ref": "5:6"
+        }
+      ]
+    },
+    "fq7_a20": {
+      "ref": "2:233",
+      "digest": "7218ed28e9004795adc7e70a661173570e582839a514c693551c8e207e373576",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«والوالدات يرضعن أولادهن حولين كاملين»",
+          "ref": "2:233"
+        },
+        {
+          "text": "والوالدات يرضعن أولادهن حولين كاملين",
+          "ref": "2:233"
+        }
+      ]
+    },
+    "fq7_a21": {
+      "ref": "2:226",
+      "digest": "dafa4034dfa70ad176576ad3f60a9089cd2f120cbabf20086e8cc74343db81d0",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«للذين يؤلون من نسائهم تربص أربعة أشهر»",
+          "ref": "2:226"
+        },
+        {
+          "text": "للذين يؤلون من نسائهم تربص أربعة أشهر",
+          "ref": "2:226"
+        }
+      ]
+    },
+    "fq7_a22": {
+      "ref": "4:4",
+      "digest": "aa918d4baa88f3e971814e3d4ca5222bedb854c318aab3a5a875fece67e9436d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وآتوا النساء صدقاتهن نحلة»",
+          "ref": "4:4"
+        },
+        {
+          "text": "وآتوا النساء صدقاتهن نحلة",
+          "ref": "4:4"
+        }
+      ]
+    },
+    "fq7_a23": {
+      "ref": "24:2",
+      "digest": "ccc5d4959b9ac590634aea200db0192d8a79544f692dca7b85b22f490b92b205",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فاجلدوا كل واحد منهما مائة جلدة»",
+          "ref": "24:2"
+        },
+        {
+          "text": "فاجلدوا كل واحد منهما مائة جلدة",
+          "ref": "24:2"
+        }
+      ]
+    },
+    "fq7_a24": {
+      "ref": "24:4",
+      "digest": "80b46cdda681a5aae3d4b166ad0492deccef3b1499c042fe282bace3861e77ed",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فاجلدوهم ثمانين جلدة»",
+          "ref": "24:4"
+        },
+        {
+          "text": "فاجلدوهم ثمانين جلدة",
+          "ref": "24:4"
+        }
+      ]
+    },
+    "fq7_a25": {
+      "ref": "5:38",
+      "digest": "ed9b7d10680d2ba3c72c0d5efb6a7cb9bed72ee6f98bded95896ef3cf768750f",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«والسارق والسارقة فاقطعوا أيديهما»",
+          "ref": "5:38"
+        },
+        {
+          "text": "والسارق والسارقة فاقطعوا أيديهما",
+          "ref": "5:38"
+        }
+      ]
+    },
+    "fq7_a26": {
+      "ref": "2:282",
+      "digest": "f4036657a22e97ea0cefa518d26ecd66288967068c05345fd6d8308d59a56310",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وليكتب بينكم كاتب بالعدل»",
+          "ref": "2:282"
+        },
+        {
+          "text": "وليكتب بينكم كاتب بالعدل",
+          "ref": "2:282"
+        }
+      ]
+    },
+    "fq7_a27": {
+      "ref": "2:283",
+      "digest": "c4f9639b4a43945068f5f3acae9a8a415c6eb960ed94b49b13df98965fe57b8a",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فرهان مقبوضة»",
+          "ref": "2:283"
+        },
+        {
+          "text": "فرهان مقبوضة",
+          "ref": "2:283"
+        }
+      ]
+    },
+    "fq7_a28": {
+      "ref": "2:173",
+      "digest": "7f7ef6a886b584ccabb5d138a363d88fca714a5c61194581044134867ecaa2e9",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إنما حرم عليكم الميتة والدم ولحم الخنزير»",
+          "ref": "2:173"
+        },
+        {
+          "text": "إنما حرم عليكم الميتة والدم ولحم الخنزير",
+          "ref": "2:173"
+        }
+      ]
+    },
+    "fq7_a29": {
+      "ref": "5:3",
+      "digest": "9442a0e5182234f30e45ff2d6a4e2115c67ccbbd000cb2f191645ba17e46522d",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«حرمت عليكم الميتة والدم ولحم الخنزير»",
+          "ref": "5:3"
+        },
+        {
+          "text": "حرمت عليكم الميتة والدم ولحم الخنزير",
+          "ref": "5:3"
+        }
+      ]
+    },
+    "fq7_a3": {
+      "ref": "2:187",
+      "digest": "17c56a05646c9dd981c084cbcabce3e3330ffea5ae936186f962b2078561b0ff",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«حتى يتبين لكم الخيط الأبيض من الخيط الأسود من الفجر»",
+          "ref": "2:187"
+        },
+        {
+          "text": "حتى يتبين لكم الخيط الأبيض من الخيط الأسود من الفجر",
+          "ref": "2:187"
+        }
+      ]
+    },
+    "fq7_a30": {
+      "ref": "5:90",
+      "digest": "b68e72955a4565b4041f4577a300c29198ece7e65b4e8763b0190bd2df84e593",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«رجس من عمل الشيطان»",
+          "ref": "5:90"
+        },
+        {
+          "text": "رجس من عمل الشيطان",
+          "ref": "5:90"
+        }
+      ]
+    },
+    "fq7_a31": {
+      "ref": "6:121",
+      "digest": "d87e8a2a9982903fade7f48b9a4a74923a950f842d912f791b7c2d210ad43f9e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولا تأكلوا مما لم يذكر اسم الله عليه»",
+          "ref": "6:121"
+        },
+        {
+          "text": "ولا تأكلوا مما لم يذكر اسم الله عليه",
+          "ref": "6:121"
+        }
+      ]
+    },
+    "fq7_a32": {
+      "ref": "4:29",
+      "digest": "52570d1ce820281d6c619a63b572fad57dfb51bf4a3a6e0641ddabb107b5f0c3",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إلا أن تكون تجارة عن تراض منكم»",
+          "ref": "4:29"
+        },
+        {
+          "text": "إلا أن تكون تجارة عن تراض منكم",
+          "ref": "4:29"
+        }
+      ]
+    },
+    "fq7_a4": {
+      "ref": "2:184",
+      "digest": "49e39b0b11ffdfd1e5eee02c07c8bd0ca3ebd7f05e412240b0567b24d0118fa7",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وعلى الذين يطيقونه فدية طعام مسكين»",
+          "ref": "2:184"
+        },
+        {
+          "text": "وعلى الذين يطيقونه فدية طعام مسكين",
+          "ref": "2:184"
+        }
+      ]
+    },
+    "fq7_a5": {
+      "ref": "2:196",
+      "digest": "037f28599dfabef12f943bcf158cd9aebec846f1fddf0a6b6f683837b30f3f4e",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فصيام ثلاثة أيام في الحج وسبعة إذا رجعتم»",
+          "ref": "2:196"
+        },
+        {
+          "text": "فصيام ثلاثة أيام في الحج وسبعة إذا رجعتم",
+          "ref": "2:196"
+        }
+      ]
+    },
+    "fq7_a6": {
+      "ref": "2:196",
+      "digest": "95174bb3eb8a1f8f3f95a0e797fa827087c35727409c45114dd6ef7586be2299",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«وأتموا الحج والعمرة لله»",
+          "ref": "2:196"
+        },
+        {
+          "text": "وأتموا الحج والعمرة لله",
+          "ref": "2:196"
+        }
+      ]
+    },
+    "fq7_a7": {
+      "ref": "3:97",
+      "digest": "362d04f210f9fa6ae6aaa465cafd4a71ec7ae892f0f626df83f7a0a0544cb646",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ولله على الناس حج البيت من استطاع إليه سبيلا»",
+          "ref": "3:97"
+        },
+        {
+          "text": "ولله على الناس حج البيت من استطاع إليه سبيلا",
+          "ref": "3:97"
+        }
+      ]
+    },
+    "fq7_a8": {
+      "ref": "4:103",
+      "digest": "d5414d99cdba13828f0f62845477ac5112e312f61194943447b0b8a1c198fa90",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«إن الصلاة كانت على المؤمنين كتابا موقوتا»",
+          "ref": "4:103"
+        },
+        {
+          "text": "إن الصلاة كانت على المؤمنين كتابا موقوتا",
+          "ref": "4:103"
+        }
+      ]
+    },
+    "fq7_a9": {
+      "ref": "62:9",
+      "digest": "7c4fdb5109b0f770f6d229113eb299685b76f84c46450191f24ec3093be747e6",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«فاسعوا إلى ذكر الله وذروا البيع»",
+          "ref": "62:9"
+        },
+        {
+          "text": "فاسعوا إلى ذكر الله وذروا البيع",
+          "ref": "62:9"
+        }
+      ]
     },
     "gen_after_100_5": {
       "ref": "100:5-6",
