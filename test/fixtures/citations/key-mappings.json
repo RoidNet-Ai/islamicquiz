@@ -1,5 +1,5 @@
 {
-  "_comment": "How a hadith item's key relates to the report it cites, where the key's own words are not in the text. Read one item at a time against its stored matn; nothing here is inferred.\nidentity: the key names what the text names by a shorter form. THIS IS THE ONE CLASS THE GATE CANNOT PROVE: whether «عمر» is «عمر بن الخطاب» is a fact about the world, not a string relation, so the gate only checks that the text's short form is present and that this entry carries a source. When something in this class looks wrong, the entry to check by hand is the source written next to it.\nwording: the same words in another inflection, so the key needs rewriting into the report's words.\nsummary: the key is a gloss of the report and is nowhere in it; rewrite the key or replace the item.\nmiscited: the stored report does not carry the answer at all, so the item cites the wrong hadith.",
+  "_comment": "How a hadith item's key relates to the report it cites, where the key's own words are not in the text. Read one item at a time against its stored matn; nothing here is inferred.\nidentity: the key names what the text names by a shorter form. THIS IS THE ONE CLASS THE GATE CANNOT PROVE: whether «عمر» is «عمر بن الخطاب» is a fact about the world, not a string relation, so the gate only checks that the text's short form is present and that this entry carries a source. When something in this class looks wrong, the entry to check by hand is the source written next to it.\nwording: the same words in another inflection, so the key needs rewriting into the report's words.\nsummary: the key is a gloss of the report and is nowhere in it; rewrite the key or replace the item.\nmiscited: the stored report does not carry the answer at all, so the item cites the wrong hadith.\nderived: the key is arithmetic or naming on what the report says - a count of a list the report gives without counting, or the later name for that list. The report cannot confirm it, so the gate only checks that the entry quotes the list it was derived from and says what the derivation is. Derived items are counted on their own line and are never counted as defended; there are three of them, all on Muslim 8a. If a reader wants no unverifiable keys at all, these three are the items to replace, and each entry here says what the replacement would have to do.",
   "si18_e2": {
     "class": "identity",
     "text_has": "قال عمر",
@@ -97,10 +97,10 @@
     "source": "Muslim 2589 defines both by their cases: «إن كان فيه ما تقول فقد اغتبته وإن لم يكن فيه فقد بهته». The key restates them as a definition the report does not give."
   },
   "aq5_e7": {
-    "class": "summary",
-    "text_has": "",
+    "class": "derived",
+    "text_has": "أن تؤمن بالله وملائكته",
     "key_says": "ركن من أركان الإيمان",
-    "source": "Muslim 8 lists what faith is («أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر والقدر») and never calls any of them a pillar. The key is the app’s summary."
+    "source": "Muslim 8a lists belief in the angels inside what faith is. It never calls any of the six a pillar; «ركن» is the later scholarly term for the same list. Derived, not quoted."
   },
   "fi40_e3": {
     "class": "summary",
@@ -121,15 +121,15 @@
     "source": "Bukhari 3045 is Abu Hurayra's account of the ar-Raji' expedition; it names «خبيب الأنصاري» among the three taken at the covenant, and has him ask «ذروني أركع ركعتين» before he is killed. The item keys the same man by his full name."
   },
   "aq_e1": {
-    "class": "summary",
-    "text_has": "",
+    "class": "derived",
+    "text_has": "أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره",
     "key_says": "ستة",
-    "source": "Muslim 8 lists the six things faith is, and never counts them. The key supplies the number the app derived."
+    "source": "Muslim 8a lists the six things faith is and never counts them. The count is arithmetic on the list, not a word of the report: five named items plus the decree, which the report puts last. The gate cannot certify a count and does not pretend to."
   },
   "aq40_e2": {
-    "class": "summary",
-    "text_has": "",
+    "class": "derived",
+    "text_has": "وتؤمن بالقدر خيره وشره",
     "key_says": "السادس",
-    "source": "Muslim 8 lists belief in the decree last but never numbers it sixth. The key supplies the position."
+    "source": "Muslim 8a puts belief in the decree last in the list and never numbers it. The ordinal is counted from the list, not stated in it."
   }
 }

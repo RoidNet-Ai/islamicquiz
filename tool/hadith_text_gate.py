@@ -81,7 +81,8 @@ def main():
     mappings = json.load(open('test/fixtures/citations/key-mappings.json',
                               encoding='utf-8'))
     counts = dict(defended=0, identity=0, wording=0, summary=0, miscited=0,
-                  unclassified=0, missing=0, no_ref=0, unverified=0)
+                  derived=0, unclassified=0, missing=0, no_ref=0,
+                  unverified=0)
     by_collection = {}
     missing, key_missing = [], []
     for item in hadith_items:
@@ -103,7 +104,7 @@ def main():
         coll = entry['collection']
         row = by_collection.setdefault(
             coll, dict(defended=0, identity=0, wording=0, summary=0,
-                       miscited=0, unclassified=0))
+                       miscited=0, derived=0, unclassified=0))
         key = core(item['options'][item['answer']])
         if contains(entry['text'], key):
             counts['defended'] += 1
@@ -132,6 +133,23 @@ def main():
                     counts['unclassified'] += 1
                     row['unclassified'] += 1
                     key_missing.append((item['id'], coll, entry['number'], key))
+            elif m['class'] == 'derived':
+                # A key the report does not say and cannot: a count of a list it
+                # gives, or a name later scholarship gave that list. The gate
+                # can only check that the entry shows the list it was derived
+                # from and says what the derivation is. It never counts these
+                # as defended, and the count is reported on its own.
+                has = norm(m.get('text_has') or '')
+                in_text = bool(has) and all(
+                    w in norm(entry['text']) for w in has.split() if len(w) >= 3)
+                sourced = len((m.get('source') or '').strip()) >= 20
+                if in_text and sourced:
+                    counts['derived'] += 1
+                    row['derived'] += 1
+                else:
+                    counts['unclassified'] += 1
+                    row['unclassified'] += 1
+                    key_missing.append((item['id'], coll, entry['number'], key))
             elif m['class'] in ('wording', 'summary', 'miscited'):
                 counts[m['class']] += 1
                 row[m['class']] += 1
@@ -142,16 +160,17 @@ def main():
     print(f'hadith items: {len(hadith_items)}; stored texts: {len(texts)}\n')
     print(f"defended {counts['defended']}   identity {counts['identity']}   "
           f"wording {counts['wording']}   summary {counts['summary']}   "
-          f"miscited {counts['miscited']}   "
+          f"miscited {counts['miscited']}   derived {counts['derived']}   "
           f"unclassified {counts['unclassified']}   missing {counts['missing']}   "
           f"unverified {counts['unverified']}   mushaf {counts['no_ref']}")
     print('\nby collection:')
     print(f"  {'':10} {'defended':>8} {'identity':>8} {'wording':>7} "
-          f"{'summary':>7} {'miscited':>8} {'unclass':>7}")
+          f"{'summary':>7} {'miscited':>8} {'derived':>7} {'unclass':>7}")
     for coll in sorted(by_collection):
         c = by_collection[coll]
         print(f"  {coll:10} {c['defended']:>8} {c['identity']:>8} {c['wording']:>7} "
-              f"{c['summary']:>7} {c['miscited']:>8} {c['unclassified']:>7}")
+              f"{c['summary']:>7} {c['miscited']:>8} {c['derived']:>7} "
+              f"{c['unclassified']:>7}")
     if missing:
         print(f'\nno stored text ({len(missing)}): {", ".join(missing[:args.examples])}'
               + (' ...' if len(missing) > args.examples else ''))
