@@ -20,7 +20,7 @@
       "name": "King Fahd Madinah Hafs v18 and Tanzil Simple Clean 1.1, identical verse text only",
       "kingFahdSha256": "5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140",
       "simpleSha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
-      "surahNamesSha256": "584fc2b3573e469fb7358e62f55f07c616446c55278b5e5243a6cd9c11411d6d"
+      "surahNamesSha256": "475628aaaad99f32d76f5309ec67eb43b41251697cc9131cca48bbe4d4cd513c"
     }
   },
   "items": {
@@ -1646,7 +1646,7 @@
     },
     "aq40_h1": {
       "ref": "42:11",
-      "digest": "26a50ef7b3907a84f193ea157fb18380de4c1630a4c8e32013bf83ed6f3b5e8d",
+      "digest": "ea9ada17286384b5ed974d687025500cc4d49244988abb10725c4450a8fc848f",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -3752,14 +3752,14 @@
     },
     "gen_before_42_38": {
       "ref": "42:37-38",
-      "digest": "f962d2c997e6c208ebb11c9b2e465e42e52d05b7ee0cd02b68b45cc0750b5b65",
+      "digest": "1d6006d1038ab41958d4bb1e798b55acb9631b280791a8d10e4ab078687308c1",
       "kind": "generated_before",
       "verdict": "pass",
       "proof": {
         "type": "before",
         "prompt": "42:38",
         "answer": "42:37",
-        "surahName": "الشوري"
+        "surahName": "الشورى"
       }
     },
     "gen_before_43_54": {
@@ -5192,14 +5192,14 @@
     },
     "gen_complete_42_35": {
       "ref": "42:35",
-      "digest": "dddaf05eae2af8051a139d04ca62edde31d7f1da82ab2759f7a672bf652bb414",
+      "digest": "968e9d0ce788913fa96d74443cbdf781fd0d98556514400ef63ae4af3d2febcf",
       "kind": "generated_complete",
       "verdict": "pass",
       "proof": {
         "type": "complete",
         "prompt": "42:35",
         "answer": "42:35",
-        "surahName": "الشوري"
+        "surahName": "الشورى"
       }
     },
     "gen_complete_43_84": {
@@ -6800,14 +6800,14 @@
     },
     "gen_member_42_32": {
       "ref": "42:32",
-      "digest": "7463d9c90bfc4ebae875fc788ee896a0d3ae2ea49aa3d7e3a9937abd1b5a49d1",
+      "digest": "d426e472aefaa40e002797579ada50f266d5a585ca7b739fe1adfaeb14c7ac0a",
       "kind": "generated_member",
       "verdict": "pass",
       "proof": {
         "type": "member",
         "prompt": "42:32",
         "answer": "42:32",
-        "surahName": "الشوري"
+        "surahName": "الشورى"
       }
     },
     "gen_member_44_24": {
@@ -7412,7 +7412,7 @@
     },
     "gen_surah_103_2": {
       "ref": "103:2",
-      "digest": "4299745f0356f73740f406a1226b2543cdaeda4c6d1bc5cd9c4ee79a5b75a454",
+      "digest": "3865271af5d326a3e744afe12a1e4424b9449a52fd10d1d059fbcb76245d3619",
       "kind": "generated_surah",
       "verdict": "pass",
       "proof": {
@@ -7580,7 +7580,7 @@
     },
     "gen_surah_112_3": {
       "ref": "112:3",
-      "digest": "b42ce4c70a5dc46e89570d9e8b049223727b8c333b45b9e2289fb3901f7f03ce",
+      "digest": "0595be39c790e0d255ea54e0affab0bbd9cc9a77ac5a7137993c36444e4d0dd6",
       "kind": "generated_surah",
       "verdict": "pass",
       "proof": {
@@ -8096,7 +8096,7 @@
     },
     "gen_surah_39_28": {
       "ref": "39:28",
-      "digest": "3309465fd47edc8239ece453df52264d7acf499cc9e27052c73ca85c26b0edfa",
+      "digest": "fae46e0f67447212d91929b6f3df1feacfbc11c27e8377dc1e7c6b0db8cd5c0b",
       "kind": "generated_surah",
       "verdict": "pass",
       "proof": {
@@ -8156,14 +8156,14 @@
     },
     "gen_surah_42_3": {
       "ref": "42:3",
-      "digest": "ad15365780a54b8471841410c3672d26c9f59f799a9b6d3ef354adf8150efedc",
+      "digest": "782908cef9e43783dfc970606f24f79d0693cfbb062b9f193301016095c1c6d8",
       "kind": "generated_surah",
       "verdict": "pass",
       "proof": {
         "type": "surah",
         "prompt": "42:3",
         "answer": "42:3",
-        "surahName": "الشوري"
+        "surahName": "الشورى"
       }
     },
     "gen_surah_43_72": {
@@ -8828,7 +8828,7 @@
     },
     "gen_surah_79_41": {
       "ref": "79:41",
-      "digest": "b88851d843862533099328b7d96b95b8a2ead676739236881709115ee6356f8b",
+      "digest": "2124761294ee85c8d9e0d560b60df68da3ecf849fa254ae8403b317845e9f70a",
       "kind": "generated_surah",
       "verdict": "pass",
       "proof": {
@@ -9080,7 +9080,7 @@
     },
     "gen_surah_91_15": {
       "ref": "91:15",
-      "digest": "1a30384948e76addbe30f9c4452c48556cc93246e2bf62c9b9d51d411ae10c83",
+      "digest": "116154bdd80ca3b28b128c9a4908ff86d2029c41f8616b609a312a57f204cee4",
       "kind": "generated_surah",
       "verdict": "pass",
       "proof": {

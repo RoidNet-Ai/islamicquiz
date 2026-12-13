@@ -86,6 +86,10 @@ def main():
             starts[' '.join(terms[:n])] += 1
     names = {s: ''.join(c for c in x['sora_name_ar'] if unicodedata.category(c) != 'Mn') for (s, a), x in king.items() if a == 1}
     names[3] = 'آل عمران'
+    # The King Fahd name list spells a final alif maqsura as ya, so Surah 42
+    # comes out as الشوري. The name is الشورى; corrected here so a regeneration
+    # cannot put it back.
+    names[42] = 'الشورى'
     en = {s: x['sora_name_en'] for (s, a), x in king.items() if a == 1}
     (FIXTURES / 'surah-names.json').write_text(json.dumps(names, ensure_ascii=False, indent=2)+'\n')
     used = set()
