@@ -47,6 +47,17 @@ quoted verse text. `edition_reference` checks the known edition reference;
 it does not claim that all edition facts were independently recomputed by
 the test. Missing local hadith evidence is `unverified`, not a pass.
 
+### When verified_quotation falls, the bank did not get worse
+
+The verified_quotation count moves when a stem stops carrying a marked
+quotation, and it moved twice on the day the giveaways were removed (351 -> 329
+for the fiqh batch, 329 -> 292 for the sira batch). Those items did not stop
+being checked. A stem that quoted the verse and then asked for a word from it
+gave the answer away, so the quotation moved out of the stem; with nothing
+marked to anchor, the audit counts the item as `editorial_paraphrase`, and
+`tool/verse_answer_gate.py` carries the key against the cited verse instead.
+Read the two counts together, never one alone.
+
 A hadith item is held to the same rule as a verse item: any «...» in its stem
 or its explanation is a claim that the report says those words, so the audit
 checks it against the report's own text with the same normalization. The
