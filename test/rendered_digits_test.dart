@@ -150,4 +150,10 @@ void main() {
     await t.pumpAndSettle();
     expectNoLatinDigits(t, 'reminder sheet');
   });
+
+  testWidgets('the guide page has no Latin digits', (t) async {
+    await t.pumpWidget(hosted(GuidePage(s: S('ar'))));
+    await t.pumpAndSettle();
+    expectNoLatinDigits(t, 'guide');
+  });
 }
