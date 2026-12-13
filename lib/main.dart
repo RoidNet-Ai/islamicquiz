@@ -293,13 +293,13 @@ class _QuizSessionState extends State<QuizSession> {
     final height = MediaQuery.sizeOf(context).height;
     final tall = height >= 800;
     final medium = height >= 640;
-    final pad = tall ? 26.0 : (medium ? 18.0 : 12.0);
+    final pad = tall ? 26.0 : (medium ? 18.0 : 9.0);
     final gap = tall
         ? (height * 0.055).clamp(10.0, 52.0)
-        : (medium ? 20.0 : 8.0);
+        : (medium ? 20.0 : 5.0);
     final lead = tall
         ? (height * 0.04).clamp(10.0, 40.0)
-        : (medium ? 16.0 : 8.0);
+        : (medium ? 16.0 : 5.0);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(

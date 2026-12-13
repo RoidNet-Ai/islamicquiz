@@ -15,8 +15,14 @@ void main() {
     expect(ar.countLabel(10, 'questions_count'), '١٠ أسئلة');
     expect(ar.countLabel(11, 'questions_count'), '١١ سؤالًا');
     expect(ar.countLabel(100, 'questions_count'), '١٠٠ سؤالًا');
-    // The compound number follows its last part, not its size.
+    // The compound number follows its last part, not its size, but only the
+    // number one itself is singular and only two itself is dual: 101 and 102
+    // take the eleven-and-up form, not the one and two forms.
+    expect(ar.countLabel(101, 'questions_count'), '١٠١ سؤالًا');
+    expect(ar.countLabel(102, 'questions_count'), '١٠٢ سؤالًا');
     expect(ar.countLabel(103, 'questions_count'), '١٠٣ أسئلة');
+    expect(ar.countLabel(110, 'questions_count'), '١١٠ أسئلة');
+    expect(ar.countLabel(111, 'questions_count'), '١١١ سؤالًا');
     expect(ar.countLabel(1016, 'questions_count'), '١٠١٦ سؤالًا');
   });
 
