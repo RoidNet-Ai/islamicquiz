@@ -28,25 +28,44 @@ def normalize(s, keep_marks=False):
 def matches_uthmani(quote, verse):
     q = normalize(quote)
     v = normalize(verse, keep_marks=True)
-    # Dagger alef and small ya represent letters omitted in Uthmani rasm;
-    # normalized display quotes may write those letters in plain script.
-    # Find a contiguous source substring using a finite-state scan instead of
-    # stripping arbitrary letters from the quote.
-    tokens = list(v)
-    for start, c in enumerate(tokens):
-        if c not in {q[0], '\u0670', '\u06e7'}:
-            continue
-        offsets = {0}
-        for letter in tokens[start:start + len(q) * 2 + 3]:
-            if letter in '\u0670\u06e7':
-                rendered = {'\u0670': 'ا', '\u06e7': 'ي'}[letter]
-                offsets |= {i + 1 for i in offsets if i < len(q) and q[i] == rendered}
-            else:
-                offsets = {i + 1 for i in offsets if i < len(q) and q[i] == letter}
-            if len(q) in offsets:
-                return True
-            if not offsets:
-                break
+    if not q:
+        return False
+    # Two facts about Uthmani rasm make a plain display quote differ from the
+    # corpus without being a misquote:
+    #   * a dagger alef (U+0670) may stand where the plain script writes a bare
+    #     alef, and may also be absent there (أولئك for أُو۟لَٰٓئِكَ);
+    #   * a waw or ya carrying that dagger alef is how the corpus writes the
+    #     alef itself: ٱلصَّلَوٰة for الصلاة, ٱلرِّبَوٰا for الربا, إِلَىٰ for إلى.
+    # Neither may let a wrong quotation through, so every step still has to
+    # consume the quote's own letters in order: only the alef forms are allowed
+    # to trade places, and ى never becomes ا (that is the 17:1 defect).
+    memo = {}
+
+    def step(i, j):
+        if j == len(q):
+            return True
+        if i == len(v):
+            return False
+        key = (i, j)
+        if key in memo:
+            return memo[key]
+        c = v[i]
+        ok = False
+        if c == '\u0670':
+            ok = step(i + 1, j) or (q[j] == 'ا' and step(i + 1, j + 1))
+        elif c == '\u06e7':
+            ok = step(i + 1, j) or (q[j] == 'ي' and step(i + 1, j + 1))
+        elif c in 'وي' and i + 1 < len(v) and v[i + 1] == '\u0670':
+            ok = (q[j] == 'ا' and step(i + 2, j + 1)) or (
+                q[j] == c and step(i + 1, j + 1))
+        else:
+            ok = q[j] == c and step(i + 1, j + 1)
+        memo[key] = ok
+        return ok
+
+    for start in range(len(v)):
+        if step(start, 0):
+            return True
     return False
 
 
@@ -140,6 +159,31 @@ def check_generated(row, simple, relatives, names):
     assert row['ref'] == (f'{sura}:{lo}' if lo == hi else f'{sura}:{lo}-{hi}')
 
 
+def check_matcher_cases(chapters):
+    """Prove the matcher still tells a correct quotation from a wrong one.
+
+    Every audit run reads matcher-cases.json: eight quotations whose Uthmani
+    rasm differs from the plain script in a way that is not a misquote (a
+    dagger alef, a waw or ya standing for an alef, an assimilated article lam)
+    must match, and six that are wrong must not. A matcher loosened until
+    everything passes fails here, and so does one tightened until the rasm
+    cases fail.
+    """
+    cases = json.loads((FIXTURES / 'matcher-cases.json').read_text())
+    wrong = []
+    for case in cases['positive']:
+        verse = chapters[(case['surah'], case['ayah'])]
+        if not matches_uthmani(case['quote'], verse):
+            wrong.append(f"should match but did not: {case['quote']}")
+    for case in cases['negative']:
+        verse = chapters[(case['surah'], case['ayah'])]
+        if matches_uthmani(case['quote'], verse):
+            wrong.append(f"should not match but did: {case['quote']}")
+    if wrong:
+        raise SystemExit('matcher cases failed:\n  ' + '\n  '.join(wrong))
+    return len(cases['positive']) + len(cases['negative'])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('compiled', type=Path, help='JSON records with ref and compiled Q constructor fields in order')
@@ -147,6 +191,7 @@ def main():
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     chapters = quran_read()
+    check_matcher_cases(chapters)
     hadith = hadith_read(args.hadith)
     from generate_quran_questions import read_simple, SIMPLE_HASH, KING_FAHD_HASH
     simple = read_simple()

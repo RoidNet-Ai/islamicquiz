@@ -2319,14 +2319,18 @@
     "gen_after_10_62": {
       "ref": "10:62-63",
       "digest": "737ee06800cab90f2565c1f2be8918802ef5969280bb67d9c92cdb9813b2094d",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "10:62",
-        "answer": "10:63",
-        "surahName": "يونس"
-      }
+      "anchors": [
+        {
+          "text": "ألا إن أولياء الله لا خوف عليهم ولا هم يحزنون",
+          "ref": "10:62-63"
+        },
+        {
+          "text": "الذين آمنوا وكانوا يتقون",
+          "ref": "10:62-63"
+        }
+      ]
     },
     "gen_after_11_25": {
       "ref": "11:25-26",
@@ -2403,14 +2407,18 @@
     "gen_after_17_10": {
       "ref": "17:10-11",
       "digest": "ee9f6b10d2e4f33c7ee1083b441f5eda7f51f371b504ccc57af2ab167fcf366d",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "17:10",
-        "answer": "17:11",
-        "surahName": "الإسراء"
-      }
+      "anchors": [
+        {
+          "text": "وأن الذين لا يؤمنون بالآخرة أعتدنا لهم عذابا أليما",
+          "ref": "17:10-11"
+        },
+        {
+          "text": "ويدع الإنسان بالشر دعاءه بالخير وكان الإنسان عجولا",
+          "ref": "17:10-11"
+        }
+      ]
     },
     "gen_after_18_72": {
       "ref": "18:72-73",
@@ -2523,14 +2531,18 @@
     "gen_after_25_35": {
       "ref": "25:35-36",
       "digest": "ef68a2316bf21db0f927a671310293b66058e7e54594ddfa258abe1b6a558728",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "25:35",
-        "answer": "25:36",
-        "surahName": "الفرقان"
-      }
+      "anchors": [
+        {
+          "text": "فقلنا اذهبا إلى القوم الذين كذبوا بآياتنا فدمرناهم تدميرا",
+          "ref": "25:35-36"
+        },
+        {
+          "text": "ولقد آتينا موسى الكتاب وجعلنا معه أخاه هارون وزيرا",
+          "ref": "25:35-36"
+        }
+      ]
     },
     "gen_after_26_209": {
       "ref": "26:209-210",
@@ -2571,14 +2583,18 @@
     "gen_after_29_2": {
       "ref": "29:2-3",
       "digest": "9cd9a2780c5886a992b303098fc2dabf7925c381e2cbd18bfbb32b8cd4674bde",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "29:2",
-        "answer": "29:3",
-        "surahName": "العنكبوت"
-      }
+      "anchors": [
+        {
+          "text": "أحسب الناس أن يتركوا أن يقولوا آمنا وهم لا يفتنون",
+          "ref": "29:2-3"
+        },
+        {
+          "text": "ولقد فتنا الذين من قبلهم فليعلمن الله الذين صدقوا وليعلمن الكاذبين",
+          "ref": "29:2-3"
+        }
+      ]
     },
     "gen_after_2_50": {
       "ref": "2:50-51",
@@ -2595,26 +2611,34 @@
     "gen_after_30_59": {
       "ref": "30:59-60",
       "digest": "6ab2a4ede7ed791dbd2c6a9b5c63690a1cc01741207a2affd372cbc551d7174b",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "30:59",
-        "answer": "30:60",
-        "surahName": "الروم"
-      }
+      "anchors": [
+        {
+          "text": "فاصبر إن وعد الله حق ولا يستخفنك الذين لا يوقنون",
+          "ref": "30:59-60"
+        },
+        {
+          "text": "كذلك يطبع الله على قلوب الذين لا يعلمون",
+          "ref": "30:59-60"
+        }
+      ]
     },
     "gen_after_32_29": {
       "ref": "32:29-30",
       "digest": "f2f371c835050331a94098d90940ea6c5ed1aca35695aa3876e7c210f6d64d84",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "32:29",
-        "answer": "32:30",
-        "surahName": "السجدة"
-      }
+      "anchors": [
+        {
+          "text": "فأعرض عنهم وانتظر إنهم منتظرون",
+          "ref": "32:29-30"
+        },
+        {
+          "text": "قل يوم الفتح لا ينفع الذين كفروا إيمانهم ولا هم ينظرون",
+          "ref": "32:29-30"
+        }
+      ]
     },
     "gen_after_33_46": {
       "ref": "33:46-47",
@@ -2655,14 +2679,18 @@
     "gen_after_36_79": {
       "ref": "36:79-80",
       "digest": "6c9054c61a36cb0724c9d80d9aab312c886c653eb0603cd5d3960060d9cda068",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "36:79",
-        "answer": "36:80",
-        "surahName": "يس"
-      }
+      "anchors": [
+        {
+          "text": "الذي جعل لكم من الشجر الأخضر نارا فإذا أنتم منه توقدون",
+          "ref": "36:79-80"
+        },
+        {
+          "text": "قل يحييها الذي أنشأها أول مرة وهو بكل خلق عليم",
+          "ref": "36:79-80"
+        }
+      ]
     },
     "gen_after_37_125": {
       "ref": "37:125-126",
@@ -2691,26 +2719,34 @@
     "gen_after_39_33": {
       "ref": "39:33-34",
       "digest": "447298c761ad90b0190f5dfd6e4677ce126d27b333331eb7ef78a35e5a70c8ad",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "39:33",
-        "answer": "39:34",
-        "surahName": "الزمر"
-      }
+      "anchors": [
+        {
+          "text": "لهم ما يشاءون عند ربهم ذلك جزاء المحسنين",
+          "ref": "39:33-34"
+        },
+        {
+          "text": "والذي جاء بالصدق وصدق به أولئك هم المتقون",
+          "ref": "39:33-34"
+        }
+      ]
     },
     "gen_after_3_57": {
       "ref": "3:57-58",
       "digest": "0cf4d64818b896809cb647307a793dc2549b6984e878718a5a3917879836fff5",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "3:57",
-        "answer": "3:58",
-        "surahName": "آل عمران"
-      }
+      "anchors": [
+        {
+          "text": "ذلك نتلوه عليك من الآيات والذكر الحكيم",
+          "ref": "3:57-58"
+        },
+        {
+          "text": "وأما الذين آمنوا وعملوا الصالحات فيوفيهم أجورهم والله لا يحب الظالمين",
+          "ref": "3:57-58"
+        }
+      ]
     },
     "gen_after_40_80": {
       "ref": "40:80-81",
@@ -2787,26 +2823,34 @@
     "gen_after_47_22": {
       "ref": "47:22-23",
       "digest": "30ff00ac2f11419c764e38a467f1f5605e87f8be7523cb67fdac09a94a5a91fb",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "47:22",
-        "answer": "47:23",
-        "surahName": "محمد"
-      }
+      "anchors": [
+        {
+          "text": "أولئك الذين لعنهم الله فأصمهم وأعمى أبصارهم",
+          "ref": "47:22-23"
+        },
+        {
+          "text": "فهل عسيتم إن توليتم أن تفسدوا في الأرض وتقطعوا أرحامكم",
+          "ref": "47:22-23"
+        }
+      ]
     },
     "gen_after_4_167": {
       "ref": "4:167-168",
       "digest": "85961c41d125ca3ff51da3299dd1ff925cc58e6188fda28de7ef4432ee71636f",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "4:167",
-        "answer": "4:168",
-        "surahName": "النساء"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين كفروا وصدوا عن سبيل الله قد ضلوا ضلالا بعيدا",
+          "ref": "4:167-168"
+        },
+        {
+          "text": "إن الذين كفروا وظلموا لم يكن الله ليغفر لهم ولا ليهديهم طريقا",
+          "ref": "4:167-168"
+        }
+      ]
     },
     "gen_after_50_24": {
       "ref": "50:24-25",
@@ -2847,14 +2891,18 @@
     "gen_after_52_12": {
       "ref": "52:12-13",
       "digest": "3a552a0c5d63821d619aca5729e7d824a72010c5c9e92500159c3c68483333ce",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "52:12",
-        "answer": "52:13",
-        "surahName": "الطور"
-      }
+      "anchors": [
+        {
+          "text": "الذين هم في خوض يلعبون",
+          "ref": "52:12-13"
+        },
+        {
+          "text": "يوم يدعون إلى نار جهنم دعا",
+          "ref": "52:12-13"
+        }
+      ]
     },
     "gen_after_53_5": {
       "ref": "53:5-6",
@@ -3123,14 +3171,18 @@
     "gen_after_7_196": {
       "ref": "7:196-197",
       "digest": "f30e2966fb8cb06e24a6dd8c132b6a986cd4346e14a641d7edefe850be11ecbe",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "7:196",
-        "answer": "7:197",
-        "surahName": "الأعراف"
-      }
+      "anchors": [
+        {
+          "text": "إن وليي الله الذي نزل الكتاب وهو يتولى الصالحين",
+          "ref": "7:196-197"
+        },
+        {
+          "text": "والذين تدعون من دونه لا يستطيعون نصركم ولا أنفسهم ينصرون",
+          "ref": "7:196-197"
+        }
+      ]
     },
     "gen_after_80_6": {
       "ref": "80:6-7",
@@ -3171,14 +3223,18 @@
     "gen_after_83_17": {
       "ref": "83:17-18",
       "digest": "727b050908c2bcc87190cf65218cee54e0de2054c3cc7a9b2acb0118a0bbe398",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "83:17",
-        "answer": "83:18",
-        "surahName": "المطففين"
-      }
+      "anchors": [
+        {
+          "text": "ثم يقال هذا الذي كنتم به تكذبون",
+          "ref": "83:17-18"
+        },
+        {
+          "text": "كلا إن كتاب الأبرار لفي عليين",
+          "ref": "83:17-18"
+        }
+      ]
     },
     "gen_after_84_15": {
       "ref": "84:15-16",
@@ -3279,26 +3335,34 @@
     "gen_after_8_3": {
       "ref": "8:3-4",
       "digest": "240b09bbe07bd5cbe861884a878aa9f0d45021b8a66b6937442cfab75f58fd2a",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "8:3",
-        "answer": "8:4",
-        "surahName": "الأنفال"
-      }
+      "anchors": [
+        {
+          "text": "أولئك هم المؤمنون حقا لهم درجات عند ربهم ومغفرة ورزق كريم",
+          "ref": "8:3-4"
+        },
+        {
+          "text": "الذين يقيمون الصلاة ومما رزقناهم ينفقون",
+          "ref": "8:3-4"
+        }
+      ]
     },
     "gen_after_90_16": {
       "ref": "90:16-17",
       "digest": "490a2ae7c92781fe395a0505f699c21175e2c2fd363c832c166771685e1bb7ec",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "90:16",
-        "answer": "90:17",
-        "surahName": "البلد"
-      }
+      "anchors": [
+        {
+          "text": "أو مسكينا ذا متربة",
+          "ref": "90:16-17"
+        },
+        {
+          "text": "ثم كان من الذين آمنوا وتواصوا بالصبر وتواصوا بالمرحمة",
+          "ref": "90:16-17"
+        }
+      ]
     },
     "gen_after_92_13": {
       "ref": "92:13-14",
@@ -3315,14 +3379,18 @@
     "gen_after_92_18": {
       "ref": "92:18-19",
       "digest": "e27b6606dd6b6e43195a0b1340defb717943bb3e98d296676c00813d391a20d8",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "92:18",
-        "answer": "92:19",
-        "surahName": "الليل"
-      }
+      "anchors": [
+        {
+          "text": "الذي يؤتي ماله يتزكى",
+          "ref": "92:18-19"
+        },
+        {
+          "text": "وما لأحد عنده من نعمة تجزى",
+          "ref": "92:18-19"
+        }
+      ]
     },
     "gen_after_93_4": {
       "ref": "93:4-5",
@@ -3339,14 +3407,18 @@
     "gen_after_94_2": {
       "ref": "94:2-3",
       "digest": "20054d175c82a3d183c1e247e6547cc6660e0a33560939dfd139a01bbcfc8dde",
-      "kind": "generated_after",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "after",
-        "prompt": "94:2",
-        "answer": "94:3",
-        "surahName": "الشرح"
-      }
+      "anchors": [
+        {
+          "text": "الذي أنقض ظهرك",
+          "ref": "94:2-3"
+        },
+        {
+          "text": "ووضعنا عنك وزرك",
+          "ref": "94:2-3"
+        }
+      ]
     },
     "gen_after_95_3": {
       "ref": "95:3-4",
@@ -3411,14 +3483,18 @@
     "gen_before_10_96": {
       "ref": "10:95-96",
       "digest": "4fda661f3be1981edecb1ec0cba153a864195154c372534882180705fcc950fd",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "10:96",
-        "answer": "10:95",
-        "surahName": "يونس"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين حقت عليهم كلمت ربك لا يؤمنون",
+          "ref": "10:95-96"
+        },
+        {
+          "text": "ولا تكونن من الذين كذبوا بآيات الله فتكون من الخاسرين",
+          "ref": "10:95-96"
+        }
+      ]
     },
     "gen_before_11_75": {
       "ref": "11:74-75",
@@ -3531,14 +3607,18 @@
     "gen_before_19_63": {
       "ref": "19:62-63",
       "digest": "7e8a9c2ee36d584818b6afb406774e88fbfb7354263276c8afa43debf9a2b872",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "19:63",
-        "answer": "19:62",
-        "surahName": "مريم"
-      }
+      "anchors": [
+        {
+          "text": "تلك الجنة التي نورث من عبادنا من كان تقيا",
+          "ref": "19:62-63"
+        },
+        {
+          "text": "لا يسمعون فيها لغوا إلا سلاما ولهم رزقهم فيها بكرة وعشيا",
+          "ref": "19:62-63"
+        }
+      ]
     },
     "gen_before_1_2": {
       "ref": "1:1-2",
@@ -3603,14 +3683,18 @@
     "gen_before_23_57": {
       "ref": "23:56-57",
       "digest": "6a91d79c42204f191b0dca98004d4121790e41ffd9a98da794df7bd11c25035c",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "23:57",
-        "answer": "23:56",
-        "surahName": "المؤمنون"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين هم من خشية ربهم مشفقون",
+          "ref": "23:56-57"
+        },
+        {
+          "text": "نسارع لهم في الخيرات بل لا يشعرون",
+          "ref": "23:56-57"
+        }
+      ]
     },
     "gen_before_24_18": {
       "ref": "24:17-18",
@@ -3651,14 +3735,18 @@
     "gen_before_27_54": {
       "ref": "27:53-54",
       "digest": "4314661c86195f2afc2ea0ab8c31947e12536c0db2d3b2ba670ae7c43cdba5d4",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "27:54",
-        "answer": "27:53",
-        "surahName": "النمل"
-      }
+      "anchors": [
+        {
+          "text": "وأنجينا الذين آمنوا وكانوا يتقون",
+          "ref": "27:53-54"
+        },
+        {
+          "text": "ولوطا إذ قال لقومه أتأتون الفاحشة وأنتم تبصرون",
+          "ref": "27:53-54"
+        }
+      ]
     },
     "gen_before_28_22": {
       "ref": "28:21-22",
@@ -3699,26 +3787,34 @@
     "gen_before_30_15": {
       "ref": "30:14-15",
       "digest": "49d43bb4fa9f6039e8d818819fd77ef74afdd09720cba96de443e97762276c9b",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "30:15",
-        "answer": "30:14",
-        "surahName": "الروم"
-      }
+      "anchors": [
+        {
+          "text": "فأما الذين آمنوا وعملوا الصالحات فهم في روضة يحبرون",
+          "ref": "30:14-15"
+        },
+        {
+          "text": "ويوم تقوم الساعة يومئذ يتفرقون",
+          "ref": "30:14-15"
+        }
+      ]
     },
     "gen_before_32_7": {
       "ref": "32:6-7",
       "digest": "02b14b5098d8d142caf17b5199e250fc1087cadcb53792590190d7f1a52f150c",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "32:7",
-        "answer": "32:6",
-        "surahName": "السجدة"
-      }
+      "anchors": [
+        {
+          "text": "الذي أحسن كل شيء خلقه وبدأ خلق الإنسان من طين",
+          "ref": "32:6-7"
+        },
+        {
+          "text": "ذلك عالم الغيب والشهادة العزيز الرحيم",
+          "ref": "32:6-7"
+        }
+      ]
     },
     "gen_before_33_3": {
       "ref": "33:2-3",
@@ -3735,14 +3831,18 @@
     "gen_before_34_28": {
       "ref": "34:27-28",
       "digest": "730e8da1e44acdcadf208ba4aea9acbdb090af05a1e21b84d4000dd79b968199",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "34:28",
-        "answer": "34:27",
-        "surahName": "سبإ"
-      }
+      "anchors": [
+        {
+          "text": "قل أروني الذين ألحقتم به شركاء كلا بل هو الله العزيز الحكيم",
+          "ref": "34:27-28"
+        },
+        {
+          "text": "وما أرسلناك إلا كافة للناس بشيرا ونذيرا ولكن أكثر الناس لا يعلمون",
+          "ref": "34:27-28"
+        }
+      ]
     },
     "gen_before_35_21": {
       "ref": "35:20-21",
@@ -3807,14 +3907,18 @@
     "gen_before_3_128": {
       "ref": "3:127-128",
       "digest": "55e3b84bcea73eed2ac0a9f7408bfef3276c86b931812b2726a350290d521303",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "3:128",
-        "answer": "3:127",
-        "surahName": "آل عمران"
-      }
+      "anchors": [
+        {
+          "text": "ليس لك من الأمر شيء أو يتوب عليهم أو يعذبهم فإنهم ظالمون",
+          "ref": "3:127-128"
+        },
+        {
+          "text": "ليقطع طرفا من الذين كفروا أو يكبتهم فينقلبوا خائبين",
+          "ref": "3:127-128"
+        }
+      ]
     },
     "gen_before_3_34": {
       "ref": "3:33-34",
@@ -3855,14 +3959,18 @@
     "gen_before_42_38": {
       "ref": "42:37-38",
       "digest": "1d6006d1038ab41958d4bb1e798b55acb9631b280791a8d10e4ab078687308c1",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "42:38",
-        "answer": "42:37",
-        "surahName": "الشورى"
-      }
+      "anchors": [
+        {
+          "text": "والذين استجابوا لربهم وأقاموا الصلاة وأمرهم شورى بينهم ومما رزقناهم ينفقون",
+          "ref": "42:37-38"
+        },
+        {
+          "text": "والذين يجتنبون كبائر الإثم والفواحش وإذا ما غضبوا هم يغفرون",
+          "ref": "42:37-38"
+        }
+      ]
     },
     "gen_before_43_54": {
       "ref": "43:53-54",
@@ -3903,14 +4011,18 @@
     "gen_before_47_29": {
       "ref": "47:28-29",
       "digest": "c68f97317d80965b3fd4507f612e77ea9b9b0febd81091dc15793bf3060e7b5e",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "47:29",
-        "answer": "47:28",
-        "surahName": "محمد"
-      }
+      "anchors": [
+        {
+          "text": "أم حسب الذين في قلوبهم مرض أن لن يخرج الله أضغانهم",
+          "ref": "47:28-29"
+        },
+        {
+          "text": "ذلك بأنهم اتبعوا ما أسخط الله وكرهوا رضوانه فأحبط أعمالهم",
+          "ref": "47:28-29"
+        }
+      ]
     },
     "gen_before_4_68": {
       "ref": "4:67-68",
@@ -4035,14 +4147,18 @@
     "gen_before_67_12": {
       "ref": "67:11-12",
       "digest": "cca6051466f6a468cac9a1311c7b59d789a12873ae9ba0eae88d5a59181fa50d",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "67:12",
-        "answer": "67:11",
-        "surahName": "الملك"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين يخشون ربهم بالغيب لهم مغفرة وأجر كبير",
+          "ref": "67:11-12"
+        },
+        {
+          "text": "فاعترفوا بذنبهم فسحقا لأصحاب السعير",
+          "ref": "67:11-12"
+        }
+      ]
     },
     "gen_before_68_10": {
       "ref": "68:9-10",
@@ -4071,26 +4187,34 @@
     "gen_before_6_23": {
       "ref": "6:22-23",
       "digest": "5e4948d0814548c36c0682651322f80c2de0f14fb833268518cd0fbfbbbdfc41",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "6:23",
-        "answer": "6:22",
-        "surahName": "الأنعام"
-      }
+      "anchors": [
+        {
+          "text": "ثم لم تكن فتنتهم إلا أن قالوا والله ربنا ما كنا مشركين",
+          "ref": "6:22-23"
+        },
+        {
+          "text": "ويوم نحشرهم جميعا ثم نقول للذين أشركوا أين شركاؤكم الذين كنتم تزعمون",
+          "ref": "6:22-23"
+        }
+      ]
     },
     "gen_before_70_27": {
       "ref": "70:26-27",
       "digest": "65a4f22199a271349724a209af8217801ed12bccda6f6bed0a424a6d3509424f",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "70:27",
-        "answer": "70:26",
-        "surahName": "المعارج"
-      }
+      "anchors": [
+        {
+          "text": "والذين هم من عذاب ربهم مشفقون",
+          "ref": "70:26-27"
+        },
+        {
+          "text": "والذين يصدقون بيوم الدين",
+          "ref": "70:26-27"
+        }
+      ]
     },
     "gen_before_71_27": {
       "ref": "71:26-27",
@@ -4335,14 +4459,18 @@
     "gen_before_89_12": {
       "ref": "89:11-12",
       "digest": "c4d6325a98e22486cff33549b5bd512e40e29570ce1cdedca559bbe41af66b9c",
-      "kind": "generated_before",
+      "kind": "verified_range_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "before",
-        "prompt": "89:12",
-        "answer": "89:11",
-        "surahName": "الفجر"
-      }
+      "anchors": [
+        {
+          "text": "الذين طغوا في البلاد",
+          "ref": "89:11-12"
+        },
+        {
+          "text": "فأكثروا فيها الفساد",
+          "ref": "89:11-12"
+        }
+      ]
     },
     "gen_before_8_69": {
       "ref": "8:68-69",
@@ -4491,14 +4619,18 @@
     "gen_complete_103_3": {
       "ref": "103:3",
       "digest": "ceda9933ddd288ecf0ff29e2ed6f6074ea1fa35c82629b40c775ea8ca7cd81ee",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "103:3",
-        "answer": "103:3",
-        "surahName": "العصر"
-      }
+      "anchors": [
+        {
+          "text": "إلا الذين آمنوا وعملوا الصالحات وتواصوا بالحق",
+          "ref": "103:3"
+        },
+        {
+          "text": "إلا الذين آمنوا وعملوا الصالحات وتواصوا بالحق وتواصوا بالصبر",
+          "ref": "103:3"
+        }
+      ]
     },
     "gen_complete_105_2": {
       "ref": "105:2",
@@ -4515,26 +4647,34 @@
     "gen_complete_106_4": {
       "ref": "106:4",
       "digest": "eb7a4c1d2d36948379218dfdff4db32057ddebdce0b23a34f9fff5898edce4a3",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "106:4",
-        "answer": "106:4",
-        "surahName": "قريش"
-      }
+      "anchors": [
+        {
+          "text": "الذي أطعمهم من جوع وآمنهم",
+          "ref": "106:4"
+        },
+        {
+          "text": "الذي أطعمهم من جوع وآمنهم من خوف",
+          "ref": "106:4"
+        }
+      ]
     },
     "gen_complete_107_5": {
       "ref": "107:5",
       "digest": "c9313e00fcb83f34d25256697fd48462837d49e4621fd6e746c054226631bc35",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "107:5",
-        "answer": "107:5",
-        "surahName": "الماعون"
-      }
+      "anchors": [
+        {
+          "text": "الذين هم عن",
+          "ref": "107:5"
+        },
+        {
+          "text": "الذين هم عن صلاتهم ساهون",
+          "ref": "107:5"
+        }
+      ]
     },
     "gen_complete_109_4": {
       "ref": "109:4",
@@ -4635,14 +4775,18 @@
     "gen_complete_114_5": {
       "ref": "114:5",
       "digest": "7ccbe61d11de2c80ab4d2843fa29239309362ce4f42ddbeecaf72fcd75908201",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "114:5",
-        "answer": "114:5",
-        "surahName": "الناس"
-      }
+      "anchors": [
+        {
+          "text": "الذي يوسوس في",
+          "ref": "114:5"
+        },
+        {
+          "text": "الذي يوسوس في صدور الناس",
+          "ref": "114:5"
+        }
+      ]
     },
     "gen_complete_11_4": {
       "ref": "11:4",
@@ -4683,26 +4827,34 @@
     "gen_complete_13_20": {
       "ref": "13:20",
       "digest": "07c139752db2154d5c4f45269953557684737fd2ffaf5d8bf129179bb2228ebc",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "13:20",
-        "answer": "13:20",
-        "surahName": "الرعد"
-      }
+      "anchors": [
+        {
+          "text": "الذين يوفون بعهد الله ولا",
+          "ref": "13:20"
+        },
+        {
+          "text": "الذين يوفون بعهد الله ولا ينقضون الميثاق",
+          "ref": "13:20"
+        }
+      ]
     },
     "gen_complete_13_28": {
       "ref": "13:28",
       "digest": "b9a6a96dada5f51a54e7f1ffc198ba639b751a6df14c152fe5939a9a3cf64e2f",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "13:28",
-        "answer": "13:28",
-        "surahName": "الرعد"
-      }
+      "anchors": [
+        {
+          "text": "الذين آمنوا وتطمئن قلوبهم بذكر الله ألا بذكر الله",
+          "ref": "13:28"
+        },
+        {
+          "text": "الذين آمنوا وتطمئن قلوبهم بذكر الله ألا بذكر الله تطمئن القلوب",
+          "ref": "13:28"
+        }
+      ]
     },
     "gen_complete_14_16": {
       "ref": "14:16",
@@ -4731,14 +4883,18 @@
     "gen_complete_16_39": {
       "ref": "16:39",
       "digest": "493f9f0277db4d81ce334f0e1897922e60c574c84d461f22349bb8af377e901a",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "16:39",
-        "answer": "16:39",
-        "surahName": "النحل"
-      }
+      "anchors": [
+        {
+          "text": "ليبين لهم الذي يختلفون فيه وليعلم الذين كفروا أنهم",
+          "ref": "16:39"
+        },
+        {
+          "text": "ليبين لهم الذي يختلفون فيه وليعلم الذين كفروا أنهم كانوا كاذبين",
+          "ref": "16:39"
+        }
+      ]
     },
     "gen_complete_16_87": {
       "ref": "16:87",
@@ -4803,14 +4959,18 @@
     "gen_complete_1_7": {
       "ref": "1:7",
       "digest": "2387b1ea80ea41f2bf0c615e3c9b03a64eaf3197bc20dcc65df2ac163f548679",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "1:7",
-        "answer": "1:7",
-        "surahName": "الفاتحة"
-      }
+      "anchors": [
+        {
+          "text": "صراط الذين أنعمت عليهم غير المغضوب عليهم",
+          "ref": "1:7"
+        },
+        {
+          "text": "صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين",
+          "ref": "1:7"
+        }
+      ]
     },
     "gen_complete_20_104": {
       "ref": "20:104",
@@ -4959,14 +5119,18 @@
     "gen_complete_27_4": {
       "ref": "27:4",
       "digest": "69798b3aed37f5adbdc3cf2946b3bcd74c2916a3f195f94b5b36cabae75abdab",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "27:4",
-        "answer": "27:4",
-        "surahName": "النمل"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين لا يؤمنون بالآخرة زينا لهم أعمالهم",
+          "ref": "27:4"
+        },
+        {
+          "text": "إن الذين لا يؤمنون بالآخرة زينا لهم أعمالهم فهم يعمهون",
+          "ref": "27:4"
+        }
+      ]
     },
     "gen_complete_27_51": {
       "ref": "27:51",
@@ -4995,14 +5159,18 @@
     "gen_complete_28_52": {
       "ref": "28:52",
       "digest": "eb28df4d594cb98cac35b79fa377b5822ebd839190016233069e81090ded9fd5",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "28:52",
-        "answer": "28:52",
-        "surahName": "القصص"
-      }
+      "anchors": [
+        {
+          "text": "الذين آتيناهم الكتاب من قبله هم",
+          "ref": "28:52"
+        },
+        {
+          "text": "الذين آتيناهم الكتاب من قبله هم به يؤمنون",
+          "ref": "28:52"
+        }
+      ]
     },
     "gen_complete_29_6": {
       "ref": "29:6",
@@ -5067,14 +5235,18 @@
     "gen_complete_32_19": {
       "ref": "32:19",
       "digest": "a394aa7fe77da96061637903ccd13016a771af18f088bdc21dab1dee49c77e8c",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "32:19",
-        "answer": "32:19",
-        "surahName": "السجدة"
-      }
+      "anchors": [
+        {
+          "text": "أما الذين آمنوا وعملوا الصالحات فلهم جنات المأوى نزلا بما",
+          "ref": "32:19"
+        },
+        {
+          "text": "أما الذين آمنوا وعملوا الصالحات فلهم جنات المأوى نزلا بما كانوا يعملون",
+          "ref": "32:19"
+        }
+      ]
     },
     "gen_complete_32_25": {
       "ref": "32:25",
@@ -5091,14 +5263,18 @@
     "gen_complete_33_58": {
       "ref": "33:58",
       "digest": "c9cc1083f966125517da16efa184595d3af44e3ab27bef7a4627e9662c6a2790",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "33:58",
-        "answer": "33:58",
-        "surahName": "الأحزاب"
-      }
+      "anchors": [
+        {
+          "text": "والذين يؤذون المؤمنين والمؤمنات بغير ما اكتسبوا فقد احتملوا بهتانا",
+          "ref": "33:58"
+        },
+        {
+          "text": "والذين يؤذون المؤمنين والمؤمنات بغير ما اكتسبوا فقد احتملوا بهتانا وإثما مبينا",
+          "ref": "33:58"
+        }
+      ]
     },
     "gen_complete_33_61": {
       "ref": "33:61",
@@ -5175,14 +5351,18 @@
     "gen_complete_37_21": {
       "ref": "37:21",
       "digest": "9a8a891620f4c95346deba8ce3f3c3d60f240a9f4b2dd4f694a89c2c62d86db3",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "37:21",
-        "answer": "37:21",
-        "surahName": "الصافات"
-      }
+      "anchors": [
+        {
+          "text": "هذا يوم الفصل الذي كنتم",
+          "ref": "37:21"
+        },
+        {
+          "text": "هذا يوم الفصل الذي كنتم به تكذبون",
+          "ref": "37:21"
+        }
+      ]
     },
     "gen_complete_37_8": {
       "ref": "37:8",
@@ -5283,38 +5463,50 @@
     "gen_complete_41_27": {
       "ref": "41:27",
       "digest": "2908d5835185cb6ab3cd4774cd2463337217c86976099193d98249d84d73934d",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "41:27",
-        "answer": "41:27",
-        "surahName": "فصلت"
-      }
+      "anchors": [
+        {
+          "text": "فلنذيقن الذين كفروا عذابا شديدا ولنجزينهم أسوأ الذي",
+          "ref": "41:27"
+        },
+        {
+          "text": "فلنذيقن الذين كفروا عذابا شديدا ولنجزينهم أسوأ الذي كانوا يعملون",
+          "ref": "41:27"
+        }
+      ]
     },
     "gen_complete_42_35": {
       "ref": "42:35",
       "digest": "968e9d0ce788913fa96d74443cbdf781fd0d98556514400ef63ae4af3d2febcf",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "42:35",
-        "answer": "42:35",
-        "surahName": "الشورى"
-      }
+      "anchors": [
+        {
+          "text": "ويعلم الذين يجادلون في آياتنا ما لهم",
+          "ref": "42:35"
+        },
+        {
+          "text": "ويعلم الذين يجادلون في آياتنا ما لهم من محيص",
+          "ref": "42:35"
+        }
+      ]
     },
     "gen_complete_43_84": {
       "ref": "43:84",
       "digest": "f2110daa8e44816667d606bccca5efcb00855ccf7e43a419cead2dbc75442918",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "43:84",
-        "answer": "43:84",
-        "surahName": "الزخرف"
-      }
+      "anchors": [
+        {
+          "text": "وهو الذي في السماء إله وفي الأرض إله وهو",
+          "ref": "43:84"
+        },
+        {
+          "text": "وهو الذي في السماء إله وفي الأرض إله وهو الحكيم العليم",
+          "ref": "43:84"
+        }
+      ]
     },
     "gen_complete_44_11": {
       "ref": "44:11",
@@ -5367,26 +5559,34 @@
     "gen_complete_47_8": {
       "ref": "47:8",
       "digest": "21ba1ea532fe0f8c6ef46759f391ce7ec9e5a026d9544e7ca1c1f6f66ade4948",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "47:8",
-        "answer": "47:8",
-        "surahName": "محمد"
-      }
+      "anchors": [
+        {
+          "text": "والذين كفروا فتعسا لهم",
+          "ref": "47:8"
+        },
+        {
+          "text": "والذين كفروا فتعسا لهم وأضل أعمالهم",
+          "ref": "47:8"
+        }
+      ]
     },
     "gen_complete_48_23": {
       "ref": "48:23",
       "digest": "1fece03b458efc98b1d9f2f93d7271ce0424932982ee5bde42b4f3db683284ce",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "48:23",
-        "answer": "48:23",
-        "surahName": "الفتح"
-      }
+      "anchors": [
+        {
+          "text": "سنة الله التي قد خلت من قبل ولن تجد لسنة",
+          "ref": "48:23"
+        },
+        {
+          "text": "سنة الله التي قد خلت من قبل ولن تجد لسنة الله تبديلا",
+          "ref": "48:23"
+        }
+      ]
     },
     "gen_complete_48_8": {
       "ref": "48:8",
@@ -5415,14 +5615,18 @@
     "gen_complete_49_4": {
       "ref": "49:4",
       "digest": "7d547497cbe1f540cfcbe939a5788666c7aeb895310b3a9abc6c9148251537ae",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "49:4",
-        "answer": "49:4",
-        "surahName": "الحجرات"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين ينادونك من وراء الحجرات أكثرهم",
+          "ref": "49:4"
+        },
+        {
+          "text": "إن الذين ينادونك من وراء الحجرات أكثرهم لا يعقلون",
+          "ref": "49:4"
+        }
+      ]
     },
     "gen_complete_4_55": {
       "ref": "4:55",
@@ -5595,26 +5799,34 @@
     "gen_complete_57_11": {
       "ref": "57:11",
       "digest": "d4c5cdfc8add7d137d9b018ddac1880cefdaf646f586ce8fc3a49570b5fce21d",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "57:11",
-        "answer": "57:11",
-        "surahName": "الحديد"
-      }
+      "anchors": [
+        {
+          "text": "من ذا الذي يقرض الله قرضا حسنا فيضاعفه له وله",
+          "ref": "57:11"
+        },
+        {
+          "text": "من ذا الذي يقرض الله قرضا حسنا فيضاعفه له وله أجر كريم",
+          "ref": "57:11"
+        }
+      ]
     },
     "gen_complete_57_24": {
       "ref": "57:24",
       "digest": "d7915412c3aee0f9d07369b0a725e046be58807eb511ab38e13eb55e53090ceb",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "57:24",
-        "answer": "57:24",
-        "surahName": "الحديد"
-      }
+      "anchors": [
+        {
+          "text": "الذين يبخلون ويأمرون الناس بالبخل ومن يتول فإن الله هو",
+          "ref": "57:24"
+        },
+        {
+          "text": "الذين يبخلون ويأمرون الناس بالبخل ومن يتول فإن الله هو الغني الحميد",
+          "ref": "57:24"
+        }
+      ]
     },
     "gen_complete_58_16": {
       "ref": "58:16",
@@ -5631,14 +5843,18 @@
     "gen_complete_59_15": {
       "ref": "59:15",
       "digest": "f726ac91c3918cf8a0f49d7fd6c97fa48b4190d4e18fabc468c82201e191dade",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "59:15",
-        "answer": "59:15",
-        "surahName": "الحشر"
-      }
+      "anchors": [
+        {
+          "text": "كمثل الذين من قبلهم قريبا ذاقوا وبال أمرهم ولهم",
+          "ref": "59:15"
+        },
+        {
+          "text": "كمثل الذين من قبلهم قريبا ذاقوا وبال أمرهم ولهم عذاب أليم",
+          "ref": "59:15"
+        }
+      ]
     },
     "gen_complete_5_118": {
       "ref": "5:118",
@@ -5655,14 +5871,18 @@
     "gen_complete_5_56": {
       "ref": "5:56",
       "digest": "e6ca0280da281f834961dfa4b9982760cdd1e243c537674d6dfeed9b35c499e7",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "5:56",
-        "answer": "5:56",
-        "surahName": "المائدة"
-      }
+      "anchors": [
+        {
+          "text": "ومن يتول الله ورسوله والذين آمنوا فإن حزب الله",
+          "ref": "5:56"
+        },
+        {
+          "text": "ومن يتول الله ورسوله والذين آمنوا فإن حزب الله هم الغالبون",
+          "ref": "5:56"
+        }
+      ]
     },
     "gen_complete_61_13": {
       "ref": "61:13",
@@ -5727,14 +5947,18 @@
     "gen_complete_64_8": {
       "ref": "64:8",
       "digest": "fb9de8851401debc2ef74ea461bb2345fe2a3363748b0a34579c4f4c2369021d",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "64:8",
-        "answer": "64:8",
-        "surahName": "التغابن"
-      }
+      "anchors": [
+        {
+          "text": "فآمنوا بالله ورسوله والنور الذي أنزلنا والله بما",
+          "ref": "64:8"
+        },
+        {
+          "text": "فآمنوا بالله ورسوله والنور الذي أنزلنا والله بما تعملون خبير",
+          "ref": "64:8"
+        }
+      ]
     },
     "gen_complete_65_9": {
       "ref": "65:9",
@@ -6279,14 +6503,18 @@
     "gen_complete_95_6": {
       "ref": "95:6",
       "digest": "d6e96f4d295b7208a8c929e7dd95ee924bb4f2a0597e09f6f9de71e20e094d16",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "95:6",
-        "answer": "95:6",
-        "surahName": "التين"
-      }
+      "anchors": [
+        {
+          "text": "إلا الذين آمنوا وعملوا الصالحات فلهم أجر",
+          "ref": "95:6"
+        },
+        {
+          "text": "إلا الذين آمنوا وعملوا الصالحات فلهم أجر غير ممنون",
+          "ref": "95:6"
+        }
+      ]
     },
     "gen_complete_96_15": {
       "ref": "96:15",
@@ -6327,14 +6555,18 @@
     "gen_complete_98_4": {
       "ref": "98:4",
       "digest": "2cd8624c51565c083aea7ec26ce7d5d09677bb1e567a9823dacadcf1d50610a9",
-      "kind": "generated_complete",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "complete",
-        "prompt": "98:4",
-        "answer": "98:4",
-        "surahName": "البينة"
-      }
+      "anchors": [
+        {
+          "text": "وما تفرق الذين أوتوا الكتاب إلا من بعد ما",
+          "ref": "98:4"
+        },
+        {
+          "text": "وما تفرق الذين أوتوا الكتاب إلا من بعد ما جاءتهم البينة",
+          "ref": "98:4"
+        }
+      ]
     },
     "gen_complete_99_6": {
       "ref": "99:6",
@@ -6435,14 +6667,14 @@
     "gen_member_107_2": {
       "ref": "107:2",
       "digest": "f1e37b83a980761a14cb972ea7acb91d5508180daa9cc8b990f4072964c7be66",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "107:2",
-        "answer": "107:2",
-        "surahName": "الماعون"
-      }
+      "anchors": [
+        {
+          "text": "فذلك الذي يدع اليتيم",
+          "ref": "107:2"
+        }
+      ]
     },
     "gen_member_109_2": {
       "ref": "109:2",
@@ -6519,14 +6751,14 @@
     "gen_member_13_29": {
       "ref": "13:29",
       "digest": "bc3d68d776933dfd52227075005c7c5a9dfade8e155e045a32d884ab20b17d70",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "13:29",
-        "answer": "13:29",
-        "surahName": "الرعد"
-      }
+      "anchors": [
+        {
+          "text": "الذين آمنوا وعملوا الصالحات طوبى لهم وحسن مآب",
+          "ref": "13:29"
+        }
+      ]
     },
     "gen_member_14_25": {
       "ref": "14:25",
@@ -6543,26 +6775,26 @@
     "gen_member_15_96": {
       "ref": "15:96",
       "digest": "5487b982f6004ddd93133c3843c568f5d4c44e0f18afe577a7c7fe242553dc67",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "15:96",
-        "answer": "15:96",
-        "surahName": "الحجر"
-      }
+      "anchors": [
+        {
+          "text": "الذين يجعلون مع الله إلها آخر فسوف يعلمون",
+          "ref": "15:96"
+        }
+      ]
     },
     "gen_member_16_99": {
       "ref": "16:99",
       "digest": "4f1b9e7f838c6bfe7466b7bc899323047192f2aa2f7a6c2add2f0e5d70cb2112",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "16:99",
-        "answer": "16:99",
-        "surahName": "النحل"
-      }
+      "anchors": [
+        {
+          "text": "إنه ليس له سلطان على الذين آمنوا وعلى ربهم يتوكلون",
+          "ref": "16:99"
+        }
+      ]
     },
     "gen_member_17_96": {
       "ref": "17:96",
@@ -6627,14 +6859,14 @@
     "gen_member_21_52": {
       "ref": "21:52",
       "digest": "58293ca760b7bb8b19a44e02b9dd0e71160287a354c0739620625387f2fa6f7b",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "21:52",
-        "answer": "21:52",
-        "surahName": "الأنبياء"
-      }
+      "anchors": [
+        {
+          "text": "إذ قال لأبيه وقومه ما هذه التماثيل التي أنتم لها عاكفون",
+          "ref": "21:52"
+        }
+      ]
     },
     "gen_member_22_33": {
       "ref": "22:33",
@@ -6747,26 +6979,26 @@
     "gen_member_30_45": {
       "ref": "30:45",
       "digest": "f997b00d8a8d9d97f13ff038ee8e585d71973cc3c834d2d94f08f4be413c7bc7",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "30:45",
-        "answer": "30:45",
-        "surahName": "الروم"
-      }
+      "anchors": [
+        {
+          "text": "ليجزي الذين آمنوا وعملوا الصالحات من فضله إنه لا يحب الكافرين",
+          "ref": "30:45"
+        }
+      ]
     },
     "gen_member_31_8": {
       "ref": "31:8",
       "digest": "b59a27ee736bc9b9e78079de113b5712e09496cda81e2377ebd4dfcb796a7958",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "31:8",
-        "answer": "31:8",
-        "surahName": "لقمان"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين آمنوا وعملوا الصالحات لهم جنات النعيم",
+          "ref": "31:8"
+        }
+      ]
     },
     "gen_member_32_24": {
       "ref": "32:24",
@@ -6891,14 +7123,14 @@
     "gen_member_41_18": {
       "ref": "41:18",
       "digest": "7ea01493534862d34806383556ca91b1181b9f448cf552f323ebe702a140f075",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "41:18",
-        "answer": "41:18",
-        "surahName": "فصلت"
-      }
+      "anchors": [
+        {
+          "text": "ونجينا الذين آمنوا وكانوا يتقون",
+          "ref": "41:18"
+        }
+      ]
     },
     "gen_member_42_32": {
       "ref": "42:32",
@@ -6999,14 +7231,14 @@
     "gen_member_52_42": {
       "ref": "52:42",
       "digest": "e15039979997f1e0436b340ee3ae5012cdbe37f12defd646c13da4e5fbadaf62",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "52:42",
-        "answer": "52:42",
-        "surahName": "الطور"
-      }
+      "anchors": [
+        {
+          "text": "أم يريدون كيدا فالذين كفروا هم المكيدون",
+          "ref": "52:42"
+        }
+      ]
     },
     "gen_member_53_34": {
       "ref": "53:34",
@@ -7095,14 +7327,14 @@
     "gen_member_5_9": {
       "ref": "5:9",
       "digest": "3386600db0385c565a47c4a1e786fee7644b742e28bd33a7e1a22da0a8de619b",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "5:9",
-        "answer": "5:9",
-        "surahName": "المائدة"
-      }
+      "anchors": [
+        {
+          "text": "وعد الله الذين آمنوا وعملوا الصالحات لهم مغفرة وأجر عظيم",
+          "ref": "5:9"
+        }
+      ]
     },
     "gen_member_61_3": {
       "ref": "61:3",
@@ -7131,14 +7363,14 @@
     "gen_member_64_10": {
       "ref": "64:10",
       "digest": "16d227be1a14697183b1b92d006ce0c277a2054b2a22f51eb2469cde2465dc1e",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "64:10",
-        "answer": "64:10",
-        "surahName": "التغابن"
-      }
+      "anchors": [
+        {
+          "text": "والذين كفروا وكذبوا بآياتنا أولئك أصحاب النار خالدين فيها وبئس المصير",
+          "ref": "64:10"
+        }
+      ]
     },
     "gen_member_67_10": {
       "ref": "67:10",
@@ -7323,14 +7555,14 @@
     "gen_member_84_22": {
       "ref": "84:22",
       "digest": "631fb74e2a6de12249aea4905cc6810c2dc75ace8d8ecbcb4a1475d71cc252c9",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "84:22",
-        "answer": "84:22",
-        "surahName": "الانشقاق"
-      }
+      "anchors": [
+        {
+          "text": "بل الذين كفروا يكذبون",
+          "ref": "84:22"
+        }
+      ]
     },
     "gen_member_86_9": {
       "ref": "86:9",
@@ -7347,14 +7579,14 @@
     "gen_member_87_12": {
       "ref": "87:12",
       "digest": "42f1740586e91ec57d1e4cfeae7df131cfb000071bc403285d53e4ff21b6995c",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "87:12",
-        "answer": "87:12",
-        "surahName": "الأعلى"
-      }
+      "anchors": [
+        {
+          "text": "الذي يصلى النار الكبرى",
+          "ref": "87:12"
+        }
+      ]
     },
     "gen_member_88_13": {
       "ref": "88:13",
@@ -7383,14 +7615,14 @@
     "gen_member_8_59": {
       "ref": "8:59",
       "digest": "18fe8e399a4c67e5c52c047e150d914541ad581c3016cbb54347cd6c89812099",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "8:59",
-        "answer": "8:59",
-        "surahName": "الأنفال"
-      }
+      "anchors": [
+        {
+          "text": "ولا يحسبن الذين كفروا سبقوا إنهم لا يعجزون",
+          "ref": "8:59"
+        }
+      ]
     },
     "gen_member_90_14": {
       "ref": "90:14",
@@ -7443,14 +7675,14 @@
     "gen_member_9_1": {
       "ref": "9:1",
       "digest": "92a5866040a051f0a3a8b778c85e7ecdd965fdbe7cc091bee5aeea3cb72474f3",
-      "kind": "generated_member",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "member",
-        "prompt": "9:1",
-        "answer": "9:1",
-        "surahName": "التوبة"
-      }
+      "anchors": [
+        {
+          "text": "براءة من الله ورسوله إلى الذين عاهدتم من المشركين",
+          "ref": "9:1"
+        }
+      ]
     },
     "gen_surah_100_4": {
       "ref": "100:4",
@@ -7587,14 +7819,14 @@
     "gen_surah_107_6": {
       "ref": "107:6",
       "digest": "4a9848b19ebaf61b153d3ee13894110173579dfdc0663bb4e69364196c33d1c4",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "107:6",
-        "answer": "107:6",
-        "surahName": "الماعون"
-      }
+      "anchors": [
+        {
+          "text": "الذين هم يراءون",
+          "ref": "107:6"
+        }
+      ]
     },
     "gen_surah_108_2": {
       "ref": "108:2",
@@ -7635,14 +7867,14 @@
     "gen_surah_10_69": {
       "ref": "10:69",
       "digest": "8183729794bab9b3d48bcaa3c6bacfab16540f7095d088986e178aa2c7259a1d",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "10:69",
-        "answer": "10:69",
-        "surahName": "يونس"
-      }
+      "anchors": [
+        {
+          "text": "قل إن الذين يفترون على الله الكذب لا يفلحون",
+          "ref": "10:69"
+        }
+      ]
     },
     "gen_surah_10_91": {
       "ref": "10:91",
@@ -7911,14 +8143,14 @@
     "gen_surah_21_71": {
       "ref": "21:71",
       "digest": "bb4ccddeee0e2389875ffd667f1fb3f7f44e52dda1d0dc9be5fea5ce1d0dc26e",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "21:71",
-        "answer": "21:71",
-        "surahName": "الأنبياء"
-      }
+      "anchors": [
+        {
+          "text": "ونجيناه ولوطا إلى الأرض التي باركنا فيها للعالمين",
+          "ref": "21:71"
+        }
+      ]
     },
     "gen_surah_21_82": {
       "ref": "21:82",
@@ -8259,26 +8491,26 @@
     "gen_surah_42_3": {
       "ref": "42:3",
       "digest": "782908cef9e43783dfc970606f24f79d0693cfbb062b9f193301016095c1c6d8",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "42:3",
-        "answer": "42:3",
-        "surahName": "الشورى"
-      }
+      "anchors": [
+        {
+          "text": "كذلك يوحي إليك وإلى الذين من قبلك الله العزيز الحكيم",
+          "ref": "42:3"
+        }
+      ]
     },
     "gen_surah_43_72": {
       "ref": "43:72",
       "digest": "4cd220c96e6d1c7135228db03dcd56729de71ddc041d990edfed8a97a7da1ea4",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "43:72",
-        "answer": "43:72",
-        "surahName": "الزخرف"
-      }
+      "anchors": [
+        {
+          "text": "وتلك الجنة التي أورثتموها بما كنتم تعملون",
+          "ref": "43:72"
+        }
+      ]
     },
     "gen_surah_44_13": {
       "ref": "44:13",
@@ -8319,14 +8551,14 @@
     "gen_surah_45_31": {
       "ref": "45:31",
       "digest": "5bcea6d1df2ce1ab78dcf3d8d547be0281c1c13a6a2772d2bc045075c16811c5",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "45:31",
-        "answer": "45:31",
-        "surahName": "الجاثية"
-      }
+      "anchors": [
+        {
+          "text": "وأما الذين كفروا أفلم تكن آياتي تتلى عليكم فاستكبرتم وكنتم قوما مجرمين",
+          "ref": "45:31"
+        }
+      ]
     },
     "gen_surah_46_22": {
       "ref": "46:22",
@@ -8355,14 +8587,14 @@
     "gen_surah_47_11": {
       "ref": "47:11",
       "digest": "0a34d84cfb7d34c078f3d6e94bc83b494a17491759f9957ae3546f86e11f42ff",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "47:11",
-        "answer": "47:11",
-        "surahName": "محمد"
-      }
+      "anchors": [
+        {
+          "text": "ذلك بأن الله مولى الذين آمنوا وأن الكافرين لا مولى لهم",
+          "ref": "47:11"
+        }
+      ]
     },
     "gen_surah_47_5": {
       "ref": "47:5",
@@ -8475,14 +8707,14 @@
     "gen_surah_52_14": {
       "ref": "52:14",
       "digest": "80b4e87f663089bc124042f2164f08241127cfa905359ff53aa4b537e3e5fed2",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "52:14",
-        "answer": "52:14",
-        "surahName": "الطور"
-      }
+      "anchors": [
+        {
+          "text": "هذه النار التي كنتم بها تكذبون",
+          "ref": "52:14"
+        }
+      ]
     },
     "gen_surah_52_17": {
       "ref": "52:17",
@@ -8595,14 +8827,14 @@
     "gen_surah_58_20": {
       "ref": "58:20",
       "digest": "0610760fa5f9b1573f4dbde0442f7df83cafa9b50ef3ad962f293bf0a0d34eec",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "58:20",
-        "answer": "58:20",
-        "surahName": "المجادلة"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين يحادون الله ورسوله أولئك في الأذلين",
+          "ref": "58:20"
+        }
+      ]
     },
     "gen_surah_59_20": {
       "ref": "59:20",
@@ -8643,14 +8875,14 @@
     "gen_surah_61_4": {
       "ref": "61:4",
       "digest": "a4d55d7b6a69313bb0f096feaeeeb8c4a2133c0ab40676b613892b9dea1b5b59",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "61:4",
-        "answer": "61:4",
-        "surahName": "الصف"
-      }
+      "anchors": [
+        {
+          "text": "إن الله يحب الذين يقاتلون في سبيله صفا كأنهم بنيان مرصوص",
+          "ref": "61:4"
+        }
+      ]
     },
     "gen_surah_62_4": {
       "ref": "62:4",
@@ -8943,14 +9175,14 @@
     "gen_surah_7_206": {
       "ref": "7:206",
       "digest": "f4e73f0d61475300908b19868724ab30402b0a383ee27ab61ef84a8de41eb22c",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "7:206",
-        "answer": "7:206",
-        "surahName": "الأعراف"
-      }
+      "anchors": [
+        {
+          "text": "إن الذين عند ربك لا يستكبرون عن عبادته ويسبحونه وله يسجدون",
+          "ref": "7:206"
+        }
+      ]
     },
     "gen_surah_7_99": {
       "ref": "7:99",
@@ -9051,14 +9283,14 @@
     "gen_surah_84_25": {
       "ref": "84:25",
       "digest": "9a9f7d07873461b916e9a23843824e50228c41091959ce94ad1e0f14d4d30146",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "84:25",
-        "answer": "84:25",
-        "surahName": "الانشقاق"
-      }
+      "anchors": [
+        {
+          "text": "إلا الذين آمنوا وعملوا الصالحات لهم أجر غير ممنون",
+          "ref": "84:25"
+        }
+      ]
     },
     "gen_surah_85_5": {
       "ref": "85:5",
@@ -9111,14 +9343,14 @@
     "gen_surah_87_4": {
       "ref": "87:4",
       "digest": "6b4e3e682cb60a11d136d6cddd1e66a8e15a5a02bad323fb64f7c1f2bdcaaf6d",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "87:4",
-        "answer": "87:4",
-        "surahName": "الأعلى"
-      }
+      "anchors": [
+        {
+          "text": "والذي أخرج المرعى",
+          "ref": "87:4"
+        }
+      ]
     },
     "gen_surah_88_12": {
       "ref": "88:12",
@@ -9159,14 +9391,14 @@
     "gen_surah_8_55": {
       "ref": "8:55",
       "digest": "f4abf97e02d2f9f86f261514af89f63371fbed36182ad0caccc5b4089c0ef9fb",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "8:55",
-        "answer": "8:55",
-        "surahName": "الأنفال"
-      }
+      "anchors": [
+        {
+          "text": "إن شر الدواب عند الله الذين كفروا فهم لا يؤمنون",
+          "ref": "8:55"
+        }
+      ]
     },
     "gen_surah_90_4": {
       "ref": "90:4",
@@ -9279,14 +9511,14 @@
     "gen_surah_96_4": {
       "ref": "96:4",
       "digest": "6b872935aec183c20aea1097b4ca3bfad0b677d7dacb061f5f33f6ca31b86620",
-      "kind": "generated_surah",
+      "kind": "verified_quotation",
       "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "96:4",
-        "answer": "96:4",
-        "surahName": "العلق"
-      }
+      "anchors": [
+        {
+          "text": "الذي علم بالقلم",
+          "ref": "96:4"
+        }
+      ]
     },
     "gen_surah_97_3": {
       "ref": "97:3",

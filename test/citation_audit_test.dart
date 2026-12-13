@@ -116,7 +116,14 @@ void main() {
             expect(ids, contains('${m[1]}:$i'), reason: '${q.id}: $ref');
           }
         }
-        if (q.id.startsWith('gen_')) {
+        if (q.id.startsWith('gen_') &&
+            (entry['kind'] == 'verified_quotation' ||
+                entry['kind'] == 'verified_range_quotation')) {
+          // The alef-aware matcher now finds this generated quote verbatim in
+          // the Uthmani corpus, which is a stronger verdict than the template
+          // proof it used to carry, so there is no proof block to re-check.
+          expect(entry['anchors'], isNotEmpty, reason: q.id);
+        } else if (q.id.startsWith('gen_')) {
           _checkGenerated(q, entry, verses, locations, names);
         } else if (entry['kind'] != 'editorial_paraphrase') {
           expect(entry['anchors'], isNotEmpty, reason: q.id);
