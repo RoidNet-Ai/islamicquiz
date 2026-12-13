@@ -112,7 +112,9 @@ void main() {
         defects.add('${q.id} (${q.cat}): $why\n  ${q.q}\n  -> ${q.options[q.answer]}');
       }
     }
-    expect(allQuestions.length, greaterThan(1100),
+    // The floor follows the bank down when duplicates are collapsed; it exists
+    // so a scan that sees nothing fails instead of passing quietly.
+    expect(allQuestions.length, greaterThan(1000),
         reason: 'the scan must see the whole bank');
     expect(defects, isEmpty, reason: defects.join('\n'));
   });

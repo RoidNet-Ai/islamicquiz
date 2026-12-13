@@ -418,12 +418,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an12_e3": {
-      "ref": "12:100",
-      "digest": "5ea3fb9c361bb6853bcbfeac24c5ef0c4bd8e306bc8a5cbe3b5594625251b189",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an12_e4": {
       "ref": "2:127",
       "digest": "9bfbfe0ac21ee807e7a6fb64d603227793e4d434493660f563122bf55414b42f",
@@ -439,24 +433,6 @@
     "an12_m4": {
       "ref": "7:73-78",
       "digest": "1aed55fef488bdc51fca25f62888e6b7e72301f6dcd22918069f81b8b9f5432d",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "an13_e1": {
-      "ref": "21:81",
-      "digest": "7fcecab558a32656fc48912449a424990f6e98818c6eab1445ba7d299ae39889",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "ولسليمان الريح عاصفة تجري بأمره إلى الأرض التي باركنا فيها",
-          "ref": "21:81"
-        }
-      ]
-    },
-    "an13_e2": {
-      "ref": "19:56-57",
-      "digest": "b655861e8a2ee9a30d2f540b529dc39ab87ef155ecdcd197104ab121594b1484",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -610,18 +586,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an17_m4": {
-      "ref": "21:79",
-      "digest": "31d56233439fc318ceb0311f779c0ea137e02b5b5bebe4820334d700207bbfb4",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "وسخرنا مع داود الجبال يسبحن والطير",
-          "ref": "21:79"
-        }
-      ]
-    },
     "an18_e1": {
       "ref": "20:39",
       "digest": "196b30729f2658202db19443abe4cef1c29cf03ab560da9e85677f730f2f3f36",
@@ -712,18 +676,6 @@
         }
       ]
     },
-    "an40_e1": {
-      "ref": "4:163",
-      "digest": "3bea209309e4e02db01be62a8fb97838aa936b3720140ef6eeb786e09b9109cc",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "وآتينا داود زبورا",
-          "ref": "4:163"
-        }
-      ]
-    },
     "an40_e2": {
       "ref": "34:10",
       "digest": "a794a70da896c83bccce2436f8fadf5a3a24442ed511f5d29378c28e030294ad",
@@ -802,7 +754,7 @@
     },
     "an41_h3": {
       "ref": "7:11-12",
-      "digest": "82cca20138fdf241a4d52b898149e61b43cd2b10622b682693b316be562a927c",
+      "digest": "1206ca982ed25dcb1b58b5090f9762b0d6c7095d6dd2ec927269e81bdb5049db",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -944,33 +896,15 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an45_h1": {
-      "ref": "7:73-78",
-      "digest": "0ee7a9af63c84d610a604df3335865bcbc85624ac128f09d8344d684314c8268",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an45_m1": {
       "ref": "11:80",
       "digest": "462e20371d1617f6437fd42d2d2741d1c5b5d88e67fee7d72bdcb0ce18c7677a",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an45_m2": {
-      "ref": "20:29-30",
-      "digest": "508343bf6be1037d06f604a26c6dc68c90162324ecc28dffca679a0b7d32b289",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an45_m3": {
       "ref": "34:10-11",
       "digest": "45654f5210fb488c7e0c573a01d34d47c3855df9ebcb89129396bb2b62c15963",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "an46_e1": {
-      "ref": "7:65",
-      "digest": "b402407f72cbccae65fc8b8a5a6a74c51676d7f0b06e2f4fbca61eb94e851738",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -992,36 +926,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an47_e1": {
-      "ref": "4:164",
-      "digest": "640c6c35fc45cc33220737ae3474b8d92b0562e6d9ab3f9ac41c67e15e669fa0",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "وكلم الله موسى تكليما",
-          "ref": "4:164"
-        }
-      ]
-    },
-    "an47_e2": {
-      "ref": "4:125",
-      "digest": "15905274ab126446588b56cf7739bbd2dd7e2467cd205056f5e9fd724a33ee0a",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "واتخذ الله إبراهيم خليلا",
-          "ref": "4:125"
-        }
-      ]
-    },
-    "an47_e3": {
-      "ref": "12:15-20",
-      "digest": "414b8aacf2a7ec6d90336c7d9d0212470957d75b3913b6c408e001b832ba6393",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an47_h1": {
       "ref": "19:7",
       "digest": "ae5cae084b1cf2f20c83c1c3f4bb048d616e4865098866be13f5f0ecbf62ebbf",
@@ -1040,21 +944,9 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an49_h1": {
-      "ref": "2:260",
-      "digest": "76d6d76a56f09ee8a24abba52ff1d2213b79704b96fc4594ba419c864971bba0",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an49_h3": {
       "ref": "19:12-13",
       "digest": "7a0128dc77eb83e303c2ab9269fb44c1083e5f5221f2753937bc8e8327fd01da",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "an49_m2": {
-      "ref": "34:12",
-      "digest": "c52e8df48744a80149d90d322d0149bded9bc2c74d44fab149cd566628bf1b3a",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1100,12 +992,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an51_e2": {
-      "ref": "4:171",
-      "digest": "8608504367b402a406ca2954213ee0f7403964c306bde42a400f9cf9dbbf7708",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an51_h1": {
       "ref": "21:83",
       "digest": "5d32bcb7e34d7f115af86a910948eff3eb828018e7f091cd40a46b79bb612135",
@@ -1135,18 +1021,6 @@
       "digest": "eb916b39c1f234dbddcd1951c8a5eb19e12593921b7483e2cf5fb82248459922",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "an52_h2": {
-      "ref": "21:87,37:139-142",
-      "digest": "0d7028416597c922b885660823e62a820607f01073538caa4dca6791c3e3049f",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "ذا النون",
-          "ref": "21:87"
-        }
-      ]
     },
     "an52_m2": {
       "ref": "3:45",
@@ -1178,12 +1052,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an7_e5": {
-      "ref": "3:49",
-      "digest": "a352f5c75ee2744f25d96e693d7bf62aaa4ce96a18162bca17f68399b6ebdfdf",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an7_m7": {
       "ref": "87:18-19",
       "digest": "a46d3051eaee44b552c226a1e0aec6f00b222a44fcf66f8f0c12df4878501e09",
@@ -1199,12 +1067,6 @@
     "an9_h5": {
       "ref": "11:64-65",
       "digest": "894959fc23da0d3223250205c668074cc40f1e795d6f00b5054bc4e6b556e02c",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "an_e10": {
-      "ref": "4:171",
-      "digest": "4530eff215c90b61cbe0349a4d208819e6243ab618f99094fab7a3e08220a1eb",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1244,12 +1106,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "an_e9": {
-      "ref": "34:10",
-      "digest": "a08e061e71b6ff783078f2b9a59d1c4709cb6ef50d708123999cf9ce34de5116",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "an_h2": {
       "ref": "21:87,37:139-142",
       "digest": "6eb6afe9e38e70561dcb15f9b21fa8c1cf522a251c67863f2b480e09bab363b1",
@@ -1259,12 +1115,6 @@
     "an_m1": {
       "ref": "7:65",
       "digest": "17fef96da2de0840087c71fb4bcb88249bb6e7e8bce4244e78af8bec95cfcff3",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "an_m10": {
-      "ref": "19:7-9",
-      "digest": "6b5995528d90a8338f25cf2edd1f604d021d2afa5cb593164f48fb7200c90736",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -1283,12 +1133,6 @@
     "an_m4": {
       "ref": "29:14",
       "digest": "f8201d2d48f22ab2bad2e1829a259e8b8515eabcdf9ee66aef4cf9e70195afee",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "an_m5": {
-      "ref": "12:10-15",
-      "digest": "097a79a614fe6a73d721af2dee78d20a8aefd73165f48e471ed7f923d682a248",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -10058,14 +9902,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "si11_e3": {
-      "ref": "h:bukhari:3653",
-      "digest": "21b6190f1aee6ea0b78cf01221e60d6bf9ff1fd615e2bddf3ed59a3ba268cd4c",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "6d2347e844ca9b4c0de03d2ab2adafc9a7eabcd43c65c53a3b07b225eba20237"
-    },
     "si15_h1": {
       "ref": "h:bukhari:4154",
       "digest": "968957a889eff83df89efe591806c6ebf9d2c0ee400760556cc9fadec8e14840",
@@ -10122,14 +9958,6 @@
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "7a0633463772b071736282105356329ad4515569d6cc5c33fb23277db90575b0"
     },
-    "si18_h2": {
-      "ref": "h:bukhari:3803",
-      "digest": "b6dd87aff499fd2c00071e36cdc84989c2db3a6a9957c51adf597b50a76d7c1d",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "1a082af67d85db4528016832bd64c5aaa03eeb887c93a99b0096a10ae3d1182d"
-    },
     "si40_h1": {
       "ref": "h:bukhari:3745",
       "digest": "eb3a5f23e3ed2b90cca6409d1531a4c6af1838b008634c18544ad83812c20e43",
@@ -10137,14 +9965,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "94a4f282ecc806fea1370f51e4dcc43e86bfd1ba9441dc3bc0aba46fa8a0b6d3"
-    },
-    "si40_h2": {
-      "ref": "h:bukhari:3803",
-      "digest": "bf781eef5b938a15f09dd4d90737abcd90ec1ef174cdcd655c785ccb1461d8b5",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "1a082af67d85db4528016832bd64c5aaa03eeb887c93a99b0096a10ae3d1182d"
     },
     "si41_e1": {
       "ref": "h:muslim:1162e",
