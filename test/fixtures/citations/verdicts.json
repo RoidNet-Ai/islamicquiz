@@ -2368,6 +2368,38 @@
         }
       ]
     },
+    "fq7_c1": {
+      "ref": "2:187",
+      "digest": "07862575b2759ce484e5e281ec8ecd82f8401b0075ebf80c2857e218d94fe792",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«ثم أتموا الصيام إلى الليل»",
+          "ref": "2:187"
+        },
+        {
+          "text": "ثم أتموا الصيام إلى الليل",
+          "ref": "2:187"
+        }
+      ]
+    },
+    "fq7_c2": {
+      "ref": "17:78",
+      "digest": "eb2a2decc1dd9166f266e8da86d836ac220f22da957f5603ea5fe8eecb1e8666",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "«أقم الصلاة لدلوك الشمس إلى غسق الليل»",
+          "ref": "17:78"
+        },
+        {
+          "text": "أقم الصلاة لدلوك الشمس إلى غسق الليل",
+          "ref": "17:78"
+        }
+      ]
+    },
     "gen_after_100_5": {
       "ref": "100:5-6",
       "digest": "16703d1e93d3d3c05d5afaf0e65ad46e1efc04edf88d2dc1e9826edd93d8df5f",

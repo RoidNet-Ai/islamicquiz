@@ -69,6 +69,38 @@ def matches_uthmani(quote, verse):
     return False
 
 
+def matches_plain(quote, plain_text):
+    """True when the quote is a verbatim run of the plain-text verse.
+
+    The plain text is a second rendering of the same verse, so a quote that is
+    a substring of it is a correct quotation even where the Uthmani rasm writes
+    the word differently: ٱلَّيْلِ is written الليل there, with two lams, and
+    no rule about a shadda can tell that from ٱلَّذِينَ, which the plain text
+    writes with one. Nothing is widened: the quote still has to appear in the
+    cited verse, word for word.
+    """
+    q = normalize(quote)
+    return bool(q) and q in normalize(plain_text)
+
+
+def matches_reference(quote, ref, chapters, simple):
+    """Match a quote against one Quran locator, Uthmani first, plain second."""
+    for loc, text in passages(ref, chapters):
+        if matches_uthmani(quote, text):
+            return True
+        for part in loc.split(','):
+            m = re.fullmatch(r'(\d+):(\d+)(?:-(\d+))?', part)
+            if not m:
+                continue
+            sura, start = int(m[1]), int(m[2])
+            stop = int(m[3]) if m[3] else start
+            for ayah in range(start, stop + 1):
+                plain = simple.get((sura, ayah))
+                if plain and matches_plain(quote, plain):
+                    return True
+    return False
+
+
 def quran_read():
     raw = QURAN.read_bytes()
     if hashlib.sha256(raw).hexdigest() != QURAN_HASH:
@@ -159,26 +191,27 @@ def check_generated(row, simple, relatives, names):
     assert row['ref'] == (f'{sura}:{lo}' if lo == hi else f'{sura}:{lo}-{hi}')
 
 
-def check_matcher_cases(chapters):
+def check_matcher_cases(chapters, simple):
     """Prove the matcher still tells a correct quotation from a wrong one.
 
-    Every audit run reads matcher-cases.json: eight quotations whose Uthmani
-    rasm differs from the plain script in a way that is not a misquote (a
-    dagger alef, a waw or ya standing for an alef, an assimilated article lam)
-    must match, and six that are wrong must not. A matcher loosened until
-    everything passes fails here, and so does one tightened until the rasm
-    cases fail.
+    Every audit run reads matcher-cases.json before auditing anything. The
+    positives are quotations whose Uthmani rasm differs from the plain script in
+    a way that is not a misquote (a dagger alef, a waw or ya standing for an
+    alef, an assimilated article lam). The negatives are quotations that are
+    wrong: a shifted word, a substituted verb, a swapped word where the verse
+    has another. A matcher loosened until everything passes fails here, and so
+    does one tightened until the rasm cases fail.
     """
     cases = json.loads((FIXTURES / 'matcher-cases.json').read_text())
     wrong = []
-    for case in cases['positive']:
-        verse = chapters[(case['surah'], case['ayah'])]
-        if not matches_uthmani(case['quote'], verse):
-            wrong.append(f"should match but did not: {case['quote']}")
-    for case in cases['negative']:
-        verse = chapters[(case['surah'], case['ayah'])]
-        if matches_uthmani(case['quote'], verse):
-            wrong.append(f"should not match but did: {case['quote']}")
+    for expected, group in ((True, 'positive'), (False, 'negative')):
+        for case in cases[group]:
+            ref = f"{case['surah']}:{case['ayah']}"
+            got = matches_reference(case['quote'], ref, chapters, simple)
+            if got != expected:
+                wrong.append(
+                    ('should match but did not: ' if expected else 'should not match but did: ')
+                    + case['quote'])
     if wrong:
         raise SystemExit('matcher cases failed:\n  ' + '\n  '.join(wrong))
     return len(cases['positive']) + len(cases['negative'])
@@ -191,10 +224,10 @@ def main():
     parser.add_argument('--write', action='store_true')
     args = parser.parse_args()
     chapters = quran_read()
-    check_matcher_cases(chapters)
     hadith = hadith_read(args.hadith)
     from generate_quran_questions import read_simple, SIMPLE_HASH, KING_FAHD_HASH
     simple = read_simple()
+    check_matcher_cases(chapters, simple)
     names_file = FIXTURES / 'surah-names.json'
     names = json.loads(names_file.read_text())
     relatives = {}
@@ -245,7 +278,9 @@ def main():
                     key = normalize(quotation)
                     if len(key) < 5:
                         continue
-                    matching = [loc for loc, text in found if matches_uthmani(quotation, text)]
+                    matching = [loc for loc, text in found
+                                if matches_uthmani(quotation, text)
+                                or matches_reference(quotation, loc, chapters, simple)]
                     if not matching:
                         raise ValueError('Marked quotation not matched: ' + quotation)
                     anchors.append({'text': quotation, 'ref': matching[0]})
