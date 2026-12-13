@@ -10048,18 +10048,6 @@
         }
       ]
     },
-    "gen_surah_97_3": {
-      "ref": "97:3",
-      "digest": "ce76d1287b90c77a7875ff1c6ac34962190b7a1dc2e5b8925e0eac57626edf83",
-      "kind": "generated_surah",
-      "verdict": "pass",
-      "proof": {
-        "type": "surah",
-        "prompt": "97:3",
-        "answer": "97:3",
-        "surahName": "القدر"
-      }
-    },
     "gen_surah_97_4": {
       "ref": "97:4",
       "digest": "16b7beef8e042d7a0c83b6b2ee0a107534d02b8efc36c15f073c0e3a58758761",
@@ -10071,6 +10059,18 @@
         "answer": "97:4",
         "surahName": "القدر"
       }
+    },
+    "gen_surah_97_5": {
+      "ref": "97:5",
+      "digest": "f08f3a0c0ece3c3f74ce07e0b899ddf1bd3c548fcb2c8e4b807fddbb0c94a823",
+      "kind": "verified_quotation",
+      "verdict": "pass",
+      "anchors": [
+        {
+          "text": "سلام هي حتى مطلع الفجر",
+          "ref": "97:5"
+        }
+      ]
     },
     "gen_surah_98_3": {
       "ref": "98:3",
@@ -10336,7 +10336,7 @@
     },
     "qu17_m4": {
       "ref": "67:2",
-      "digest": "4f40d9e764b225501c43177d828eae12c97bb8baa62c849bf8f0edd7d50859ec",
+      "digest": "71a78680b984e0c6e4cfe8131b01126b6042e0733b8807fee157c301e2b75c4e",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },

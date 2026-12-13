@@ -6753,7 +6753,7 @@ const translationsEn = <String, QEn>{
     'This ayah occurs in Surat Al-Qāri‘ah.',
     provenance: 'verse',
   ),
-  'gen_surah_97_3': QEn(
+  'gen_surah_97_5': QEn(
     'In which surah does the ayah shown above occur?',
     [
       'Yūnus',
@@ -7539,12 +7539,12 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'qu17_m4': QEn(
-    'What did Allah create to test which of people is best in deed, in Surat Al-Mulk?',
+    'What did Allah create before life to test which of people is best in deed, in Surat Al-Mulk?',
     [
-      'Death and life',
-      'Night and day',
-      'Jinn and mankind',
-      'Heaven and earth',
+      'Death',
+      'Night',
+      'Jinn',
+      'Heaven',
     ],
     0,
     'The ayah says Allah created death and life to test which of people is best in deed.',
