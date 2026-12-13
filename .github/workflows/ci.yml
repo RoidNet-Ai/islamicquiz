@@ -27,6 +27,10 @@ jobs:
       - run: flutter pub get
       - name: Locale content gate
         run: python3 tools/l10n_content_gate.py
+      - name: Bank gates (answer key, question-count claims)
+        run: |
+          python3 tool/answer_key_gate.py
+          python3 tool/count_claims_gate.py
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug --target-platform android-x64 --no-pub
