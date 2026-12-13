@@ -172,24 +172,22 @@ def main():
     # The emulator sometimes shows a launcher ANR dialog over a fresh app.
     home()
     shot('01-home', 'ابدأ جولة')
-    # The language switch is the icon button that replaced the old text button.
-    tap('الإنجليزية')
-    shot('02-english', 'Start a round')
-    tap('العربية')
-    find('ابدأ جولة')
-    # One Quran question and one fiqh question, because the two cite different
-    # sites and the listing promises a source on every answer.
-    answer_until_source('القرآن الكريم', 'سورة', '03-quran-source')
-    answer_until_source('الفقه', 'حديث', '04-fiqh-source')
-    # The daily set now draws from every category, so open it on the device too.
-    tap('خيارات الاختبار')
-    tap('تحدي اليوم')
-    shot('05-daily', 'السؤال: ١ من ١٠', exact=False)
+    tap('ابدأ جولة')
+    tap('الأنبياء')
+    shot('02-question', 'السؤال: ١ من ١٠', exact=False)
+    # Answer the first question, then bring the reveal card into view. The next
+    # button only exists after an answer, so this fails if the tap did nothing.
+    tap_first_option()
+    find('التالي')
+    adb('shell', 'input', 'swipe', '540', '1900', '540', '700', '300')
+    time.sleep(1.0)
+    shot('03-answer', 'التالي')
+    back()
     back()
     home()
-    tap('خيارات الاختبار')
-    tap('الإعدادات')
-    shot('06-settings', 'سياسة الخصوصية')
+    # The reminder sheet lives behind the bell in the app bar.
+    tap('تذكير يومي')
+    shot('04-reminder', 'تذكير يومي')
 
 
 if __name__ == '__main__':
