@@ -8860,12 +8860,6 @@
         "surahName": "التوبة"
       }
     },
-    "qu10_h4": {
-      "ref": "49:12",
-      "digest": "80875e9fe2cb4eb6a53ce1f9463bd687972ce8c468946b77ec394895ba4243a6",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "qu10_m5": {
       "ref": "34:19",
       "digest": "c43dbe2c470922431330eb75295f81a97097ca62733da7134f96d6cbc934c5fd",
@@ -8875,12 +8869,6 @@
     "qu10_m9": {
       "ref": "97:4",
       "digest": "71fa162b6f1ed03d2e536ee9d0c179420e3b2210108dc6060adf9f6f0cd3edeb",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "qu11_e2": {
-      "ref": "27:30",
-      "digest": "4a2893ac5e66219f1a27e15428f26600a8285c8153fdb701c79eb13c4d759de5",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -8901,22 +8889,6 @@
       "digest": "a71efa23b209e0e30d879b413c9772643ca7b9820e31e4e5b3940b8badc6ca87",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "qu13_m1": {
-      "ref": "h:muslim:810",
-      "digest": "6397e5babc20fdfcd6a355b130644fe7b4cf24a75da77c9add5182e26ef3d467",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "f7c373491a3921124e9c153a29af39cd54d477ebc6d18cfaf05c8424d0b7b31a"
-    },
-    "qu14_e1": {
-      "ref": "h:bukhari:5013",
-      "digest": "feefbacd909a775fa4d4f452a3467b2e17325aa47a45707143eb207a47579016",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
     },
     "qu14_e2": {
       "ref": "2:286",
@@ -8953,12 +8925,6 @@
           "ref": "3:144"
         }
       ]
-    },
-    "qu15_h3": {
-      "ref": "33:33",
-      "digest": "61c2c1f70ceaee7a066d18a7a09aa9f69c01da7de24c9e466f97e5aaabc7bd8b",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "qu15_h4": {
       "ref": "22:1",
@@ -9146,12 +9112,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "qu2_e7": {
-      "ref": "m:juz-count",
-      "digest": "5805610de7e9117df43c76aaeec71034ddce5752d6ee004e5c8d53048fa1d6fc",
-      "kind": "edition_reference",
-      "verdict": "pass"
-    },
     "qu2_m5": {
       "ref": "m:hafs",
       "digest": "f594ae11b62bac9ae7c88a7340c9aeea98918c8e0afe351d8173a915fc77a8e9",
@@ -9218,12 +9178,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "qu3_e5": {
-      "ref": "3:61",
-      "digest": "8a7b2f10e192c348b56be2e6b163bb72944044a7b0f3422dce38c5f052487bf8",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "qu3_e7": {
       "ref": "2:255",
       "digest": "018245e36875522c997fab44d33f15ffdcc2ce439d96331b5a7830affca262bc",
@@ -9253,24 +9207,6 @@
           "ref": "108:1"
         }
       ]
-    },
-    "qu40_e1": {
-      "ref": "17:1",
-      "digest": "dcaa324a017e08d3d2be4442468a51543782cf30f35f8e98bf5d85d8817beb87",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "سبحان الذي أسرى بعبده ليلا",
-          "ref": "17:1"
-        }
-      ]
-    },
-    "qu40_h3": {
-      "ref": "27:30",
-      "digest": "3218a514ccd69d4e9e6d8d148e0b902c61822620d5df83c432271a12c41c1ce6",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "qu40_m3": {
       "ref": "17:85",
@@ -9374,12 +9310,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "qu44_e1": {
-      "ref": "m:juz-count",
-      "digest": "b026a65bb0ee97999cdb7d069882c07c0c833cc6be1962b1ab8d2bc30e15f2ea",
-      "kind": "edition_reference",
-      "verdict": "pass"
-    },
     "qu44_e2": {
       "ref": "h:bukhari:3",
       "digest": "6e9b6065b1b7a10cbfbe441337a94314fad345c2e1a58081d5cbf9940cd4cd70",
@@ -9387,26 +9317,6 @@
       "verdict": "pass",
       "hadithLocator": "arabic_hadith_api_number",
       "sourceDigest": "b20de2142c81ea0ec3984cd0ad768f64ec6e6bc9798127b1ca4d841fc6120c4d"
-    },
-    "qu44_m1": {
-      "ref": "h:bukhari:5013",
-      "digest": "b723c94ae2fbbd2b98caf00b961aec0089c1fc19d8a5de3d15efca87889fe590",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
-    },
-    "qu45_e1": {
-      "ref": "m:longest-sura",
-      "digest": "0064d97af477f4d7509a5b0adbb70eeba3eeabc906b93b9790bd377bab2664de",
-      "kind": "edition_reference",
-      "verdict": "pass"
-    },
-    "qu45_m2": {
-      "ref": "27:30",
-      "digest": "10dcf5458df44dbfaa3bdc4dddf15ff55960088defa0dc8f0bab984dbb5170f7",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
     },
     "qu46_e2": {
       "ref": "23:1",
@@ -9442,36 +9352,6 @@
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
-    "qu46_m2": {
-      "ref": "h:bukhari:5013",
-      "digest": "f9bfde5831d23a18dcef50d80dd48134435adbda138c857d348517660d48f5d2",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass",
-      "hadithLocator": "arabic_hadith_api_number",
-      "sourceDigest": "7d65d4a363e22d1804e99d168735610cc41ae9f43e8300b56b4881cea231ef29"
-    },
-    "qu46_m3": {
-      "ref": "1:1-7",
-      "digest": "4d5057540f008d4e19cb7ec9af80236ecc9c26ed20fba4d1af443194d1019be2",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "qu47_e1": {
-      "ref": "67:1",
-      "digest": "9acd36a5de4850a01db46568621060339e13490113ab6cce952c703a1f6646c5",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "تبارك الذي بيده الملك",
-          "ref": "67:1"
-        },
-        {
-          "text": "تبارك الذي بيده الملك وهو على كل شيء قدير",
-          "ref": "67:1"
-        }
-      ]
-    },
     "qu47_e2": {
       "ref": "57:4",
       "digest": "8b41d947893c5e48a7abbc13329609681d37b8d21e06d20be6ef2d35bb2ef8c4",
@@ -9481,18 +9361,6 @@
         {
           "text": "وهو معكم أين ما كنتم والله بما تعملون بصير",
           "ref": "57:4"
-        }
-      ]
-    },
-    "qu47_e3": {
-      "ref": "63:1",
-      "digest": "7668cd35c8703d648b54095b5726a1f26bc309668bb58d21fbed34ba86c00ba7",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "إذا جاءك المنافقون قالوا نشهد إنك لرسول الله",
-          "ref": "63:1"
         }
       ]
     },
@@ -9550,18 +9418,6 @@
         }
       ]
     },
-    "qu49_e3": {
-      "ref": "27:30",
-      "digest": "f3b176a3aaea2f381f57510c621fdb226b427fa4dc4236884428216f64aa1910",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "qu49_h2": {
-      "ref": "85:4-8",
-      "digest": "016e243cec53d019befc4c2e2c214456917237727e6a5c303d6f3cfc4476e256",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
     "qu4_e7": {
       "ref": "94:1",
       "digest": "39e739f0695c8a1f9d057d5b5ed60a05559cbe4c10f01c88f8061b97468034ef",
@@ -9589,18 +9445,6 @@
     "qu50_e1": {
       "ref": "2:275-279",
       "digest": "6e46bf698f265e95c731a7685941c385060a19e0218bc4126f5a195c07a1f475",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "qu50_e2": {
-      "ref": "7:206",
-      "digest": "5463490dc5473511834e9d8175d09123b773f418432c1d1603fcc20fa1d7a35f",
-      "kind": "editorial_paraphrase",
-      "verdict": "pass"
-    },
-    "qu50_e3": {
-      "ref": "57:25",
-      "digest": "55005fcc80c4b34d3e133cab6125b6656841b13696189d4c065e739788541726",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
     },
@@ -9693,18 +9537,6 @@
       "digest": "a87d205e354c85c942f30a8eafb207c1f905b6df09c7d83131a0f788885bfc40",
       "kind": "editorial_paraphrase",
       "verdict": "pass"
-    },
-    "qu52_m3": {
-      "ref": "94:1",
-      "digest": "92244159bca7509ffb20010c137f46f4a3ad52ddf8cb6e2eb3ffdc57099e6f3c",
-      "kind": "verified_quotation",
-      "verdict": "pass",
-      "anchors": [
-        {
-          "text": "ألم نشرح لك صدرك",
-          "ref": "94:1"
-        }
-      ]
     },
     "qu5_e1": {
       "ref": "110:1",
@@ -9810,7 +9642,7 @@
     },
     "qu8_e1": {
       "ref": "112:1",
-      "digest": "7133bb543e910c9c2bb112baf1228016963fe7259d10869950f1dd3cb3c0b5d5",
+      "digest": "08d7a39a310837d509a26806d8b7b6a3d8461225ffcbbe009a2444c39550aa59",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
