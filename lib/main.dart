@@ -161,9 +161,13 @@ class _QuestionFeedback extends StatelessWidget {
           child: TextButton.icon(
             icon: const Icon(Icons.open_in_new, size: 18),
             label: Text(
+              // A bare ١ after a word reads as an alef, and a counted
+              // position reads better as an ordinal anyway.
               question.sourceLinks.length == 1
                   ? strings.t('read_source')
-                  : '${strings.t('read_source')} ${strings.digits(i + 1)}',
+                  : i < 4
+                  ? strings.t('source_link_${i + 1}')
+                  : '${strings.t('read_source')} (${strings.digits(i + 1)})',
             ),
             onPressed: () async {
               bool opened = false;
