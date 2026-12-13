@@ -33,10 +33,21 @@ void main() {
       }
     }
 
+    expect(
+      Directory('lib').existsSync(),
+      isTrue,
+      reason: 'the copy scan must have lib/ to read',
+    );
     collect('lib', (p) => p.endsWith('.dart'));
     collect('store', (p) => p.endsWith('.txt') || p.endsWith('.md'));
     collect('fastlane', (p) => p.endsWith('.txt'));
     if (File('README.md').existsSync()) files.add(File('README.md'));
+    // Scanning nothing is not the same as scanning and finding nothing.
+    expect(
+      files.length,
+      greaterThan(10),
+      reason: 'scanned ${files.length} files',
+    );
 
     final hits = <String>[];
     for (final f in files) {

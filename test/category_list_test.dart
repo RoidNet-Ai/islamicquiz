@@ -18,6 +18,7 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
+    var checked = 0;
     for (final cat in cats) {
       final count = byCat(cat).length;
       if (count < 10) continue;
@@ -26,6 +27,9 @@ void main() {
         findsOneWidget,
         reason: '$cat should show $count',
       );
+      checked++;
     }
+    // A loop that finds nothing to check would pass over an empty subject.
+    expect(checked, greaterThanOrEqualTo(3), reason: 'checked $checked rows');
   });
 }
