@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -242,9 +243,58 @@ class QuizSession extends StatefulWidget {
 class _QuizSessionState extends State<QuizSession> {
   late List<Q> _qs = widget.qs;
   final _missed = <Q>[];
+  final _scroll = ScrollController();
+  final _feedbackKey = GlobalKey();
+  final _lastOptionKey = GlobalKey();
   int _i = 0, _score = 0;
   int? _picked;
   bool _reviewing = false;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _next() {
+    setState(() {
+      _i++;
+      _picked = null;
+    });
+    if (!_reviewing && _i == _qs.length) {
+      widget.onRoundComplete?.call();
+    }
+  }
+
+  /// After an answer, bring the explanation up as far as the last answer allows:
+  /// the player wants to see which option they got wrong, and the explanation
+  /// below it, without losing either.
+  void _revealExplanation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card =
+          _feedbackKey.currentContext?.findRenderObject() as RenderBox?;
+      final last =
+          _lastOptionKey.currentContext?.findRenderObject() as RenderBox?;
+      if (card == null || !_scroll.hasClients) return;
+      final position = _scroll.position;
+      final viewport = RenderAbstractViewport.of(card);
+      final toCardTop = viewport.getOffsetToReveal(card, 0.0).offset;
+      var target = toCardTop;
+      if (last != null) {
+        // Never scroll the answered options out of the way.
+        final keepLastOption = viewport.getOffsetToReveal(last, 1.0).offset;
+        if (keepLastOption < target) target = keepLastOption;
+      }
+      target = target.clamp(position.pixels, position.maxScrollExtent);
+      if (target > position.pixels) {
+        _scroll.animateTo(
+          target,
+          duration: const Duration(milliseconds: 260),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
 
   void _startReview() => setState(() {
     _qs = List.of(_missed);
@@ -304,118 +354,136 @@ class _QuizSessionState extends State<QuizSession> {
     final lead = tall
         ? (height * 0.04).clamp(10.0, 40.0)
         : (medium ? 16.0 : 5.0);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (_reviewing)
-            Text(
-              s.t('review_mistakes'),
-              style: const TextStyle(color: Colors.grey),
-            )
-          else if (widget.label != null)
-            Text(widget.label!, style: const TextStyle(color: Colors.grey)),
-          RoundCount(
-            strings: s,
-            label: 'score',
-            current: _score,
-            total: _qs.length,
-          ),
-          const SizedBox(height: 3),
-          RoundCount(
-            strings: s,
-            label: 'question',
-            current: _i + 1,
-            total: _qs.length,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            q.q,
-            textDirection: TextDirection.rtl,
-            style: _arabicStyle.copyWith(
-              fontSize: 19,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(height: lead),
-          for (var o = 0; o < q.options.length; o++)
-            Padding(
-              padding: EdgeInsets.only(top: o == 0 ? 0 : gap),
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  disabledBackgroundColor: _picked == null
-                      ? null
-                      : o == q.answer
-                      ? Colors.green.shade100
-                      : o == _picked
-                      ? Colors.red.shade100
-                      : null,
-                  disabledForegroundColor: Theme.of(context)
-                      .colorScheme
-                      .onSurface,
-                  padding: EdgeInsets.symmetric(vertical: pad, horizontal: 16),
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_reviewing)
+                  Text(
+                    s.t('review_mistakes'),
+                    style: const TextStyle(color: Colors.grey),
+                  )
+                else if (widget.label != null)
+                  Text(
+                    widget.label!,
+                    style: const TextStyle(color: Colors.grey),
+                  ),
+                RoundCount(
+                  strings: s,
+                  label: 'score',
+                  current: _score,
+                  total: _qs.length,
                 ),
-                onPressed: _picked != null
-                    ? null
-                    : () => setState(() {
-                        _picked = o;
-                        if (o == q.answer) {
-                          _score++;
-                        } else {
-                          _missed.add(q);
-                        }
-                      }),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (_picked != null && (o == q.answer || o == _picked)) ...[
-                      Icon(
-                        o == q.answer ? Icons.check : Icons.close,
-                        size: 18,
-                        semanticLabel: s.t(
-                          o == q.answer ? 'correct_answer' : 'wrong_answer',
+                const SizedBox(height: 3),
+                RoundCount(
+                  strings: s,
+                  label: 'question',
+                  current: _i + 1,
+                  total: _qs.length,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  q.q,
+                  textDirection: TextDirection.rtl,
+                  style: _arabicStyle.copyWith(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: lead),
+                for (var o = 0; o < q.options.length; o++)
+                  Padding(
+                    key: o == q.options.length - 1 ? _lastOptionKey : null,
+                    padding: EdgeInsets.only(top: o == 0 ? 0 : gap),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: _picked == null
+                            ? null
+                            : o == q.answer
+                            ? Colors.green.shade100
+                            : o == _picked
+                            ? Colors.red.shade100
+                            : null,
+                        disabledForegroundColor: Theme.of(context)
+                            .colorScheme
+                            .onSurface,
+                        padding: EdgeInsets.symmetric(
+                          vertical: pad,
+                          horizontal: 16,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                    ],
-                    Flexible(
-                      child: Text(
-                        q.options[o],
-                        textAlign: TextAlign.center,
-                        textDirection: TextDirection.rtl,
-                        style: _arabicStyle,
+                      onPressed: _picked != null
+                          ? null
+                          : () {
+                              setState(() {
+                                _picked = o;
+                                if (o == q.answer) {
+                                  _score++;
+                                } else {
+                                  _missed.add(q);
+                                }
+                              });
+                              _revealExplanation();
+                            },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_picked != null &&
+                              (o == q.answer || o == _picked)) ...[
+                            Icon(
+                              o == q.answer ? Icons.check : Icons.close,
+                              size: 18,
+                              semanticLabel: s.t(
+                                o == q.answer
+                                    ? 'correct_answer'
+                                    : 'wrong_answer',
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                          Flexible(
+                            child: Text(
+                              q.options[o],
+                              textAlign: TextAlign.center,
+                              textDirection: TextDirection.rtl,
+                              style: _arabicStyle,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
+                  ),
+                if (_picked != null) ...[
+                  const SizedBox(height: 12),
+                  Card(
+                    key: _feedbackKey,
+                    color: const Color(0xFFFFF8E1),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: _QuestionFeedback(question: q, strings: s),
+                    ),
+                  ),
+                ],
+              ],
             ),
-          if (_picked != null) ...[
-            const SizedBox(height: 12),
-            Card(
-              color: const Color(0xFFFFF8E1),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: _QuestionFeedback(question: q, strings: s),
-              ),
+          ),
+        ),
+        // Every question ends with a tap on this button, so it stays where the
+        // thumb is instead of below the explanation.
+        if (_picked != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton(onPressed: _next, child: Text(s.t('next'))),
             ),
-            const SizedBox(height: 12),
-            FilledButton(
-              onPressed: () {
-                setState(() {
-                  _i++;
-                  _picked = null;
-                });
-                if (!_reviewing && _i == _qs.length) {
-                  widget.onRoundComplete?.call();
-                }
-              },
-              child: Text(s.t('next')),
-            ),
-          ],
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
