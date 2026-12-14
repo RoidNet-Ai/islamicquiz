@@ -138,7 +138,10 @@ ThemeData quizTheme({required bool arabic}) => ThemeData(
     surface: _paper,
   ),
   useMaterial3: true,
-  fontFamily: arabic ? 'Almarai' : null,
+  // A face the app carries, in both languages: the system face differs per
+  // device, and one that lacks a glyph the app emits draws a box.
+  fontFamily: arabic ? 'Almarai' : 'Noto Sans',
+  fontFamilyFallback: const ['Almarai', 'Noto Sans'],
   cardTheme: const CardThemeData(elevation: 0),
 );
 

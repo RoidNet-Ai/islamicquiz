@@ -36,12 +36,10 @@ void main() {
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
       ]);
-      final noto =
-          Platform.environment['FONT_DIR'] ?? '/usr/share/fonts/truetype/noto';
-      await _font('Roboto', [
-        '$noto/NotoSans-Regular.ttf',
-        '$noto/NotoSans-Bold.ttf',
-      ]);
+      // No Latin face from the system: the app draws with Almarai, which carries
+      // Latin as well as Arabic, so the frame is the app's own rendering and the
+      // capture needs nothing from outside the repo but FLUTTER_ROOT's icons.
+      await _font('Noto Sans', ['assets/fonts/NotoSans-Regular.ttf']);
       final almarai = FontLoader('Almarai');
       for (final weight in ['Light', 'Regular', 'Bold', 'ExtraBold']) {
         almarai.addFont(

@@ -70,6 +70,9 @@ flutter:
   assets:
     - assets/fonts/almarai/OFL.txt
   fonts:
+    - family: Noto Sans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
     - family: Almarai
       fonts:
         - asset: assets/fonts/almarai/Almarai-Light.ttf
