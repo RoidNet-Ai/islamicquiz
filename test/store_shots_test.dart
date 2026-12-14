@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:islamicquiz/core/questions.dart';
 import 'package:islamicquiz/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -96,15 +97,55 @@ void main() {
         await settle();
         await tapVisible(tester, find.byType(ListTile).first);
         await settle();
+        // Answer five questions, four of them right, so the picture is a round
+        // six questions in rather than an untouched first question. The right
+        // option is read from the bank by the question on screen, because the
+        // round is shuffled by the day and the tiles are shuffled again.
+        var correctSoFar = 0;
+        for (var i = 0; i < 5; i++) {
+          final onScreen = tester
+              .widgetList<Text>(find.byType(Text))
+              .map((t) => t.data ?? '')
+              .toSet();
+          final q = reviewedQuestions
+              .where((q) => onScreen.contains(q.q))
+              .toList();
+          final wantRight = correctSoFar < 4 && i >= 1;
+          if (q.isNotEmpty) {
+            final right = q.first.options[q.first.answer];
+            final wrong = q.first.options[(q.first.answer + 1) % q.first.options.length];
+            await tapVisible(tester, find.text(wantRight ? right : wrong).first);
+            if (wantRight) correctSoFar++;
+          } else {
+            await tapVisible(tester, find.byType(ElevatedButton).first);
+          }
+          await settle();
+          await tapVisible(
+            tester,
+            find.widgetWithText(FilledButton, lang == 'ar' ? 'التالي' : 'Next'),
+          );
+          await settle();
+        }
         await shoot(lang, 2);
-        await tapVisible(tester, find.byType(ElevatedButton).first);
+        final onScreen = tester
+            .widgetList<Text>(find.byType(Text))
+            .map((t) => t.data ?? '')
+            .toSet();
+        final here = reviewedQuestions.where((q) => onScreen.contains(q.q)).toList();
+        if (here.isNotEmpty) {
+          await tapVisible(
+            tester,
+            find.text(here.first.options[here.first.answer]).first,
+          );
+        } else {
+          await tapVisible(tester, find.byType(ElevatedButton).first);
+        }
         await settle();
         await shoot(lang, 3);
-        final next = find.widgetWithText(
-          FilledButton,
-          lang == 'ar' ? 'التالي' : 'Next',
+        await tapVisible(
+          tester,
+          find.widgetWithText(FilledButton, lang == 'ar' ? 'التالي' : 'Next'),
         );
-        await tapVisible(tester, next);
         await settle();
         await shoot(lang, 4);
       }
