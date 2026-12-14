@@ -1,4 +1,8 @@
 // The playable question bank, checked against the referenced sources.
+// A question's category is the subject it asks about, not the source that
+// settles it: qu_e4 and qu_m1 are Quran questions whose evidence is a hadith
+// about the Quran (Bukhari 5013, Muslim 810), and they stay in 'quran'. The
+// source line names the hadith, so a reader sees exactly what settles them.
 import 'dart:math';
 
 part 'generated_quran_questions.dart';

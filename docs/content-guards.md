@@ -5,6 +5,42 @@ tie what a reader sees to the citation behind it. Each guard below states what
 it checks, how many items it checked, and what it does not prove. A count
 without its denominator is not a clean bill of health.
 
+## Where these run
+
+Every content gate below runs on every push to `main` and on every pull request,
+in the workflow `.github/workflows/gates.yml` (job `gates`, on `ubuntu-latest`).
+The emulator capture in `ci.yml` stays manual: it boots a device, and a gate
+that only runs when someone dispatches it is not a gate.
+
+| Gate | File | Step in `gates.yml` |
+| --- | --- | --- |
+| Locale content | `tools/l10n_content_gate.py` | `Locale content gate` |
+| Answer key, ids, empty text | `tool/answer_key_gate.py` | `Answer-key gate` |
+| Question-count claims | `tool/count_claims_gate.py` | `Question-count claims gate` |
+| Verse premise and distractor sentences | `tool/verse_answer_gate.py` | `Verse answer gate` |
+| Hadith items against their stored matn | `tool/hadith_text_gate.py` | `Hadith text gate` |
+| Citation audit, Quran quotations re-found | `tool/audit_citations.py` | `Citation audit` |
+| Seeded read of the generated bank | `tool/sample_generated_read.py` | `Generated sample read` |
+| Every Dart guard in this file, including the surah-name spelling test and the citation verdict test | `test/` | `flutter test` |
+
+No gate carries a baseline, an exemption list or a skip. There is no
+`tool/gate_scope.tsv` in this repo, which is the file that would let a gate
+declare itself not applicable; every gate listed above fails on a real
+violation, and each one is proven to fail by mutation rather than assumed to:
+
+| Gate | Mutation | What it named |
+| --- | --- | --- |
+| Verse answer gate | changed one word of the cited ayah 93:6 in the corpus | `premise not contained in the cited text: si7_p4`, exit 1 |
+| Hadith text gate | put a word into a stored matn that the item's own distractor sentence says the matn does not mention | `distractor sentence not supported by the stored matn: fi18_e1`, exit 1 |
+| Citation audit | moved one record's locator to the neighbouring ayah, then changed its source link instead | `an_e2 33:41 Locator or edition does not match the source`, exit 1 both times |
+| Generated sample read | appended a word to every corpus verse so the relations stop holding | `before relation does not hold at 10:95` and others, exit 1 |
+
+The citation audit's hadith side reads `test/fixtures/citations/hadith-texts.json`,
+the stored matn per item, so it runs from a clone with nothing else installed. A
+corpus directory fills gaps for the matcher cases when one is present; it never
+overrides a stored text, and an item with no stored text is reported unverified
+rather than passed.
+
 ## Source line binding
 
 `test/source_line_binding_test.dart`
@@ -107,11 +143,14 @@ reading the verse against the prompt, the answer and the explanation.
 flutter analyze
 flutter test
 dart run tool/export_citation_records.dart > /tmp/compiled.json
-python3 tool/audit_citations.py /tmp/compiled.json --write
+python3 tool/audit_citations.py /tmp/compiled.json
 ```
 
-The audit tool regenerates `test/fixtures/citations/verdicts.json`; never edit
-that file by hand. It needs `.citation-corpora/`, which is not in the repo.
+Add `--write` to the last line only when you mean to regenerate
+`test/fixtures/citations/verdicts.json`, which happens when an item's own fields
+changed and the item was re-verified. Never edit that file by hand. The matcher
+cases want `.citation-corpora/`, which is not in the repo; without it they are
+skipped and the items themselves are still checked against their stored texts.
 
 ## Ask versus key
 

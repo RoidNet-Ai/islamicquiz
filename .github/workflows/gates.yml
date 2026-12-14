@@ -38,4 +38,14 @@ jobs:
         run: python3 tool/answer_key_gate.py
       - name: Question-count claims gate
         run: python3 tool/count_claims_gate.py
+      - name: Verse answer gate
+        run: python3 tool/verse_answer_gate.py
+      - name: Hadith text gate
+        run: python3 tool/hadith_text_gate.py
+      - name: Citation audit
+        run: |
+          dart run tool/export_citation_records.dart > "$RUNNER_TEMP/compiled.json"
+          python3 tool/audit_citations.py "$RUNNER_TEMP/compiled.json"
+      - name: Generated sample read
+        run: python3 tool/sample_generated_read.py
       - run: flutter test
