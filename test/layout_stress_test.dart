@@ -78,7 +78,7 @@ int _weight(Q q) => q.q.length + q.options.fold<int>(0, (n, o) => n + o.length);
 
 void main() {
   setUpAll(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'arabic_notice_seen': true});
     await _loadFonts();
   });
 

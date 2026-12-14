@@ -19,7 +19,7 @@ TextDirection _rootDirection(WidgetTester t) =>
     Directionality.of(t.element(find.byType(Navigator).first));
 
 void main() {
-  setUpAll(() => SharedPreferences.setMockInitialValues({}));
+  setUpAll(() => SharedPreferences.setMockInitialValues({'arabic_notice_seen': true}));
 
   testWidgets('the app root sets the direction above the navigator', (t) async {
     await t.pumpWidget(const App());

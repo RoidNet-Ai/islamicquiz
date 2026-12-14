@@ -10,7 +10,7 @@ void main() {
   testWidgets(
     'category opens ten questions, shows citations, then starts next round',
     (tester) async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'arabic_notice_seen': true});
       final s = S('ar');
       await tester.pumpWidget(const App());
       expect(find.byType(ListTile), findsNothing);

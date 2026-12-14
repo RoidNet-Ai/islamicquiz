@@ -59,7 +59,7 @@ void main() {
   testWidgets('the notice is one tap from home and shows counted numbers', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'arabic_notice_seen': true});
     await tester.pumpWidget(const App());
     await tester.pumpAndSettle();
     await tapVisible(tester, find.byKey(const Key('language_button')));

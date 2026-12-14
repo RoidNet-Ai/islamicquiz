@@ -41,7 +41,7 @@ Widget hosted(Widget child) => MaterialApp(
 
 void main() {
   setUpAll(() {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'arabic_notice_seen': true});
     // The settings page reads the real package version.
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(

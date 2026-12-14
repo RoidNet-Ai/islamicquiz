@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support/taps.dart';
 
 void main() {
-  setUpAll(() => SharedPreferences.setMockInitialValues({}));
+  setUpAll(() => SharedPreferences.setMockInitialValues({'arabic_notice_seen': true}));
 
   testWidgets('tapping the round card opens the category list', (t) async {
     await t.pumpWidget(const App());

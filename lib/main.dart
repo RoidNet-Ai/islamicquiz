@@ -1,4 +1,5 @@
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,6 +8,7 @@ import 'core/questions.dart';
 import 'core/round_progress.dart';
 import 'core/strings.dart';
 import 'core/translations_en.dart';
+import 'core/widgets/arabic_notice.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
 
@@ -44,6 +46,37 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  /// Set once the reader has met the Arabic-only line, so it is a first launch
+  /// rather than every launch.
+  static const noticeSeenKey = 'arabic_notice_seen';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _showFirstLaunchNotice(),
+    );
+  }
+
+  /// The reader meets the line once, at first launch, instead of finding out
+  /// after they open a quiz. The same line stays in settings and on the play
+  /// hub afterwards, and both open the same explanation.
+  Future<void> _showFirstLaunchNotice() async {
+    if (!mounted) return;
+    SharedPreferences prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } on MissingPluginException {
+      // No preferences store (a widget test that did not stub one): the line
+      // cannot be remembered, so it is not shown rather than shown every launch.
+      return;
+    }
+    if (prefs.getBool(noticeSeenKey) ?? false) return;
+    if (!mounted) return;
+    await showArabicNotice(context, S(widget.lang));
+    await prefs.setBool(noticeSeenKey, true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S(widget.lang);
@@ -630,82 +663,6 @@ class _QuizSessionState extends State<QuizSession> {
   }
 }
 
-/// The one notice, opened from the category list and from a question that
-/// carries no English. Both call this, so the numbers can never disagree.
-Future<void> showArabicNotice(BuildContext context, S s) => showDialog<void>(
-  context: context,
-  builder: (context) => AlertDialog(
-    title: Text(s.t('arabic_notice_title')),
-    content: Text(
-      s
-          .t('arabic_notice_body')
-          .replaceAll(
-            '{n}',
-            s.digits(allQuestions.length - translationsEn.length),
-          )
-          .replaceAll('{total}', s.digits(allQuestions.length)),
-      style: const TextStyle(height: 1.5),
-    ),
-    actions: [
-      TextButton(
-        key: const Key('arabic_notice_dismiss'),
-        onPressed: () => Navigator.of(context).pop(),
-        child: Text(s.t('arabic_notice_ok')),
-      ),
-    ],
-  ),
-);
-
-/// The Arabic-only notice, on the screen where a reader picks what to play:
-/// one tap from the home, above the categories, showing the counted numbers
-/// and opening the full explanation.
-class _ArabicNotice extends StatelessWidget {
-  const _ArabicNotice({
-    required this.s,
-    required this.translated,
-    required this.total,
-  });
-  final S s;
-  final int translated, total;
-
-  @override
-  Widget build(BuildContext context) {
-    final unrendered = total - translated;
-    // The line counts what is Arabic only; the body counts what carries
-    // English. Both are counted here, neither is written down.
-    String fill(String text, {required int n}) => text
-        .replaceAll('{n}', s.digits(n))
-        .replaceAll('{total}', s.digits(total));
-    return Material(
-      color: const Color(0xFFFFF6DE),
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        key: const Key('arabic_notice'),
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => showArabicNotice(context, s),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          child: Row(
-            children: [
-              const Icon(Icons.translate, size: 18, color: Color(0xFF76551D)),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  fill(s.t('arabic_notice_line'), n: unrendered),
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyMedium?.copyWith(height: 1.4),
-                ),
-              ),
-              Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right, size: 18),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _QuizHub extends StatelessWidget {
   const _QuizHub({
     required this.s,
@@ -823,7 +780,7 @@ class PlayPage extends StatelessWidget {
   Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.all(16),
     children: [
-      _ArabicNotice(
+      ArabicNoticeCard(
         s: s,
         translated: translationsEn.length,
         total: allQuestions.length,

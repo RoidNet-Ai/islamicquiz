@@ -32,7 +32,7 @@ void main() {
     'store screenshots',
     skip: Platform.environment['STORE_SHOTS'] == null,
     (tester) async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'arabic_notice_seen': true});
       final sdk = Platform.environment['FLUTTER_ROOT'] ?? '/tmp/fl';
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',

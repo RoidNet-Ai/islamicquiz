@@ -13,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  setUpAll(() => SharedPreferences.setMockInitialValues({}));
+  setUpAll(() => SharedPreferences.setMockInitialValues({'arabic_notice_seen': true}));
 
   testWidgets('home keeps dark status bar icons on the cream surface', (
     t,
