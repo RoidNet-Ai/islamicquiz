@@ -106,7 +106,11 @@ void main() {
   testWidgets('the duel shows both scores in Arabic-Indic digits', (t) async {
     await t.pumpWidget(hosted(DuelPage(s: S('ar'))));
     await t.pumpAndSettle();
-    final q = dailyChallenge(DateTime(2026, 12, 13)).first;
+    // The page builds its duel from today's set, so the test has to read the
+    // same day. It read a fixed 2026-12-13 and passed while that was today; on
+    // the next calendar day the page showed a different first question and the
+    // finder found nothing.
+    final q = dailyChallenge(DateTime.now()).first;
     final wrong = find.text(q.options[(q.answer + 1) % 4]);
     await t.ensureVisible(wrong);
     await tapVisible(t, wrong);
