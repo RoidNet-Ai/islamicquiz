@@ -90,32 +90,55 @@ void main() {
           await settle();
         }
         await shoot(lang, 1);
+        // The daily round, not a category round: the daily set is seeded by the
+        // day alone, so both languages show the same questions, while a category
+        // round shuffles afresh each time and the two locales would tell
+        // different stories.
         await tapVisible(
           tester,
-          find.text(lang == 'ar' ? 'ابدأ جولة' : 'Start a round'),
+          find.text(
+            lang == 'ar'
+                ? 'عشرة أسئلة للمراجعة اليومية'
+                : 'Ten questions for daily review',
+          ),
         );
         await settle();
-        await tapVisible(tester, find.byType(ListTile).first);
-        await settle();
         // Answer five questions, four of them right, so the picture is a round
-        // six questions in rather than an untouched first question. The right
-        // option is read from the bank by the question on screen, because the
-        // round is shuffled by the day and the tiles are shuffled again.
-        var correctSoFar = 0;
+        // six questions in rather than an untouched first question. The score is
+        // read off the screen before each answer rather than counted, so the
+        // frame says four right whatever the shuffle does; the right option comes
+        // from the bank by the question on screen, because the tiles are shuffled
+        // too.
+        int scoreNow() {
+          for (final t in tester.widgetList<Text>(find.byType(Text))) {
+            final text = t.data ?? '';
+            final m = RegExp(r'(?:Score: |النتيجة: )([0-9\u0660-\u0669]+)')
+                .firstMatch(text);
+            if (m != null) {
+              const arabic = '٠١٢٣٤٥٦٧٨٩';
+              var value = 0;
+              for (final ch in m.group(1)!.runes) {
+                final i = arabic.indexOf(String.fromCharCode(ch));
+                value = value * 10 + (i >= 0 ? i : int.parse(String.fromCharCode(ch)));
+              }
+              return value;
+            }
+          }
+          return 0;
+        }
+
         for (var i = 0; i < 5; i++) {
           final onScreen = tester
               .widgetList<Text>(find.byType(Text))
               .map((t) => t.data ?? '')
               .toSet();
-          final q = reviewedQuestions
-              .where((q) => onScreen.contains(q.q))
-              .toList();
-          final wantRight = correctSoFar < 4 && i >= 1;
+          final q = reviewedQuestions.where((q) => onScreen.contains(q.q)).toList();
+          final wantRight = scoreNow() < 4;
           if (q.isNotEmpty) {
             final right = q.first.options[q.first.answer];
-            final wrong = q.first.options[(q.first.answer + 1) % q.first.options.length];
+            final wrong =
+                q.first.options[(q.first.answer + 1) % q.first.options.length];
             await tapVisible(tester, find.text(wantRight ? right : wrong).first);
-            if (wantRight) correctSoFar++;
           } else {
             await tapVisible(tester, find.byType(ElevatedButton).first);
           }
