@@ -1,116 +1,509 @@
 {
-  "1": "الفاتحة",
-  "2": "البقرة",
-  "3": "آل عمران",
-  "4": "النساء",
-  "5": "المائدة",
-  "6": "الأنعام",
-  "7": "الأعراف",
-  "8": "الأنفال",
-  "9": "التوبة",
-  "10": "يونس",
-  "11": "هود",
-  "12": "يوسف",
-  "13": "الرعد",
-  "14": "ابراهيم",
-  "15": "الحجر",
-  "16": "النحل",
-  "17": "الإسراء",
-  "18": "الكهف",
-  "19": "مريم",
-  "20": "طه",
-  "21": "الأنبياء",
-  "22": "الحج",
-  "23": "المؤمنون",
-  "24": "النور",
-  "25": "الفرقان",
-  "26": "الشعراء",
-  "27": "النمل",
-  "28": "القصص",
-  "29": "العنكبوت",
-  "30": "الروم",
-  "31": "لقمان",
-  "32": "السجدة",
-  "33": "الأحزاب",
-  "34": "سبإ",
-  "35": "فاطر",
-  "36": "يس",
-  "37": "الصافات",
-  "38": "ص",
-  "39": "الزمر",
-  "40": "غافر",
-  "41": "فصلت",
-  "42": "الشورى",
-  "43": "الزخرف",
-  "44": "الدخان",
-  "45": "الجاثية",
-  "46": "الأحقاف",
-  "47": "محمد",
-  "48": "الفتح",
-  "49": "الحجرات",
-  "50": "ق",
-  "51": "الذاريات",
-  "52": "الطور",
-  "53": "النجم",
-  "54": "القمر",
-  "55": "الرحمن",
-  "56": "الواقعة",
-  "57": "الحديد",
-  "58": "المجادلة",
-  "59": "الحشر",
-  "60": "الممتحنة",
-  "61": "الصف",
-  "62": "الجمعة",
-  "63": "المنافقون",
-  "64": "التغابن",
-  "65": "الطلاق",
-  "66": "التحريم",
-  "67": "الملك",
-  "68": "القلم",
-  "69": "الحاقة",
-  "70": "المعارج",
-  "71": "نوح",
-  "72": "الجن",
-  "73": "المزمل",
-  "74": "المدثر",
-  "75": "القيامة",
-  "76": "الانسان",
-  "77": "المرسلات",
-  "78": "النبإ",
-  "79": "النازعات",
-  "80": "عبس",
-  "81": "التكوير",
-  "82": "الإنفطار",
-  "83": "المطففين",
-  "84": "الإنشقاق",
-  "85": "البروج",
-  "86": "الطارق",
-  "87": "الأعلى",
-  "88": "الغاشية",
-  "89": "الفجر",
-  "90": "البلد",
-  "91": "الشمس",
-  "92": "الليل",
-  "93": "الضحى",
-  "94": "الشرح",
-  "95": "التين",
-  "96": "العلق",
-  "97": "القدر",
-  "98": "البينة",
-  "99": "الزلزلة",
-  "100": "العاديات",
-  "101": "القارعة",
-  "102": "التكاثر",
-  "103": "العصر",
-  "104": "الهمزة",
-  "105": "الفيل",
-  "106": "قريش",
-  "107": "الماعون",
-  "108": "الكوثر",
-  "109": "الكافرون",
-  "110": "النصر",
-  "111": "المسد",
-  "112": "الإخلاص",
-  "113": "الفلق",
-  "114": "الناس"
+ "_comment": "The surah names in two conventions, each with the source it came from. «bank» is the form the app and the question bank use, taken from the Quran.com chapters API. «mushaf_heading» is the heading as the King Fahd Madinah Mushaf prints it, from hafsData_v18.json (sha256 5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140). They differ for 7 surahs, and the differences are conventions rather than typos: a dropped hamza seat (14, 76, 84), a madda on a muqatta'at name (36, 38, 50), and a final alef maqsura where the bank has a yā' (42). test/surah_name_spelling_test.dart holds the bank to the «bank» form exactly; it never folds alef forms, which is how eight items once wrote «النبأ» for «النبإ» without any guard noticing.",
+ "_sources": {
+  "bank": "Quran.com chapters API",
+  "mushaf_heading": "King Fahd Madinah Mushaf, hafsData_v18.json sora_name_ar, sha256 5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140"
+ },
+ "_differences": [
+  {
+   "surah": "14",
+   "bank": "ابراهيم",
+   "mushaf_heading": "إبراهِيم",
+   "kind": "hamza seat dropped in the bank form"
+  },
+  {
+   "surah": "36",
+   "bank": "يس",
+   "mushaf_heading": "يسٓ",
+   "kind": "madda on a muqatta'at name"
+  },
+  {
+   "surah": "38",
+   "bank": "ص",
+   "mushaf_heading": "صٓ",
+   "kind": "madda on a muqatta'at name"
+  },
+  {
+   "surah": "42",
+   "bank": "الشورى",
+   "mushaf_heading": "الشُّوري",
+   "kind": "final yā' against alef maqsura"
+  },
+  {
+   "surah": "50",
+   "bank": "ق",
+   "mushaf_heading": "قٓ",
+   "kind": "madda on a muqatta'at name"
+  },
+  {
+   "surah": "76",
+   "bank": "الانسان",
+   "mushaf_heading": "الإنسَان",
+   "kind": "hamza seat dropped in the bank form"
+  },
+  {
+   "surah": "84",
+   "bank": "الإنشقاق",
+   "mushaf_heading": "الانشِقَاق",
+   "kind": "hamza seat dropped in the bank form"
+  }
+ ],
+ "surahs": {
+  "1": {
+   "bank": "الفاتحة",
+   "mushaf_heading": "الفَاتِحة"
+  },
+  "2": {
+   "bank": "البقرة",
+   "mushaf_heading": "البَقَرَة"
+  },
+  "3": {
+   "bank": "آل عمران",
+   "mushaf_heading": "آل عِمران"
+  },
+  "4": {
+   "bank": "النساء",
+   "mushaf_heading": "النِّسَاء"
+  },
+  "5": {
+   "bank": "المائدة",
+   "mushaf_heading": "المَائدة"
+  },
+  "6": {
+   "bank": "الأنعام",
+   "mushaf_heading": "الأنعَام"
+  },
+  "7": {
+   "bank": "الأعراف",
+   "mushaf_heading": "الأعرَاف"
+  },
+  "8": {
+   "bank": "الأنفال",
+   "mushaf_heading": "الأنفَال"
+  },
+  "9": {
+   "bank": "التوبة",
+   "mushaf_heading": "التوبَة"
+  },
+  "10": {
+   "bank": "يونس",
+   "mushaf_heading": "يُونس"
+  },
+  "11": {
+   "bank": "هود",
+   "mushaf_heading": "هُود"
+  },
+  "12": {
+   "bank": "يوسف",
+   "mushaf_heading": "يُوسُف"
+  },
+  "13": {
+   "bank": "الرعد",
+   "mushaf_heading": "الرَّعد"
+  },
+  "14": {
+   "bank": "ابراهيم",
+   "mushaf_heading": "إبراهِيم"
+  },
+  "15": {
+   "bank": "الحجر",
+   "mushaf_heading": "الحِجر"
+  },
+  "16": {
+   "bank": "النحل",
+   "mushaf_heading": "النَّحل"
+  },
+  "17": {
+   "bank": "الإسراء",
+   "mushaf_heading": "الإسرَاء"
+  },
+  "18": {
+   "bank": "الكهف",
+   "mushaf_heading": "الكَهف"
+  },
+  "19": {
+   "bank": "مريم",
+   "mushaf_heading": "مَريَم"
+  },
+  "20": {
+   "bank": "طه",
+   "mushaf_heading": "طه"
+  },
+  "21": {
+   "bank": "الأنبياء",
+   "mushaf_heading": "الأنبيَاء"
+  },
+  "22": {
+   "bank": "الحج",
+   "mushaf_heading": "الحج"
+  },
+  "23": {
+   "bank": "المؤمنون",
+   "mushaf_heading": "المؤمنُون"
+  },
+  "24": {
+   "bank": "النور",
+   "mushaf_heading": "النور"
+  },
+  "25": {
+   "bank": "الفرقان",
+   "mushaf_heading": "الفُرقَان"
+  },
+  "26": {
+   "bank": "الشعراء",
+   "mushaf_heading": "الشعراء"
+  },
+  "27": {
+   "bank": "النمل",
+   "mushaf_heading": "النَّمل"
+  },
+  "28": {
+   "bank": "القصص",
+   "mushaf_heading": "القَصَص"
+  },
+  "29": {
+   "bank": "العنكبوت",
+   "mushaf_heading": "العَنكبُوت"
+  },
+  "30": {
+   "bank": "الروم",
+   "mushaf_heading": "الرُّوم"
+  },
+  "31": {
+   "bank": "لقمان",
+   "mushaf_heading": "لُقمَان"
+  },
+  "32": {
+   "bank": "السجدة",
+   "mushaf_heading": "السَّجدة"
+  },
+  "33": {
+   "bank": "الأحزاب",
+   "mushaf_heading": "الأحزَاب"
+  },
+  "34": {
+   "bank": "سبإ",
+   "mushaf_heading": "سَبإ"
+  },
+  "35": {
+   "bank": "فاطر",
+   "mushaf_heading": "فَاطِر"
+  },
+  "36": {
+   "bank": "يس",
+   "mushaf_heading": "يسٓ"
+  },
+  "37": {
+   "bank": "الصافات",
+   "mushaf_heading": "الصَّافَات"
+  },
+  "38": {
+   "bank": "ص",
+   "mushaf_heading": "صٓ"
+  },
+  "39": {
+   "bank": "الزمر",
+   "mushaf_heading": "الزُّمَر"
+  },
+  "40": {
+   "bank": "غافر",
+   "mushaf_heading": "غَافِر"
+  },
+  "41": {
+   "bank": "فصلت",
+   "mushaf_heading": "فُصِّلَت"
+  },
+  "42": {
+   "bank": "الشورى",
+   "mushaf_heading": "الشُّوري"
+  },
+  "43": {
+   "bank": "الزخرف",
+   "mushaf_heading": "الزُّخرُف"
+  },
+  "44": {
+   "bank": "الدخان",
+   "mushaf_heading": "الدُّخان"
+  },
+  "45": {
+   "bank": "الجاثية",
+   "mushaf_heading": "الجاثِية"
+  },
+  "46": {
+   "bank": "الأحقاف",
+   "mushaf_heading": "الأحقَاف"
+  },
+  "47": {
+   "bank": "محمد",
+   "mushaf_heading": "مُحمد"
+  },
+  "48": {
+   "bank": "الفتح",
+   "mushaf_heading": "الفَتح"
+  },
+  "49": {
+   "bank": "الحجرات",
+   "mushaf_heading": "الحُجُرَات"
+  },
+  "50": {
+   "bank": "ق",
+   "mushaf_heading": "قٓ"
+  },
+  "51": {
+   "bank": "الذاريات",
+   "mushaf_heading": "الذَّاريَات"
+  },
+  "52": {
+   "bank": "الطور",
+   "mushaf_heading": "الطُّور"
+  },
+  "53": {
+   "bank": "النجم",
+   "mushaf_heading": "النَّجم"
+  },
+  "54": {
+   "bank": "القمر",
+   "mushaf_heading": "القَمَر"
+  },
+  "55": {
+   "bank": "الرحمن",
+   "mushaf_heading": "الرَّحمٰن"
+  },
+  "56": {
+   "bank": "الواقعة",
+   "mushaf_heading": "الوَاقِعة"
+  },
+  "57": {
+   "bank": "الحديد",
+   "mushaf_heading": "الحدِيد"
+  },
+  "58": {
+   "bank": "المجادلة",
+   "mushaf_heading": "المُجَادلة"
+  },
+  "59": {
+   "bank": "الحشر",
+   "mushaf_heading": "الحَشر"
+  },
+  "60": {
+   "bank": "الممتحنة",
+   "mushaf_heading": "المُمتَحنَة"
+  },
+  "61": {
+   "bank": "الصف",
+   "mushaf_heading": "الصَّف"
+  },
+  "62": {
+   "bank": "الجمعة",
+   "mushaf_heading": "الجُمعَة"
+  },
+  "63": {
+   "bank": "المنافقون",
+   "mushaf_heading": "المُنَافِقُونَ"
+  },
+  "64": {
+   "bank": "التغابن",
+   "mushaf_heading": "التغَابُن"
+  },
+  "65": {
+   "bank": "الطلاق",
+   "mushaf_heading": "الطَّلَاق"
+  },
+  "66": {
+   "bank": "التحريم",
+   "mushaf_heading": "التَّحرِيم"
+  },
+  "67": {
+   "bank": "الملك",
+   "mushaf_heading": "المُلك"
+  },
+  "68": {
+   "bank": "القلم",
+   "mushaf_heading": "القَلَم"
+  },
+  "69": {
+   "bank": "الحاقة",
+   "mushaf_heading": "الحَاقة"
+  },
+  "70": {
+   "bank": "المعارج",
+   "mushaf_heading": "المَعَارج"
+  },
+  "71": {
+   "bank": "نوح",
+   "mushaf_heading": "نُوح"
+  },
+  "72": {
+   "bank": "الجن",
+   "mushaf_heading": "الجِن"
+  },
+  "73": {
+   "bank": "المزمل",
+   "mushaf_heading": "المُزمل"
+  },
+  "74": {
+   "bank": "المدثر",
+   "mushaf_heading": "المُدثر"
+  },
+  "75": {
+   "bank": "القيامة",
+   "mushaf_heading": "القِيَامة"
+  },
+  "76": {
+   "bank": "الانسان",
+   "mushaf_heading": "الإنسَان"
+  },
+  "77": {
+   "bank": "المرسلات",
+   "mushaf_heading": "المُرسَلات"
+  },
+  "78": {
+   "bank": "النبإ",
+   "mushaf_heading": "النَّبَإ"
+  },
+  "79": {
+   "bank": "النازعات",
+   "mushaf_heading": "النَّازعَات"
+  },
+  "80": {
+   "bank": "عبس",
+   "mushaf_heading": "عَبَسَ"
+  },
+  "81": {
+   "bank": "التكوير",
+   "mushaf_heading": "التَّكوير"
+  },
+  "82": {
+   "bank": "الانفطار",
+   "mushaf_heading": "الانفِطَار"
+  },
+  "83": {
+   "bank": "المطففين",
+   "mushaf_heading": "المُطَففين"
+  },
+  "84": {
+   "bank": "الإنشقاق",
+   "mushaf_heading": "الانشِقَاق"
+  },
+  "85": {
+   "bank": "البروج",
+   "mushaf_heading": "البُرُوج"
+  },
+  "86": {
+   "bank": "الطارق",
+   "mushaf_heading": "الطَّارق"
+  },
+  "87": {
+   "bank": "الأعلى",
+   "mushaf_heading": "الأعلى"
+  },
+  "88": {
+   "bank": "الغاشية",
+   "mushaf_heading": "الغَاشِية"
+  },
+  "89": {
+   "bank": "الفجر",
+   "mushaf_heading": "الفَجر"
+  },
+  "90": {
+   "bank": "البلد",
+   "mushaf_heading": "البَلَد"
+  },
+  "91": {
+   "bank": "الشمس",
+   "mushaf_heading": "الشَّمس"
+  },
+  "92": {
+   "bank": "الليل",
+   "mushaf_heading": "اللَّيل"
+  },
+  "93": {
+   "bank": "الضحى",
+   "mushaf_heading": "الضُّحى"
+  },
+  "94": {
+   "bank": "الشرح",
+   "mushaf_heading": "الشَّرح"
+  },
+  "95": {
+   "bank": "التين",
+   "mushaf_heading": "التِّين"
+  },
+  "96": {
+   "bank": "العلق",
+   "mushaf_heading": "العَلَق"
+  },
+  "97": {
+   "bank": "القدر",
+   "mushaf_heading": "القَدر"
+  },
+  "98": {
+   "bank": "البينة",
+   "mushaf_heading": "البَينَة"
+  },
+  "99": {
+   "bank": "الزلزلة",
+   "mushaf_heading": "الزَّلزَلة"
+  },
+  "100": {
+   "bank": "العاديات",
+   "mushaf_heading": "العَاديَات"
+  },
+  "101": {
+   "bank": "القارعة",
+   "mushaf_heading": "القَارعَة"
+  },
+  "102": {
+   "bank": "التكاثر",
+   "mushaf_heading": "التَّكاثُر"
+  },
+  "103": {
+   "bank": "العصر",
+   "mushaf_heading": "العَصر"
+  },
+  "104": {
+   "bank": "الهمزة",
+   "mushaf_heading": "الهُمَزة"
+  },
+  "105": {
+   "bank": "الفيل",
+   "mushaf_heading": "الفِيل"
+  },
+  "106": {
+   "bank": "قريش",
+   "mushaf_heading": "قُرَيش"
+  },
+  "107": {
+   "bank": "الماعون",
+   "mushaf_heading": "المَاعُون"
+  },
+  "108": {
+   "bank": "الكوثر",
+   "mushaf_heading": "الكَوثر"
+  },
+  "109": {
+   "bank": "الكافرون",
+   "mushaf_heading": "الكافِرون"
+  },
+  "110": {
+   "bank": "النصر",
+   "mushaf_heading": "النَّصر"
+  },
+  "111": {
+   "bank": "المسد",
+   "mushaf_heading": "المَسَد"
+  },
+  "112": {
+   "bank": "الإخلاص",
+   "mushaf_heading": "الإخلَاص"
+  },
+  "113": {
+   "bank": "الفلق",
+   "mushaf_heading": "الفَلَق"
+  },
+  "114": {
+   "bank": "الناس",
+   "mushaf_heading": "النَّاس"
+  }
+ }
 }

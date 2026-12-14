@@ -51,9 +51,9 @@ List<String> surahNames() {
       .readAsStringSync();
   final decoded = jsonDecode(raw);
   if (decoded is List) return decoded.map((e) => '$e').toList();
-  final map = decoded as Map<String, dynamic>;
+  final map = (decoded as Map<String, dynamic>)['surahs'] as Map<String, dynamic>;
   final keys = map.keys.map(int.parse).toList()..sort();
-  return [for (final k in keys) '${map['$k']}'];
+  return [for (final k in keys) '${(map['$k'] as Map)['bank']}'];
 }
 
 void main() {

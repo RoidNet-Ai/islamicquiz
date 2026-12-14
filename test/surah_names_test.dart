@@ -24,7 +24,12 @@ Map<String, dynamic> _read(String path) =>
 
 void main() {
   final app = _read('test/fixtures/citations/surah-names.json');
-  final canonical = _read('test/fixtures/citations/surah-names-canonical.json');
+  final canonicalRaw =
+      _read('test/fixtures/citations/surah-names-canonical.json');
+  final canonical = <String, String>{
+    for (final e in (canonicalRaw['surahs'] as Map<String, dynamic>).entries)
+      e.key: (e.value as Map)['bank'] as String,
+  };
 
   test('the canonical list covers all 114 surahs', () {
     expect(canonical.length, 114);
@@ -38,7 +43,7 @@ void main() {
     final wrong = <String>[];
     for (var i = 1; i <= 114; i++) {
       final a = app['$i'] as String?;
-      final c = canonical['$i'] as String?;
+      final c = canonical['$i'];
       expect(a, isNotNull, reason: 'app is missing surah $i');
       if (_norm(a!) != _norm(c!)) wrong.add('$i: app «$a» vs canonical «$c»');
     }
