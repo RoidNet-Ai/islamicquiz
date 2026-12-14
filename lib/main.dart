@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +8,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'core/questions.dart';
 import 'core/round_progress.dart';
+import 'core/ads/ads_init.dart';
+import 'core/ads/banner_ad_bar.dart';
 import 'core/strings.dart';
 import 'core/translations_en.dart';
 import 'core/widgets/arabic_notice.dart';
@@ -14,7 +18,14 @@ import 'reminder_tile.dart';
 
 import 'features/settings/settings_page.dart';
 
-void main() => runApp(const App());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Consent and the ads SDK run beside the first frame, never in front of it.
+  // start() does not throw: a build that cannot initialise ads runs with them
+  // off instead of taking the app down.
+  unawaited(AdsInit.start());
+  runApp(const App());
+}
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -94,6 +105,9 @@ class _HomeState extends State<Home> {
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
+        // Collapses to nothing until an ad has loaded, so a build with ads off,
+        // unfilled or unconfigured leaves no empty box behind.
+        bottomNavigationBar: const BannerAdBar(),
         appBar: AppBar(
           // Large accessibility text used to push the toolbar wider than a
           // small phone, clipping the app name. Shrink it instead.
