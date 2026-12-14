@@ -85,6 +85,7 @@ def main():
                   unverified=0)
     by_collection = {}
     missing, key_missing = [], []
+    distractor_bad = []
     for item in hadith_items:
         entry = texts.get(item['id'])
         if not entry:
@@ -106,6 +107,13 @@ def main():
             coll, dict(defended=0, identity=0, wording=0, summary=0,
                        miscited=0, derived=0, unclassified=0))
         key = core(item['options'][item['answer']])
+        # A distractor sentence claims the matn does not mention the option it
+        # rules out. Check that claim against the same stored text, so the
+        # sentence cannot drift away from the report it describes.
+        for named in re.findall(r'ولا (.+?) لأن النص لم يذكره', item['why']):
+            nw = [w for w in norm(named).split() if len(w) >= 3]
+            if not nw or any(w in norm(entry['text']).split() for w in nw):
+                distractor_bad.append(item['id'])
         if contains(entry['text'], key):
             counts['defended'] += 1
             row['defended'] += 1
@@ -163,6 +171,9 @@ def main():
           f"miscited {counts['miscited']}   derived {counts['derived']}   "
           f"unclassified {counts['unclassified']}   missing {counts['missing']}   "
           f"unverified {counts['unverified']}   mushaf {counts['no_ref']}")
+    if distractor_bad:
+        print('\ndistractor sentence not supported by the stored matn: '
+              + ', '.join(sorted(set(distractor_bad))))
     print('\nby collection:')
     print(f"  {'':10} {'defended':>8} {'identity':>8} {'wording':>7} "
           f"{'summary':>7} {'miscited':>8} {'derived':>7} {'unclass':>7}")
@@ -178,7 +189,7 @@ def main():
         print(f'\nstored text does not contain the key ({len(key_missing)}):')
         for row in key_missing[:args.examples]:
             print(f'  {row[0]}: {row[1]}:{row[2]}  key «{row[3]}»')
-    return 0
+    return 1 if distractor_bad else 0
 
 
 if __name__ == '__main__':

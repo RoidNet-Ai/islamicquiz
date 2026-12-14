@@ -282,6 +282,7 @@ def main():
     counts = {}
     undefended = {}
     premise_bad = []
+    distractor_claims_bad = []
     for item in bank:
         cat = item['cat']
         counts.setdefault(cat, dict(defended=0, inflected=0, location=0,
@@ -345,6 +346,14 @@ def main():
             for r in runs:
                 if r not in ntext:
                     premise_ok = False
+        # A distractor sentence is a factual claim about the cited text: that it
+        # names the key and not the option being ruled out. Check it the same
+        # way the key is checked, so the sentence cannot drift away from the
+        # text it describes.
+        for named in re.findall(r'ولا (.+?) لأن النص لم يذكره', item['why']):
+            nw = [w for w in norm(named).split() if len(w) >= 3]
+            if not nw or any(w in ntext.split() for w in nw):
+                distractor_claims_bad.append(item['id'])
         if not premise_ok:
             counts[cat]['premise_missing'] += 1
             premise_bad.append(item['id'])
@@ -414,6 +423,9 @@ def main():
           f"{total['undefended']:>11} {total['no_verse']:>9} "
           f"{total['premise_missing']:>9}")
 
+    if distractor_claims_bad:
+        print('\ndistractor sentence not supported by the cited text: '
+              + ', '.join(sorted(set(distractor_claims_bad))))
     if premise_bad:
         print('\npremise not contained in the cited text: '
               + ', '.join(premise_bad))
@@ -429,7 +441,7 @@ def main():
     # Premise containment is an assertion, not a column: an item that shows a
     # quotation its own cited text does not contain is asking about something
     # that is not there, and the run fails rather than reporting a count.
-    return 1 if premise_bad else 0
+    return 1 if (premise_bad or distractor_claims_bad) else 0
 
 
 if __name__ == '__main__':

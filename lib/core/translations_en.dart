@@ -546,7 +546,7 @@ const translationsEn = <String, QEn>{
       'Arafah',
     ],
     2,
-    'Anas ibn Malik named the mountain the Prophet ﷺ said that of: Uhud.',
+    'Anas ibn Malik named the mountain the Prophet ﷺ said that of: Uhud. nor Al-Nur, which the text does not mention, nor Thawr, which the text does not mention, nor Arafah, which the text does not mention; the text names only Uhud.',
     provenance: 'hadith',
   ),
   'si15_h1': QEn(
@@ -570,7 +570,7 @@ const translationsEn = <String, QEn>{
       'Khosrow',
     ],
     1,
-    'The report mentions that the Prophet ﷺ announced the death of al-Najashi and prayed over him.',
+    'The report mentions that the Prophet ﷺ announced the death of al-Najashi and prayed over him. nor Heraclius, which the text does not mention, nor Al-Muqawqis, which the text does not mention, nor Khosrow, which the text does not mention; the text names only Al-Najashi.',
     provenance: 'hadith',
   ),
   'si17_m3': QEn(
@@ -618,7 +618,7 @@ const translationsEn = <String, QEn>{
       'Tuesday',
     ],
     0,
-    'When the Prophet ﷺ was asked about fasting on Monday, he said it is the day he was born.',
+    'When the Prophet ﷺ was asked about fasting on Monday, he said it is the day he was born. nor Friday, which the text does not mention, nor Sunday, which the text does not mention, nor Tuesday, which the text does not mention; the text names only Monday.',
     provenance: 'hadith',
   ),
   'si41_m2': QEn(
@@ -750,7 +750,7 @@ const translationsEn = <String, QEn>{
       'Leave before me',
     ],
     1,
-    'The verse states his words ﷺ to his companion, as shown above. His companion in the cave was Abu Bakr al-Siddiq, may Allah be pleased with him, as in the report of the migration in the two Sahihs.',
+    'The verse states his words ﷺ to his companion, as shown above. His companion in the cave was Abu Bakr al-Siddiq, may Allah be pleased with him, as in the report of the migration in the two Sahihs. nor Do not tell anyone where we are, which the text does not mention, nor Wait for me until I leave, which the text does not mention, nor Leave before me, which the text does not mention; the text names only Do not grieve, Allah is with us.',
     provenance: 'verse',
   ),
   'si7_p2': QEn(
@@ -834,7 +834,7 @@ const translationsEn = <String, QEn>{
       'A long punishment',
     ],
     1,
-    'The surah gives glad tidings of the victory of Allah and the conquest, then mentions people entering the religion of Allah in multitudes. Most commentators hold the conquest to be the conquest of Makkah.',
+    'The surah gives glad tidings of the victory of Allah and the conquest, then mentions people entering the religion of Allah in multitudes. Most commentators hold the conquest to be the conquest of Makkah. nor The defeat of the Muslims, which the text does not mention, nor Their leaving Makkah, which the text does not mention, nor A long punishment, which the text does not mention; the text names only The victory of Allah and the conquest.',
     provenance: 'verse',
   ),
   'si7_p9': QEn(
@@ -930,7 +930,7 @@ const translationsEn = <String, QEn>{
       'The desert Arabs',
     ],
     1,
-    'The verse mentions the expulsion of those who disbelieved among the People of the Book from their homes, at the beginning of al-Hashr.',
+    'The verse mentions the expulsion of those who disbelieved among the People of the Book from their homes, at the beginning of al-Hashr. nor The hypocrites, which the text does not mention, nor The polytheists of Makkah, which the text does not mention, nor The desert Arabs, which the text does not mention; the text names only Those who disbelieved among the People of the Book.',
     provenance: 'verse',
   ),
   'si7_q7': QEn(
@@ -978,7 +978,7 @@ const translationsEn = <String, QEn>{
       'The report of the slander',
     ],
     3,
-    'The passage belongs to the report of the slander, which al-Bukhari narrates in his commentary on Surat an-Nur: it came down about those who spoke of Aisha, and Allah declared her innocent.',
+    'The passage belongs to the report of the slander, which al-Bukhari narrates in his commentary on Surat an-Nur: it came down about those who spoke of Aisha, and Allah declared her innocent. nor The spoils of Badr, which the text does not mention, nor The treaty of Hudaybiyyah, which the text does not mention, nor The conquest of Khaybar, which the text does not mention; the text names only The report of the slander.',
     provenance: 'hadith',
   ),
   'si7_q11': QEn(
@@ -1050,7 +1050,7 @@ const translationsEn = <String, QEn>{
       'Pardon them',
     ],
     0,
-    'After giving al-Kawthar, Allah commanded him to pray and sacrifice.',
+    'After giving al-Kawthar, Allah commanded him to pray and sacrifice. nor Be patient with what they say, which the text does not mention, nor Glorify your Lord, which the text does not mention, nor Pardon them, which the text does not mention; the text names only Pray to your Lord and sacrifice.',
     provenance: 'verse',
   ),
   'si7_q17': QEn(
@@ -1074,7 +1074,7 @@ const translationsEn = <String, QEn>{
       'Dawud',
     ],
     2,
-    'The verse mentions Isa giving glad tidings of a messenger to come after him whose name is Ahmad.',
+    'The verse mentions Isa giving glad tidings of a messenger to come after him whose name is Ahmad. nor Yahya, which the text does not mention, nor Musa, which the text does not mention, nor Dawud, which the text does not mention; the text names only Ahmad.',
     provenance: 'verse',
   ),
   'si7_q19': QEn(
@@ -1098,7 +1098,7 @@ const translationsEn = <String, QEn>{
       'A master who mixes with no one',
     ],
     0,
-    'The verse makes the messenger of Allah ﷺ a good example for those who hope in Allah and the Last Day.',
+    'The verse makes the messenger of Allah ﷺ a good example for those who hope in Allah and the Last Day. nor A near angel, which the text does not mention, nor A warner who gives no glad tidings, which the text does not mention, nor A master who mixes with no one, which the text does not mention; the text names only A good example.',
     provenance: 'verse',
   ),
   'si7_q21': QEn(
@@ -1218,7 +1218,7 @@ const translationsEn = <String, QEn>{
       'A book to be recited',
     ],
     2,
-    'The verse mentions sending a messenger as a witness over people, as a messenger was sent to Pharaoh.',
+    'The verse mentions sending a messenger as a witness over people, as a messenger was sent to Pharaoh. nor A noble angel, which the text does not mention, nor A warner from the jinn, which the text does not mention, nor A book to be recited, which the text does not mention; the text names only A messenger as a witness.',
     provenance: 'verse',
   ),
   'si7_q31': QEn(
@@ -1266,7 +1266,7 @@ const translationsEn = <String, QEn>{
       'The people of Madinah',
     ],
     2,
-    'The verse makes the pledge to the Prophet ﷺ a pledge to Allah, and His hand is above their hands.',
+    'The verse makes the pledge to the Prophet ﷺ a pledge to Allah, and His hand is above their hands. nor The Prophet alone, which the text does not mention, nor His successors, which the text does not mention, nor The people of Madinah, which the text does not mention; the text names only Allah.',
     provenance: 'verse',
   ),
   'si7_q35': QEn(
@@ -1314,7 +1314,7 @@ const translationsEn = <String, QEn>{
       'With guidance and the religion of truth',
     ],
     3,
-    'The verse mentions sending the messenger with guidance and the religion of truth, to make it prevail over all religion.',
+    'The verse mentions sending the messenger with guidance and the religion of truth, to make it prevail over all religion. nor With wealth and children, which the text does not mention, nor With strength and authority, which the text does not mention, nor With wisdom and poetry, which the text does not mention; the text names only With guidance and the religion of truth.',
     provenance: 'verse',
   ),
   'si7_q39': QEn(
@@ -1338,7 +1338,7 @@ const translationsEn = <String, QEn>{
       'From the prophets',
     ],
     3,
-    'The verse mentions taking the covenant from all the prophets.',
+    'The verse mentions taking the covenant from all the prophets. nor From the angels, which the text does not mention, nor From the Companions, which the text does not mention, nor From the Successors, which the text does not mention; the text names only From the prophets.',
     provenance: 'verse',
   ),
   'si7_r1': QEn(
@@ -1374,7 +1374,7 @@ const translationsEn = <String, QEn>{
       'The People of the Book',
     ],
     0,
-    'The verse mentions that Allah and His angels send blessings upon the Prophet, then commands the believers to send blessings and peace upon him.',
+    'The verse mentions that Allah and His angels send blessings upon the Prophet, then commands the believers to send blessings and peace upon him. nor The prophets alone, which the text does not mention, nor The Companions alone, which the text does not mention, nor The People of the Book, which the text does not mention; the text names only Allah and His angels.',
     provenance: 'verse',
   ),
   'si7_r4': QEn(
@@ -1410,7 +1410,7 @@ const translationsEn = <String, QEn>{
       'A wind',
     ],
     3,
-    'The verse mentions soldiers that came, and that Allah sent against them a wind and soldiers you did not see.',
+    'The verse mentions soldiers that came, and that Allah sent against them a wind and soldiers you did not see. nor Rain, which the text does not mention, nor Thunder, which the text does not mention, nor Snow, which the text does not mention; the text names only A wind.',
     provenance: 'verse',
   ),
   'si7_r7': QEn(
@@ -1578,7 +1578,7 @@ const translationsEn = <String, QEn>{
       'For the desert Arabs',
     ],
     1,
-    'The verse makes clear that the fay is for the poor migrants who were driven from their homes.',
+    'The verse makes clear that the fay is for the poor migrants who were driven from their homes. nor For the rich of Quraysh, which the text does not mention, nor For the hypocrites, which the text does not mention, nor For the desert Arabs, which the text does not mention; the text names only For the poor migrants.',
     provenance: 'verse',
   ),
   'si7_r21': QEn(
@@ -1662,7 +1662,7 @@ const translationsEn = <String, QEn>{
       'Righteous offspring',
     ],
     1,
-    'The verse mentions that upon the patient are blessings from their Lord and mercy, and that they are the guided.',
+    'The verse mentions that upon the patient are blessings from their Lord and mercy, and that they are the guided. nor Much wealth, which the text does not mention, nor A vast kingdom, which the text does not mention, nor Righteous offspring, which the text does not mention; the text names only Blessings from their Lord and mercy.',
     provenance: 'verse',
   ),
   'si7_r28': QEn(
@@ -1818,7 +1818,7 @@ const translationsEn = <String, QEn>{
       'The tongues of the believers',
     ],
     1,
-    'The verse mentions that Allah heals the breasts of a believing people and removes the rage of their hearts.',
+    'The verse mentions that Allah heals the breasts of a believing people and removes the rage of their hearts. nor The bodies of the believers, which the text does not mention, nor The wealth of the believers, which the text does not mention, nor The tongues of the believers, which the text does not mention; the text names only The breasts of a believing people.',
     provenance: 'verse',
   ),
   'si7_s1': QEn(
@@ -2010,7 +2010,7 @@ const translationsEn = <String, QEn>{
       'The People of the Book',
     ],
     1,
-    'The verse mentions the excuse of those among the desert Arabs who stayed behind from going out with the Prophet ﷺ.',
+    'The verse mentions the excuse of those among the desert Arabs who stayed behind from going out with the Prophet ﷺ. nor The migrants, which the text does not mention, nor The helpers, which the text does not mention, nor The People of the Book, which the text does not mention; the text names only Those who stayed behind among the desert Arabs.',
     provenance: 'verse',
   ),
   'si7_s17': QEn(
@@ -2034,7 +2034,7 @@ const translationsEn = <String, QEn>{
       'Tranquillity',
     ],
     0,
-    'The verse mentions the zealotry of ignorance in the hearts of those who disbelieved, and that Allah sent down His tranquillity upon His messenger.',
+    'The verse mentions the zealotry of ignorance in the hearts of those who disbelieved, and that Allah sent down His tranquillity upon His messenger. nor Mercy, which the text does not mention, nor Fear, which the text does not mention, nor Tranquillity, which the text does not mention; the text names only Zealotry.',
     provenance: 'verse',
   ),
   'si7_s19': QEn(
@@ -2226,7 +2226,7 @@ const translationsEn = <String, QEn>{
       'Strive',
     ],
     2,
-    'The surah opens with the command to recite in the name of Allah.',
+    'The surah opens with the command to recite in the name of Allah. nor Prostrate, which the text does not mention, nor Warn, which the text does not mention, nor Strive, which the text does not mention; the text names only Recite.',
     provenance: 'verse',
   ),
   'si7_s35': QEn(
@@ -2286,7 +2286,7 @@ const translationsEn = <String, QEn>{
       'Seventeen',
     ],
     2,
-    'The verse states this in the passage shown above (69:17).',
+    'The verse states this in the passage shown above (69:17). nor Ten thousand, which the text does not mention, nor Four only, which the text does not mention, nor Seventeen, which the text does not mention; the text names only Eight.',
     provenance: 'verse',
   ),
   'aq52_h2': QEn(
@@ -2322,7 +2322,7 @@ const translationsEn = <String, QEn>{
       'The God-fearing',
     ],
     1,
-    'The verse states this in the passage shown above (44:43-44).',
+    'The verse states this in the passage shown above (44:43-44). nor The righteous, which the text does not mention, nor The believer, which the text does not mention, nor The God-fearing, which the text does not mention; the text names only The sinful.',
     provenance: 'verse',
   ),
   'aq42_e1': QEn(
@@ -2346,7 +2346,7 @@ const translationsEn = <String, QEn>{
       'Peace',
     ],
     3,
-    'The verse states this in the passage shown above (10:10).',
+    'The verse states this in the passage shown above (10:10). nor Glorification, which the text does not mention, nor Praise, which the text does not mention, nor Magnification, which the text does not mention; the text names only Peace.',
     provenance: 'verse',
   ),
   'aq50_e1': QEn(
@@ -2370,7 +2370,7 @@ const translationsEn = <String, QEn>{
       'Muhammad',
     ],
     1,
-    'The verse states this in the passage shown above (61:6).',
+    'The verse states this in the passage shown above (61:6). nor Al-Hashir, which the text does not mention, nor Qutham, which the text does not mention, nor Muhammad, which the text does not mention; the text names only Ahmad.',
     provenance: 'verse',
   ),
   'aq52_e3': QEn(
@@ -2394,7 +2394,7 @@ const translationsEn = <String, QEn>{
       'The extended bridge',
     ],
     1,
-    'The verse states this in the passage shown above (7:46).',
+    'The verse states this in the passage shown above (7:46). nor The barzakh after death, which the text does not mention, nor The Prophet\'s pool al-Kawthar, which the text does not mention, nor The extended bridge, which the text does not mention; the text names only Al-Araf.',
     provenance: 'verse',
   ),
   'aq16_e2': QEn(
@@ -2418,7 +2418,7 @@ const translationsEn = <String, QEn>{
       'Munkar and Nakir',
     ],
     1,
-    'The verse names him the angel of death, as shown above (32:11).',
+    'The verse names him the angel of death, as shown above (32:11). nor Ridwan, the great keeper of Paradise, which the text does not mention, nor Malik, the keeper of the Fire, which the text does not mention, nor Munkar and Nakir, which the text does not mention; the text names only The angel of death.',
     provenance: 'verse',
   ),
   'aq43_h1': QEn(
@@ -2430,7 +2430,7 @@ const translationsEn = <String, QEn>{
       'May it be pleasant and wholesome',
     ],
     2,
-    'Surat az-Zumar gives the greeting of the keepers of Paradise to the God-fearing, as shown above (39:73).',
+    'Surat az-Zumar gives the greeting of the keepers of Paradise to the God-fearing, as shown above (39:73). nor Welcome, believers, which the text does not mention, nor Greetings, righteous, which the text does not mention, nor May it be pleasant and wholesome, which the text does not mention; the text names only Peace be upon you, you have been good.',
     provenance: 'verse',
   ),
   'aq16_m2': QEn(
@@ -2538,7 +2538,7 @@ const translationsEn = <String, QEn>{
       'Pearls',
     ],
     0,
-    'The verse states this in the passage shown above (55:58).',
+    'The verse states this in the passage shown above (55:58). nor Hidden pearls, precious, which the text does not mention, nor The sheltered fair ones, which the text does not mention, nor Pearls, which the text does not mention; the text names only Rubies and coral.',
     provenance: 'verse',
   ),
   'aq12_e3': QEn(
@@ -2550,7 +2550,7 @@ const translationsEn = <String, QEn>{
       'Ridwan',
     ],
     1,
-    'The verse states that they called out to Malik and asked him to have his Lord finish them.',
+    'The verse states that they called out to Malik and asked him to have his Lord finish them. nor Mikail, which the text does not mention, nor Israfil, which the text does not mention, nor Ridwan, which the text does not mention; the text names only Malik.',
     provenance: 'verse',
   ),
   'aq15_h1': QEn(
@@ -2634,7 +2634,7 @@ const translationsEn = <String, QEn>{
       'Al-Qahir, the Overpowering',
     ],
     0,
-    'The verse states this in the passage shown above, and the Provider is the one who gives provision to His creation.',
+    'The verse states this in the passage shown above, and the Provider is the one who gives provision to His creation. nor Al-Ghaffar, the Forgiving, which the text does not mention, nor Al-Baith, the Raiser, which the text does not mention, nor Al-Qahir, the Overpowering, which the text does not mention; the text names only Ar-Razzaq, the Provider.',
     provenance: 'verse',
   ),
   'aq42_m1': QEn(
@@ -2790,7 +2790,7 @@ const translationsEn = <String, QEn>{
       'The friend',
     ],
     1,
-    'The Prophet ﷺ put the mother first three times in his answer to the one asking who is most entitled to good companionship, then mentioned the father.',
+    'The Prophet ﷺ put the mother first three times in his answer to the one asking who is most entitled to good companionship, then mentioned the father. nor The father, which the text does not mention, nor The brother, which the text does not mention, nor The friend, which the text does not mention; the text names only Your mother.',
     provenance: 'hadith',
   ),
   'ak39_e1': QEn(
@@ -2802,7 +2802,7 @@ const translationsEn = <String, QEn>{
       'Performing the obligations',
     ],
     1,
-    'The Prophet ﷺ advised him to leave anger, and repeated it when the man repeated his question.',
+    'The Prophet ﷺ advised him to leave anger, and repeated it when the man repeated his question. nor Keeping family ties, which the text does not mention, nor Giving much charity, which the text does not mention, nor Performing the obligations, which the text does not mention; the text names only Do not get angry.',
     provenance: 'hadith',
   ),
   'ak39_h1': QEn(
@@ -2874,7 +2874,7 @@ const translationsEn = <String, QEn>{
       'Violence',
     ],
     3,
-    'The hadith sets gentleness against violence in this place.',
+    'The hadith sets gentleness against violence in this place. nor Harshness, which the text does not mention, nor Force, which the text does not mention, nor Severity, which the text does not mention; the text names only Violence.',
     provenance: 'hadith',
   ),
   'ak47_h1': QEn(
@@ -2934,7 +2934,7 @@ const translationsEn = <String, QEn>{
       'Good',
     ],
     2,
-    'The verse states this in the passage shown above (68:4).',
+    'The verse states this in the passage shown above (68:4). nor Noble, which the text does not mention, nor Beautiful, which the text does not mention, nor Good, which the text does not mention; the text names only Great.',
     provenance: 'verse',
   ),
   'ak40_e3': QEn(
@@ -2970,7 +2970,7 @@ const translationsEn = <String, QEn>{
       'Worship',
     ],
     1,
-    'The verse states this in the passage shown above (49:12).',
+    'The verse states this in the passage shown above (49:12). nor Good, which the text does not mention, nor Sheer disbelief, which the text does not mention, nor Worship, which the text does not mention; the text names only Sin.',
     provenance: 'verse',
   ),
   'ak43_m3': QEn(
@@ -3018,7 +3018,7 @@ const translationsEn = <String, QEn>{
       'Vain talk',
     ],
     3,
-    'The verses describe them as turning away from vain talk.',
+    'The verses describe them as turning away from vain talk. nor Argument with the truth, which the text does not mention, nor Much remembrance, which the text does not mention, nor Constant silence, which the text does not mention; the text names only Vain talk.',
     provenance: 'verse',
   ),
   'ak_h5': QEn(
@@ -3114,7 +3114,7 @@ const translationsEn = <String, QEn>{
       'Allah is in his need',
     ],
     3,
-    'The hadith says that whoever is in the need of his brother, Allah is in his need.',
+    'The hadith says that whoever is in the need of his brother, Allah is in his need. nor His rank is raised, which the text does not mention, nor His sin is forgiven, which the text does not mention, nor He has Paradise by His permission, which the text does not mention; the text names only Allah is in his need.',
     provenance: 'hadith',
   ),
   'ak41_m1': QEn(
@@ -3138,7 +3138,7 @@ const translationsEn = <String, QEn>{
       'Pardoning',
     ],
     2,
-    'The hadith says that gentleness adorns what it is in, and that its removal disfigures.',
+    'The hadith says that gentleness adorns what it is in, and that its removal disfigures. nor Patience, which the text does not mention, nor Forbearance, which the text does not mention, nor Pardoning, which the text does not mention; the text names only Gentleness.',
     provenance: 'hadith',
   ),
   'ak14_h2': QEn(
@@ -3270,7 +3270,7 @@ const translationsEn = <String, QEn>{
       'What stirs up dispute',
     ],
     1,
-    'Allah commanded His servants to say that which is best.',
+    'Allah commanded His servants to say that which is best. nor What exposes others, which the text does not mention, nor What shows off, which the text does not mention, nor What stirs up dispute, which the text does not mention; the text names only That which is best.',
     provenance: 'verse',
   ),
   'ak53_e10': QEn(
@@ -3294,7 +3294,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim',
     ],
     0,
-    'The Quran describes Muhammad ﷺ as the Messenger of Allah and the seal of the prophets.',
+    'The Quran describes Muhammad ﷺ as the Messenger of Allah and the seal of the prophets. nor Musa, which the text does not mention, nor Isa, which the text does not mention, nor Ibrahim, which the text does not mention; the text names only Muhammad ﷺ.',
     provenance: 'verse',
   ),
   'an_e3': QEn(
@@ -3306,7 +3306,7 @@ const translationsEn = <String, QEn>{
       'Hud',
     ],
     1,
-    'Allah commanded Nuh to make the ark, and he made it.',
+    'Allah commanded Nuh to make the ark, and he made it. nor Salih, which the text does not mention, nor Lut, which the text does not mention, nor Hud, which the text does not mention; the text names only Nuh.',
     provenance: 'verse',
   ),
   'an_e4': QEn(
@@ -3318,7 +3318,7 @@ const translationsEn = <String, QEn>{
       'Zakariya',
     ],
     2,
-    'The Quran mentions Yunus, then mentions that the fish swallowed him.',
+    'The Quran mentions Yunus, then mentions that the fish swallowed him. nor Yahya, which the text does not mention, nor Ayyub, which the text does not mention, nor Zakariya, which the text does not mention; the text names only Yunus.',
     provenance: 'verse',
   ),
   'an_e6': QEn(
@@ -3342,7 +3342,7 @@ const translationsEn = <String, QEn>{
       'Isa',
     ],
     1,
-    'Surat an-Nisa mentions that Allah spoke to Musa directly.',
+    'Surat an-Nisa mentions that Allah spoke to Musa directly. nor Ibrahim, which the text does not mention, nor Adam, which the text does not mention, nor Isa, which the text does not mention; the text names only Musa.',
     provenance: 'verse',
   ),
   'an_m1': QEn(
@@ -3366,7 +3366,7 @@ const translationsEn = <String, QEn>{
       'Madyan',
     ],
     1,
-    'The Quran mentions the sending of Salih to Thamud, and that the she-camel was a sign for them.',
+    'The Quran mentions the sending of Salih to Thamud, and that the she-camel was a sign for them. nor The Children of Israel, which the text does not mention, nor Ad, which the text does not mention, nor Madyan, which the text does not mention; the text names only Thamud.',
     provenance: 'verse',
   ),
   'an_m3': QEn(
@@ -3426,7 +3426,7 @@ const translationsEn = <String, QEn>{
       'Isa',
     ],
     3,
-    'The two verses speak of Isa ibn Maryam.',
+    'The two verses speak of Isa ibn Maryam. nor Ilyas, which the text does not mention, nor Al-Khidr, which the text does not mention, nor Idris, which the text does not mention; the text names only Isa.',
     provenance: 'verse',
   ),
   'an9_h5': QEn(
@@ -3438,7 +3438,7 @@ const translationsEn = <String, QEn>{
       'A month',
     ],
     2,
-    'After the hamstringing of the she-camel, Salih told his people that they had three days in their homes.',
+    'After the hamstringing of the she-camel, Salih told his people that they had three days in their homes. nor One day, which the text does not mention, nor A week, which the text does not mention, nor A month, which the text does not mention; the text names only Three days.',
     provenance: 'verse',
   ),
   'an13_h1': QEn(
@@ -3450,7 +3450,7 @@ const translationsEn = <String, QEn>{
       'A close friend',
     ],
     3,
-    'The verse mentions that Allah took Ibrahim as a close friend.',
+    'The verse mentions that Allah took Ibrahim as a close friend. nor A truthful one, which the text does not mention, nor A spirit, which the text does not mention, nor One spoken to, which the text does not mention; the text names only A close friend.',
     provenance: 'verse',
   ),
   'an15_h1': QEn(
@@ -3462,7 +3462,7 @@ const translationsEn = <String, QEn>{
       'Seven',
     ],
     0,
-    'The Quran mentions that Allah told Ibrahim to take four of the birds.',
+    'The Quran mentions that Allah told Ibrahim to take four of the birds. nor Three, which the text does not mention, nor Five, which the text does not mention, nor Seven, which the text does not mention; the text names only Four.',
     provenance: 'verse',
   ),
   'an18_e1': QEn(
@@ -3474,7 +3474,7 @@ const translationsEn = <String, QEn>{
       'An iron box',
     ],
     2,
-    'Allah says this in the passage shown above (20:39).',
+    'Allah says this in the passage shown above (20:39). nor A basket of palm leaves, which the text does not mention, nor A wrapped cloth, which the text does not mention, nor An iron box, which the text does not mention; the text names only The chest.',
     provenance: 'verse',
   ),
   'an18_m1': QEn(
@@ -3498,7 +3498,7 @@ const translationsEn = <String, QEn>{
       'The steamer',
     ],
     2,
-    'Allah says this in the passage shown above (11:37).',
+    'Allah says this in the passage shown above (11:37). nor The ship, which the text does not mention, nor The boat, which the text does not mention, nor The steamer, which the text does not mention; the text names only The ark.',
     provenance: 'verse',
   ),
   'an43_e3': QEn(
@@ -3510,7 +3510,7 @@ const translationsEn = <String, QEn>{
       'Yellow, intense in its colour',
     ],
     3,
-    'Allah says this in the passage shown above (2:69).',
+    'Allah says this in the passage shown above (2:69). nor Dark black, which the text does not mention, nor Deep red, which the text does not mention, nor Bright white, which the text does not mention; the text names only Yellow, intense in its colour.',
     provenance: 'verse',
   ),
   'an50_m3': QEn(
@@ -3570,7 +3570,7 @@ const translationsEn = <String, QEn>{
       'Musa',
     ],
     2,
-    'Yusuf forgave his brothers, as shown above (12:92).',
+    'Yusuf forgave his brothers, as shown above (12:92). nor Yaqub, which the text does not mention, nor Harun, which the text does not mention, nor Musa, which the text does not mention; the text names only Yusuf.',
     provenance: 'verse',
   ),
   'an9_e6': QEn(
@@ -3606,7 +3606,7 @@ const translationsEn = <String, QEn>{
       'Sulayman',
     ],
     2,
-    'Ibrahim raised the foundations of the House with Ismail, and they prayed that He accept it from them (2:127).',
+    'Ibrahim raised the foundations of the House with Ismail, and they prayed that He accept it from them (2:127). nor Dhul-Kifl, which the text does not mention, nor Nuh, which the text does not mention, nor Sulayman, which the text does not mention; the text names only Ibrahim.',
     provenance: 'verse',
   ),
   'an13_m1': QEn(
@@ -3618,7 +3618,7 @@ const translationsEn = <String, QEn>{
       'Shuayb',
     ],
     1,
-    'Harun: Musa prayed as shown above (20:29-30).',
+    'Harun: Musa prayed as shown above (20:29-30). nor Talut, which the text does not mention, nor Yusha, which the text does not mention, nor Shuayb, which the text does not mention; the text names only Harun.',
     provenance: 'verse',
   ),
   'an14_e3': QEn(
@@ -3630,7 +3630,7 @@ const translationsEn = <String, QEn>{
       'Nuh',
     ],
     2,
-    'Lut: Allah saved him and his family except his wife, whom He decreed to be among those left behind (15:59-60).',
+    'Lut: Allah saved him and his family except his wife, whom He decreed to be among those left behind (15:59-60). nor Salih, which the text does not mention, nor Hud, which the text does not mention, nor Nuh, which the text does not mention; the text names only Lut.',
     provenance: 'verse',
   ),
   'an14_m2': QEn(
@@ -3726,7 +3726,7 @@ const translationsEn = <String, QEn>{
       'In the cave',
     ],
     1,
-    'Allah says this in the passage shown above (3:39).',
+    'Allah says this in the passage shown above (3:39). nor On Mount Tur, which the text does not mention, nor At the Frequented House, which the text does not mention, nor In the cave, which the text does not mention; the text names only In the prayer niche.',
     provenance: 'verse',
   ),
   'an39_m3': QEn(
@@ -3738,7 +3738,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim',
     ],
     2,
-    'Allah addressed Musa, as shown above (20:41), honouring him.',
+    'Allah addressed Musa, as shown above (20:41), honouring him. nor Dawud, which the text does not mention, nor Isa, which the text does not mention, nor Ibrahim, which the text does not mention; the text names only Musa.',
     provenance: 'verse',
   ),
   'an39_h2': QEn(
@@ -3750,7 +3750,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim',
     ],
     3,
-    'Allah says this in the passage shown above (11:75).',
+    'Allah says this in the passage shown above (11:75). nor Ismail, which the text does not mention, nor Yaqub, which the text does not mention, nor Ayyub, which the text does not mention; the text names only Ibrahim.',
     provenance: 'verse',
   ),
   'an40_e2': QEn(
@@ -3774,7 +3774,7 @@ const translationsEn = <String, QEn>{
       'Yahya',
     ],
     2,
-    'Allah says of Zakariya, as shown above (3:41).',
+    'Allah says of Zakariya, as shown above (3:41). nor Isa, which the text does not mention, nor Ibrahim, which the text does not mention, nor Yahya, which the text does not mention; the text names only Zakariya.',
     provenance: 'verse',
   ),
   'an40_h2': QEn(
@@ -3786,7 +3786,7 @@ const translationsEn = <String, QEn>{
       'Dhul-Kifl',
     ],
     3,
-    'Allah says this in the passage shown above (21:85).',
+    'Allah says this in the passage shown above (21:85). nor Shuayb, which the text does not mention, nor Al-Khidr, which the text does not mention, nor Luqman the wise, which the text does not mention; the text names only Dhul-Kifl.',
     provenance: 'verse',
   ),
   'an41_m3': QEn(
@@ -3798,7 +3798,7 @@ const translationsEn = <String, QEn>{
       'Shuayb',
     ],
     0,
-    'Allah says this in the passage shown above (7:150).',
+    'Allah says this in the passage shown above (7:150). nor Yusha, which the text does not mention, nor Harun, which the text does not mention, nor Shuayb, which the text does not mention; the text names only Musa.',
     provenance: 'verse',
   ),
   'an41_h1': QEn(
@@ -3810,7 +3810,7 @@ const translationsEn = <String, QEn>{
       'Harun',
     ],
     1,
-    'Allah says this in the passage shown above (19:12).',
+    'Allah says this in the passage shown above (19:12). nor Isa, which the text does not mention, nor Musa, which the text does not mention, nor Harun, which the text does not mention; the text names only Yahya.',
     provenance: 'verse',
   ),
   'an41_h2': QEn(
@@ -3822,7 +3822,7 @@ const translationsEn = <String, QEn>{
       'Ismail',
     ],
     2,
-    'Allah says this in the passage shown above (28:7).',
+    'Allah says this in the passage shown above (28:7). nor Isa, which the text does not mention, nor Yahya, which the text does not mention, nor Ismail, which the text does not mention; the text names only Musa.',
     provenance: 'verse',
   ),
   'an42_m2': QEn(
@@ -3834,7 +3834,7 @@ const translationsEn = <String, QEn>{
       'Idris',
     ],
     3,
-    'Allah described Idris, peace be upon him, as truthful and a prophet, and raised him to a high place (19:56-57).',
+    'Allah described Idris, peace be upon him, as truthful and a prophet, and raised him to a high place (19:56-57). nor Zakariya, which the text does not mention, nor Yusuf, which the text does not mention, nor Ismail, which the text does not mention; the text names only Idris.',
     provenance: 'verse',
   ),
   'an42_m3': QEn(
@@ -3858,7 +3858,7 @@ const translationsEn = <String, QEn>{
       'Ilyas',
     ],
     1,
-    'Allah says this in the passage shown above (3:39).',
+    'Allah says this in the passage shown above (3:39). nor Shamun, which the text does not mention, nor Imran, which the text does not mention, nor Ilyas, which the text does not mention; the text names only Zakariya.',
     provenance: 'verse',
   ),
   'an43_h3': QEn(
@@ -3870,7 +3870,7 @@ const translationsEn = <String, QEn>{
       'Jibril',
     ],
     0,
-    'Allah says this in the passage shown above (4:171).',
+    'Allah says this in the passage shown above (4:171). nor Yahya, which the text does not mention, nor Adam, which the text does not mention, nor Jibril, which the text does not mention; the text names only Isa.',
     provenance: 'verse',
   ),
   'an44_m3': QEn(
@@ -3954,7 +3954,7 @@ const translationsEn = <String, QEn>{
       'Iron',
     ],
     3,
-    'Allah says this in the passage shown above (34:10).',
+    'Allah says this in the passage shown above (34:10). nor Lead, which the text does not mention, nor Gold, which the text does not mention, nor Copper, which the text does not mention; the text names only Iron.',
     provenance: 'verse',
   ),
   'an50_h2': QEn(
@@ -3978,7 +3978,7 @@ const translationsEn = <String, QEn>{
       'Yusuf',
     ],
     2,
-    'The verse is in Surat al-Fath (2) and was revealed concerning the Prophet ﷺ.',
+    'The verse is in Surat al-Fath (2) and was revealed concerning the Prophet ﷺ. nor Dawud, which the text does not mention, nor Musa, which the text does not mention, nor Yusuf, which the text does not mention; the text names only Muhammad ﷺ.',
     provenance: 'verse',
   ),
   'an51_h1': QEn(
@@ -4026,7 +4026,7 @@ const translationsEn = <String, QEn>{
       'The staff',
     ],
     2,
-    'The Quran mentions that the she-camel was a sign for Thamud, and that they hamstrung it, so the earthquake seized them.',
+    'The Quran mentions that the she-camel was a sign for Thamud, and that they hamstrung it, so the earthquake seized them. nor The ship, which the text does not mention, nor The bird, which the text does not mention, nor The staff, which the text does not mention; the text names only The she-camel.',
     provenance: 'verse',
   ),
   'an14_h2': QEn(
@@ -4074,7 +4074,7 @@ const translationsEn = <String, QEn>{
       'Nuh',
     ],
     3,
-    'The two verses mention Nuh and what he said when he called on his Lord.',
+    'The two verses mention Nuh and what he said when he called on his Lord. nor Lut, which the text does not mention, nor Hud, which the text does not mention, nor Salih, which the text does not mention; the text names only Nuh.',
     provenance: 'verse',
   ),
   'an39_m2': QEn(
@@ -4086,7 +4086,7 @@ const translationsEn = <String, QEn>{
       'Ayyub',
     ],
     0,
-    'Musa said that after he had watered the two women.',
+    'Musa said that after he had watered the two women. nor Yaqub, which the text does not mention, nor Shuayb, which the text does not mention, nor Ayyub, which the text does not mention; the text names only Musa.',
     provenance: 'verse',
   ),
   'an39_h3': QEn(
@@ -4110,7 +4110,7 @@ const translationsEn = <String, QEn>{
       'Ibrahim',
     ],
     2,
-    'The Quran mentions that Allah subjected the wind to Sulayman, running by his command, gently wherever he aimed.',
+    'The Quran mentions that Allah subjected the wind to Sulayman, running by his command, gently wherever he aimed. nor Shuayb, which the text does not mention, nor Yaqub, which the text does not mention, nor Ibrahim, which the text does not mention; the text names only Sulayman.',
     provenance: 'verse',
   ),
   'an41_e3': QEn(
@@ -4122,7 +4122,7 @@ const translationsEn = <String, QEn>{
       'Sulayman',
     ],
     3,
-    'The verses mention the saying of Sulayman after the throne was brought.',
+    'The verses mention the saying of Sulayman after the throne was brought. nor Yaqub, which the text does not mention, nor Ishaq, which the text does not mention, nor Ibrahim, which the text does not mention; the text names only Sulayman.',
     provenance: 'verse',
   ),
   'an41_h3': QEn(
@@ -4146,7 +4146,7 @@ const translationsEn = <String, QEn>{
       'Nuh',
     ],
     1,
-    'The verses tell of Ibrahim with his people, and mention the star, the moon and the sun.',
+    'The verses tell of Ibrahim with his people, and mention the star, the moon and the sun. nor Ismail, which the text does not mention, nor Musa, which the text does not mention, nor Nuh, which the text does not mention; the text names only Ibrahim.',
     provenance: 'verse',
   ),
   'an42_h2': QEn(
@@ -4170,7 +4170,7 @@ const translationsEn = <String, QEn>{
       'Salih',
     ],
     3,
-    'Surat ash-Shuara mentions Salih and his people Thamud, and that they carve houses out of the mountains.',
+    'Surat ash-Shuara mentions Salih and his people Thamud, and that they carve houses out of the mountains. nor Shuayb, which the text does not mention, nor Lut, which the text does not mention, nor Hud, which the text does not mention; the text names only Salih.',
     provenance: 'verse',
   ),
   'an43_m2': QEn(
@@ -4194,7 +4194,7 @@ const translationsEn = <String, QEn>{
       'Lut',
     ],
     1,
-    'The verses begin by mentioning Ibrahim, then mention that he made the idols into fragments except the largest of them.',
+    'The verses begin by mentioning Ibrahim, then mention that he made the idols into fragments except the largest of them. nor Ismail, which the text does not mention, nor Yaqub, which the text does not mention, nor Lut, which the text does not mention; the text names only Ibrahim.',
     provenance: 'verse',
   ),
   'an45_e3': QEn(
@@ -4278,7 +4278,7 @@ const translationsEn = <String, QEn>{
       'Lut',
     ],
     0,
-    'The verses mention that Shuayb addressed the companions of the thicket, and that they rejected him, so the punishment of the day of the overshadowing seized them.',
+    'The verses mention that Shuayb addressed the companions of the thicket, and that they rejected him, so the punishment of the day of the overshadowing seized them. nor Hud, which the text does not mention, nor Salih, which the text does not mention, nor Lut, which the text does not mention; the text names only Shuayb.',
     provenance: 'verse',
   ),
   'an7_m7': QEn(
@@ -4290,7 +4290,7 @@ const translationsEn = <String, QEn>{
       'Ishaq',
     ],
     1,
-    'The end of Surat al-Ala mentions the pages of Ibrahim and Musa, peace be upon them.',
+    'The end of Surat al-Ala mentions the pages of Ibrahim and Musa, peace be upon them. nor Ismail, which the text does not mention, nor Yaqub, which the text does not mention, nor Ishaq, which the text does not mention; the text names only Ibrahim.',
     provenance: 'verse',
   ),
   'an12_m3': QEn(
@@ -4338,7 +4338,7 @@ const translationsEn = <String, QEn>{
       'Figs and olives',
     ],
     1,
-    'The verse mentions the shading of the cloud and the sending down of manna and quail.',
+    'The verse mentions the shading of the cloud and the sending down of manna and quail. nor Honey and milk, which the text does not mention, nor Lentils and onions, which the text does not mention, nor Figs and olives, which the text does not mention; the text names only Manna and quail.',
     provenance: 'verse',
   ),
   'an15_m3': QEn(
@@ -4458,7 +4458,7 @@ const translationsEn = <String, QEn>{
       'Six',
     ],
     0,
-    'Allah says this in the passage shown above (9:36).',
+    'Allah says this in the passage shown above (9:36). nor Three, which the text does not mention, nor Five, which the text does not mention, nor Six, which the text does not mention; the text names only Four.',
     provenance: 'verse',
   ),
   'fi13_h2': QEn(
@@ -4542,7 +4542,7 @@ const translationsEn = <String, QEn>{
       'Forbidden',
     ],
     3,
-    'The hadith mentions the prohibition of selling wine.',
+    'The hadith mentions the prohibition of selling wine. nor Disliked, which the text does not mention, nor Permitted in non-Muslim lands, which the text does not mention, nor Permitted with conditions, which the text does not mention; the text names only Forbidden.',
     provenance: 'hadith',
   ),
   'fi18_m3': QEn(
@@ -4566,7 +4566,7 @@ const translationsEn = <String, QEn>{
       'Three',
     ],
     1,
-    'Abu Hurayrah mentioned that he said four takbirs in the prayer for the Negus.',
+    'Abu Hurayrah mentioned that he said four takbirs in the prayer for the Negus. nor Seven, which the text does not mention, nor Five, which the text does not mention, nor Three, which the text does not mention; the text names only Four.',
     provenance: 'hadith',
   ),
   'fi40_e2': QEn(
@@ -7175,7 +7175,7 @@ const translationsEn = <String, QEn>{
       'Sha‘bān',
     ],
     2,
-    'The ayah states that the Quran was sent down in the month of Ramadan.',
+    'The ayah states that the Quran was sent down in the month of Ramadan. nor Shawwāl, which the text does not mention, nor Muḥarram, which the text does not mention, nor Sha‘bān, which the text does not mention; the text names only Ramaḍān.',
     provenance: 'verse',
   ),
   'qu_m2': QEn(
@@ -7391,7 +7391,7 @@ const translationsEn = <String, QEn>{
       'Al-Ghāshiyah',
     ],
     0,
-    'Surat Al-A‘la opens with this passage and closes with the scrolls of Ibrahim and Musa.',
+    'Surat Al-A‘la opens with this passage and closes with the scrolls of Ibrahim and Musa. nor Al-Fajr, which the text does not mention, nor Al-Balad, which the text does not mention, nor Al-Ghāshiyah, which the text does not mention; the text names only Al-A‘lā.',
     provenance: 'verse',
   ),
   'qu5_h2': QEn(
@@ -7415,7 +7415,7 @@ const translationsEn = <String, QEn>{
       'At-Taghābun',
     ],
     3,
-    'This passage is in Surat At-Taghabun, ayah 9.',
+    'This passage is in Surat At-Taghabun, ayah 9. nor Al-Munāfiqūn, which the text does not mention, nor Al-Ḥadīd, which the text does not mention, nor Al-Jumuʿah, which the text does not mention; the text names only At-Taghābun.',
     provenance: 'verse',
   ),
   'qu6_e3': QEn(
@@ -7547,7 +7547,7 @@ const translationsEn = <String, QEn>{
       'Heaven',
     ],
     0,
-    'The ayah says Allah created death and life to test which of people is best in deed.',
+    'The ayah says Allah created death and life to test which of people is best in deed. nor Night, which the text does not mention, nor Jinn, which the text does not mention, nor Heaven, which the text does not mention; the text names only Death.',
     provenance: 'verse',
   ),
   'qu18_e2': QEn(
@@ -7583,7 +7583,7 @@ const translationsEn = <String, QEn>{
       'Al-Jinn',
     ],
     1,
-    'Surat Al-Mu’minun, ayah 1.',
+    'Surat Al-Mu’minun, ayah 1. nor Al-Ma‘ārij, which the text does not mention, nor Nūḥ, which the text does not mention, nor Al-Jinn, which the text does not mention; the text names only Al-Mu’minūn.',
     provenance: 'verse',
   ),
   'qu39_m2': QEn(
@@ -7715,7 +7715,7 @@ const translationsEn = <String, QEn>{
       'Al-Ḥashr',
     ],
     1,
-    'Surat Al-Munafiqun opened up the state of hypocrisy and its people in Madinah, ayah 1.',
+    'Surat Al-Munafiqun opened up the state of hypocrisy and its people in Madinah, ayah 1. nor Al-Aḥzāb, which the text does not mention, nor Surat At-Taubah, which the text does not mention, nor Al-Ḥashr, which the text does not mention; the text names only Surat Al-Munāfiqūn.',
     provenance: 'verse',
   ),
   'qu46_e2': QEn(
@@ -8123,7 +8123,7 @@ const translationsEn = <String, QEn>{
       'An-Naḥl',
     ],
     1,
-    'The story is in Surat An-Naml, ayat 18 and 19.',
+    'The story is in Surat An-Naml, ayat 18 and 19. nor Al-An‘ām, which the text does not mention, nor Al-‘Ankabūt, which the text does not mention, nor An-Naḥl, which the text does not mention; the text names only An-Naml.',
     provenance: 'verse',
   ),
   'qu16_m3': QEn(
@@ -8147,7 +8147,7 @@ const translationsEn = <String, QEn>{
       'That they were created from light',
     ],
     0,
-    'The surah opens by mentioning that a group of jinn listened to the recitation.',
+    'The surah opens by mentioning that a group of jinn listened to the recitation. nor That they all believed, which the text does not mention, nor That they do not hear the Quran, which the text does not mention, nor That they were created from light, which the text does not mention; the text names only That a group of jinn listened.',
     provenance: 'verse',
   ),
   'qu17_e3': QEn(
