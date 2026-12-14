@@ -137,6 +137,28 @@ corpus and fails when the locator disagrees, and each generated question carries
 a proof of both its prompt verse and its answer verse. Nothing here replaces
 reading the verse against the prompt, the answer and the explanation.
 
+## What reading found that the gates could not, and the reverse
+
+Reading all 547 items by hand found three things no gate here could see. An item
+can quote a verse exactly, key a word that is in that verse, and still ask
+something the verse does not settle: si7_q10 cited a verse for the story of the
+slander, and that verse does not name the incident, so the item now cites the
+hadith that tells it. A count written in words can be wrong while every
+quotation is right: qu14_h1 asked how often the name أحمد appears in the Quran
+and now answers with the number it counted. And a note about an item is not
+evidence about the item: three items labelled miscited turned out to be sound
+and the labels were wrong, and eight items spelled surah 78 as النبأ where the
+app's own text has النبإ, which no surah-name test could catch because the older
+one folded alef forms on purpose. In the other direction, the gates hold what a
+read cannot keep holding: premise containment, so a stem quoting a passage its
+cited text does not contain fails on every push; the distractor sentences,
+checked against the same text that defends the key; a locator that matches only
+itself, with each item's digest pinned so a changed item fails until someone
+re-verifies it; the relations inside all 589 generated items, which nobody can
+read on every change and the corpus can; and the surah spelling, which no longer
+folds anything. The pass is why those guards exist, and the guards are why the
+pass only has to happen once.
+
 ## Running them
 
 ```
