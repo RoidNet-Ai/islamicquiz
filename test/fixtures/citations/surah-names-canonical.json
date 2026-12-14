@@ -1,16 +1,10 @@
 {
- "_comment": "The surah names in two conventions, each with the source it came from. «bank» is the form the app and the question bank use, taken from the Quran.com chapters API. «mushaf_heading» is the heading as the King Fahd Madinah Mushaf prints it, from hafsData_v18.json (sha256 5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140). They differ for 7 surahs, and the differences are conventions rather than typos: a dropped hamza seat (14, 76, 84), a madda on a muqatta'at name (36, 38, 50), and a final alef maqsura where the bank has a yā' (42). test/surah_name_spelling_test.dart holds the bank to the «bank» form exactly; it never folds alef forms, which is how eight items once wrote «النبأ» for «النبإ» without any guard noticing.",
+ "_comment": "The surah names in two conventions, each with the source it came from. «bank» is the form the app displays and the question bank writes: the plain modern spelling, hamza where the word requires one, no diacritics, alef maqsura where that is standard, taken from the Quran.com chapters API. «mushaf_heading» is the heading as the King Fahd Madinah Mushaf prints it, kept for reference and never displayed, because full Uthmani rasm is not something a launcher or an option button should carry. Only surah 42 still differs after diacritics are removed - الشورى against الشُّوري, a final alef maqsura against a yā' - and that difference is a convention of the printed rasm, not a typo. test/surah_name_spelling_test.dart holds every source line and option to the «bank» form exactly and never folds alef forms, which is how eight items once wrote «النبأ» for «النبإ» with no guard noticing.",
  "_sources": {
   "bank": "Quran.com chapters API",
   "mushaf_heading": "King Fahd Madinah Mushaf, hafsData_v18.json sora_name_ar, sha256 5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140"
  },
  "_differences": [
-  {
-   "surah": "14",
-   "bank": "ابراهيم",
-   "mushaf_heading": "إبراهِيم",
-   "kind": "hamza seat dropped in the bank form"
-  },
   {
    "surah": "36",
    "bank": "يس",
@@ -34,18 +28,6 @@
    "bank": "ق",
    "mushaf_heading": "قٓ",
    "kind": "madda on a muqatta'at name"
-  },
-  {
-   "surah": "76",
-   "bank": "الانسان",
-   "mushaf_heading": "الإنسَان",
-   "kind": "hamza seat dropped in the bank form"
-  },
-  {
-   "surah": "84",
-   "bank": "الإنشقاق",
-   "mushaf_heading": "الانشِقَاق",
-   "kind": "hamza seat dropped in the bank form"
   }
  ],
  "surahs": {
@@ -102,7 +84,7 @@
    "mushaf_heading": "الرَّعد"
   },
   "14": {
-   "bank": "ابراهيم",
+   "bank": "إبراهيم",
    "mushaf_heading": "إبراهِيم"
   },
   "15": {
@@ -350,7 +332,7 @@
    "mushaf_heading": "القِيَامة"
   },
   "76": {
-   "bank": "الانسان",
+   "bank": "الإنسان",
    "mushaf_heading": "الإنسَان"
   },
   "77": {
@@ -382,7 +364,7 @@
    "mushaf_heading": "المُطَففين"
   },
   "84": {
-   "bank": "الإنشقاق",
+   "bank": "الانشقاق",
    "mushaf_heading": "الانشِقَاق"
   },
   "85": {
