@@ -1,0 +1,4 @@
+/* The name under the icon, in Arabic. Matches the app's own Arabic name
+   (strings.dart app_name); the English default stays in Info.plist. */
+"CFBundleDisplayName" = "أسئلة دينية";
+"CFBundleName" = "أسئلة دينية";
