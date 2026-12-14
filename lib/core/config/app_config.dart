@@ -3,7 +3,7 @@ class AppConfig {
   AppConfig._();
 
   static const String appNameEn = 'Islamic Quiz';
-  static const String appNameAr = 'Islamic Quiz';
+  static const String appNameAr = 'أسئلة دينية';
 
   // Standard RoidNet settings/contact config (skills: roidnet-standards)
   static const String packageName = 'com.roidnet.islamicquiz';

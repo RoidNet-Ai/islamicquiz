@@ -12,3 +12,5 @@ Features:
 • Arabic and English interface
 
 Every question is checked against its cited source before it ships.
+
+Contains ads (Google AdMob).

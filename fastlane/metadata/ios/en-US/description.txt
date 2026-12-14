@@ -1,0 +1,16 @@
+Islamic Quiz: Daily Challenge
+
+Test your Islamic knowledge with questions written for this app, each with a clear explanation.
+
+Features:
+• Six categories: Prophets, Quran, Sira (the Prophet's biography), Fiqh, Aqida and Manners
+• Every question comes with an explanation so you learn as you play
+• Every question shows the source it is checked against
+• Daily challenge: ten new questions every day from all categories
+• Duel mode: pass-and-play with a friend on the same device
+• Works fully offline
+• Arabic and English interface
+
+Every question is checked against its cited source before it ships.
+
+Contains ads (Google AdMob).
