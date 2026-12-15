@@ -1,7 +1,7 @@
 # Store upload tooling (islamicquiz)
 
 Ported 2026-12-15 from RoidNet-Ai/ekpssprep, adapted to
-`com.roidnet.islamicquiz` / ASC version `1.0`. Every mutating step is a
+`com.roidnet.islamicquiz` / ASC version `1.0.0` (aligned from 1.0 via asc_version_align.yml so it matches pubspec/IPA). Every mutating step is a
 separate explicit dispatch; nothing chains into submission by itself.
 
 ## Google Play
@@ -22,7 +22,7 @@ language; the script refuses rather than truncating.
 | Workflow | What it does |
 |---|---|
 | `ios-build.yml` | macos signed IPA artifact. Shared distribution cert from org secrets; App Store profile fetched/created from ASC by `tools/ios/asc_fetch_profile.py` (no `PROFILE_B64` in this repo; if set, it wins). RevenueCat iOS key injected as in `release_apk.yml`. |
-| `ios_publish.yml` | `tools/ios/asc_publish.py`: syncs `fastlane/metadata/ios` (incl. privacy URL), uploads the IPA, waits for VALID, attaches it to the target version (default `1.0`), keeps `releaseType=MANUAL`. **Never submits.** `dry_run` defaults true. Screenshots stay with `store_art.yml`. |
+| `ios_publish.yml` | `tools/ios/asc_publish.py`: syncs `fastlane/metadata/ios` (incl. privacy URL), uploads the IPA, waits for VALID, attaches it to the target version (default `1.0.0`), keeps `releaseType=MANUAL`. **Never submits.** `dry_run` defaults true. Screenshots stay with `store_art.yml`. |
 | `asc_submit.yml` mode=inspect/submit | `tools/ios/asc_submit.py`: combined review submission (version + 4 subscriptions + 2 IAPs + subscription group). Inspect prints items + blockers read-only; submit refuses while blockers exist (no VALID build, privacy URL mismatch, screenshot set < 10/10 COMPLETE). |
 | `asc_metadata.yml` mode=inspect/apply | Privacy URL (`https://roidnet.com/links/app-privacy.html`) per appInfo locale + Terms/Privacy footer in descriptions. Inspect is read-only. |
 | `store_art.yml` sets=all\|iphone\|ipad | Screenshot replacement incl. iPad `APP_IPAD_PRO_3GEN_129` from `fastlane/screenshots/<locale>/designed-ipad-2048x2732/` (2048x2732, numbered PNGs). A set with no local art is skipped, never emptied. |

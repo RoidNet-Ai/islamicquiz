@@ -2,7 +2,7 @@
 """Inspect or submit the combined Apple review submission for islamicquiz.
 
 Ported from RoidNet-Ai/ekpssprep. One reviewSubmission carrying, together:
-the appStoreVersion (default 1.0), every subscriptionVersion, the
+the appStoreVersion (default 1.0.0), every subscriptionVersion, the
 subscriptionGroupVersion, and every inAppPurchaseVersion that is
 READY_TO_SUBMIT / PREPARE_FOR_SUBMISSION (here: 4 subscriptions + 2
 one-time IAPs + the group, when all are ready).
@@ -35,7 +35,7 @@ import requests
 API = "https://api.appstoreconnect.apple.com"
 PRIVACY_URL = "https://roidnet.com/links/app-privacy.html"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "inspect"
-VERSION = sys.argv[2] if len(sys.argv) > 2 else "1.0"
+VERSION = sys.argv[2] if len(sys.argv) > 2 else "1.0.0"
 BUNDLE = os.environ.get("BUNDLE_ID", "com.roidnet.islamicquiz")
 
 _tok = None
