@@ -112,13 +112,13 @@ except Exception:
 for node in root.iter('node'):
     if node.get('clickable') != 'true':
         continue
-    if not (node.get('text') or '').strip():
+    if not ((node.get('text') or '') + (node.get('content-desc') or '')).strip():
         continue
     m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
     if not m:
         continue
     y = (int(m.group(2)) + int(m.group(4))) // 2
-    if y < 900 or y > 2000:
+    if y < 700 or y > 2200:
         continue
     print((int(m.group(1)) + int(m.group(3))) // 2, y)
     break
@@ -162,17 +162,34 @@ tapw 'Next|Continue|التالي' 50 92 6
 wait_node 'Question|Correct answer|الإجابة' 45 || true
 shot 06-next; dump_ui 06
 
-# 3. Daily review.
+# 3. The overflow menu, which is where this app keeps its other three screens.
 adb shell input keyevent 4 || true; sleep 3
 adb shell input keyevent 4 || true; sleep 3
+wait_node 'Learn and review|Start a round|تعلّم' 60 || true
+tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
+wait_node 'Daily|Settings|Guide|Duel' 45 || true
+shot 07-menu; dump_ui 07
+
 tapw 'Daily|Daily review|Ten questions' 50 70 8
-shot 07-daily; dump_ui 07
+wait_node 'Daily|review|Learn and review' 45 || true
+shot 08-daily; dump_ui 08
 adb shell input keyevent 4 || true; sleep 3
 
-# 4. Settings, reached from the hub's own icon.
+tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
+tapw 'Duel|Challenge' 50 62 8
+wait_node 'Duel|duel|Challenge|correct' 45 || true
+shot 09-duel; dump_ui 09
 adb shell input keyevent 4 || true; sleep 3
-tapw 'Settings|الإعدادات' 92 6 6
+
+tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
+tapw 'Guide|guides' 50 68 8
+wait_node 'Guide|guide|Learn|المرشد' 45 || true
+shot 10-guide; dump_ui 10
+adb shell input keyevent 4 || true; sleep 3
+
+tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
+tapw 'Settings|الإعدادات' 50 74 8
 wait_node 'Language|Appearance|Daily reminder|اللغة|المظهر' 45 || true
-shot 08-settings; dump_ui 08
+shot 11-settings; dump_ui 11
 
 ls -la "$out"
