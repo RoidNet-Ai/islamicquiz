@@ -21,7 +21,13 @@ def candidates():
     # selecting anything, rather than tapping a guessed screen coordinate.
     adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
     data = adb('exec-out', 'cat', REMOTE_TREE, timeout=4)
-    return list(ElementTree.fromstring(data).iter('node'))
+    try:
+        return list(ElementTree.fromstring(data).iter('node'))
+    except ElementTree.ParseError:
+        # A dump taken while the screen is still settling comes back truncated.
+        # Returning nothing lets the caller look again; raising here killed the
+        # whole walk inside dismiss_dialogs, which does not catch it.
+        return []
 
 
 def find(label, *, exact=True, seconds=32, retries=2):
