@@ -102,8 +102,12 @@ shot 02-home; dump_ui 02
 
 # 2. A round, answered.
 tapw 'Start a round|Choose a category|Learn and review' 50 55 8
+# The category list is the screen after the hub, and the round is over if a
+# tap lands while it is still animating in. Wait for it, then take the row.
+wait_node 'Choose a category' 60
 shot 03-round; dump_ui 03
-tapw 'Quran|Prophets|Fiqh|Aqida' 50 30 8
+tapw '^Quran$|Quran' 50 45 10
+wait_node 'Correct answer|Incorrect answer|Choose a level|1 /|Question' 45 || true
 shot 04-question; dump_ui 04
 tap 540 1300 4
 shot 05-answered; dump_ui 05
