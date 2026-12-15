@@ -21,7 +21,7 @@ CARDS = [
     (7, 4, "DAILY\nCHALLENGE", "TEN NEW QUESTIONS", "تحدي اليوم", "عشرة أسئلة جديدة"),
     (8, 1, "PLAY WITH\nA FRIEND", "DUEL MODE", "العب مع صديق", "وضع التحدي الثنائي"),
     (9, 2, "WORKS\nOFFLINE", "ARABIC + ENGLISH", "يعمل دون اتصال", "عربي وإنجليزي"),
-    (10, 3, "1,100+\nQUESTIONS", "CHECKED SOURCES", "+1,100 سؤال", "مصادر موثقة"),
+    (10, 3, "1,136\nQUESTIONS", "CHECKED SOURCES", "1,136 سؤال", "مصادر موثقة"),
 ]
 
 
