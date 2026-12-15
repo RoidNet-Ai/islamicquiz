@@ -14,3 +14,7 @@ Features:
 Every question is checked against its cited source before it ships.
 
 Contains ads (Google AdMob).
+
+Support: info@roidnet.com
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
