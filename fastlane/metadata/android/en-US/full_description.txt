@@ -1,16 +1,31 @@
-Islamic Quiz: Daily Challenge
+Islamic Quiz lets you review Islamic knowledge with questions, answer explanations and references. Start with one subject, answer a daily mix or pass the device to a friend for a two-player round. After you answer, read why it was right or wrong before you move on.
 
-Test your Islamic knowledge with questions written for this app, each with a clear explanation.
+📚 Explore six subjects
+✅ Prophets: review familiar events and details from the stories of the prophets.
+✅ Quran: practice questions about verses, chapters and what they say.
+✅ Sira: revisit events in the biography of the Prophet Muhammad.
+✅ Fiqh: review questions about Islamic practice, with the explanation and source available after answering.
+✅ Aqida: review concepts about belief alongside the references shown in the app.
+✅ Manners: look at questions about conduct and character.
 
-Features:
-• Six categories: Prophets, Quran, Sira (the Prophet's biography), Fiqh, Aqida and Manners
-• Every question comes with an explanation so you learn as you play
-• Every question shows the source it is checked against
-• Daily challenge: ten new questions every day from all categories
-• Duel mode: pass-and-play with a friend on the same device
-• Works fully offline
-• Arabic and English interface
+📖 See the explanation and the reference
+After choosing an answer, you can read the explanation instead of moving straight to the next question. The reference gives you somewhere to start if you want to check the answer or read more. The citation text stays visible offline. Where an external source link is available, opening it needs a connection.
 
-Every question is checked against its cited source before it ships.
+Pick a single category if you want to concentrate on a section you already study. If a question makes you curious about a source, read the explanation and note the reference before starting the next round. A score tells you how that round went, but it is the supporting explanation that helps you understand the answer.
 
-Contains ads (Google AdMob).
+🗓️ Try the daily challenge
+The daily challenge draws ten questions from the bank, mixing topics rather than putting the whole set in a single category. Use it when you want a short review without deciding what to study first. It is a daily selection from the existing collection; it does not require new material to be downloaded each day.
+
+🎲 Play together on one device
+Use the two-player mode to take turns on the same phone. One person answers and hands the device to the other. You do not need remote multiplayer to try the questions together. Use a subject round when you are studying alone and the two-player mode when somebody else wants to join.
+
+🔍 Compare questions with their sources
+Keep the subject of the question separate from the reference. A question listed under manners, for example, can still cite a verse. Read the explanation and the reference together and use the source to continue reading if you want more context than a short question can give you.
+
+🌐 Arabic and English, with offline rounds
+Choose Arabic or English for the quiz. The full question bank is in Arabic. English translations are available for part of the bank; questions without a translation remain in Arabic. You can use the question rounds without a connection. If you follow a link to check a source online, that site needs an internet connection.
+
+ℹ️ A learning quiz, not a religious ruling
+The questions are a way to review and learn, and the explanations are there to help you read further. They do not answer questions about your own situation or replace guidance from a qualified scholar. For a religious ruling, consult an appropriate source instead of relying on a quiz answer on its own.
+
+For support and inquiries: info@roidnet.com

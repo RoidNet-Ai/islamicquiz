@@ -9,11 +9,11 @@ Default language on both stores: English (United States). Arabic is an additiona
 | Field | Value | Characters |
 | --- | --- | --- |
 | App name, en-US (limit 30) | `Islamic Quiz: Daily Challenge` | 29 / 30 |
-| Short description, en-US (limit 80) | `Arabic Islamic quiz: prophets, Quran, sira, fiqh, with daily duels.` | 67 / 80 |
-| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 631 / 4,000 |
+| Short description, en-US (limit 80) | `Islamic Quiz: answer questions, read the explanations and try the daily set.` | 76 / 80 |
+| Full description, en-US (limit 4,000) | `fastlane/metadata/android/en-US/full_description.txt` | 3158 / 4,000 |
 | App name, ar (limit 30) | `أسئلة دينية: مسابقة إسلامية` | 27 / 30 |
-| Short description, ar (limit 80) | `أسئلة دينية مع إجاباتها ومصادرها: أنبياء وقرآن وسيرة وفقه وتحدٍ يومي.` | 69 / 80 |
-| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 487 / 4,000 |
+| Short description, ar (limit 80) | `أسئلة دينية مع الشرح والمصدر: تدرب حسب الموضوع وجرّب تحدي اليوم.` | 64 / 80 |
+| Full description, ar (limit 4,000) | `fastlane/metadata/android/ar/full_description.txt` | 2465 / 4,000 |
 | Category | Education |  |
 | Contains ads | yes. Every ad answer on both stores is the ads-on set (see `docs/store/store-forms.md`) |  |
 | In-app purchases | **no**. No billing code in this app. |  |
