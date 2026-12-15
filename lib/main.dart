@@ -109,6 +109,7 @@ class _AppRootState extends ConsumerState<_AppRoot>
         builder: (_, _) => _page(
           (s, gate) => PlayPage(s: s, gate: gate),
           titleKey: 'choose_cat',
+          tab: 1,
         ),
       ),
       GoRoute(
@@ -143,6 +144,7 @@ class _AppRootState extends ConsumerState<_AppRoot>
         builder: (_, _) => _page(
           (s, gate) => DailyPage(s: s, gate: gate),
           titleKey: 'tab_daily',
+          tab: 2,
         ),
       ),
       GoRoute(
@@ -196,6 +198,7 @@ class _AppRootState extends ConsumerState<_AppRoot>
     Widget Function(S s, FreeTierGate gate) build, {
     required String titleKey,
     bool bare = false,
+    int tab = 0,
   }) => Consumer(
     builder: (context, ref, _) {
       final s = S(ref.watch(langProvider));
@@ -206,7 +209,10 @@ class _AppRootState extends ConsumerState<_AppRoot>
         textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
         child: Scaffold(
           appBar: AppBar(title: Text(s.t(titleKey))),
-          body: SafeArea(child: child),
+          // Banner fully above the slim bottom bar, collapsing to
+          // nothing on no-fill or for Pro (owner rule 2026-12-15).
+          bottomNavigationBar: _BottomArea(s: s, pro: gate.pro, selected: tab),
+          body: PatternBackground(child: SafeArea(child: child)),
         ),
       );
     },
@@ -306,7 +312,7 @@ class _HomeState extends ConsumerState<Home> {
         // Collapses to nothing until an ad has loaded, so a build with ads off,
         // unfilled or unconfigured leaves no empty box behind. Every paid
         // plan removes all ads, so a Pro reader gets no bar at all.
-        bottomNavigationBar: BannerAdBar(enabled: !pro),
+        bottomNavigationBar: _BottomArea(s: s, pro: pro, selected: 0),
         appBar: AppBar(
           // Large accessibility text used to push the toolbar wider than a
           // small phone, clipping the app name. Shrink it instead.
@@ -333,11 +339,9 @@ class _HomeState extends ConsumerState<Home> {
                 }
               },
               itemBuilder: (_) => [
-                PopupMenuItem(value: 0, child: Text(s.t('tab_daily'))),
                 PopupMenuItem(value: 1, child: Text(s.t('tab_duel'))),
                 PopupMenuItem(value: 2, child: Text(s.t('tab_guide'))),
                 PopupMenuItem(value: 4, child: Text(s.t('menu_pro'))),
-                PopupMenuItem(value: 3, child: Text(s.t('settings'))),
               ],
             ),
             IconButton(
@@ -365,9 +369,14 @@ class _HomeState extends ConsumerState<Home> {
         body: PatternBackground(
           child: SafeArea(
             child: _QuizHub(
-            s: s,
+              s: s,
+              gate: ref.watch(gateProvider),
               onStart: () => context.push('/categories'),
               onDaily: () => context.push('/daily'),
+              onDuel: () => context.push('/duel'),
+              onGuide: () => context.push('/guide'),
+              onCategory: (cat) => context.push('/category/$cat'),
+              onRewarded: (cat) => showLockedSheet(context, s: s, cat: cat),
             ),
           ),
         ),
@@ -392,17 +401,96 @@ ThemeData quizTheme({required bool arabic}) => ThemeData(
   fontFamily: arabic ? 'Almarai' : 'Noto Sans',
   fontFamilyFallback: const ['Almarai', 'Noto Sans'],
   cardTheme: const CardThemeData(elevation: 0),
+  scaffoldBackgroundColor: _paper,
+  appBarTheme: const AppBarTheme(
+    foregroundColor: _emerald,
+    elevation: 0,
+    toolbarHeight: 60,
+    titleTextStyle: TextStyle(
+      color: _emerald,
+      fontSize: 23,
+      fontWeight: FontWeight.w800,
+    ),
+  ),
+  listTileTheme: const ListTileThemeData(
+    minTileHeight: 64,
+    titleTextStyle: TextStyle(
+      fontSize: 19,
+      fontWeight: FontWeight.w700,
+      color: Color(0xFF1C2A24),
+    ),
+    subtitleTextStyle: TextStyle(
+      fontSize: 16,
+      height: 1.45,
+      color: Color(0xFF4A554E),
+    ),
+  ),
+  filledButtonTheme: FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      minimumSize: const Size.fromHeight(56),
+      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+    ),
+  ),
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      minimumSize: const Size.fromHeight(60),
+      textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+    ),
+  ),
   // Simple, large, bold type (owner UI rule 2026-12-15): one step
-  // per page, readable at arm's length.
+  // per page, readable at arm's length. Nothing on a main screen is
+  // set in small type; the owner reported small text on 2026-12-15.
   textTheme: const TextTheme(
-    headlineMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
-    titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-    bodyLarge: TextStyle(fontSize: 16, height: 1.4),
-    bodyMedium: TextStyle(fontSize: 14, height: 1.4),
-    labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+    headlineMedium: TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
+    titleLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+    titleMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+    bodyLarge: TextStyle(fontSize: 18, height: 1.5),
+    bodyMedium: TextStyle(fontSize: 16, height: 1.5),
+    bodySmall: TextStyle(fontSize: 15, height: 1.5),
+    labelLarge: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
   ),
 );
+
+/// Banner (collapsing on no-fill/Pro) fully above the slim bottom
+/// bar. This is the one bottom area every main screen shares, so the
+/// banner can never be clipped at the screen edge or sit under the
+/// bar (owner report 2026-12-15).
+class _BottomArea extends StatelessWidget {
+  const _BottomArea({required this.s, required this.pro, required this.selected});
+
+  final S s;
+  final bool pro;
+  final int selected;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      BannerAdBar(enabled: !pro),
+      SlimBottomBar(
+        labels: [
+          s.t('tab_home'),
+          s.t('tab_categories'),
+          s.t('tab_daily'),
+          s.t('settings'),
+        ],
+        selected: selected,
+        onTap: (i) {
+          switch (i) {
+            case 0:
+              context.go('/');
+            case 1:
+              context.go('/categories');
+            case 2:
+              context.go('/daily');
+            case 3:
+              context.go('/settings');
+          }
+        },
+      ),
+    ],
+  );
+}
 
 const _arabicStyle = TextStyle(fontFamily: 'Almarai');
 
@@ -421,19 +509,34 @@ class _QuestionFeedback extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text(strings.t('explanation')),
-      Text(question.why, style: _arabicStyle, textDirection: TextDirection.rtl),
+      Text(
+        strings.t('explanation'),
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+          color: _emerald,
+        ),
+      ),
+      const SizedBox(height: 6),
+      Text(
+        question.why,
+        style: _arabicStyle.copyWith(fontSize: 17.5, height: 1.6),
+        textDirection: TextDirection.rtl,
+      ),
       if (en != null)
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Text(
             en!.why,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(fontSize: 13.5, height: 1.4),
+            style: const TextStyle(fontSize: 16, height: 1.5),
           ),
         ),
       const SizedBox(height: 8),
-      Text(strings.rtl ? question.sourceAr : question.sourceEn),
+      Text(
+        strings.rtl ? question.sourceAr : question.sourceEn,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      ),
       for (var i = 0; i < question.sourceLinks.length; i++)
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -498,8 +601,8 @@ class RoundCount extends StatelessWidget {
     maxLines: 1,
     overflow: TextOverflow.ellipsis,
     style: result
-        ? const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)
-        : null,
+        ? const TextStyle(fontSize: 32, fontWeight: FontWeight.w800)
+        : const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
   );
 }
 
@@ -559,6 +662,9 @@ class _QuizSessionState extends State<QuizSession> {
       _i++;
       _picked = null;
     });
+    // A new question starts at the top, never at the previous
+    // question's explanation scroll position.
+    if (_scroll.hasClients) _scroll.jumpTo(0);
     if (!_reviewing && _i == _qs.length) {
       widget.onRoundComplete?.call();
     }
@@ -581,20 +687,20 @@ class _QuizSessionState extends State<QuizSession> {
       // is plainly below the fold.
       final toCardBottom = viewport.getOffsetToReveal(card, 1.0).offset;
       final cardBottom = card.localToGlobal(Offset.zero).dy + card.size.height;
+      final viewportBox = viewport as RenderBox;
       final viewportBottom =
-          position.context.storageContext.size!.height + position.pixels;
+          viewportBox.localToGlobal(Offset.zero).dy + viewportBox.size.height;
       if (cardBottom <= viewportBottom) return;
+      var target = toCardBottom;
       if (last != null) {
-        // Scroll only when the whole card can come up while the answered
-        // options stay whole. Otherwise leave everything where it is: a card
-        // sliced by an edge is worse than one plainly below the fold.
+        // Keep the last answered option whole: scroll only as far as
+        // its bottom edge allows. The explanation is then either
+        // whole on screen or plainly below the fold, never sliced,
+        // and no answer is cut by the bottom edge.
         final keepLastOption = viewport.getOffsetToReveal(last, 1.0).offset;
-        if (keepLastOption < toCardBottom) return;
+        if (keepLastOption < target) target = keepLastOption;
       }
-      final target = toCardBottom.clamp(
-        position.pixels,
-        position.maxScrollExtent,
-      );
+      target = target.clamp(position.pixels, position.maxScrollExtent);
       if (target > position.pixels) {
         _scroll.animateTo(
           target,
@@ -623,60 +729,91 @@ class _QuizSessionState extends State<QuizSession> {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(s.t('locked_title'), textAlign: TextAlign.center),
+          child: Text(
+            s.t('locked_title'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+          ),
         ),
       );
     }
     if (_i >= _qs.length) {
-      // A result is a moment, so the score stays centred; the actions are
-      // full-width bars like every other primary action in the app.
-      return Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RoundCount(
-                strings: s,
-                label: 'finish',
-                current: _score,
-                total: _qs.length,
-                result: true,
-              ),
-              if (widget.contextLabel != null) ...[
-                const SizedBox(height: 6),
-                Text(
-                  '${widget.contextLabel!} · '
-                  '${s.countLabel(_qs.length, 'questions_count')}',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade700),
+      // Result fills the screen from the top: trophy medallion, big
+      // score, then the actions pinned toward the bottom — never a
+      // small block floating in the middle (owner report 2026-12-15).
+      return LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight - 44,
+            ),
+            child: IntrinsicHeight(
+              child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      color: _emerald,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: _gold, width: 3),
+                    ),
+                    child: const Icon(
+                      Icons.emoji_events_rounded,
+                      color: _gold,
+                      size: 48,
+                    ),
+                  ),
                 ),
-              ],
-              // The count lives in the button: "Review 3 mistakes" says what
-              // the bar does, where a separate "Mistakes: 3" line said it
-              // twice and made the stack one element deeper.
-              if (_missed.isNotEmpty) ...[
-                const SizedBox(height: 14),
-                FilledButton.tonal(
-                  onPressed: _startReview,
+                const SizedBox(height: 20),
+                Center(
+                  child: RoundCount(
+                    strings: s,
+                    label: 'finish',
+                    current: _score,
+                    total: _qs.length,
+                    result: true,
+                  ),
+                ),
+                if (widget.contextLabel != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    '${widget.contextLabel!} · '
+                    '${s.countLabel(_qs.length, 'questions_count')}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF4A554E),
+                    ),
+                  ),
+                ],
+                const Spacer(),
+                if (_missed.isNotEmpty) ...[
+                  FilledButton.tonal(
+                    onPressed: _startReview,
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(60),
+                    ),
+                    child: Text(
+                      s.countLabel(_missed.length, 'review_mistakes'),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                FilledButton(
+                  onPressed: () => widget.onDone(_score, _qs.length),
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
+                    minimumSize: const Size.fromHeight(60),
                   ),
-                  child: Text(
-                    s.countLabel(_missed.length, 'review_mistakes'),
-                  ),
+                  child: Text(widget.doneLabel ?? s.t('restart')),
                 ),
               ],
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () => widget.onDone(_score, _qs.length),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                ),
-                child: Text(widget.doneLabel ?? s.t('restart')),
               ),
-            ],
+            ),
           ),
         ),
       );
@@ -685,210 +822,241 @@ class _QuizSessionState extends State<QuizSession> {
     // English is shown beside the Arabic, never instead of it: the Arabic item
     // is the source of record, and the rendering follows its option order.
     final en = s.rtl ? null : translationsEn[q.id];
-    // The options are the only thing anyone touches here, so they take the room
-    // the header does not need: taller buttons and a gap that grows with the
-    // screen, which puts the last option where the thumb already rests. On a
-    // short screen the same spacing has to give way instead of pushing the last
-    // answer off the bottom.
-    final height = MediaQuery.sizeOf(context).height;
-    final tall = height >= 800;
-    final medium = height >= 640;
-    // Spacing that fills an empty screen must yield once there is something to
-    // read: after an answer the explanation gets the room the gaps were using.
-    // Compacting only helps where the gaps were generous to begin with. On a
-    // short screen the spacing is already tight, and tightening it further
-    // would only push the last answer into the edge.
     final revealed = _picked != null;
-    final pad = revealed
-        ? (tall ? 10.0 : 7.0)
-        : (tall ? 26.0 : (medium ? 18.0 : 9.0));
-    final gap = revealed
-        ? (tall ? 8.0 : 2.0)
-        : tall
-        ? (height * 0.055).clamp(10.0, 52.0)
-        : (medium ? 20.0 : 5.0);
-    final lead = revealed
-        ? (tall ? 10.0 : 0.0)
-        : tall
-        ? (height * 0.04).clamp(10.0, 40.0)
-        : (medium ? 16.0 : 5.0);
+    // Question screen fills the screen (owner report 2026-12-15:
+    // question text was small, gaps between answers were huge, and
+    // the bottom was empty). The question is large and bold on a
+    // solid card, answers are tall with a compact 12dp gap, and a
+    // spacer — not gaps between answers — takes any leftover room
+    // before an answer; after an answer the explanation takes it.
     return Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (_reviewing)
-                  Text(
-                    s.t('review_mistakes'),
-                    style: const TextStyle(color: Colors.grey),
-                  )
-                else if (widget.label != null)
-                  Text(
-                    widget.label!,
-                    style: const TextStyle(color: Colors.grey),
-                  ),
-                RoundCount(
-                  strings: s,
-                  label: 'score',
-                  current: _score,
-                  total: _qs.length,
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - 32,
                 ),
-                const SizedBox(height: 3),
-                // The note exists to explain a language switch, so it shows
-                // only where there is one: in the Arabic UI every question is
-                // Arabic, and a line saying so would tell the reader nothing.
-                Row(
+                child: IntrinsicHeight(
+                  child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Flexible(
-                      child: RoundCount(
-                        strings: s,
-                        label: 'question',
-                        current: _i + 1,
-                        total: _qs.length,
-                        // Says what this item is, not what the bank was.
-                        suffix: s.rtl
-                            ? null
-                            : en == null
-                            ? s.t('questions_in_arabic')
-                            : s.t('questions_arabic_and_english'),
+                    if (_reviewing || widget.label != null)
+                      Text(
+                        _reviewing ? s.t('review_mistakes') : widget.label!,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF4A554E),
+                        ),
                       ),
-                    ),
-                    if (!s.rtl && en == null)
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(start: 4),
-                        child: InkWell(
-                          key: const Key('question_notice'),
-                          borderRadius: BorderRadius.circular(999),
-                          onTap: () => showArabicNotice(context, s),
-                          child: const Padding(
-                            padding: EdgeInsets.all(2),
-                            child: Icon(
-                              Icons.info_outline,
-                              size: 16,
-                              color: Colors.black45,
-                            ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: RoundCount(
+                            strings: s,
+                            label: 'question',
+                            current: _i + 1,
+                            total: _qs.length,
+                            suffix: s.rtl
+                                ? null
+                                : en == null
+                                ? s.t('questions_in_arabic')
+                                : s.t('questions_arabic_and_english'),
                           ),
                         ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  q.q,
-                  textDirection: TextDirection.rtl,
-                  style: _arabicStyle.copyWith(
-                    fontSize: 18.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                if (en != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(
-                      en.stem,
-                      textDirection: TextDirection.ltr,
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        height: 1.4,
-                        color: Colors.black54,
-                      ),
-                    ),
-                  ),
-                SizedBox(height: lead),
-                for (var o = 0; o < q.options.length; o++)
-                  Padding(
-                    key: o == q.options.length - 1 ? _lastOptionKey : null,
-                    padding: EdgeInsets.only(top: o == 0 ? 0 : gap),
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        disabledBackgroundColor: _picked == null
-                            ? null
-                            : o == q.answer
-                            ? Colors.green.shade100
-                            : o == _picked
-                            ? Colors.red.shade100
-                            : null,
-                        disabledForegroundColor: Theme.of(context)
-                            .colorScheme
-                            .onSurface,
-                        padding: EdgeInsets.symmetric(
-                          vertical: pad,
-                          horizontal: 16,
-                        ),
-                      ),
-                      onPressed: _picked != null
-                          ? null
-                          : () {
-                              setState(() {
-                                _picked = o;
-                                if (o == q.answer) {
-                                  _score++;
-                                } else {
-                                  _missed.add(q);
-                                }
-                              });
-                              _revealExplanation();
-                            },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (_picked != null &&
-                              (o == q.answer || o == _picked)) ...[
-                            Icon(
-                              o == q.answer ? Icons.check : Icons.close,
-                              size: 18,
-                              semanticLabel: s.t(
-                                o == q.answer
-                                    ? 'correct_answer'
-                                    : 'wrong_answer',
+                        if (!s.rtl && en == null)
+                          InkWell(
+                            key: const Key('question_notice'),
+                            borderRadius: BorderRadius.circular(999),
+                            onTap: () => showArabicNotice(context, s),
+                            child: const Padding(
+                              padding: EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.info_outline,
+                                size: 22,
+                                color: Colors.black45,
                               ),
                             ),
-                            const SizedBox(width: 8),
-                          ],
-                          Flexible(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Text(
-                                  q.options[o],
-                                  textAlign: TextAlign.center,
-                                  textDirection: TextDirection.rtl,
-                                  style: _arabicStyle.copyWith(fontSize: 14.5),
-                                ),
-                                if (en != null && o < en.options.length)
-                                  Text(
-                                    en.options[o],
-                                    textAlign: TextAlign.center,
-                                    textDirection: TextDirection.ltr,
-                                    style: const TextStyle(
-                                      fontSize: 12.5,
-                                      height: 1.35,
-                                      color: Colors.black54,
-                                    ),
-                                  ),
-                              ],
+                          ),
+                        RoundCount(
+                          strings: s,
+                          label: 'score',
+                          current: _score,
+                          total: _qs.length,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: (_i + 1) / _qs.length,
+                        minHeight: 10,
+                        backgroundColor: const Color(0xFFE3D9BE),
+                        color: _emerald,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: _gold, width: 1.5),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            q.q,
+                            textDirection: TextDirection.rtl,
+                            style: _arabicStyle.copyWith(
+                              fontSize: 27,
+                              height: 1.55,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFF1C2A24),
                             ),
                           ),
+                          if (en != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 10),
+                              child: Text(
+                                en.stem,
+                                textDirection: TextDirection.ltr,
+                                style: const TextStyle(
+                                  fontSize: 19,
+                                  height: 1.45,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF4A554E),
+                                ),
+                              ),
+                            ),
                         ],
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    for (var o = 0; o < q.options.length; o++)
+                      Padding(
+                        key: o == q.options.length - 1 ? _lastOptionKey : null,
+                        padding: EdgeInsets.only(top: o == 0 ? 0 : 12),
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: const Color(0xFF1C2A24),
+                            elevation: 0,
+                            side: const BorderSide(
+                              color: Color(0xFFCDBE93),
+                              width: 1.2,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            disabledBackgroundColor: _picked == null
+                                ? null
+                                : o == q.answer
+                                ? Colors.green.shade100
+                                : o == _picked
+                                ? Colors.red.shade100
+                                : Colors.white,
+                            disabledForegroundColor: const Color(0xFF1C2A24),
+                            minimumSize: const Size.fromHeight(68),
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 14,
+                              horizontal: 18,
+                            ),
+                          ),
+                          onPressed: _picked != null
+                              ? null
+                              : () {
+                                  setState(() {
+                                    _picked = o;
+                                    if (o == q.answer) {
+                                      _score++;
+                                    } else {
+                                      _missed.add(q);
+                                    }
+                                  });
+                                  _revealExplanation();
+                                },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_picked != null &&
+                                  (o == q.answer || o == _picked)) ...[
+                                Icon(
+                                  o == q.answer ? Icons.check : Icons.close,
+                                  size: 24,
+                                  semanticLabel: s.t(
+                                    o == q.answer
+                                        ? 'correct_answer'
+                                        : 'wrong_answer',
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              Flexible(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Text(
+                                      q.options[o],
+                                      textAlign: TextAlign.center,
+                                      textDirection: TextDirection.rtl,
+                                      style: _arabicStyle.copyWith(
+                                        fontSize: 20,
+                                        height: 1.4,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    if (en != null && o < en.options.length)
+                                      Text(
+                                        en.options[o],
+                                        textAlign: TextAlign.center,
+                                        textDirection: TextDirection.ltr,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          height: 1.35,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xFF4A554E),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (!revealed) const Spacer(),
+                    if (revealed) ...[
+                      const SizedBox(height: 16),
+                      Card(
+                        key: _feedbackKey,
+                        color: const Color(0xFFFFF8E1),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: const BorderSide(color: _gold),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: _QuestionFeedback(
+                            question: q,
+                            strings: s,
+                            en: en,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                   ),
-                if (_picked != null) ...[
-                  const SizedBox(height: 12),
-                  Card(
-                    key: _feedbackKey,
-                    color: const Color(0xFFFFF8E1),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: _QuestionFeedback(question: q, strings: s, en: en),
-                    ),
-                  ),
-                ],
-              ],
+                ),
+              ),
             ),
           ),
         ),
@@ -896,10 +1064,16 @@ class _QuizSessionState extends State<QuizSession> {
         // thumb is instead of below the explanation.
         if (_picked != null)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+            padding: const EdgeInsets.fromLTRB(18, 6, 18, 14),
             child: SizedBox(
               width: double.infinity,
-              child: FilledButton(onPressed: _next, child: Text(s.t('next'))),
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(60),
+                ),
+                onPressed: _next,
+                child: Text(s.t('next')),
+              ),
             ),
           ),
       ],
@@ -910,105 +1084,399 @@ class _QuizSessionState extends State<QuizSession> {
 class _QuizHub extends StatelessWidget {
   const _QuizHub({
     required this.s,
+    required this.gate,
     required this.onStart,
     required this.onDaily,
+    required this.onDuel,
+    required this.onGuide,
+    required this.onCategory,
+    required this.onRewarded,
   });
   final S s;
+  final FreeTierGate gate;
   final VoidCallback onStart;
   final VoidCallback onDaily;
+  final VoidCallback onDuel;
+  final VoidCallback onGuide;
+  final ValueChanged<String> onCategory;
+  final ValueChanged<String> onRewarded;
 
-  /// One thing on screen: a ten-question round, chosen by category, or today's
-  /// round. Counts, the disclaimer and the Arabic-only notice are not here;
-  /// they live where they are used.
-  ///
-  /// The block is centred on purpose, not by accident: two choices on an empty
-  /// screen read as a deliberate stop, where a top-aligned block leaves half
-  /// the screen blank below it. The centre is measured against the viewport so
-  /// it holds on a tall phone and on a short one, and it still scrolls when
-  /// accessibility text makes the block taller than the screen.
+  /// Home fills the screen from the top (owner report 2026-12-15:
+  /// the old centred block floated mid-screen with empty space above
+  /// and below). Header, start card, the six categories with their
+  /// free/locked counts, daily + duel, and the rewarded entry are
+  /// all on the first screen; on a taller phone the category grid
+  /// stretches to use the room, on a short one the page scrolls.
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final freeTotal = cats.fold<int>(0, (n, c) => n + gate.unlockedCount(c));
+    final lockedTotal = cats.fold<int>(0, (n, c) => n + gate.lockedCount(c));
+    final countsLine = s
+        .t('free_locked_counts')
+        .replaceAll('{free}', s.digits(freeTotal))
+        .replaceAll('{locked}', s.digits(lockedTotal));
     return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  MosqueArchHeader(
-                    title: s.t('hub_title'),
-                    subtitle: s.t('hub_caption'),
+      builder: (context, constraints) {
+        // Fixed blocks take about 526dp; the grid takes the rest so
+        // the page ends at the banner, never in empty space.
+        final gridHeight = (constraints.maxHeight - 526).clamp(264.0, 380.0);
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight - 30,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                MosqueArchHeader(
+                  title: s.t('hub_title'),
+                  subtitle: s.t('hub_caption'),
+                  height: 168,
+                ),
+                const SizedBox(height: 12),
+                Material(
+                  color: _emerald,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    key: const Key('home_round'),
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: onStart,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  s.t('hub_round'),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 23,
+                                    fontWeight: FontWeight.w800,
+                                    height: 1.3,
+                                  ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  '${s.t('hub_round_sub')} $countsLine',
+                                  style: const TextStyle(
+                                    color: Color(0xFFF3E9CF),
+                                    fontSize: 16,
+                                    height: 1.45,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 168),
+                            child: FilledButton(
+                            onPressed: onStart,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: _gold,
+                              foregroundColor: _emerald,
+                              minimumSize: const Size(0, 54),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(s.t('hub_start')),
+                            ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 20),
-                  Material(
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  s.t('home_categories'),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
                     color: _emerald,
-                    borderRadius: BorderRadius.circular(12),
-                    child: InkWell(
-                      key: const Key('home_round'),
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: onStart,
-                      child: Padding(
-                        padding: const EdgeInsets.all(22),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              s.t('hub_round'),
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              s.t('hub_round_sub'),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                height: 1.5,
-                                color: const Color(0xFFEEF2E9),
-                              ),
-                            ),
-                            const SizedBox(height: 22),
-                            FilledButton(
-                              onPressed: onStart,
-                              style: FilledButton.styleFrom(
-                                backgroundColor: _gold,
-                                foregroundColor: _emerald,
-                                minimumSize: const Size.fromHeight(48),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: gridHeight,
+                  child: GridView.count(
+                    crossAxisCount: 2,
+                    physics: const NeverScrollableScrollPhysics(),
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio:
+                        ((constraints.maxWidth - 42) / 2) /
+                        ((gridHeight - 20) / 3),
+                    children: [
+                      for (final cat in cats)
+                        Material(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          child: InkWell(
+                            key: Key('home_cat_$cat'),
+                            borderRadius: BorderRadius.circular(16),
+                            onTap: () => onCategory(cat),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: const Color(0xFFE3D9BE),
                                 ),
                               ),
-                              child: Text(s.t('hub_start')),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              child: Row(
+                                children: [
+                                  CategoryMedallion(cat: cat, size: 46),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment:
+                                          AlignmentDirectional.centerStart,
+                                      child: SizedBox(
+                                        width: 118,
+                                        child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          s.t(cat),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 19,
+                                            fontWeight: FontWeight.w800,
+                                            color: Color(0xFF1C2A24),
+                                          ),
+                                        ),
+                                        Text(
+                                          s
+                                              .t('free_locked_counts')
+                                              .replaceAll(
+                                                '{free}',
+                                                s.digits(
+                                                  gate.unlockedCount(cat),
+                                                ),
+                                              )
+                                              .replaceAll(
+                                                '{locked}',
+                                                s.digits(
+                                                  gate.lockedCount(cat),
+                                                ),
+                                              ),
+                                          style: const TextStyle(
+                                            fontSize: 14.5,
+                                            height: 1.35,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFF4A554E),
+                                          ),
+                                        ),
+                                      ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _HomeAction(
+                        actionKey: const Key('home_daily'),
+                        icon: Icons.today_rounded,
+                        title: s.t('tab_daily'),
+                        subtitle: s.t('home_daily_sub'),
+                        onTap: onDaily,
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _HomeAction(
+                        actionKey: const Key('home_duel'),
+                        icon: Icons.people_rounded,
+                        title: s.t('tab_duel'),
+                        subtitle: s.t('home_duel_sub'),
+                        onTap: onDuel,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                if (!gate.pro)
+                  Material(
+                    color: const Color(0xFFFFF6DE),
+                    borderRadius: BorderRadius.circular(16),
+                    child: InkWell(
+                      key: const Key('home_rewarded'),
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => onRewarded('quran'),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: _gold, width: 1.5),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.play_circle_fill_rounded,
+                              size: 36,
+                              color: Color(0xFF76551D),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    s
+                                        .t('unlock_rewarded')
+                                        .replaceAll('{n}', s.digits(10)),
+                                    style: const TextStyle(
+                                      fontSize: 19,
+                                      fontWeight: FontWeight.w800,
+                                      color: Color(0xFF4A3A10),
+                                    ),
+                                  ),
+                                  Text(
+                                    s.t('home_rewarded_sub'),
+                                    style: const TextStyle(
+                                      fontSize: 15.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF6B5A24),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    key: const Key('home_daily'),
-                    onPressed: onDaily,
-                    icon: const Icon(Icons.today_outlined),
-                    label: Text(s.t('daily_intro')),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
+                const SizedBox(height: 6),
+                TextButton.icon(
+                  key: const Key('home_guide'),
+                  onPressed: onGuide,
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: Text(
+                    s.t('tab_guide'),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _HomeAction extends StatelessWidget {
+  const _HomeAction({
+    required this.actionKey,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final Key actionKey;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(16),
+    child: InkWell(
+      key: actionKey,
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Container(
+        height: 92,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFE3D9BE)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          children: [
+            Icon(icon, size: 30, color: _emerald),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: SizedBox(
+                  width: 132,
+                  child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF1C2A24),
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    maxLines: 2,
+                    style: const TextStyle(
+                      fontSize: 14.5,
+                      height: 1.3,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF4A554E),
                     ),
                   ),
                 ],
+                  ),
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 class PlayPage extends StatelessWidget {
@@ -1022,61 +1490,114 @@ class PlayPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gate = this.gate ?? FreeTierGate.free();
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         ArabicNoticeCard(
           s: s,
           translated: translationsEn.length,
           total: allQuestions.length,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         for (final (index, cat) in cats.indexed)
           if (byCat(cat).length >= 10) ...[
             if (index == 3) ...[
               NativeAdCard(s: s, enabled: !gate.pro),
               const SizedBox(height: 12),
             ],
-            ListTile(
-              leading: CategoryMedallion(cat: cat),
-              title: Text(
-                s.t(cat),
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
+            Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => context.push('/category/$cat'),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: const Color(0xFFE3D9BE)),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      CategoryMedallion(cat: cat, size: 62),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.t(cat),
+                              style: const TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF1C2A24),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              s.countLabel(
+                                byCat(cat).length,
+                                'questions_count',
+                              ),
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF4A554E),
+                              ),
+                            ),
+                            Text(
+                              s
+                                  .t('free_locked_counts')
+                                  .replaceAll(
+                                    '{free}',
+                                    s.digits(gate.unlockedCount(cat)),
+                                  )
+                                  .replaceAll(
+                                    '{locked}',
+                                    s.digits(gate.lockedCount(cat)),
+                                  ),
+                              style: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w800,
+                                color: _emerald,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (gate.lockedCount(cat) > 0)
+                        IconButton(
+                          key: Key('locked_$cat'),
+                          icon: const Icon(Icons.lock_outline, size: 28),
+                          tooltip: s.t('locked_entry'),
+                          onPressed: () =>
+                              showLockedSheet(context, s: s, cat: cat),
+                        )
+                      else
+                        const Icon(Icons.chevron_right_rounded, size: 30),
+                    ],
+                  ),
                 ),
               ),
-              // The hub gives a total; each row says how much it holds and
-              // how much of it is open, so the free/locked split is
-              // visible before the reader taps anything.
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(s.countLabel(byCat(cat).length, 'questions_count')),
-                  Text(
-                    s
-                        .t('free_locked_counts')
-                        .replaceAll('{free}', s.digits(gate.unlockedCount(cat)))
-                        .replaceAll('{locked}', s.digits(gate.lockedCount(cat))),
-                  ),
-                ],
-              ),
-              trailing: gate.lockedCount(cat) > 0
-                  ? IconButton(
-                      key: Key('locked_$cat'),
-                      icon: const Icon(Icons.lock_outline),
-                      tooltip: s.t('locked_entry'),
-                      onPressed: () =>
-                          showLockedSheet(context, s: s, cat: cat),
-                    )
-                  : const Icon(Icons.chevron_right_rounded),
-              onTap: () => context.push('/category/$cat'),
             ),
-            const Divider(height: 1),
+            const SizedBox(height: 12),
           ],
-        const SizedBox(height: 12),
-        Text(s.t('disclaimer'), style: Theme.of(context).textTheme.bodySmall),
-      ],
+        const SizedBox(height: 4),
+        Text(
+          s.t('disclaimer'),
+          style: const TextStyle(
+            fontSize: 16,
+            height: 1.55,
+            color: Color(0xFF4A554E),
+          ),
+        ),
+        ],
+      ),
     );
   }
 }
@@ -1143,6 +1664,7 @@ class _CategoryRoundsState extends State<CategoryRounds> {
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
+        bottomNavigationBar: _BottomArea(s: s, pro: _gate.pro, selected: 1),
         appBar: AppBar(
           title: Text(s.t(widget.cat)),
           actions: [
@@ -1179,11 +1701,12 @@ class _CategoryRoundsState extends State<CategoryRounds> {
               ),
           ],
         ),
-        body: SafeArea(
-          child: Column(
+        body: PatternBackground(
+          child: SafeArea(
+            child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                padding: const EdgeInsets.fromLTRB(18, 12, 18, 2),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
@@ -1197,7 +1720,11 @@ class _CategoryRoundsState extends State<CategoryRounds> {
                           '{locked}',
                           s.digits(_gate.lockedCount(widget.cat)),
                         ),
-                    style: TextStyle(color: Colors.grey.shade700),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: _emerald,
+                    ),
                   ),
                 ),
               ),
@@ -1220,6 +1747,7 @@ class _CategoryRoundsState extends State<CategoryRounds> {
                 ),
               ),
             ],
+            ),
           ),
         ),
       ),
@@ -1299,28 +1827,76 @@ class _DuelPageState extends State<DuelPage> {
           : _s2 > _s1
           ? s.t('player2')
           : null;
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              winner == null ? s.t('draw') : '$winner ${s.t('wins')}!',
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+      return LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight - 44,
             ),
-            const SizedBox(height: 8),
-            Text('${s.t('player1')}: ${s.digits(_s1)}'),
-            Text('${s.t('player2')}: ${s.digits(_s2)}'),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => setState(() {
-                _i = 0;
-                _s1 = 0;
-                _s2 = 0;
-                _round++;
-              }),
-              child: Text(s.t('restart')),
+            child: IntrinsicHeight(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 96,
+                      height: 96,
+                      decoration: BoxDecoration(
+                        color: _emerald,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: _gold, width: 3),
+                      ),
+                      child: const Icon(
+                        Icons.emoji_events_rounded,
+                        color: _gold,
+                        size: 48,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    winner == null ? s.t('draw') : '$winner ${s.t('wins')}!',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    '${s.t('player1')}: ${s.digits(_s1)}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    '${s.t('player2')}: ${s.digits(_s2)}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Spacer(),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(60),
+                    ),
+                    onPressed: () => setState(() {
+                      _i = 0;
+                      _s1 = 0;
+                      _s2 = 0;
+                      _round++;
+                    }),
+                    child: Text(s.t('restart')),
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       );
     }
@@ -1329,17 +1905,22 @@ class _DuelPageState extends State<DuelPage> {
     // is the source of record, and the rendering follows its option order.
     final en = s.rtl ? null : translationsEn[q.id];
     final p1 = _i.isEven;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: Column(
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight - 32),
+        child: IntrinsicHeight(
+          child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             '${s.t('turn_of')} ${p1 ? s.t('player1') : s.t('player2')}'
             ' · ${s.t('questions_in_arabic')}',
             style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF1B5E20),
+              fontSize: 19,
+              fontWeight: FontWeight.w800,
+              color: _emerald,
             ),
           ),
           RoundCount(
@@ -1348,30 +1929,55 @@ class _DuelPageState extends State<DuelPage> {
             current: _i + 1,
             total: qs.length,
           ),
-          Text('${s.t('player1')}: ${s.digits(_s1)}'),
-          Text('${s.t('player2')}: ${s.digits(_s2)}'),
-          const SizedBox(height: 12),
           Text(
-            q.q,
-            textDirection: TextDirection.rtl,
-            style: _arabicStyle.copyWith(
-              fontSize: 19,
-              fontWeight: FontWeight.w600,
+            '${s.t('player1')}: ${s.digits(_s1)} · '
+            '${s.t('player2')}: ${s.digits(_s2)}',
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 14),
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: _gold, width: 1.5),
+            ),
+            padding: const EdgeInsets.all(20),
+            child: Text(
+              q.q,
+              textDirection: TextDirection.rtl,
+              style: _arabicStyle.copyWith(
+                fontSize: 27,
+                height: 1.55,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
           const SizedBox(height: 16),
           for (var o = 0; o < q.options.length; o++)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: EdgeInsets.only(top: o == 0 ? 0 : 12),
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: const Color(0xFF1C2A24),
+                  elevation: 0,
+                  side: const BorderSide(color: Color(0xFFCDBE93), width: 1.2),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  minimumSize: const Size.fromHeight(68),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 18,
+                  ),
                   disabledBackgroundColor: _picked == null
                       ? null
                       : o == q.answer
                       ? Colors.green.shade100
                       : o == _picked
                       ? Colors.red.shade100
-                      : null,
+                      : Colors.white,
+                  disabledForegroundColor: const Color(0xFF1C2A24),
                 ),
                 onPressed: _picked != null
                     ? null
@@ -1399,24 +2005,36 @@ class _DuelPageState extends State<DuelPage> {
                         q.options[o],
                         textAlign: TextAlign.center,
                         textDirection: TextDirection.rtl,
-                        style: _arabicStyle,
+                        style: _arabicStyle.copyWith(
+                          fontSize: 20,
+                          height: 1.4,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
             ),
+          if (_picked == null) const Spacer(),
           if (_picked != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Card(
               color: const Color(0xFFFFF8E1),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: _gold),
+              ),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(16),
                 child: _QuestionFeedback(question: q, strings: s, en: en),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
             FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(60),
+              ),
               onPressed: () => setState(() {
                 _i++;
                 _picked = null;
@@ -1425,6 +2043,9 @@ class _DuelPageState extends State<DuelPage> {
             ),
           ],
         ],
+          ),
+        ),
+      ),
       ),
     );
   }
@@ -1438,44 +2059,65 @@ class GuidePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final ar = s.rtl;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
       children: [
         Card(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: Color(0xFFE3D9BE)),
+          ),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   s.t('whats_new'),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w800,
+                    color: _emerald,
+                  ),
                 ),
                 const SizedBox(height: 4),
-                Text('- ${s.t('wn1')}'),
-                Text('- ${s.t('wn2')}'),
-                Text('- ${s.t('wn3')}'),
+                Text('- ${s.t('wn1')}', style: const TextStyle(fontSize: 18, height: 1.55)),
+                Text('- ${s.t('wn2')}', style: const TextStyle(fontSize: 18, height: 1.55)),
+                Text('- ${s.t('wn3')}', style: const TextStyle(fontSize: 18, height: 1.55)),
               ],
             ),
           ),
         ),
         const SizedBox(height: 12),
-        for (final g in guideSections)
+        for (final g in guideSections) ...[
           Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: Color(0xFFE3D9BE)),
+            ),
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     ar ? g.titleAr : g.titleEn,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w800,
+                    color: _emerald,
                   ),
-                  const SizedBox(height: 4),
-                  Text(ar ? g.bodyAr : g.bodyEn),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    ar ? g.bodyAr : g.bodyEn,
+                    style: const TextStyle(fontSize: 18, height: 1.6),
+                  ),
                 ],
               ),
             ),
           ),
+          const SizedBox(height: 12),
+        ],
       ],
     );
   }

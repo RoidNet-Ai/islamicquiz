@@ -86,8 +86,14 @@ class _BannerAdBarState extends State<BannerAdBar> {
     if (!widget.enabled) return const SizedBox.shrink();
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
+    // A centred band of the ad's exact height. The slim bottom bar
+    // below it owns the safe area, so the banner is fully visible
+    // above the bar and never clipped by the screen edge.
+    return Container(
+      width: double.infinity,
+      height: ad.size.height.toDouble(),
+      alignment: Alignment.center,
+      color: const Color(0xFFFAF7EE),
       child: SizedBox(
         width: ad.size.width.toDouble(),
         height: ad.size.height.toDouble(),

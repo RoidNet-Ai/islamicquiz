@@ -21,18 +21,24 @@ void main() {
     expect(find.text(S('ar').t('choose_cat')), findsOneWidget);
   });
 
-  testWidgets('the home is a choice, and the counts live on the list', (
+  testWidgets('the home fills the screen with categories and counts', (
     t,
   ) async {
+    t.view.physicalSize = const Size(412, 915);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
-    // The home carries no counts: it is the choice, and nothing else.
+    // Owner report 2026-12-15: the old home floated mid-screen. It
+    // now carries the categories with free/locked counts, the daily
+    // and duel entries, the rewarded entry and the slim bottom bar.
     final s = S('ar');
     expect(find.byType(Chip), findsNothing);
-    expect(
-      find.text(s.countLabel(allQuestions.length, 'hub_questions')),
-      findsNothing,
-    );
+    expect(find.byKey(const Key('home_cat_quran')), findsOneWidget);
+    expect(find.byKey(const Key('home_daily')), findsOneWidget);
+    expect(find.byKey(const Key('home_rewarded')), findsOneWidget);
+    expect(find.byKey(const Key('bottom_tab_0')), findsOneWidget);
+    expect(find.text(s.t('tab_home')), findsOneWidget);
     // The category list is where a count belongs: one row, one number.
     await tapVisible(t, find.text(s.t('hub_start')));
     await t.pumpAndSettle();

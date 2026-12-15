@@ -165,23 +165,25 @@ def main():
     else:
         print('DISCOUNT_OFFER_NOT_SEEN_THIS_RUN (launcher/relaunch path)', flush=True)
 
-    # Home (banner, when filled, sits in the bottom bar area and
-    # covers no button; the screenshot is the proof).
+    # Home fills the screen: header at the top, categories, daily,
+    # rewarded entry, and the slim bottom bar with the banner fully
+    # above it (screenshot is the proof).
     shot('03-home', 'ابدأ جولة')
+    find('الرئيسية')
+    find('الفئات')
+    find('اختر فئة وابدأ')
 
-    # Categories carry visible free/locked counts. The list opens
-    # scrolled to its end on the emulator, so verify the aqida row
-    # (11 free, 21 locked on the shipped bank) where it stands and
-    # play that category; the anbiya counts are asserted in unit tests.
+    # Categories carry visible free/locked counts (anbiya: 33 free,
+    # 62 locked on the shipped bank).
     tap('ابدأ جولة')
     find('اختر الفئة')
-    shot('04-categories', 'المجاني: 11 · المقفل: 21', exact=False)
-    find('العقيدة', exact=False)
+    shot('04-categories', 'المجاني: 33 · المقفل: 62', exact=False)
+    find('الأنبياء', exact=False)
 
     # A free question opens and answers.
-    tap('العقيدة', exact=False)
+    tap('الأنبياء', exact=False)
     shot('05-free-question', 'السؤال: 1 من 10', exact=False)
-    find('المجاني: 11 · المقفل: 21', exact=False)
+    find('المجاني: 33 · المقفل: 62', exact=False)
     for attempt in (1, 2):
         buttons = answer_buttons()
         if not buttons:
@@ -227,6 +229,29 @@ def main():
              if any('\u0660' <= ch <= '\u0669' for ch in t)]
     if indic:
         raise AssertionError(f'Arabic-Indic digits visible: {indic!r}')
+
+    # English leg: home, categories, question, settings, paywall and
+    # discount in English on the same release build.
+    tap('الرئيسية')
+    find('ابدأ جولة')
+    tap('الإنجليزية')
+    shot('10-home-en', 'Start a round')
+    find('Home')
+    find('Categories')
+    tap('Start a round')
+    shot('11-categories-en', 'Free: 33', exact=False)
+    tap('Prophets', exact=False)
+    shot('12-question-en', 'Question: 1/10', exact=False)
+    back()
+    back()
+    find('Start a round')
+    tap('Settings')
+    shot('13-settings-en', 'Contact us on WhatsApp', exact=False)
+    tap('Full version', exact=False)
+    shot('14-paywall-en', 'Unlock every question', exact=False)
+    tap('Close')
+    shot('15-discount-en', 'A special offer for you', exact=False)
+    tap('Close')
     adb('shell', 'input', 'keyevent', '3')  # HOME
     import time as _time; _time.sleep(2)
     # Open the app drawer if the icon is not on the home screen.

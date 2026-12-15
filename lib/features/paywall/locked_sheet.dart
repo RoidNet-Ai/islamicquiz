@@ -50,7 +50,7 @@ class _LockedSheetState extends ConsumerState<LockedSheet> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.lock_outline),
+                  const Icon(Icons.lock_rounded, size: 32),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -69,6 +69,11 @@ class _LockedSheetState extends ConsumerState<LockedSheet> {
                     .replaceAll('{free}', s.digits(free))
                     .replaceAll('{total}', s.digits(total))
                     .replaceAll('{locked}', s.digits(locked)),
+                style: const TextStyle(
+                  fontSize: 18,
+                  height: 1.55,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
@@ -76,14 +81,17 @@ class _LockedSheetState extends ConsumerState<LockedSheet> {
                     .t('free_locked_counts')
                     .replaceAll('{free}', s.digits(free))
                     .replaceAll('{locked}', s.digits(locked)),
-                style: TextStyle(color: Colors.grey.shade700),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 16),
               if (locked > 0)
                 FilledButton.icon(
                   key: const Key('locked_rewarded'),
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52),
+                    minimumSize: const Size.fromHeight(60),
                   ),
                   icon: const Icon(Icons.play_circle_outline),
                   label: Text(
@@ -135,7 +143,7 @@ class _LockedSheetState extends ConsumerState<LockedSheet> {
               OutlinedButton.icon(
                 key: const Key('locked_pro'),
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
+                  minimumSize: const Size.fromHeight(60),
                 ),
                 icon: const Icon(Icons.workspace_premium_outlined),
                 label: Text(s.t('unlock_pro')),

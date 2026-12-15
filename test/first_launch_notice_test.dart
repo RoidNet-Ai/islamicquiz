@@ -86,10 +86,8 @@ void main() {
     await tester.pumpWidget(const App());
     await tester.pumpAndSettle();
 
-    // The real path: the menu, then settings.
-    await tapVisible(tester, find.byType(PopupMenuButton<int>));
-    await tester.pumpAndSettle();
-    await tapVisible(tester, find.text(S('ar').t('settings')));
+    // The real path: the settings tab in the slim bottom bar.
+    await tapVisible(tester, find.byKey(const Key('bottom_tab_3')));
     await tester.pumpAndSettle();
 
     final s = S('ar');

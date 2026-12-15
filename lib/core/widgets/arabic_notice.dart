@@ -9,7 +9,10 @@ import '../translations_en.dart';
 Future<void> showArabicNotice(BuildContext context, S s) => showDialog<void>(
   context: context,
   builder: (context) => AlertDialog(
-    title: Text(s.t('arabic_notice_title')),
+    title: Text(
+      s.t('arabic_notice_title'),
+      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.35),
+    ),
     content: Text(
       s
           .t('arabic_notice_body')
@@ -18,13 +21,16 @@ Future<void> showArabicNotice(BuildContext context, S s) => showDialog<void>(
             s.digits(allQuestions.length - translationsEn.length),
           )
           .replaceAll('{total}', s.digits(allQuestions.length)),
-      style: const TextStyle(height: 1.5),
+      style: const TextStyle(fontSize: 18, height: 1.6, fontWeight: FontWeight.w600),
     ),
     actions: [
       TextButton(
         key: const Key('arabic_notice_dismiss'),
         onPressed: () => Navigator.of(context).pop(),
-        child: Text(s.t('arabic_notice_ok')),
+        child: Text(
+          s.t('arabic_notice_ok'),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+        ),
       ),
     ],
   ),
@@ -62,14 +68,17 @@ class ArabicNoticeCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           child: Row(
             children: [
-              const Icon(Icons.translate, size: 18, color: Color(0xFF76551D)),
+              const Icon(Icons.translate, size: 24, color: Color(0xFF76551D)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   fill(s.t('arabic_notice_line'), n: unrendered),
                   style: Theme.of(
                     context,
-                  ).textTheme.bodyMedium?.copyWith(height: 1.4),
+                  ).textTheme.bodyLarge?.copyWith(
+                    height: 1.45,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right, size: 18),
