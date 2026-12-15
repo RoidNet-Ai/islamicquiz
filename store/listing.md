@@ -27,7 +27,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 | --- | --- | --- |
 | Name | `Islamic Quiz: Daily Challenge` (29 / 30) | `أسئلة دينية: مسابقة إسلامية` (27 / 30) |
 | Subtitle | `6 categories, daily quiz` (24 / 30) | `ست فئات وتحدٍّ يومي` (19 / 30) |
-| Keywords | `islamic quiz,quiz,religion,prophets,quran,fiqh,trivia,questions` (63 / 100) | `أسئلة دينية,مسابقة,إسلامية,قرآن,أنبياء,فقه` (42 / 100) |
+| Keywords | `religion,prophets,quran,fiqh,trivia,questions,seerah,aqidah,sunnah,islam,manner,hadith` (86 / 100 bytes) | `قرآن,أنبياء,فقه,سيرة,عقيدة,أخلاق,صحابة,حديث,مصادر` (90 / 100 bytes) |
 | Description | `description.txt` (631 / 4,000) | `description.txt` (487 / 4,000) |
 
 | App Store record | Value |

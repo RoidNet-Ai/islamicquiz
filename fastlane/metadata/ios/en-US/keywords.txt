@@ -1,1 +1,1 @@
-islamic quiz,quiz,religion,prophets,quran,fiqh,trivia,questions
+religion,prophets,quran,fiqh,trivia,questions,seerah,aqidah,sunnah,islam,manner,hadith
