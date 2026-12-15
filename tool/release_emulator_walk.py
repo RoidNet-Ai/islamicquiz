@@ -125,7 +125,14 @@ def main():
     # The owner must see real products with prices, not an unavailable
     # paywall: fail the proof if the offering did not load (missing
     # RevenueCat key secret or unmatched products).
+    # Offerings load over the network; give them a minute before
+    # judging the paywall.
     texts = visible_texts()
+    for _ in range(20):
+        if any('$' in t for t in texts):
+            break
+        time.sleep(3)
+        texts = visible_texts()
     if any('الشراء غير متاح' in t for t in texts):
         raise AssertionError(
             'Paywall shows purchases unavailable: RevenueCat key/offering '

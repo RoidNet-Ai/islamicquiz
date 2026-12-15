@@ -15,10 +15,33 @@ import '../../core/strings.dart';
 /// configured or the offering cannot load, the page says purchases are
 /// unavailable instead of inventing a price, and the free tier stays
 /// open behind it.
-class PaywallPage extends ConsumerWidget {
+class PaywallPage extends ConsumerStatefulWidget {
   const PaywallPage({super.key, required this.s});
 
   final S s;
+
+  @override
+  ConsumerState<PaywallPage> createState() => _PaywallPageState();
+}
+
+class _PaywallPageState extends ConsumerState<PaywallPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Offerings are fetched once at billing init; if that raced the
+    // network, opening the paywall is the moment to try again instead
+    // of showing unavailable for the whole session.
+    Future.microtask(() {
+      final billing = ref.read(billingProvider);
+      if (billing.configured &&
+          (billing.current?.plans.isEmpty ?? true) &&
+          !billing.loading) {
+        ref.read(billingProvider.notifier).refreshOfferings();
+      }
+    });
+  }
+
+  S get s => widget.s;
 
   Future<void> _open(String url) async {
     try {
@@ -27,7 +50,7 @@ class PaywallPage extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final billing = ref.watch(billingProvider);
     final plans = billing.current?.plans ?? const <StorePlan>[];
     return Directionality(
