@@ -703,7 +703,7 @@ class _QuizSessionState extends State<QuizSession> {
         ? (tall ? 10.0 : 7.0)
         : (tall ? 26.0 : (medium ? 18.0 : 9.0));
     final gap = revealed
-        ? (tall ? 8.0 : 4.0)
+        ? (tall ? 8.0 : 2.0)
         : tall
         ? (height * 0.055).clamp(10.0, 52.0)
         : (medium ? 20.0 : 5.0);
