@@ -62,6 +62,22 @@ class AdConfig {
   static String get bannerUnitId =>
       isIos ? iosBannerUnitId : androidBannerUnitId;
 
+  static String get rewardedUnitId =>
+      isIos ? iosRewardedUnitId : androidRewardedUnitId;
+
+  static String get interstitialUnitId =>
+      isIos ? iosInterstitialUnitId : androidInterstitialUnitId;
+
+  static String get appOpenUnitId =>
+      isIos ? iosAppOpenUnitId : androidAppOpenUnitId;
+
+  static String get nativeUnitId =>
+      isIos ? iosNativeUnitId : androidNativeUnitId;
+
+  /// True only when the rewarded unit for this platform is a real one.
+  static bool get isRewardedConfigured =>
+      isConfigured && isReal(rewardedUnitId);
+
   /// True only when every identifier this app uses is a real one.
   /// Capture builds run with ads off: a store screenshot may not carry an ad.
   /// Defaults to false, so only the screenshot job turns it on.
