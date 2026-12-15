@@ -167,6 +167,8 @@ def apply_metadata(app,ver):
         attrs={'description':desc,'keywords':read_meta(folder,'keywords.txt'),'supportUrl':'https://roidnet.com/','marketingUrl':'https://roidnet.com/'}
         promo=read_meta(folder,'promotional_text.txt')
         if promo: attrs['promotionalText']=promo
+        wn=read_meta(folder,'release_notes.txt')
+        if wn: attrs['whatsNew']=wn
         st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{L[locale]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':L[locale]['id'],'attributes':attrs}})
         print('META_PATCH',locale,st,'desc_len=',len(desc)); ok=ok and st<300
     return 0 if ok else 1
