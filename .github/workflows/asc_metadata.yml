@@ -1,0 +1,36 @@
+name: ASC metadata URLs (privacy/terms)
+
+# Inspect or fix the Apple privacy-policy URL (appInfoLocalizations) and the
+# Terms/Privacy footer in each description. Default inspect writes nothing.
+# Apply only on an explicit dispatch; it never submits anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'inspect (read only) or apply (patch URLs/footer, read back)'
+        type: choice
+        options: [inspect, apply]
+        default: inspect
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUNDLE_ID: com.roidnet.islamicquiz
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: ASC metadata ${{ inputs.mode }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_metadata.py --mode "${{ inputs.mode }}"

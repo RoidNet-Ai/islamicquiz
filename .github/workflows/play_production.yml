@@ -1,0 +1,41 @@
+name: Play production draft (upload AAB, not sent)
+
+# Thin alias of play_upload.yml upload-draft, kept under the fleet name:
+# uploads the signed AAB to the production track as a DRAFT release with
+# en-US + ar release notes and reads the state back. It does NOT send for
+# review and does NOT release; that is play_send_review.yml, on purpose.
+# aab_run_id blank builds the signed AAB here (see play_upload.yml).
+
+on:
+  workflow_dispatch:
+    inputs:
+      aab_run_id:
+        description: 'android_release run id to take the AAB artifact from (blank: build it here)'
+        required: false
+        default: ''
+      version_name:
+        description: 'Release name override (blank: pubspec version name)'
+        required: false
+        default: ''
+      version_code:
+        description: 'Version code override (blank: pubspec build number)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: play-release
+  cancel-in-progress: false
+
+jobs:
+  production-draft:
+    uses: ./.github/workflows/play_upload.yml
+    with:
+      mode: upload-draft
+      aab_run_id: ${{ inputs.aab_run_id }}
+      version_name: ${{ inputs.version_name }}
+      version_code: ${{ inputs.version_code }}
+    secrets: inherit
