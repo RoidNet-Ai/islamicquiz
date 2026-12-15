@@ -66,9 +66,20 @@ jobs:
           else
             echo "release keystore secrets absent: the proof APK falls back to debug signing (release build type and R8 still apply)"
           fi
+      - name: Fetch RevenueCat public SDK keys (masked, never committed)
+        env:
+          REVENUECAT_DEV_KEY: ${{ secrets.REVENUECAT_DEV_KEY }}
+          RC_ANDROID_KEY_SECRET: ${{ secrets.RC_ANDROID_KEY }}
+          RC_PROJECT_ID: projab50171a
+        run: |
+          if [ -n "$RC_ANDROID_KEY_SECRET" ]; then
+            echo "RC_ANDROID_KEY=$RC_ANDROID_KEY_SECRET" >> "$GITHUB_ENV"
+            echo "RC_ANDROID_KEY secret present"
+          else
+            python3 tool/fetch_rc_public_keys.py
+          fi
       - name: Build the release APK (x86_64 for the emulator)
         env:
-          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
         run: |
           if [ -n "$RC_ANDROID_KEY" ]; then echo "RC_ANDROID_KEY secret present"; else echo "::warning::RC_ANDROID_KEY secret absent: paywall will show purchases unavailable"; fi
