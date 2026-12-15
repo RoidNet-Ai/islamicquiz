@@ -965,7 +965,7 @@ class _QuizSessionState extends State<QuizSession> {
                                 ? Colors.red.shade100
                                 : Colors.white,
                             disabledForegroundColor: const Color(0xFF1C2A24),
-                            minimumSize: const Size.fromHeight(68),
+                            minimumSize: const Size.fromHeight(60),
                             padding: const EdgeInsets.symmetric(
                               vertical: 14,
                               horizontal: 18,
@@ -1121,7 +1121,7 @@ class _QuizHub extends StatelessWidget {
       builder: (context, constraints) {
         // Fixed blocks take about 526dp; the grid takes the rest so
         // the page ends at the banner, never in empty space.
-        final gridHeight = (constraints.maxHeight - 500).clamp(246.0, 380.0);
+        final gridHeight = (constraints.maxHeight - 472).clamp(216.0, 380.0);
         return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
           child: ConstrainedBox(
@@ -1134,7 +1134,7 @@ class _QuizHub extends StatelessWidget {
                 MosqueArchHeader(
                   title: s.t('hub_title'),
                   subtitle: s.t('hub_caption'),
-                  height: 152,
+                  height: 140,
                 ),
                 const SizedBox(height: 10),
                 Material(
@@ -1429,7 +1429,7 @@ class _HomeAction extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
       child: Container(
-        height: 92,
+        height: 80,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xFFE3D9BE)),
