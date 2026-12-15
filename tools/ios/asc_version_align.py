@@ -53,8 +53,14 @@ if MODE=='apply':
         if st>=300: print('BLOCKER version patch rejected'); sys.exit(1)
     else: print('VERSION already aligned')
     st,d=call('GET',f"/v1/appInfos/{info['id']}/primaryCategory")
-    if (d.get('data') or {}).get('id')!='EDUCATION':
-        st,d=call('PATCH',f"/v1/appInfos/{info['id']}",{'data':{'type':'appInfos','id':info['id'],'relationships':{'primaryCategory':{'data':{'type':'appCategories','id':'EDUCATION'}}}}})
+    prim=(d.get('data') or {}).get('id')
+    st,d=call('GET',f"/v1/appInfos/{info['id']}/secondaryCategory")
+    sec=(d.get('data') or {}).get('id')
+    rels={}
+    if prim!='EDUCATION': rels['primaryCategory']={'data':{'type':'appCategories','id':'EDUCATION'}}
+    if sec=='EDUCATION': rels['secondaryCategory']={'data':None}
+    if rels:
+        st,d=call('PATCH',f"/v1/appInfos/{info['id']}",{'data':{'type':'appInfos','id':info['id'],'relationships':rels}})
         if st>=300: print('BLOCKER category patch rejected'); sys.exit(1)
     # read-back
     versions=getall(f'/v1/apps/{app}/appStoreVersions',**{'filter[platform]':'IOS','limit':20})
@@ -62,4 +68,6 @@ if MODE=='apply':
         a=v['attributes']; print('VERIFY_VERSION',a.get('versionString'),a.get('appStoreState'),'releaseType=',a.get('releaseType'),'copyright=',repr(a.get('copyright')))
     st,d=call('GET',f"/v1/appInfos/{info['id']}/primaryCategory")
     print('VERIFY_CATEGORY primaryCategory',(d.get('data') or {}).get('id'))
+    st,d=call('GET',f"/v1/appInfos/{info['id']}/secondaryCategory")
+    print('VERIFY_CATEGORY secondaryCategory',(d.get('data') or {}).get('id'))
 print('DONE',MODE)
