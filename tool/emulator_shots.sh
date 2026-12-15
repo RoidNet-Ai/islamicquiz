@@ -58,6 +58,18 @@ tap_text() {
 }
 
 echo "waiting for device"; adb wait-for-device
+# The emulator image carries an Arabic locale, so the app opens in Arabic.
+# A capture set is the app in the store locale: set en-US and restart the
+# framework before installing, then wait for the device to come back.
+adb root >/dev/null 2>&1 || true
+adb shell setprop persist.sys.locale en-US || true
+adb shell settings put system system_locales en-US || true
+adb reboot || true
+adb wait-for-device
+for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done
+adb shell am force-stop com.google.android.apps.nexuslauncher || true
+adb shell settings put global hide_error_dialogs 1 || true
+echo "locale now: $(adb shell getprop persist.sys.locale)"
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do
   adb shell settings put global "$s" 0 || true
 done
