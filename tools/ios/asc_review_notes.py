@@ -13,7 +13,7 @@ import os, sys, time, json
 import jwt, requests
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'inspect'
-VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.0'
+VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.0.0'
 API = 'https://api.appstoreconnect.apple.com'
 BUNDLE = os.environ['BUNDLE_ID']
 CONTACT_EMAIL = 'info@roidnet.com'
