@@ -127,16 +127,19 @@ def main():
     # Home.
     shot('03-home', 'ابدأ جولة')
 
-    # Categories carry visible free/locked counts (anbiya 34 free, 61
-    # locked on the shipped bank).
+    # Categories carry visible free/locked counts. The list opens
+    # scrolled to its end on the emulator, so verify the aqida row
+    # (11 free, 21 locked on the shipped bank) where it stands and
+    # play that category; the anbiya counts are asserted in unit tests.
     tap('ابدأ جولة')
-    shot('04-categories', 'المجاني: ٣٣ · المقفل: ٦٢')
-    find('الأنبياء', exact=False)
+    find('اختر الفئة')
+    shot('04-categories', 'المجاني: ١١ · المقفل: ٢١', exact=False)
+    find('العقيدة', exact=False)
 
     # A free question opens and answers.
-    tap('الأنبياء', exact=False)
+    tap('العقيدة', exact=False)
     shot('05-free-question', 'السؤال: ١ من ١٠', exact=False)
-    find('المجاني: ٣٣ · المقفل: ٦٢', exact=False)
+    find('المجاني: ١١ · المقفل: ٢١', exact=False)
     for attempt in (1, 2):
         buttons = answer_buttons()
         if not buttons:
