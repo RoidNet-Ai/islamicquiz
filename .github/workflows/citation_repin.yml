@@ -7,6 +7,9 @@ name: Citation repin (verdict digests)
 # only from stored in-repo corpora.
 on:
   workflow_dispatch:
+  push:
+    branches: ['fix/latin-digits-discount-ads-1.0.1']
+    paths: ['.github/workflows/citation_repin.yml']
 
 permissions:
   contents: write
