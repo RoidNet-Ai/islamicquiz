@@ -112,14 +112,12 @@ void main() {
         int scoreNow() {
           for (final t in tester.widgetList<Text>(find.byType(Text))) {
             final text = t.data ?? '';
-            final m = RegExp(r'(?:Score: |النتيجة: )([0-9\u0660-\u0669]+)')
+            final m = RegExp(r'(?:Score: |النتيجة: )([0-9]+)')
                 .firstMatch(text);
             if (m != null) {
-              const arabic = '٠١٢٣٤٥٦٧٨٩';
               var value = 0;
               for (final ch in m.group(1)!.runes) {
-                final i = arabic.indexOf(String.fromCharCode(ch));
-                value = value * 10 + (i >= 0 ? i : int.parse(String.fromCharCode(ch)));
+                value = value * 10 + int.parse(String.fromCharCode(ch));
               }
               return value;
             }

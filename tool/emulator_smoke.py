@@ -182,9 +182,9 @@ def answer_until_source(category, needle, name, tries=10):
     """
     tap('ابدأ جولة')
     # The category row now carries its own count, so its node text is
-    # "الأنبياء\n١١٥ سؤالا" and an exact match no longer finds it.
+    # "الأنبياء\n115 سؤالا" and an exact match no longer finds it.
     tap(category, exact=False)
-    find('السؤال: ١ من ١٠', exact=False)
+    find('السؤال: 1 من 10', exact=False)
     for _ in range(tries):
         tap_first_option()
         find('التالي')
@@ -251,7 +251,7 @@ def main():
     shot('01-home', 'ابدأ جولة')
     tap('ابدأ جولة')
     tap('الأنبياء', exact=False)
-    shot('02-question', 'السؤال: ١ من ١٠', exact=False)
+    shot('02-question', 'السؤال: 1 من 10', exact=False)
     # Answer the first question, then bring the reveal card into view. The next
     # button only exists after an answer, so this fails if the tap did nothing.
     for attempt in (1, 2):

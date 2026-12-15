@@ -20,7 +20,7 @@ void main() {
       await tester.pumpAndSettle();
       final firstRound = <String>{};
       for (var i = 1; i <= 10; i++) {
-        expect(find.textContaining('${s.digits(i)} من ١٠'), findsOneWidget);
+        expect(find.textContaining('${s.digits(i)} من 10'), findsOneWidget);
         final session = tester.widget<QuizSession>(find.byType(QuizSession));
         final q = session.qs[i - 1];
         firstRound.add(q.id);
@@ -34,7 +34,7 @@ void main() {
         await tester.pumpAndSettle();
       }
       expect(firstRound, hasLength(10));
-      expect(find.text('${s.t('finish')}: ١٠ من ١٠'), findsOneWidget);
+      expect(find.text('${s.t('finish')}: 10 من 10'), findsOneWidget);
       // A result says what it is the result of.
       expect(
         find.text('${s.t('anbiya')} · ${s.countLabel(10, 'questions_count')}'),
@@ -45,7 +45,7 @@ void main() {
         find.widgetWithText(FilledButton, s.t('next_round')),
       );
       await tester.pumpAndSettle();
-      expect(find.textContaining('١ من ١٠'), findsOneWidget);
+      expect(find.textContaining('1 من 10'), findsOneWidget);
       final second = tester.widget<QuizSession>(find.byType(QuizSession));
       expect(second.qs.every((q) => !firstRound.contains(q.id)), isTrue);
       await tapVisible(tester, find.byType(BackButton));

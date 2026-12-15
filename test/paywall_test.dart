@@ -38,13 +38,13 @@ void main() {
     expect(find.byKey(const Key('paywall_restore')), findsOneWidget);
     expect(find.text(s.t('paywall_privacy')), findsOneWidget);
     expect(find.text(s.t('paywall_terms')), findsOneWidget);
-    expect(
-      find.textContaining(s.numberIdentifier(AppConfig.storeContactPhone)),
-      findsOneWidget,
-    );
+    // WhatsApp button only: no phone number is ever shown as text.
+    expect(find.byKey(const Key('paywall_whatsapp')), findsOneWidget);
+    expect(find.textContaining('963'), findsNothing);
+    expect(find.textContaining('90551'), findsNothing);
     expect(AppConfig.privacyPolicyUrl, contains('roidnet.com/links/app-privacy.html'));
     expect(AppConfig.termsOfUseUrl, contains('roidnet.com/links/app-terms.html'));
-    expect(AppConfig.storeContactPhone, '+905510185488');
+    expect(AppConfig.whatsappNumber, startsWith('+963'));
   });
 
   testWidgets('locked sheet shows counts and both unlock entries', (t) async {
@@ -117,6 +117,12 @@ void main() {
     await t.tap(find.byKey(const Key('arabic_notice_dismiss')));
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsOneWidget);
+    // Closing the first paywall immediately shows the discount offer
+    // (owner rule 2026-12-15); closing that goes home.
+    await t.tap(find.byKey(const Key('paywall_close')));
+    await t.pumpAndSettle();
+    expect(find.byType(PaywallPage), findsOneWidget);
+    expect(find.text(s.t('discount_title')), findsOneWidget);
     await t.tap(find.byKey(const Key('paywall_close')));
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsNothing);

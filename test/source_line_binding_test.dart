@@ -7,7 +7,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
 
-const _indic = '٠١٢٣٤٥٦٧٨٩';
+const _indic = '0123456789'; // Latin digits only (owner rule 2026-12-15)
 
 List<int> _numbers(String text) {
   final out = <int>[];

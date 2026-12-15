@@ -6,8 +6,9 @@ class S {
 
   String digits(int n) => numerals('$n');
 
-  /// Phone and build identifiers retain left-to-right character order even
-  /// after their digits are localized to Arabic-Indic.
+  /// Phone and build identifiers retain left-to-right character order.
+  /// Digits are Latin (0-9) in every language, Arabic UI included
+  /// (owner rule 2026-12-15: never Arabic-Indic digits).
   String numberIdentifier(String value) =>
       rtl ? '\u202D${numerals(value)}\u202C' : value;
 
@@ -34,18 +35,18 @@ class S {
     return 'many';
   }
 
+  /// Latin digits only, in every language. Any Arabic-Indic or Eastern
+  /// Arabic digit that reaches the UI (store price strings, content,
+  /// locale formatting) is folded to 0-9 here; nothing may render
+  /// Arabic-Indic digits. No locale NumberFormat is used anywhere.
   String numerals(String value, {bool decimal = false}) {
-    if (!rtl) return value;
-    final text = decimal
-        ? value.replaceAllMapped(
-            RegExp(r'([0-9])\.(?=[0-9])'),
-            (m) => '${m[1]}٫',
-          )
-        : value;
-    return text.replaceAllMapped(
-      RegExp(r'[0-9]'),
-      (m) => '٠١٢٣٤٥٦٧٨٩'[int.parse(m[0]!)],
-    );
+    return value.replaceAllMapped(RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'), (
+      m,
+    ) {
+      final code = m[0]!.codeUnitAt(0);
+      final digit = code >= 0x06F0 ? code - 0x06F0 : code - 0x0660;
+      return '$digit';
+    });
   }
 
   static const _ar = {
@@ -147,6 +148,11 @@ class S {
     'plan_pro_monthly': 'شهري',
     'plan_pro_yearly': 'سنوي',
     'plan_pro_lifetime': 'مدى الحياة',
+    'plan_pro_yearly_discount': 'سنوي مخفّض',
+    'plan_pro_lifetime_discount': 'مدى الحياة مخفّض',
+    'discount_title': 'عرض خاص لك',
+    'discount_sub': 'قبل أن تذهب: نفس النسخة الكاملة بسعر أقل، لفترة محدودة.',
+    'ad_label': 'إعلان',
     'paywall_unavailable': 'الشراء غير متاح حاليًا. الأسئلة المجانية مفتوحة، وحاول لاحقًا.',
     'paywall_loading': 'جارٍ تحميل الخطط...',
     'restore_purchases': 'استعادة المشتريات',
@@ -156,7 +162,7 @@ class S {
     'pro_active': 'النسخة الكاملة مفعّلة',
     'pro_open': 'النسخة الكاملة',
     'menu_pro': 'النسخة الكاملة',
-    'contact_phone': 'هاتف التواصل',
+    'contact_whatsapp': 'تواصل معنا عبر واتساب',
     'paywall_privacy': 'سياسة الخصوصية',
     'paywall_terms': 'شروط الاستخدام (EULA)',
     'paywall_close': 'إغلاق',
@@ -271,6 +277,12 @@ class S {
     'plan_pro_monthly': 'Monthly',
     'plan_pro_yearly': 'Yearly',
     'plan_pro_lifetime': 'Lifetime',
+    'plan_pro_yearly_discount': 'Yearly (discount)',
+    'plan_pro_lifetime_discount': 'Lifetime (discount)',
+    'discount_title': 'A special offer for you',
+    'discount_sub':
+        'Before you go: the same full version for less, for a limited time.',
+    'ad_label': 'Ad',
     'paywall_unavailable': 'Purchases are not available right now. The free questions stay open; try again later.',
     'paywall_loading': 'Loading plans...',
     'restore_purchases': 'Restore purchases',
@@ -280,7 +292,7 @@ class S {
     'pro_active': 'Full version is active',
     'pro_open': 'Full version',
     'menu_pro': 'Full version',
-    'contact_phone': 'Contact phone',
+    'contact_whatsapp': 'Contact us on WhatsApp',
     'paywall_privacy': 'Privacy Policy',
     'paywall_terms': 'Terms of Use (EULA)',
     'paywall_close': 'Close',

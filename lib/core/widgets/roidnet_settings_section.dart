@@ -160,11 +160,6 @@ class RoidnetSettingsSection extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.chat_outlined),
           title: Text(t('contact')),
-          subtitle: Text(
-            S(code).numberIdentifier(AppConfig.contactPhone),
-            textAlign: TextAlign.right,
-            textDirection: TextDirection.ltr,
-          ),
           onTap: () => _roidnetLaunch(AppConfig.getWhatsappUrl(code)),
         ),
       );

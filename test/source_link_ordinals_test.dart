@@ -1,4 +1,4 @@
-// Two or more sources used to print «اقرأ المصدر ١», where a bare ١ reads as an
+// Two or more sources used to print «اقرأ المصدر 1», where a bare 1 reads as an
 // alef after a word. Each link now says its position in words.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
@@ -31,6 +31,6 @@ void main() {
     for (var i = 1; i <= 4; i++) {
       expect(find.text(s.t('source_link_$i')), findsOneWidget, reason: '$i');
     }
-    expect(find.textContaining('${s.t('read_source')} ١'), findsNothing);
+    expect(find.textContaining('${s.t('read_source')} 1'), findsNothing);
   });
 }

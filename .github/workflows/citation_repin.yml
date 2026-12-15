@@ -1,0 +1,44 @@
+name: Citation repin (verdict digests)
+
+# Re-runs the offline citation audit and commits refreshed verdict
+# digests. Needed after a content-wide mechanical change (e.g. the
+# Latin-digits conversion) that changes item digests without changing
+# any cited text. The audit itself must pass; verdicts are rewritten
+# only from stored in-repo corpora.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['fix/latin-digits-discount-ads-1.0.1']
+    paths: ['.github/workflows/citation_repin.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  repin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Re-run citation audit and rewrite verdicts
+        run: |
+          dart run tool/export_citation_records.dart > "$RUNNER_TEMP/compiled.json"
+          python3 tool/audit_citations.py "$RUNNER_TEMP/compiled.json" --write
+      - name: Commit refreshed verdicts
+        run: |
+          if git diff --quiet -- test/fixtures/citations/verdicts.json; then
+            echo "verdicts unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test/fixtures/citations/verdicts.json
+          git commit -m "chore(citations): repin verdict digests after Latin-digits conversion"
+          git push

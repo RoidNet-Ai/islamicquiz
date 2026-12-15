@@ -27,7 +27,7 @@ GREEN = (16, 78, 60)
 INK = (20, 40, 32)
 AMBER = (198, 158, 92)
 
-AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+AR_DIGITS = str.maketrans("0123456789", "0123456789")
 
 COPY = {
     "en": ("Learn the Quran, one question at a time", None),

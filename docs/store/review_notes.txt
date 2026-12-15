@@ -11,6 +11,8 @@ In-app purchases (all unlock the same Pro entitlement):
 - com.roidnet.islamicquiz.pro_monthly — auto-renewable subscription, 1 month, $5.99
 - com.roidnet.islamicquiz.pro_yearly — auto-renewable subscription, 1 year, $24.99
 - com.roidnet.islamicquiz.pro_lifetime — non-consumable one-time purchase, $39.99
+- com.roidnet.islamicquiz.pro_yearly_discount — auto-renewable subscription, 1 year, $14.99 (discount offer shown when the first paywall is closed)
+- com.roidnet.islamicquiz.pro_lifetime_discount — non-consumable one-time purchase, $24.99 (same discount offer)
 The paywall is reachable by tapping a locked question/category or the Pro entry in Settings; it shows prices, subscription terms, Restore Purchases, and links to Terms of Use (EULA) and Privacy Policy. No free trial is offered.
 
 External services: RevenueCat (subscription management), Google AdMob (banner/interstitial/rewarded/native/app-open ads for free users, behind Google UMP consent; no App Tracking Transparency prompt and no cross-app tracking), store billing (Apple/Google). No backend account system, no user-generated content, no chat, no location.

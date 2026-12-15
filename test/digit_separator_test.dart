@@ -1,22 +1,20 @@
-// A full stop stays a full stop. Only a dot sitting between two digits becomes
-// the Arabic decimal separator, and only when the caller asks for one.
+// Latin digits only (owner rule 2026-12-15): numerals() folds any
+// Arabic-Indic digit to 0-9 and never converts the other way.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/strings.dart';
 
 void main() {
   final ar = S('ar');
 
-  test('a dot between two digits becomes the decimal separator', () {
-    expect(ar.numerals('4.5', decimal: true), '٤٫٥');
+  test('Latin digits and decimal points are untouched in Arabic', () {
+    expect(ar.numerals('4.5', decimal: true), '4.5');
+    expect(ar.numerals('4.5'), '4.5');
+    expect(ar.numerals('السؤال 4 من 10.', decimal: true), 'السؤال 4 من 10.');
   });
 
-  test('a sentence keeps its full stop', () {
-    expect(ar.numerals('انتهت الجملة.'), 'انتهت الجملة.');
-    expect(ar.numerals('السؤال 4 من 10.', decimal: true), 'السؤال ٤ من ١٠.');
-  });
-
-  test('without decimal: true a dot is left alone', () {
-    expect(ar.numerals('4.5'), '٤.٥');
+  test('Arabic-Indic input is folded to Latin digits', () {
+    expect(ar.numerals('\u0664.\u0665', decimal: true), '4.5');
+    expect(ar.numerals('\u0661\u0662\u0663'), '123');
   });
 
   test('English is untouched', () {

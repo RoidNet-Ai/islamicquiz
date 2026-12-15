@@ -43,12 +43,11 @@ class AppConfig {
   static const String roidnetUrl = 'https://roidnet.com/';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
+  /// The owner's Syrian WhatsApp number (owner rule 2026-12-15): the
+  /// ONLY in-app contact number, and it is never displayed as text in
+  /// the UI, screenshots or store assets -- only a WhatsApp button
+  /// that opens a chat to it. No second number anywhere in the app.
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
-
-  /// The contact phone published on the store listings, shown on the
-  /// paywall and in settings so a buyer can reach the owner.
-  static const String storeContactPhone = '+905510185488';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final appName = isArabic ? appNameAr : appNameEn;

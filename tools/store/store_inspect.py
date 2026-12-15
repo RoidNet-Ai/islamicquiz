@@ -15,7 +15,7 @@ from google.oauth2 import service_account
 
 PKG = os.environ.get("PACKAGE_NAME", "com.roidnet.islamicquiz")
 BUNDLE = os.environ.get("BUNDLE_ID", "com.roidnet.islamicquiz")
-PRODUCTS = ["pro_weekly", "pro_monthly", "pro_yearly", "pro_lifetime"]
+PRODUCTS = ["pro_weekly", "pro_monthly", "pro_yearly", "pro_lifetime", "pro_yearly_discount", "pro_lifetime_discount"]
 
 
 def money(p):

@@ -31,3 +31,11 @@ RevenueCat (RC carries no price; stores own pricing).
 
 Before: no products on any platform (free + ads only, verified live
 2026-12-15). After: four products created/activated at the prices above.
+
+## Discount offer (2026-12-15 evening, owner rule)
+Closing the first paywall immediately shows a discount offer with real
+products; closing it goes home. Prices: pro_yearly_discount $14.99
+(40% under the $24.99 yearly, under Ilm Arena $39.99 and Deenified
+$29.99-34.99 yearly) and pro_lifetime_discount $24.99 (under the
+$39.99 lifetime and Iqra's GBP 44.99). Same entitlement, matched on
+Play, Apple and RevenueCat (welcome offering).

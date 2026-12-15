@@ -26,6 +26,17 @@ void main() {
       expect(AdConfig.isReal(AdConfig.iosRewardedUnitId), isTrue,
           reason: 'ios rewarded unit: ${AdConfig.iosRewardedUnitId}');
       expect(AdConfig.isRewardedConfigured, isTrue);
+      // All five formats wired with real units (owner rule 2026-12-15).
+      for (final id in [
+        AdConfig.androidInterstitialUnitId,
+        AdConfig.iosInterstitialUnitId,
+        AdConfig.androidAppOpenUnitId,
+        AdConfig.iosAppOpenUnitId,
+        AdConfig.androidNativeUnitId,
+        AdConfig.iosNativeUnitId,
+      ]) {
+        expect(AdConfig.isReal(id), isTrue, reason: id);
+      }
       expect(AdConfig.isConfigured, isTrue);
     });
 

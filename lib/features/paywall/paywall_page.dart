@@ -6,6 +6,7 @@ import '../../core/billing/billing.dart';
 import '../../core/billing/store.dart';
 import '../../core/config/app_config.dart';
 import '../../core/strings.dart';
+import '../../core/widgets/islamic_art.dart';
 
 /// The paywall. Shown once after onboarding, from a locked entry point,
 /// from the menu and from settings; never to a subscriber (a Pro reader
@@ -16,9 +17,14 @@ import '../../core/strings.dart';
 /// unavailable instead of inventing a price, and the free tier stays
 /// open behind it.
 class PaywallPage extends ConsumerStatefulWidget {
-  const PaywallPage({super.key, required this.s});
+  const PaywallPage({super.key, required this.s, this.discount = false});
 
   final S s;
+
+  /// True for the discount offer shown immediately when the first
+  /// paywall is closed (owner rule 2026-12-15). Closing the discount
+  /// offer goes home; it never loops back to another offer.
+  final bool discount;
 
   @override
   ConsumerState<PaywallPage> createState() => _PaywallPageState();
@@ -43,6 +49,22 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   S get s => widget.s;
 
+  /// Close behaviour: the first paywall is replaced by the real
+  /// discount offer; the discount offer (and a subscriber's page)
+  /// simply closes.
+  void _close() {
+    final navigator = Navigator.of(context);
+    if (!widget.discount && !ref.read(billingProvider).pro) {
+      navigator.pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => PaywallPage(s: s, discount: true),
+        ),
+      );
+    } else {
+      navigator.maybePop();
+    }
+  }
+
   Future<void> _open(String url) async {
     try {
       await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -52,8 +74,15 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   @override
   Widget build(BuildContext context) {
     final billing = ref.watch(billingProvider);
-    final plans = billing.current?.plans ?? const <StorePlan>[];
-    return Directionality(
+    final plans = widget.discount
+        ? (billing.current?.discountPlans ?? const <StorePlan>[])
+        : (billing.current?.plans ?? const <StorePlan>[]);
+    return PopScope(
+      canPop: widget.discount || billing.pro,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _close();
+      },
+      child: Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(
@@ -63,22 +92,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               key: const Key('paywall_close'),
               icon: const Icon(Icons.close),
               tooltip: s.t('paywall_close'),
-              onPressed: () => Navigator.of(context).maybePop(),
+              onPressed: _close,
             ),
           ],
         ),
         body: SafeArea(
-          child: ListView(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
-            children: [
-              Text(
-                s.t('pro_title'),
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+              MosqueArchHeader(
+                title: s.t(widget.discount ? 'discount_title' : 'pro_title'),
+                subtitle: s.t(widget.discount ? 'discount_sub' : 'pro_sub'),
+                height: 150,
               ),
-              const SizedBox(height: 8),
-              Text(s.t('pro_sub')),
               const SizedBox(height: 16),
               for (final benefit in [
                 'pro_benefit_all',
@@ -90,9 +118,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.check_circle_outline, size: 20),
+                      const Icon(Icons.check_circle_outline, size: 22),
                       const SizedBox(width: 8),
-                      Expanded(child: Text(s.t(benefit))),
+                      Expanded(
+                        child: Text(
+                          s.t(benefit),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -151,7 +188,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                               }
                             },
                       child: Text(
-                        '${s.t('plan_${plan.kind}')} · ${plan.priceString}',
+                        '${s.t('plan_${plan.kind}')} · ${s.numerals(plan.priceString)}',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ),
@@ -190,18 +231,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 ],
               ),
               ListTile(
+                key: const Key('paywall_whatsapp'),
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.phone_outlined),
-                title: Text(s.t('contact_phone')),
-                subtitle: Text(
-                  s.numberIdentifier(AppConfig.storeContactPhone),
-                  textDirection: TextDirection.ltr,
-                ),
-                onTap: () => _open('tel:${AppConfig.storeContactPhone}'),
+                leading: const Icon(Icons.chat_outlined),
+                title: Text(s.t('contact_whatsapp')),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => _open(AppConfig.getWhatsappUrl(s.code)),
               ),
-            ],
+              ],
+            ),
           ),
         ),
+      ),
       ),
     );
   }

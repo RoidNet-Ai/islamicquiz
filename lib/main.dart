@@ -15,9 +15,12 @@ import 'core/questions.dart';
 import 'core/round_progress.dart';
 import 'core/ads/ads_init.dart';
 import 'core/ads/banner_ad_bar.dart';
+import 'core/ads/full_screen_ads.dart';
+import 'core/ads/native_ad_card.dart';
 import 'core/strings.dart';
 import 'core/translations_en.dart';
 import 'core/widgets/arabic_notice.dart';
+import 'core/widgets/islamic_art.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
 
@@ -62,7 +65,42 @@ class _AppRoot extends ConsumerStatefulWidget {
   ConsumerState<_AppRoot> createState() => _AppRootState();
 }
 
-class _AppRootState extends ConsumerState<_AppRoot> {
+class _AppRootState extends ConsumerState<_AppRoot>
+    with WidgetsBindingObserver {
+  bool _wasBackgrounded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Preload interstitial/app-open once ads are ready, for non-Pro
+    // readers only. Pro removes every ad format.
+    AdsInit.whenReady().then((_) {
+      if (mounted && !ref.read(billingProvider).pro) {
+        FullScreenAds.preload();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) _wasBackgrounded = true;
+    if (state == AppLifecycleState.resumed && _wasBackgrounded) {
+      _wasBackgrounded = false;
+      // Return from background only: never on cold start, and the
+      // manager caps it to once per four hours and skips Pro.
+      FullScreenAds.onReturnedFromBackground(
+        pro: ref.read(billingProvider).pro,
+      );
+    }
+  }
+
   late final GoRouter _router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => const Home()),
@@ -256,6 +294,11 @@ class _HomeState extends ConsumerState<Home> {
   Widget build(BuildContext context) {
     final lang = ref.watch(langProvider);
     final pro = ref.watch(billingProvider).pro;
+    if (!pro) {
+      // Consent/init may settle after the root preload ran; retrying
+      // here is idempotent and keeps interstitial/app-open loaded.
+      AdsInit.whenReady().then((_) => FullScreenAds.preload());
+    }
     final s = S(lang);
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
@@ -319,11 +362,13 @@ class _HomeState extends ConsumerState<Home> {
             ),
           ],
         ),
-        body: SafeArea(
-          child: _QuizHub(
+        body: PatternBackground(
+          child: SafeArea(
+            child: _QuizHub(
             s: s,
-            onStart: () => context.push('/categories'),
-            onDaily: () => context.push('/daily'),
+              onStart: () => context.push('/categories'),
+              onDaily: () => context.push('/daily'),
+            ),
           ),
         ),
       ),
@@ -347,6 +392,16 @@ ThemeData quizTheme({required bool arabic}) => ThemeData(
   fontFamily: arabic ? 'Almarai' : 'Noto Sans',
   fontFamilyFallback: const ['Almarai', 'Noto Sans'],
   cardTheme: const CardThemeData(elevation: 0),
+  // Simple, large, bold type (owner UI rule 2026-12-15): one step
+  // per page, readable at arm's length.
+  textTheme: const TextTheme(
+    headlineMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
+    titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+    bodyLarge: TextStyle(fontSize: 16, height: 1.4),
+    bodyMedium: TextStyle(fontSize: 14, height: 1.4),
+    labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+  ),
 );
 
 const _arabicStyle = TextStyle(fontFamily: 'Almarai');
@@ -374,7 +429,7 @@ class _QuestionFeedback extends StatelessWidget {
           child: Text(
             en!.why,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(fontSize: 13, height: 1.4),
+            style: const TextStyle(fontSize: 13.5, height: 1.4),
           ),
         ),
       const SizedBox(height: 8),
@@ -385,7 +440,7 @@ class _QuestionFeedback extends StatelessWidget {
           child: TextButton.icon(
             icon: const Icon(Icons.open_in_new, size: 18),
             label: Text(
-              // A bare ١ after a word reads as an alef, and a counted
+              // A bare 1 after a word reads as an alef, and a counted
               // position reads better as an ordinal anyway.
               question.sourceLinks.length == 1
                   ? strings.t('read_source')
@@ -648,7 +703,7 @@ class _QuizSessionState extends State<QuizSession> {
         ? (tall ? 10.0 : 7.0)
         : (tall ? 26.0 : (medium ? 18.0 : 9.0));
     final gap = revealed
-        ? (tall ? 8.0 : 4.0)
+        ? (tall ? 8.0 : 2.0)
         : tall
         ? (height * 0.055).clamp(10.0, 52.0)
         : (medium ? 20.0 : 5.0);
@@ -662,7 +717,7 @@ class _QuizSessionState extends State<QuizSession> {
         Expanded(
           child: SingleChildScrollView(
             controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -726,7 +781,7 @@ class _QuizSessionState extends State<QuizSession> {
                   q.q,
                   textDirection: TextDirection.rtl,
                   style: _arabicStyle.copyWith(
-                    fontSize: 19,
+                    fontSize: 18.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -737,7 +792,7 @@ class _QuizSessionState extends State<QuizSession> {
                       en.stem,
                       textDirection: TextDirection.ltr,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 14.5,
                         height: 1.4,
                         color: Colors.black54,
                       ),
@@ -802,7 +857,7 @@ class _QuizSessionState extends State<QuizSession> {
                                   q.options[o],
                                   textAlign: TextAlign.center,
                                   textDirection: TextDirection.rtl,
-                                  style: _arabicStyle,
+                                  style: _arabicStyle.copyWith(fontSize: 14.5),
                                 ),
                                 if (en != null && o < en.options.length)
                                   Text(
@@ -810,7 +865,7 @@ class _QuizSessionState extends State<QuizSession> {
                                     textAlign: TextAlign.center,
                                     textDirection: TextDirection.ltr,
                                     style: const TextStyle(
-                                      fontSize: 12,
+                                      fontSize: 12.5,
                                       height: 1.35,
                                       color: Colors.black54,
                                     ),
@@ -886,14 +941,9 @@ class _QuizHub extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    s.t('hub_title'),
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontSize: 32,
-                      height: 1.25,
-                      fontWeight: FontWeight.w800,
-                      color: _emerald,
-                    ),
+                  MosqueArchHeader(
+                    title: s.t('hub_title'),
+                    subtitle: s.t('hub_caption'),
                   ),
                   const SizedBox(height: 20),
                   Material(
@@ -981,10 +1031,21 @@ class PlayPage extends StatelessWidget {
           total: allQuestions.length,
         ),
         const SizedBox(height: 12),
-        for (final cat in cats)
+        for (final (index, cat) in cats.indexed)
           if (byCat(cat).length >= 10) ...[
+            if (index == 3) ...[
+              NativeAdCard(s: s, enabled: !gate.pro),
+              const SizedBox(height: 12),
+            ],
             ListTile(
-              title: Text(s.t(cat)),
+              leading: CategoryMedallion(cat: cat),
+              title: Text(
+                s.t(cat),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               // The hub gives a total; each row says how much it holds and
               // how much of it is open, so the free/locked split is
               // visible before the reader taps anything.
@@ -1066,6 +1127,10 @@ class _CategoryRoundsState extends State<CategoryRounds> {
   }
 
   void _advance() {
+    // Natural break between rounds: the interstitial cap (every
+    // third finished round, one per three minutes, never Pro) lives
+    // in FullScreenAds; a question/explanation is never interrupted.
+    FullScreenAds.onRoundFinished(pro: _gate.pro);
     setState(() {
       _select(_seenAfterRound);
       _round++;

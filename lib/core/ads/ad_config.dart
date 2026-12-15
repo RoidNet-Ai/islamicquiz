@@ -33,10 +33,12 @@ class AdConfig {
   static const String iosRewardedUnitId =
       'ca-app-pub-1953373847953177/7722848703';
 
-  /// The remaining units of each record. They are wired here so the ids
-  /// live in one place, but no interstitial, app-open or native ad is
-  /// shown: only the banner and the user-chosen rewarded ad run, so
-  /// nothing interrupts a round.
+  /// The remaining units of each record, all shown (owner rule
+  /// 2026-12-15, all five formats): interstitial only after a
+  /// finished round with a frequency cap, app-open only on return
+  /// from the background, native labelled inside the category list.
+  /// Pro removes every format. See full_screen_ads.dart and
+  /// native_ad_card.dart.
   static const String androidInterstitialUnitId =
       'ca-app-pub-1953373847953177/8410737707';
   static const String iosInterstitialUnitId =

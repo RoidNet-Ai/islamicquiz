@@ -20,6 +20,11 @@ class IAPConfig {
   /// RevenueCat offering that holds the packages shown on the paywall.
   static const String offeringDefault = 'default';
 
+  /// RevenueCat offering with the discount packages. Closing the first
+  /// paywall shows this offer immediately (owner rule 2026-12-15);
+  /// closing it goes home.
+  static const String offeringWelcome = 'welcome';
+
   /// Store product ids. These must match identically across Google Play,
   /// the App Store and RevenueCat (3-way matching). Matching in code uses
   /// "contains" on the kind because Google appends the base plan id to
@@ -29,13 +34,34 @@ class IAPConfig {
   static const String proMonthly = '$productPrefix.pro_monthly';
   static const String proYearly = '$productPrefix.pro_yearly';
   static const String proLifetime = '$productPrefix.pro_lifetime';
+  static const String proYearlyDiscount =
+      '$productPrefix.pro_yearly_discount';
+  static const String proLifetimeDiscount =
+      '$productPrefix.pro_lifetime_discount';
 
   /// Plan kinds the paywall orders and labels, in display order.
+  /// Discount kinds come after their full-price kinds so the
+  /// contains-match in the store layer resolves the longest kind.
   static const List<String> kinds = [
     'pro_weekly',
     'pro_monthly',
     'pro_yearly',
     'pro_lifetime',
+    'pro_yearly_discount',
+    'pro_lifetime_discount',
+  ];
+
+  /// Kinds shown on the first paywall, and on the discount offer that
+  /// replaces it when it is closed.
+  static const List<String> paywallKinds = [
+    'pro_weekly',
+    'pro_monthly',
+    'pro_yearly',
+    'pro_lifetime',
+  ];
+  static const List<String> discountKinds = [
+    'pro_yearly_discount',
+    'pro_lifetime_discount',
   ];
 
   static String get apiKey {
