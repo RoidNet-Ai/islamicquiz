@@ -189,6 +189,47 @@ def answer_until_source(category, needle, name, tries=10):
     raise AssertionError(f'No {needle!r} source in {category} after {tries} answers')
 
 
+def logcat_tail(lines=300):
+    """What the device itself recorded, printed on the way out.
+
+    A process that dies writes a tombstone to logcat and nothing at all to this
+    walk, so the failure that matters is the one the device wrote down. Printing
+    it on the failing run is the difference between "the app was not on screen"
+    and knowing why.
+    """
+    try:
+        dump = adb('logcat', '-d', '-t', str(lines), check=False).decode('utf-8', 'replace')
+    except subprocess.SubprocessError as exc:
+        print(f'logcat unavailable: {exc}', flush=True)
+        return
+    keep = [line for line in dump.splitlines()
+            if re.search(r'flutter|AndroidRuntime|FATAL|Fatal signal|SIGSEGV|SIGABRT|roidnet',
+                         line, re.I)]
+    print('--- logcat (device) ---', flush=True)
+    print('\n'.join(keep[-lines:]) or dump[-4000:], flush=True)
+    print('--- end logcat ---', flush=True)
+
+
+def english_leg():
+    """The same walk with the interface in English.
+
+    The English interface draws with the Latin face the app bundles, and no
+    device had ever run it: this walk was Arabic only, and the store frames come
+    from the test engine rather than from a phone. Tapping a category in English
+    is the path this leg exists to hold.
+    """
+    home()
+    tap('الإنجليزية')
+    find('Start a round')
+    tap('Start a round')
+    find('Choose a category')
+    tap('Prophets', exact=False)
+    find('Question: 1/10', exact=False)
+    shot('05-english-question', 'Question: 1/10', exact=False)
+    back()
+    back()
+
+
 def main():
     start('com.roidnet.islamicquiz')
     # The emulator sometimes shows a launcher ANR dialog over a fresh app.
@@ -217,7 +258,17 @@ def main():
     # The reminder sheet lives behind the bell in the app bar.
     tap('تذكير يومي')
     shot('04-reminder', 'تذكير يومي', exact=False)
+    back()
+    english_leg()
+
+
+def run():
+    try:
+        main()
+    except AssertionError:
+        logcat_tail()
+        raise
 
 
 if __name__ == '__main__':
-    main()
+    run()
