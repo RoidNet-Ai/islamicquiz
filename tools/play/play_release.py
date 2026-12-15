@@ -174,10 +174,18 @@ def upload_draft(s, aab, name, code):
         raise SystemExit("production track update failed; edit discarded")
     v = s.post(f"{BASE}/edits/{eid}:validate")
     print("VALIDATE", v.status_code, v.text[:2000], flush=True)
-    # Draft commit: explicitly NOT sent for review.
+    # Draft commit: explicitly NOT sent for review where Play allows it.
+    # This app is auto-send (managed publishing off): Play rejects the
+    # parameter verbatim ("Changes are sent for review automatically...")
+    # for listings/images too, and the fleet fallback is the same edit
+    # committed without the parameter. Draft status stays mandatory for
+    # a first release; play_send_review re-asserts and sends explicitly.
     r = s.post(f"{BASE}/edits/{eid}:commit",
                params={"changesNotSentForReview": "true"})
     show("COMMIT draft (changesNotSentForReview=true)", r)
+    if not r.ok and "sent for review automatically" in r.text:
+        r = s.post(f"{BASE}/edits/{eid}:commit")
+        show("COMMIT draft AUTO_SEND_FALLBACK (no parameter)", r)
     if not r.ok:
         raise SystemExit("draft commit failed")
     eid = new_edit(s)
@@ -186,8 +194,9 @@ def upload_draft(s, aab, name, code):
         read_bundles(s, eid, "AFTER_DRAFT")
     finally:
         s.delete(f"{BASE}/edits/{eid}")
-    print("RESULT production DRAFT committed. Draft != sent for review, "
-          "draft != released. Run play_send_review.yml to send it.")
+    print("RESULT production DRAFT committed (auto-send fallback may have "
+          "sent changes automatically). Draft != released. "
+          "Run play_send_review.yml to send/confirm explicitly.")
     return 0
 
 
