@@ -230,10 +230,11 @@ def main():
     adb('shell', 'input', 'keyevent', '3')  # HOME
     import time as _time; _time.sleep(2)
     # Open the app drawer if the icon is not on the home screen.
-    if not any('أسئلة دينية' in t for t in visible_texts()):
+    if not any(('أسئلة دينية' in x or 'Islamic Quiz' in x) for x in visible_texts()):
         adb('shell', 'input', 'swipe', '540', '1800', '540', '600', '300')
         _time.sleep(2)
-    shot('09-launcher-icon', 'أسئلة دينية', exact=False)
+    label = 'Islamic Quiz' if any('Islamic Quiz' in x for x in visible_texts()) else 'أسئلة دينية'
+    shot('09-launcher-icon', label, exact=False)
 
     # No crash in logcat for the package during the whole walk.
     dump = adb('logcat', '-d', check=False).decode('utf-8', 'replace')
