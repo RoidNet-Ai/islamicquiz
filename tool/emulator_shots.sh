@@ -84,30 +84,34 @@ echo "launching"
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 || true
 sleep 12
 
-# 1. Home: learn and review.
-wait_node 'Learn and review|Start a round|Islamic Quiz' 240
-shot 01-home; dump_ui 01
+# 1. The app opens in Arabic whatever the device locale is, so switch it in the
+#    app: dismiss the Arabic-only notice, then press the translate button.
+wait_node 'فهمت|Learn|Start a round|تعلّم' 240
+shot 00-arabic-home; dump_ui 00
+tapw 'فهمت' 50 62 5
+shot 01-arabic-after-notice; dump_ui 01
+tapw 'الإنجليزية' 78 5 8
+shot 02-home; dump_ui 02
 
-# 2. A round, answered: the score moves off zero and the choice is marked.
-tap_text 'Start a round' 540 1400 6
-shot 02-round; dump_ui 02
-tap_text 'Quran|Prophets|Fiqh|Aqida' 540 700 8
-shot 03-question; dump_ui 03
-# The four choices are the screen; tapping one answers it.
+# 2. A round, answered: the choice is marked and the score moves off zero.
+tapw 'Start a round|Choose a category|Learn and review' 50 55 8
+shot 03-round; dump_ui 03
+tapw 'Quran|Prophets|Fiqh|Aqida' 50 30 8
+shot 04-question; dump_ui 04
 tap 540 1300 4
-shot 04-answered; dump_ui 04
-tap_text 'Next|Continue' 540 2200 6
-shot 05-next; dump_ui 05
+shot 05-answered; dump_ui 05
+tapw 'Next|Continue' 50 92 6
+shot 06-next; dump_ui 06
 
 # 3. Daily review, which is its own ten.
 adb shell input keyevent 4 || true; sleep 3
 adb shell input keyevent 4 || true; sleep 3
-tap_text 'Ten questions for daily review|Daily review' 540 1700 8
-shot 06-daily; dump_ui 06
+tapw 'Daily review|Ten questions' 50 70 8
+shot 07-daily; dump_ui 07
 adb shell input keyevent 4 || true; sleep 3
 
 # 4. Settings.
-tap_text 'Settings' 990 150 5
-shot 07-settings; dump_ui 07
+tapw 'Settings' 92 6 6
+shot 08-settings; dump_ui 08
 
 ls -la "$out"
