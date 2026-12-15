@@ -71,6 +71,7 @@ jobs:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
         run: |
+          if [ -n "$RC_ANDROID_KEY" ]; then echo "RC_ANDROID_KEY secret present"; else echo "::warning::RC_ANDROID_KEY secret absent: paywall will show purchases unavailable"; fi
           flutter build apk --release --target-platform android-x64 --no-pub \
             --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" \
             --dart-define=ADMOB_REWARDED_ANDROID="$ADMOB_REWARDED_ANDROID"

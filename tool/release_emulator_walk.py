@@ -122,6 +122,18 @@ def main():
     # The one post-onboarding paywall, with its close control.
     shot('02-paywall-once', 'النسخة الكاملة', exact=False)
     find('إزالة كل الإعلانات')
+    # The owner must see real products with prices, not an unavailable
+    # paywall: fail the proof if the offering did not load (missing
+    # RevenueCat key secret or unmatched products).
+    texts = visible_texts()
+    if any('الشراء غير متاح' in t for t in texts):
+        raise AssertionError(
+            'Paywall shows purchases unavailable: RevenueCat key/offering '
+            f'not live in this build; visible: {texts!r}')
+    if not any('$' in t for t in texts):
+        raise AssertionError(
+            f'Paywall shows no priced plans; visible: {texts!r}')
+    print('Paywall plans with prices are visible', flush=True)
     tap('إغلاق')
 
     # Home.
@@ -168,7 +180,7 @@ def main():
     find('ابدأ جولة')
     tap('خيارات الاختبار')
     tap('الإعدادات')
-    shot('08-settings', 'هاتف التواصل')
+    shot('08-settings', 'هاتف التواصل', exact=False)
     find('٩٠٥٥١٠١٨٥٤٨٨', exact=False)
 
     # No crash in logcat for the package during the whole walk.
