@@ -781,7 +781,7 @@ class _QuizSessionState extends State<QuizSession> {
                   q.q,
                   textDirection: TextDirection.rtl,
                   style: _arabicStyle.copyWith(
-                    fontSize: 19,
+                    fontSize: 18.5,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
