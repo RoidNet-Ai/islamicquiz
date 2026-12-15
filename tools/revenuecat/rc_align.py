@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect or align RevenueCat for islamicquiz (projPLACEHOLDER).
+"""Inspect or align RevenueCat for islamicquiz (projab50171a).
 Modes: inspect | apply. Apply: push store credentials from CI secrets
 (flags only printed), create missing products both platforms
 (pro_weekly/monthly/yearly subscriptions, pro_lifetime non-consumable),
@@ -8,7 +8,7 @@ $rc_weekly/$rc_monthly/$rc_yearly/$rc_lifetime carry both platform
 products. Never submits anything."""
 import json,os,sys,urllib.error,urllib.request
 API="https://api.revenuecat.com/v2"
-PROJECT=os.environ.get("RC_PROJECT_ID","projPLACEHOLDER")
+PROJECT=os.environ.get("RC_PROJECT_ID","projab50171a")
 BUNDLE=os.environ.get("BUNDLE_ID","com.roidnet.islamicquiz")
 PACKAGE=os.environ.get("PACKAGE_NAME","com.roidnet.islamicquiz")
 MODE=sys.argv[1] if len(sys.argv)>1 else "inspect"

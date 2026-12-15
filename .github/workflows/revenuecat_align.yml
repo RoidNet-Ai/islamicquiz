@@ -17,7 +17,7 @@ jobs:
       ASC_KEY_ID: XNCL6YSP92
       ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
       PACKAGE_NAME: com.roidnet.islamicquiz
-      RC_PROJECT_ID: projPLACEHOLDER
+      RC_PROJECT_ID: projab50171a
     steps:
       - uses: actions/checkout@v4
       - name: RevenueCat align
