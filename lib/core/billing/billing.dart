@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -102,9 +103,10 @@ class BillingNotifier extends Notifier<BillingState> {
       _setPro(await _store.hasEntitlement());
       state = state.copyWith(ready: true);
       await refreshOfferings();
-    } catch (_) {
+    } catch (e) {
       // Configure/entitlement failure (offline included): fail-closed,
       // and a cached Pro entitlement is NOT cleared by the failure.
+      debugPrint('Billing: init failed: $e');
       state = state.copyWith(error: 'init', ready: true);
     } finally {
       if (!_readyCompleter.isCompleted) _readyCompleter.complete();
@@ -117,7 +119,8 @@ class BillingNotifier extends Notifier<BillingState> {
     try {
       final offerings = await _store.loadOfferings();
       state = state.copyWith(current: offerings, loading: false);
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Billing: offerings failed: $e');
       state = state.copyWith(loading: false, error: 'offerings');
     }
   }
