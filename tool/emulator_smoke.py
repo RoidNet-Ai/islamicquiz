@@ -132,6 +132,14 @@ def home():
     except AssertionError:
         pass
     dismiss_dialogs()
+    # The Arabic-only notice is a first-launch dialog and sits over the hub
+    # until it is acknowledged, so the hub is not reachable until it is gone.
+    try:
+        tap('فهمت', seconds=6, retries=0)
+        find('ابدأ جولة', seconds=20)
+        return
+    except AssertionError:
+        pass
     adb('shell', 'am', 'start', '-W', '-n',
         'com.roidnet.islamicquiz/.MainActivity')
     find('ابدأ جولة', seconds=45)
