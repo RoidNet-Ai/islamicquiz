@@ -84,16 +84,22 @@ echo "launching"
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 || true
 sleep 12
 
-# 1. The app opens in Arabic whatever the device locale is, so switch it in the
-#    app: dismiss the Arabic-only notice, then press the translate button.
+# 1. The app opens in Arabic whatever the device locale is. Dismiss the
+#    Arabic-only notice, checking that it is gone, then press translate.
 wait_node 'فهمت|Learn|Start a round|تعلّم' 240
 shot 00-arabic-home; dump_ui 00
-tapw 'فهمت' 50 62 5
+for i in 1 2 3 4; do
+  coords=$(find_node 'فهمت')
+  if [ -n "$coords" ]; then echo "notice button at $coords"; adb shell input tap $coords || true
+  else adb shell input tap 540 1263 || true; fi
+  sleep 4
+  if [ -z "$(find_node 'فهمت')" ]; then echo "notice dismissed on attempt $i"; break; fi
+done
 shot 01-arabic-after-notice; dump_ui 01
-tapw 'الإنجليزية' 78 5 8
+tapw 'الإنجليزية|English' 78 5 8
 shot 02-home; dump_ui 02
 
-# 2. A round, answered: the choice is marked and the score moves off zero.
+# 2. A round, answered.
 tapw 'Start a round|Choose a category|Learn and review' 50 55 8
 shot 03-round; dump_ui 03
 tapw 'Quran|Prophets|Fiqh|Aqida' 50 30 8
@@ -103,7 +109,7 @@ shot 05-answered; dump_ui 05
 tapw 'Next|Continue' 50 92 6
 shot 06-next; dump_ui 06
 
-# 3. Daily review, which is its own ten.
+# 3. Daily review.
 adb shell input keyevent 4 || true; sleep 3
 adb shell input keyevent 4 || true; sleep 3
 tapw 'Daily review|Ten questions' 50 70 8
