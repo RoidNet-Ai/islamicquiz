@@ -97,9 +97,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           ],
         ),
         body: SafeArea(
-          child: ListView(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
-            children: [
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               MosqueArchHeader(
                 title: s.t(widget.discount ? 'discount_title' : 'pro_title'),
                 subtitle: s.t(widget.discount ? 'discount_sub' : 'pro_sub'),
@@ -211,7 +213,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => _open(AppConfig.getWhatsappUrl(s.code)),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
