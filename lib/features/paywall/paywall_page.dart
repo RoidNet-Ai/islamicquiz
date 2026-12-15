@@ -103,37 +103,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               MosqueArchHeader(
                 title: s.t(widget.discount ? 'discount_title' : 'pro_title'),
                 subtitle: s.t(widget.discount ? 'discount_sub' : 'pro_sub'),
-                height: 170,
+                height: 150,
               ),
               const SizedBox(height: 16),
-              Text(
-                s.t(widget.discount ? 'discount_title' : 'pro_title'),
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                s.t(widget.discount ? 'discount_sub' : 'pro_sub'),
-                style: const TextStyle(fontSize: 17, height: 1.4),
-              ),
-              const SizedBox(height: 16),
-              for (final benefit in [
-                'pro_benefit_all',
-                'pro_benefit_ads',
-                'pro_benefit_daily',
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Icon(Icons.check_circle_outline, size: 20),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(s.t(benefit))),
-                    ],
-                  ),
-                ),
               const SizedBox(height: 12),
               if (billing.pro)
                 Card(

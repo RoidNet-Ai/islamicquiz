@@ -74,7 +74,7 @@ class MosqueArchHeader extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
-    this.height = 190,
+    this.height = 158,
   });
 
   final String title;
@@ -105,8 +105,11 @@ class MosqueArchHeader extends StatelessWidget {
                 child: CustomPaint(painter: _MosquePainter()),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(22, 20, 22, 64),
-                child: Column(
+                padding: const EdgeInsets.fromLTRB(22, 14, 22, 56),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -132,6 +135,7 @@ class MosqueArchHeader extends StatelessWidget {
                       ),
                     ],
                   ],
+                  ),
                 ),
               ),
             ],
