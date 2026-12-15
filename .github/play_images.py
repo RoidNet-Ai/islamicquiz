@@ -15,6 +15,9 @@ JOBS={
  'en-US':[('icon',[ICON]),('featureGraphic',['fastlane/metadata/android/en-US/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob('fastlane/metadata/android/en-US/images/phoneScreenshots/designed/*.png'))[:8])],
  'ar':[('icon',[ICON]),('featureGraphic',['fastlane/metadata/android/ar/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob('fastlane/metadata/android/ar/images/phoneScreenshots/designed/*.png'))[:8])],
 }
+_only=[x for x in os.environ.get('PLAY_LOCALES','').split(',') if x]
+if _only: JOBS={k:v for k,v in JOBS.items() if k in _only}
+print('PLAY_LOCALES', sorted(JOBS))
 allok=True
 for code,jobs in JOBS.items():
     for t,files in jobs:
