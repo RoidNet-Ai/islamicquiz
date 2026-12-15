@@ -117,6 +117,12 @@ void main() {
     await t.tap(find.byKey(const Key('arabic_notice_dismiss')));
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsOneWidget);
+    // Closing the first paywall immediately shows the discount offer
+    // (owner rule 2026-12-15); closing that goes home.
+    await t.tap(find.byKey(const Key('paywall_close')));
+    await t.pumpAndSettle();
+    expect(find.byType(PaywallPage), findsOneWidget);
+    expect(find.text(s.t('discount_title')), findsOneWidget);
     await t.tap(find.byKey(const Key('paywall_close')));
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsNothing);

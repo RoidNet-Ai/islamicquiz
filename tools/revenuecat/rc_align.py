@@ -12,9 +12,10 @@ PROJECT=os.environ.get("RC_PROJECT_ID","projab50171a")
 BUNDLE=os.environ.get("BUNDLE_ID","com.roidnet.islamicquiz")
 PACKAGE=os.environ.get("PACKAGE_NAME","com.roidnet.islamicquiz")
 MODE=sys.argv[1] if len(sys.argv)>1 else "inspect"
-SUFFIXES=["pro_weekly","pro_monthly","pro_yearly","pro_lifetime"]
-TYPES={"pro_weekly":"subscription","pro_monthly":"subscription","pro_yearly":"subscription","pro_lifetime":"non_consumable"}
+SUFFIXES=["pro_weekly","pro_monthly","pro_yearly","pro_lifetime","pro_yearly_discount","pro_lifetime_discount"]
+TYPES={"pro_weekly":"subscription","pro_monthly":"subscription","pro_yearly":"subscription","pro_lifetime":"non_consumable","pro_yearly_discount":"subscription","pro_lifetime_discount":"non_consumable"}
 PACKAGES={"pro_weekly":"$rc_weekly","pro_monthly":"$rc_monthly","pro_yearly":"$rc_yearly","pro_lifetime":"$rc_lifetime"}
+DISCOUNT_PACKAGES={"pro_yearly_discount":"yearly_discount","pro_lifetime_discount":"lifetime_discount"}
 FAILURES=[]
 def call(method,path,body=None):
     url=path if path.startswith("http") else API+path
@@ -93,7 +94,7 @@ def write(label,method,path,body):
         print("  ERROR",json.dumps(data)[:600]); FAILURES.append(f"{label} {status}")
     return status,data
 def suffix_of(store_id):
-    for suf in SUFFIXES:
+    for suf in sorted(SUFFIXES,key=len,reverse=True):
         if store_id==suf or store_id.endswith("."+suf) or store_id.startswith(suf+":") or ("."+suf+":") in store_id:
             return suf
     return None
@@ -132,7 +133,7 @@ def apply(apps,products,entitlements,offering_packages):
     by_key={(p.get("app_id"),p.get("store_identifier")):p for p in products}
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
-        play_id=suf if suf=="pro_lifetime" else f"{suf}:{suf[4:]}"
+        play_id=suf if "lifetime" in suf else f"{suf}:{suf[4:]}"
         for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
             if not app: continue
             existing=None
@@ -191,6 +192,23 @@ def apply(apps,products,entitlements,offering_packages):
             ids=[wanted[(a["id"],suf)] for a in (ios,play) if a and (a["id"],suf) in wanted]
             if ids:
                 write(f"attach {suf} to pkg {lookup}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/attach_products",{"products":[{"product_id":i,"eligibility_criteria":"all"} for i in ids]})
+    # Welcome (discount) offering: closing the first paywall shows it.
+    welcome=offering_packages.get("welcome")
+    if not welcome:
+        status,data=write("create offering welcome","POST",f"/projects/{PROJECT}/offerings",{"lookup_key":"welcome","display_name":"Welcome discount","is_current":False})
+        if status<300: welcome=(data,[])
+    if welcome:
+        offering,pkgs=welcome
+        by_lookup={p.get("lookup_key"):p for p in pkgs}
+        for suf,lookup in DISCOUNT_PACKAGES.items():
+            pkg=by_lookup.get(lookup)
+            if not pkg:
+                status,data=write(f"create welcome package {lookup}","POST",f"/projects/{PROJECT}/offerings/{offering['id']}/packages",{"lookup_key":lookup,"display_name":suf})
+                if status<300: pkg=data
+            if not pkg: continue
+            ids=[wanted[(a["id"],suf)] for a in (ios,play) if a and (a["id"],suf) in wanted]
+            if ids:
+                write(f"attach {suf} to welcome pkg {lookup}","POST",f"/projects/{PROJECT}/packages/{pkg['id']}/actions/attach_products",{"products":[{"product_id":i,"eligibility_criteria":"all"} for i in ids]})
 def main():
     if not os.environ.get("REVENUECAT_DEV_KEY"):
         print("REVENUECAT_DEV_KEY secret is empty/missing (org secret not reaching repo?)"); return 1

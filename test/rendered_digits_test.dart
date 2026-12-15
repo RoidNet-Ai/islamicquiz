@@ -1,4 +1,4 @@
-// In the Arabic UI every number a player sees must be Arabic-Indic.
+// In the Arabic UI every number a player sees must be Latin.
 //
 // A count interpolated straight into an Arabic string renders as a Latin digit
 // in the middle of Arabic text. This walks the screens and fails on any Latin
@@ -17,15 +17,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/taps.dart';
 
-final _latinDigit = RegExp(r'[0-9]');
+final _indicDigit = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
 
-void expectNoLatinDigits(WidgetTester t, String screen) {
+void expectNoIndicDigits(WidgetTester t, String screen) {
   final offenders = <String>[];
   for (final widget in t.widgetList<Text>(find.byType(Text))) {
     final data = widget.data ?? widget.textSpan?.toPlainText() ?? '';
-    if (_latinDigit.hasMatch(data)) offenders.add(data);
+    if (_indicDigit.hasMatch(data)) offenders.add(data);
   }
-  expect(offenders, isEmpty, reason: '$screen shows Latin digits: $offenders');
+  expect(offenders, isEmpty, reason: '$screen shows Arabic-Indic digits: $offenders');
 }
 
 Widget hosted(Widget child) => MaterialApp(
@@ -57,7 +57,7 @@ void main() {
         );
   });
 
-  testWidgets('the Arabic-only notice counts in Arabic-Indic digits', (
+  testWidgets('the Arabic-only notice counts in Latin digits', (
     t,
   ) async {
     await t.pumpWidget(const App());
@@ -69,10 +69,10 @@ void main() {
       find.textContaining(S('ar').digits(allQuestions.length)).first,
       findsOneWidget,
     );
-    expectNoLatinDigits(t, 'category list');
+    expectNoIndicDigits(t, 'category list');
   });
 
-  testWidgets('the question screen counts in Arabic-Indic digits', (t) async {
+  testWidgets('the question screen counts in Latin digits', (t) async {
     final qs = byCat('anbiya').take(3).toList();
     await t.pumpWidget(
       hosted(QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {})),
@@ -82,10 +82,10 @@ void main() {
     await t.ensureVisible(wrong);
     await tapVisible(t, wrong);
     await t.pumpAndSettle();
-    expectNoLatinDigits(t, 'question with feedback');
+    expectNoIndicDigits(t, 'question with feedback');
   });
 
-  testWidgets('the round result counts in Arabic-Indic digits', (t) async {
+  testWidgets('the round result counts in Latin digits', (t) async {
     final qs = byCat('anbiya').take(3).toList();
     await t.pumpWidget(
       hosted(QuizSession(s: S('ar'), qs: qs, onDone: (_, _) {})),
@@ -101,10 +101,10 @@ void main() {
       await tapVisible(t, next);
       await t.pumpAndSettle();
     }
-    expectNoLatinDigits(t, 'round result');
+    expectNoIndicDigits(t, 'round result');
   });
 
-  testWidgets('the duel shows both scores in Arabic-Indic digits', (t) async {
+  testWidgets('the duel shows both scores in Latin digits', (t) async {
     await t.pumpWidget(hosted(DuelPage(s: S('ar'))));
     await t.pumpAndSettle();
     // The page builds its duel from today's set, so the test has to read the
@@ -119,22 +119,22 @@ void main() {
     await t.ensureVisible(wrong);
     await tapVisible(t, wrong);
     await t.pumpAndSettle();
-    expectNoLatinDigits(t, 'duel');
+    expectNoIndicDigits(t, 'duel');
   });
 
-  testWidgets('the daily screen counts in Arabic-Indic digits', (t) async {
+  testWidgets('the daily screen counts in Latin digits', (t) async {
     await t.pumpWidget(hosted(DailyPage(s: S('ar'))));
     await t.pumpAndSettle();
-    expectNoLatinDigits(t, 'daily');
+    expectNoIndicDigits(t, 'daily');
   });
 
   testWidgets('the category list has no Latin digits', (t) async {
     await t.pumpWidget(hosted(PlayPage(s: S('ar'))));
     await t.pumpAndSettle();
-    expectNoLatinDigits(t, 'category list');
+    expectNoIndicDigits(t, 'category list');
   });
 
-  testWidgets('settings shows the version in Arabic-Indic digits', (t) async {
+  testWidgets('settings shows the version in Latin digits', (t) async {
     await t.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -146,11 +146,11 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(find.textContaining('١.٠.٠'), findsOneWidget);
-    expectNoLatinDigits(t, 'settings');
+    expect(find.textContaining('1.0.0'), findsOneWidget);
+    expectNoIndicDigits(t, 'settings');
   });
 
-  testWidgets('the reminder sheet counts in Arabic-Indic digits', (t) async {
+  testWidgets('the reminder sheet counts in Latin digits', (t) async {
     await t.pumpWidget(
       MaterialApp(
         theme: quizTheme(arabic: true),
@@ -163,12 +163,12 @@ void main() {
     await t.pumpAndSettle();
     await tapVisible(t, find.byKey(const Key('reminder_switch')));
     await t.pumpAndSettle();
-    expectNoLatinDigits(t, 'reminder sheet');
+    expectNoIndicDigits(t, 'reminder sheet');
   });
 
   testWidgets('the guide page has no Latin digits', (t) async {
     await t.pumpWidget(hosted(GuidePage(s: S('ar'))));
     await t.pumpAndSettle();
-    expectNoLatinDigits(t, 'guide');
+    expectNoIndicDigits(t, 'guide');
   });
 }

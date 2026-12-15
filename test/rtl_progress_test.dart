@@ -21,7 +21,7 @@ void main() {
       find.byType(RichText),
     );
     final first = visual.indexOf('+');
-    final last = visual.lastIndexOf('٨');
+    final last = visual.lastIndexOf('8');
     final prefix = paragraph
         .getBoxesForSelection(
           TextSelection(baseOffset: first, extentOffset: first + 1),
@@ -55,15 +55,15 @@ void main() {
     );
     // The Arabic UI carries no language note: every question is Arabic, so a
     // line saying so would tell the reader nothing.
-    const progress = 'السؤال: ١ من ١٠٠';
-    expect(find.text('النتيجة: ٠ من ١٠٠'), findsOneWidget);
+    const progress = 'السؤال: 1 من 100';
+    expect(find.text('النتيجة: 0 من 100'), findsOneWidget);
     final finder = find.text(progress);
     expect(finder, findsOneWidget);
     final paragraph = tester.renderObject<RenderParagraph>(
       find.descendant(of: finder, matching: find.byType(RichText)),
     );
-    final current = progress.indexOf('١ من');
-    final total = progress.indexOf('١٠٠');
+    final current = progress.indexOf('1 من');
+    final total = progress.indexOf('100');
     final currentBox = paragraph
         .getBoxesForSelection(
           TextSelection(baseOffset: current, extentOffset: current + 1),
@@ -77,12 +77,12 @@ void main() {
     expect(currentBox.left, greaterThan(totalBox.right));
     expect(S('en').fraction(1, 100), '1/100');
   });
-  testWidgets('live score and result render ٣ before ١٢ in Arabic', (
+  testWidgets('live score and result render 3 before 12 in Arabic', (
     tester,
   ) async {
     for (final pair in [
-      ('score', 'النتيجة: ٣ من ١٢'),
-      ('finish', 'النتيجة النهائية: ٣ من ١٢'),
+      ('score', 'النتيجة: 3 من 12'),
+      ('finish', 'النتيجة النهائية: 3 من 12'),
     ]) {
       await tester.pumpWidget(
         Directionality(
@@ -101,8 +101,8 @@ void main() {
       final p = tester.renderObject<RenderParagraph>(
         find.descendant(of: finder, matching: find.byType(RichText)),
       );
-      final i = pair.$2.indexOf('٣');
-      final j = pair.$2.indexOf('١٢');
+      final i = pair.$2.indexOf('3');
+      final j = pair.$2.indexOf('12');
       final a = p
           .getBoxesForSelection(
             TextSelection(baseOffset: i, extentOffset: i + 1),

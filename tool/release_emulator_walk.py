@@ -143,9 +143,14 @@ def main():
         # device; the billing error is printed from logcat at the end.
         print('PAYWALL_UNAVAILABLE_ON_EMULATOR (no Play account); '
               'free tier open, prices to confirm on device', flush=True)
+    # Closing the first paywall immediately shows the discount offer
+    # (owner rule 2026-12-15); closing that goes home.
+    tap('إغلاق')
+    shot('02b-discount-offer', 'عرض خاص لك', exact=False)
     tap('إغلاق')
 
-    # Home.
+    # Home (banner, when filled, sits in the bottom bar area and
+    # covers no button; the screenshot is the proof).
     shot('03-home', 'ابدأ جولة')
 
     # Categories carry visible free/locked counts. The list opens
@@ -154,13 +159,13 @@ def main():
     # play that category; the anbiya counts are asserted in unit tests.
     tap('ابدأ جولة')
     find('اختر الفئة')
-    shot('04-categories', 'المجاني: ١١ · المقفل: ٢١', exact=False)
+    shot('04-categories', 'المجاني: 11 · المقفل: 21', exact=False)
     find('العقيدة', exact=False)
 
     # A free question opens and answers.
     tap('العقيدة', exact=False)
-    shot('05-free-question', 'السؤال: ١ من ١٠', exact=False)
-    find('المجاني: ١١ · المقفل: ٢١', exact=False)
+    shot('05-free-question', 'السؤال: 1 من 10', exact=False)
+    find('المجاني: 11 · المقفل: 21', exact=False)
     for attempt in (1, 2):
         buttons = answer_buttons()
         if not buttons:
@@ -179,7 +184,7 @@ def main():
 
     # The locked entry opens the sheet with the rewarded unlock.
     tap('الأسئلة المقفلة في هذه الفئة')
-    shot('07-locked-sheet', 'شاهد إعلانًا وافتح ١٠ أسئلة')
+    shot('07-locked-sheet', 'شاهد إعلانًا وافتح 10 أسئلة')
     find('افتح الكل بالنسخة الكاملة')
     back()
     back()
@@ -190,7 +195,22 @@ def main():
     tap('خيارات الاختبار')
     tap('الإعدادات')
     shot('08-settings', 'هاتف التواصل', exact=False)
-    find('٩٠٥٥١٠١٨٥٤٨٨', exact=False)
+    find('905510185488', exact=False)
+
+    # Latin digits only: no Arabic-Indic digit on the settings screen
+    # (counts and phone included), and the launcher shows the app
+    # icon with its Arabic label.
+    indic = [t for t in visible_texts()
+             if any('\u0660' <= ch <= '\u0669' for ch in t)]
+    if indic:
+        raise AssertionError(f'Arabic-Indic digits visible: {indic!r}')
+    adb('shell', 'input', 'keyevent', '3')  # HOME
+    import time as _time; _time.sleep(2)
+    # Open the app drawer if the icon is not on the home screen.
+    if not any('أسئلة دينية' in t for t in visible_texts()):
+        adb('shell', 'input', 'swipe', '540', '1800', '540', '600', '300')
+        _time.sleep(2)
+    shot('09-launcher-icon', 'أسئلة دينية', exact=False)
 
     # No crash in logcat for the package during the whole walk.
     dump = adb('logcat', '-d', check=False).decode('utf-8', 'replace')
@@ -201,7 +221,10 @@ def main():
     print('No FATAL for the package in logcat', flush=True)
     ads = [line for line in dump.splitlines()
            if 'AdsInit' in line or 'Billing:' in line]
-    print('\n'.join(ads[-15:]), flush=True)
+    print('\n'.join(ads[-25:]), flush=True)
+    for fmt in ('banner', 'interstitial', 'app-open', 'native', 'rewarded'):
+        hits = [l for l in ads if fmt in l]
+        print(f'AD_FORMAT {fmt}: {len(hits)} log lines', flush=True)
 
 
 if __name__ == '__main__':

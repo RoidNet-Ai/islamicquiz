@@ -12,8 +12,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
 
-/// Arabic-Indic digits count as a number in an answer.
-const _digits = '٠١٢٣٤٥٦٧٨٩';
+/// Latin digits count as a number in an answer (owner rule: 0-9 only).
+const _digits = '0123456789';
 
 /// Number words that can answer «كم». Stems, so prefixes and suffixes match.
 const _numberWords = <String>[

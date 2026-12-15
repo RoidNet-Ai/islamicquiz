@@ -1,13 +1,13 @@
 // Every printed source reference must agree with the link that backs it.
 //
-// A question shows "القرآن الكريم: سورة القصص، ٥٢" and links quran.com/28/52.
+// A question shows "القرآن الكريم: سورة القصص، 52" and links quran.com/28/52.
 // If the two ever drift apart the reader follows a link that does not show the
 // cited passage, so this test keeps them in step. It is offline and uses only
 // the bank itself.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/questions.dart';
 
-const _arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+const _arabicDigits = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
 
 /// Latin digits of [text], with Arabic-Indic digits folded in.
 String _digits(String text) {

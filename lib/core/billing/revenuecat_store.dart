@@ -70,7 +70,24 @@ class RevenueCatStore implements StoreGateway {
   Future<StoreOfferings?> loadOfferings() async {
     if (!_configured) return null;
     final all = await Purchases.getOfferings();
-    return _offerings(all.current);
+    final current = _offerings(all.current);
+    if (current == null) return null;
+    // Discount plans live in the welcome offering; fall back to any
+    // discount-kind package in the current offering.
+    final welcome = _offerings(all.all[IAPConfig.offeringWelcome]);
+    final discount = (welcome?.plans.isNotEmpty ?? false)
+        ? welcome!.plans
+              .where((p) => IAPConfig.discountKinds.contains(p.kind))
+              .toList()
+        : current.plans
+              .where((p) => IAPConfig.discountKinds.contains(p.kind))
+              .toList();
+    return StoreOfferings(
+      plans: current.plans
+          .where((p) => IAPConfig.paywallKinds.contains(p.kind))
+          .toList(),
+      discountPlans: discount,
+    );
   }
 
   @override

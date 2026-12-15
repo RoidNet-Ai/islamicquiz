@@ -31,9 +31,16 @@ class StorePlan {
 }
 
 class StoreOfferings {
-  const StoreOfferings({required this.plans});
+  const StoreOfferings({required this.plans, this.discountPlans = const []});
 
+  /// Full-price plans for the first paywall.
   final List<StorePlan> plans;
+
+  /// Real discount plans (welcome offering) shown when the first
+  /// paywall is closed. Empty when the store has none loaded; the
+  /// discount page then says purchases are unavailable, never invents
+  /// a price.
+  final List<StorePlan> discountPlans;
 
   StorePlan? byKind(String kind) {
     for (final p in plans) {

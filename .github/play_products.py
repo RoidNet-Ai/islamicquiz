@@ -11,9 +11,9 @@ mode=sys.argv[2] if len(sys.argv)>2 else 'inspect'
 c=service_account.Credentials.from_service_account_file('play-sa.json',scopes=['https://www.googleapis.com/auth/androidpublisher'])
 s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
-TARGETS={'pro_weekly':2.99,'pro_monthly':5.99,'pro_yearly':24.99,'pro_lifetime':39.99}
-PERIODS={'pro_weekly':'P1W','pro_monthly':'P1M','pro_yearly':'P1Y'}
-TITLES={'pro_weekly':('Pro Weekly','Unlock all questions for a week'),'pro_monthly':('Pro Monthly','Unlock all questions for a month'),'pro_yearly':('Pro Yearly','Unlock all questions for a year'),'pro_lifetime':('Pro Lifetime','Unlock all questions forever')}
+TARGETS={'pro_weekly':2.99,'pro_monthly':5.99,'pro_yearly':24.99,'pro_lifetime':39.99,'pro_yearly_discount':14.99,'pro_lifetime_discount':24.99}
+PERIODS={'pro_weekly':'P1W','pro_monthly':'P1M','pro_yearly':'P1Y','pro_yearly_discount':'P1Y'}
+TITLES={'pro_weekly':('Pro Weekly','Unlock all questions for a week'),'pro_monthly':('Pro Monthly','Unlock all questions for a month'),'pro_yearly':('Pro Yearly','Unlock all questions for a year'),'pro_lifetime':('Pro Lifetime','Unlock all questions forever'),'pro_yearly_discount':('Pro Yearly Discount','Unlock all questions for a year, discounted'),'pro_lifetime_discount':('Pro Lifetime Discount','Unlock all questions forever, discounted')}
 def money(v,cur='USD'):
     u=int(v); n=int(round((v-u)*1e9)); q={'currencyCode':cur,'units':str(u)}
     if n: q['nanos']=n
@@ -41,7 +41,7 @@ def inspect():
 subs,otps=inspect()
 if mode!='apply': sys.exit(0)
 ok=True
-for suf in ('pro_weekly','pro_monthly','pro_yearly'):
+for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
     pid=suf
     if pid in subs:
         print(suf,'exists')
@@ -62,24 +62,24 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly'):
         bp_id=suf.replace('pro_','')
         r=s.post(f'{B}/subscriptions/{pid}/basePlans/{bp_id}:activate',json={})
         print(' ACTIVATE',bp_id,r.status_code,r.text[:500]); ok=ok and r.ok
-pid='pro_lifetime'
-if pid in otps:
-    print('pro_lifetime exists')
-    for po in otps[pid].get('purchaseOptions',[]):
-        if po.get('state')!='ACTIVE':
-            r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':po['purchaseOptionId']}}]})
-            print(' ACTIVATE_OTP batchUpdateStates',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
-else:
-    conv,other=convert(TARGETS['pro_lifetime'])
-    regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABLE'} for rc,price in conv.items()]
-    if not any(x['regionCode']=='US' for x in regional):
-        regional.append({'regionCode':'US','price':money(TARGETS['pro_lifetime']),'availability':'AVAILABLE'})
-    title,desc=TITLES['pro_lifetime']
-    body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS['pro_lifetime'])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS['pro_lifetime']*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
-    r=s.patch(B+'/onetimeproducts/'+pid,params={'allowMissing':'true','regionsVersion.version':'2026/01','updateMask':'listings,purchaseOptions,taxAndComplianceSettings'},json=body)
-    print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
-    if r.ok:
-        r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})
-        print(' ACTIVATE_OTP buy batchUpdateStates',r.status_code,r.text[:800]); ok=ok and r.ok
+for pid in ('pro_lifetime','pro_lifetime_discount'):
+    if pid in otps:
+        print(pid,'exists')
+        for po in otps[pid].get('purchaseOptions',[]):
+            if po.get('state')!='ACTIVE':
+                r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':po['purchaseOptionId']}}]})
+                print(' ACTIVATE_OTP batchUpdateStates',po['purchaseOptionId'],r.status_code,r.text[:800]); ok=ok and r.ok
+    else:
+        conv,other=convert(TARGETS[pid])
+        regional=[{'regionCode':rc,'price':(price.get('price') if isinstance(price,dict) and 'price' in price else price),'availability':'AVAILABLE'} for rc,price in conv.items()]
+        if not any(x['regionCode']=='US' for x in regional):
+            regional.append({'regionCode':'US','price':money(TARGETS[pid]),'availability':'AVAILABLE'})
+        title,desc=TITLES[pid]
+        body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc}],'purchaseOptions':[{'purchaseOptionId':'buy','buyOption':{'legacyCompatible':True},'regionalPricingAndAvailabilityConfigs':regional,'newRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[pid])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[pid]*0.92,2),'EUR')),'availability':'AVAILABLE'}}]}
+        r=s.patch(B+'/onetimeproducts/'+pid,params={'allowMissing':'true','regionsVersion.version':'2026/01','updateMask':'listings,purchaseOptions,taxAndComplianceSettings'},json=body)
+        print('CREATE_OTP',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
+        if r.ok:
+            r=s.post(f"{B}/oneTimeProducts/{pid}/purchaseOptions:batchUpdateStates",json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':pid,'purchaseOptionId':'buy'}}]})
+            print(' ACTIVATE_OTP buy batchUpdateStates',r.status_code,r.text[:800]); ok=ok and r.ok
 print('--- AFTER ---'); inspect()
 sys.exit(0 if ok else 1)
