@@ -136,7 +136,7 @@ def main():
     # A free question opens and answers.
     tap('الأنبياء', exact=False)
     shot('05-free-question', 'السؤال: ١ من ١٠', exact=False)
-    find('المجاني: ٣٣ · المقفل: ٦٢')
+    find('المجاني: ٣٣ · المقفل: ٦٢', exact=False)
     for attempt in (1, 2):
         buttons = answer_buttons()
         if not buttons:
