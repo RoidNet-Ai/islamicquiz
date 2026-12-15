@@ -21,7 +21,7 @@ on:
       version:
         description: 'Target ASC version string'
         required: false
-        default: '1.0'
+        default: '1.0.0'
       skip_build:
         description: 'Publish metadata only, do not touch the build'
         type: boolean
