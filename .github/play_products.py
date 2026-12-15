@@ -45,10 +45,10 @@ def sync_listings(pid, kind):
     title,desc=TITLES[pid]; atitle,adesc=AR_TITLES[pid]
     if kind=='sub':
         listings=[{'languageCode':'en-US','title':title,'description':desc,'benefits':['Unlock all questions and remove ads']},{'languageCode':'ar','title':atitle,'description':adesc,'benefits':['افتح كل الأسئلة وأزل الإعلانات']}]
-        r=s.patch(f"{B}/subscriptions/{pid}",params={'updateMask':'listings'},json={'productId':pid,'listings':listings})
+        r=s.patch(f"{B}/subscriptions/{pid}",params={'updateMask':'listings','regionsVersion.version':'2026/01'},json={'productId':pid,'listings':listings})
     else:
         listings=[{'languageCode':'en-US','title':title,'description':desc},{'languageCode':'ar','title':atitle,'description':adesc}]
-        r=s.patch(f"{B}/onetimeproducts/{pid}",params={'updateMask':'listings'},json={'productId':pid,'listings':listings})
+        r=s.patch(f"{B}/onetimeproducts/{pid}",params={'updateMask':'listings','regionsVersion.version':'2026/01'},json={'productId':pid,'listings':listings})
     print('SYNC_LISTINGS',pid,kind,r.status_code,r.text[:600] if not r.ok else 'OK')
     return r.ok
 ok=True
