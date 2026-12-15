@@ -171,6 +171,8 @@ def apply_metadata(app,ver):
         if wn: attrs['whatsNew']=wn
         st,d=call('PATCH',f"/v1/appStoreVersionLocalizations/{L[locale]['id']}",{'data':{'type':'appStoreVersionLocalizations','id':L[locale]['id'],'attributes':attrs}})
         print('META_PATCH',locale,st,'desc_len=',len(desc)); ok=ok and st<300
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet'}}})
+    print('COPYRIGHT_PATCH',st); ok=ok and st<300
     return 0 if ok else 1
 
 def apply_screenshots(app,ver):
