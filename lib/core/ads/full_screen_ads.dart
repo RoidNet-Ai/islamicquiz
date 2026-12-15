@@ -22,6 +22,7 @@ class FullScreenAds {
   static bool _loadingInterstitial = false;
   static bool _loadingAppOpen = false;
   static int _roundsSinceInterstitial = 0;
+  static bool _shownInterstitialOnce = false;
   static DateTime? _lastInterstitialAt;
   static DateTime? _lastAppOpenAt;
   static bool _showing = false;
@@ -88,7 +89,11 @@ class FullScreenAds {
     if (pro || !_ready || _showing) return false;
     _roundsSinceInterstitial++;
     final last = _lastInterstitialAt;
-    if (_roundsSinceInterstitial < 3) return false;
+    // First finished round is a natural break too; after that, every
+    // third round. Never during a question or its explanation.
+    if (_shownInterstitialOnce && _roundsSinceInterstitial < 3) {
+      return false;
+    }
     if (last != null &&
         DateTime.now().difference(last) < const Duration(minutes: 3)) {
       return false;
@@ -100,6 +105,7 @@ class FullScreenAds {
     }
     _interstitial = null;
     _roundsSinceInterstitial = 0;
+    _shownInterstitialOnce = true;
     _lastInterstitialAt = DateTime.now();
     _show(ad, 'interstitial');
     return true;

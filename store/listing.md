@@ -44,7 +44,7 @@ Default language on both stores: English (United States). Arabic is an additiona
 - Terms of use: https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html (English and Arabic, same page pair).
 - Support email: info@roidnet.com, the address the app itself shows in Settings.
 - Support URL for the App Store record: https://roidnet.com/ (the company site, which carries the contact address).
-- No phone number goes in any listing field. The app shows +963 933 025 098 in Settings; the listing still does not print it, because the stores take a support email and not a number.
+- No phone number goes in any listing field. The app shows only a WhatsApp button (no number as text anywhere); the listing does not print a number either.
 
 ## Claims in this copy, and where each was checked
 

@@ -6,6 +6,7 @@ import '../../core/billing/billing.dart';
 import '../../core/billing/store.dart';
 import '../../core/config/app_config.dart';
 import '../../core/strings.dart';
+import '../../core/widgets/islamic_art.dart';
 
 /// The paywall. Shown once after onboarding, from a locked entry point,
 /// from the menu and from settings; never to a subscriber (a Pro reader
@@ -99,6 +100,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
+              MosqueArchHeader(
+                title: s.t(widget.discount ? 'discount_title' : 'pro_title'),
+                subtitle: s.t(widget.discount ? 'discount_sub' : 'pro_sub'),
+                height: 170,
+              ),
+              const SizedBox(height: 16),
               Text(
                 s.t(widget.discount ? 'discount_title' : 'pro_title'),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -225,14 +232,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 ],
               ),
               ListTile(
+                key: const Key('paywall_whatsapp'),
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.phone_outlined),
-                title: Text(s.t('contact_phone')),
-                subtitle: Text(
-                  s.numberIdentifier(AppConfig.storeContactPhone),
-                  textDirection: TextDirection.ltr,
-                ),
-                onTap: () => _open('tel:${AppConfig.storeContactPhone}'),
+                leading: const Icon(Icons.chat_outlined),
+                title: Text(s.t('contact_whatsapp')),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => _open(AppConfig.getWhatsappUrl(s.code)),
               ),
             ],
           ),

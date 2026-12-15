@@ -56,17 +56,15 @@ class RoidnetSettingsPage extends StatelessWidget {
           ],
           Card(
             child: ListTile(
-              key: const Key('settings_phone'),
-              leading: const Icon(Icons.phone_outlined),
-              title: Text(s.t('contact_phone')),
-              subtitle: Text(
-                s.numberIdentifier(AppConfig.storeContactPhone),
-                textDirection: TextDirection.ltr,
-              ),
+              key: const Key('settings_whatsapp'),
+              leading: const Icon(Icons.chat_outlined),
+              title: Text(s.t('contact_whatsapp')),
+              trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () async {
                 try {
                   await launchUrl(
-                    Uri.parse('tel:${AppConfig.storeContactPhone}'),
+                    Uri.parse(AppConfig.getWhatsappUrl(code)),
+                    mode: LaunchMode.externalApplication,
                   );
                 } catch (_) {}
               },

@@ -194,8 +194,9 @@ def main():
     find('ابدأ جولة')
     tap('خيارات الاختبار')
     tap('الإعدادات')
-    shot('08-settings', 'هاتف التواصل', exact=False)
-    find('905510185488', exact=False)
+    shot('08-settings', 'تواصل معنا عبر واتساب', exact=False)
+    if any('963' in t or '90551' in t for t in visible_texts()):
+        raise AssertionError('Phone number displayed as text in settings')
 
     # Latin digits only: no Arabic-Indic digit on the settings screen
     # (counts and phone included), and the launcher shows the app

@@ -20,6 +20,7 @@ import 'core/ads/native_ad_card.dart';
 import 'core/strings.dart';
 import 'core/translations_en.dart';
 import 'core/widgets/arabic_notice.dart';
+import 'core/widgets/islamic_art.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
 
@@ -293,6 +294,11 @@ class _HomeState extends ConsumerState<Home> {
   Widget build(BuildContext context) {
     final lang = ref.watch(langProvider);
     final pro = ref.watch(billingProvider).pro;
+    if (!pro) {
+      // Consent/init may settle after the root preload ran; retrying
+      // here is idempotent and keeps interstitial/app-open loaded.
+      AdsInit.whenReady().then((_) => FullScreenAds.preload());
+    }
     final s = S(lang);
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
@@ -356,11 +362,13 @@ class _HomeState extends ConsumerState<Home> {
             ),
           ],
         ),
-        body: SafeArea(
-          child: _QuizHub(
+        body: PatternBackground(
+          child: SafeArea(
+            child: _QuizHub(
             s: s,
-            onStart: () => context.push('/categories'),
-            onDaily: () => context.push('/daily'),
+              onStart: () => context.push('/categories'),
+              onDaily: () => context.push('/daily'),
+            ),
           ),
         ),
       ),
@@ -933,14 +941,9 @@ class _QuizHub extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    s.t('hub_title'),
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontSize: 32,
-                      height: 1.25,
-                      fontWeight: FontWeight.w800,
-                      color: _emerald,
-                    ),
+                  MosqueArchHeader(
+                    title: s.t('hub_title'),
+                    subtitle: s.t('hub_caption'),
                   ),
                   const SizedBox(height: 20),
                   Material(
@@ -1035,7 +1038,14 @@ class PlayPage extends StatelessWidget {
               const SizedBox(height: 12),
             ],
             ListTile(
-              title: Text(s.t(cat)),
+              leading: CategoryMedallion(cat: cat),
+              title: Text(
+                s.t(cat),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               // The hub gives a total; each row says how much it holds and
               // how much of it is open, so the free/locked split is
               // visible before the reader taps anything.
