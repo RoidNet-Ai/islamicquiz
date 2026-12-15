@@ -1,0 +1,26 @@
+name: AdMob provision (apps + usual units)
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: App slug used as AdMob display name
+        required: true
+        default: islamicquiz
+      mode:
+        description: state or apply
+        required: true
+        default: state
+permissions:
+  contents: read
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Provision AdMob apps and units
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+        run: python3 tools/admob/admob_provision.py "${{ inputs.slug }}" "${{ inputs.mode }}"
