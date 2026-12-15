@@ -400,7 +400,7 @@ ThemeData quizTheme({required bool arabic}) => ThemeData(
     titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
     bodyLarge: TextStyle(fontSize: 16, height: 1.4),
     bodyMedium: TextStyle(fontSize: 14, height: 1.4),
-    labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+    labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
   ),
 );
 
@@ -857,10 +857,7 @@ class _QuizSessionState extends State<QuizSession> {
                                   q.options[o],
                                   textAlign: TextAlign.center,
                                   textDirection: TextDirection.rtl,
-                                  style: _arabicStyle.copyWith(
-                                    fontSize: 14.5,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                  style: _arabicStyle.copyWith(fontSize: 14.5),
                                 ),
                                 if (en != null && o < en.options.length)
                                   Text(
