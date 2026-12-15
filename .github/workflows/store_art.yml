@@ -9,6 +9,9 @@ name: Store art (Apple screenshots + header/search)
 # Default mode is verify, which writes nothing and prints the version state,
 # the sets, the shot states and the local files with the display type each one
 # resolves to. Run verify first, read the numbers, then run apply.
+#
+# locales scopes both the screenshots and the header/search placement, so a
+# re-capture of one language never rewrites the other.
 
 on:
   workflow_dispatch:
@@ -19,10 +22,13 @@ on:
         options: [verify, apply]
         default: verify
       limit:
-        description: 'Max screenshots per locale (8 per the owner''s decision)'
-        default: '8'
+        description: 'Max screenshots per locale'
+        default: '10'
+      locales:
+        description: 'Comma-separated locales to touch'
+        default: 'en-US,ar-SA'
       creative:
-        description: 'Also place the header and search asset (needs the four files present)'
+        description: 'Also place the header and search asset for those locales'
         type: boolean
         default: true
 
@@ -53,33 +59,31 @@ jobs:
       - name: Apple iPhone screenshots
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 tools/ios/asc_shots.py --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}"
+        run: python3 tools/ios/asc_shots.py --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}" --locales "${{ inputs.locales }}"
 
       - name: The four creative files must exist before anything is placed
-        # asc_creative_assets.py generates a branded placeholder when a file is
-        # missing, and that placeholder carries the wrong app's words. Fail here
-        # instead of uploading it.
         if: inputs.mode == 'apply' && inputs.creative == true
         run: |
-          for f in fastlane/screenshots/en-US/designed/header-3840x1646.png \
-                   fastlane/screenshots/en-US/designed/search-3840x2560.png \
-                   fastlane/screenshots/ar-SA/designed/header-3840x1646.png \
-                   fastlane/screenshots/ar-SA/designed/search-3840x2560.png; do
-            test -s "$f" || { echo "::error::missing or empty $f"; exit 1; }
+          for loc in $(echo "${{ inputs.locales }}" | tr ',' ' '); do
+            for f in "fastlane/screenshots/$loc/designed/header-3840x1646.png" \
+                     "fastlane/screenshots/$loc/designed/search-3840x2560.png"; do
+              test -s "$f" || { echo "::error::missing or empty $f"; exit 1; }
+            done
           done
 
       - name: Header and search asset
         if: inputs.mode == 'apply' && inputs.creative == true
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          CREATIVE_LOCALES: ${{ inputs.locales }}
         run: python3 tools/ios/asc_creative_assets.py --force
 
       - name: Say what this run did
         if: always()
         run: |
           {
-            echo "### Store art, mode ${{ inputs.mode }}"
+            echo "### Store art, mode ${{ inputs.mode }}, locales ${{ inputs.locales }}"
             echo ""
-            echo "- Screenshots replaced in the iPhone set the local art resolves to; iPad set and all other display types untouched."
+            echo "- Screenshots replaced in the iPhone sets the local art resolves to; iPad set and all other display types untouched."
             echo "- Nothing submitted for review, no build uploaded, no text or price changed."
           } >> "$GITHUB_STEP_SUMMARY"
