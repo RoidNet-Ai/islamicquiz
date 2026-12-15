@@ -48,5 +48,9 @@ jobs:
           python3 tool/audit_citations.py "$RUNNER_TEMP/compiled.json"
       - name: Generated sample read
         run: python3 tool/sample_generated_read.py
+      # always(): a failing content gate must not hide whether the code
+      # itself analyzes and passes its tests.
       - run: flutter analyze
+        if: always()
       - run: flutter test
+        if: always()

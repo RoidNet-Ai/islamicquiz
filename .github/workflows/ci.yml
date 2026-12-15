@@ -32,7 +32,9 @@ jobs:
           python3 tool/answer_key_gate.py
           python3 tool/count_claims_gate.py
       - run: flutter analyze
+        if: always()
       - run: flutter test
+        if: always()
       - name: flutter build apk --debug --target-platform android-x64 --no-pub
         run: |
           if ! flutter build apk --debug --target-platform android-x64 --no-pub; then
