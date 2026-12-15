@@ -16,6 +16,8 @@ on:
   push:
     paths:
       - 'lib/core/ads/**'
+      - 'lib/core/monetization/**'
+      - 'lib/features/paywall/**'
       - 'test/ads_wiring_test.dart'
       - 'android/gradle.properties'
       - 'android/app/build.gradle.kts'

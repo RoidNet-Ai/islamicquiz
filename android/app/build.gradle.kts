@@ -68,6 +68,17 @@ android {
 
     buildTypes {
         release {
+            // Full R8 minification and resource shrinking (RoidNet
+            // standard). proguard-rules.pro carries the keeps for the
+            // reflectively-reached classes (WorkManager/Room, RevenueCat,
+            // AdMob, notifications); without them a release build can
+            // crash on open while every debug build stays green.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             // Release key comes from CI secrets only; falls back to debug signing for test builds.
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")

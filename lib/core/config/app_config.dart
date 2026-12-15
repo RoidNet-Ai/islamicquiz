@@ -7,13 +7,33 @@ class AppConfig {
 
   // Standard RoidNet settings/contact config (skills: roidnet-standards)
   static const String packageName = 'com.roidnet.islamicquiz';
-  static String get packageSuffix => packageName.replaceFirst('com.roidnet.', '');
+  static String get packageSuffix =>
+      packageName.replaceFirst('com.roidnet.', '');
   static const bool isReligiousApp = true;
   static const String feedbackCollection = 'feedback';
+
+  /// Monetization: free tier + Pro (RevenueCat) + AdMob.
+  ///
+  /// Free is 35% of every category (rounded down), capped at 100
+  /// questions per category, chosen by deterministic interleaving over
+  /// the whole category so the free set represents it (see FreeTierGate).
+  /// A rewarded ad unlocks 10 more questions in one category, stackable
+  /// up to the category size. Fail-closed: with no RevenueCat key, a
+  /// configure failure or no network, paid content stays locked and the
+  /// free tier stays open; a cached Pro entitlement still unlocks
+  /// everything.
+  static const double freeFractionPerCategory = 0.35;
+  static const int freeCapPerCategory = 100;
+  static const int rewardedUnlockCount = 10;
+  static const bool adsEnabled = true;
+  static const bool iapEnabled = true;
+
+  // The owner's published privacy/terms pages. The paywall and the store
+  // listings must point at these exact URLs.
   static String get privacyPolicyUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-privacy.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
   static String get termsOfUseUrl =>
-      'https://roidnet-ai.github.io/roidnet-dashboard/legal/app-terms.html?utm_source=$packageSuffix';
+      'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
   static String get iqraUrl =>
       'https://roidnet.com/links/iqra.html?utm_source=$packageSuffix';
   static String get ourAppsUrl =>
@@ -25,6 +45,10 @@ class AppConfig {
   static const String developerName = 'RoidNet';
   static const String whatsappNumber = '+963933025098';
   static const String contactPhone = '+963 933 025 098';
+
+  /// The contact phone published on the store listings, shown on the
+  /// paywall and in settings so a buyer can reach the owner.
+  static const String storeContactPhone = '+905510185488';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final appName = isArabic ? appNameAr : appNameEn;
@@ -33,6 +57,7 @@ class AppConfig {
         : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}?text=${Uri.encodeComponent(message)}';
   }
+
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
 }
