@@ -16,7 +16,7 @@ void main() {
       expect(find.byType(ListTile), findsNothing);
       await tapVisible(tester, find.text(s.t('hub_start')));
       await tester.pumpAndSettle();
-      await tapVisible(tester, find.widgetWithText(ListTile, s.t('anbiya')));
+      await tapVisible(tester, find.text(s.t('anbiya')).first);
       await tester.pumpAndSettle();
       final firstRound = <String>{};
       for (var i = 1; i <= 10; i++) {
@@ -50,7 +50,7 @@ void main() {
       expect(second.qs.every((q) => !firstRound.contains(q.id)), isTrue);
       await tapVisible(tester, find.byType(BackButton));
       await tester.pumpAndSettle();
-      await tapVisible(tester, find.widgetWithText(ListTile, s.t('anbiya')));
+      await tapVisible(tester, find.text(s.t('anbiya')).first);
       await tester.pumpAndSettle();
       final reopened = tester.widget<QuizSession>(find.byType(QuizSession));
       expect(reopened.qs.every((q) => !firstRound.contains(q.id)), isTrue);

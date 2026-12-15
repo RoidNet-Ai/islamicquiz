@@ -96,16 +96,23 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
             ),
           ],
         ),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: Column(
+        body: PatternBackground(
+          child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight - 34,
+              ),
+              child: IntrinsicHeight(
+                child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
               MosqueArchHeader(
                 title: s.t(widget.discount ? 'discount_title' : 'pro_title'),
                 subtitle: s.t(widget.discount ? 'discount_sub' : 'pro_sub'),
-                height: 150,
+                height: 168,
               ),
               const SizedBox(height: 16),
               for (final benefit in [
@@ -114,19 +121,23 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 'pro_benefit_daily',
               ])
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.only(bottom: 12),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.check_circle_outline, size: 22),
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        size: 28,
+                        color: emerald,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           s.t(benefit),
                           style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            height: 1.4,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            height: 1.45,
                           ),
                         ),
                       ),
@@ -137,7 +148,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               if (billing.pro)
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.verified_outlined),
+                    leading: const Icon(Icons.verified_rounded, size: 30),
                     title: Text(s.t('pro_active')),
                   ),
                 )
@@ -154,19 +165,33 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 )
               else if (plans.isEmpty)
                 Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: const BorderSide(color: gold),
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(s.t('paywall_unavailable')),
+                    padding: const EdgeInsets.all(18),
+                    child: Text(
+                      s.t('paywall_unavailable'),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        height: 1.55,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 )
               else
                 for (final plan in plans)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.only(bottom: 12),
                     child: FilledButton.tonal(
                       key: Key('plan_${plan.kind}'),
                       style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(56),
+                        minimumSize: const Size.fromHeight(66),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                       ),
                       onPressed: billing.loading
                           ? null
@@ -190,13 +215,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       child: Text(
                         '${s.t('plan_${plan.kind}')} · ${s.numerals(plan.priceString)}',
                         style: const TextStyle(
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
                   ),
-              const SizedBox(height: 8),
+              const Spacer(),
+              const SizedBox(height: 12),
               TextButton(
                 key: const Key('paywall_restore'),
                 onPressed: billing.loading
@@ -214,9 +240,15 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           ),
                         );
                       },
-                child: Text(s.t('restore_purchases')),
+                child: Text(
+                  s.t('restore_purchases'),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
-              const Divider(height: 32),
+              const Divider(height: 28),
               Wrap(
                 spacing: 8,
                 children: [
@@ -239,7 +271,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 onTap: () => _open(AppConfig.getWhatsappUrl(s.code)),
               ),
               ],
+                ),
+              ),
             ),
+            ),
+          ),
           ),
         ),
       ),

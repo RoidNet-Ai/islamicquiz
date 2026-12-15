@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -6,6 +7,8 @@ import '../../core/questions.dart';
 import '../../core/strings.dart';
 import '../../core/translations_en.dart';
 import '../../core/widgets/arabic_notice.dart';
+import '../../core/ads/banner_ad_bar.dart';
+import '../../core/widgets/islamic_art.dart';
 import '../../core/widgets/roidnet_settings_section.dart';
 
 const Map<String, String> _settingsTitle = {
@@ -27,11 +30,51 @@ class RoidnetSettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final code = Localizations.localeOf(context).languageCode;
     final s = S(code);
-    return Scaffold(
+    return Directionality(
+      textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
       appBar: AppBar(title: Text(_settingsTitle[code] ?? _settingsTitle['en']!)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      // Banner fully above the slim bottom bar, collapsing on
+      // no-fill or for Pro (owner rule 2026-12-15).
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
+          BannerAdBar(enabled: pro != true),
+          SlimBottomBar(
+            labels: [
+              s.t('tab_home'),
+              s.t('tab_categories'),
+              s.t('tab_daily'),
+              s.t('settings'),
+            ],
+            selected: 3,
+            onTap: (i) {
+              switch (i) {
+                case 0:
+                  context.go('/');
+                case 1:
+                  context.go('/categories');
+                case 2:
+                  context.go('/daily');
+                case 3:
+                  break;
+              }
+            },
+          ),
+        ],
+      ),
+      body: PatternBackground(
+        child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+          MosqueArchHeader(
+            title: _settingsTitle[code] ?? _settingsTitle['en']!,
+            subtitle: s.t('hub_caption'),
+            height: 150,
+          ),
+          const SizedBox(height: 14),
           // The same line as the play hub and the first launch: a reader who
           // lands here instead of on the quiz still learns what language the
           // questions are in before they start one.
@@ -45,7 +88,7 @@ class RoidnetSettingsPage extends StatelessWidget {
             Card(
               child: ListTile(
                 key: const Key('settings_pro'),
-                leading: const Icon(Icons.workspace_premium_outlined),
+                leading: const Icon(Icons.workspace_premium_rounded, size: 30),
                 title: Text(s.t('pro_open')),
                 subtitle: Text(s.t(pro == true ? 'pro_active' : 'pro_sub')),
                 trailing: const Icon(Icons.chevron_right_rounded),
@@ -57,7 +100,7 @@ class RoidnetSettingsPage extends StatelessWidget {
           Card(
             child: ListTile(
               key: const Key('settings_whatsapp'),
-              leading: const Icon(Icons.chat_outlined),
+              leading: const Icon(Icons.chat_rounded, size: 30),
               title: Text(s.t('contact_whatsapp')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () async {
@@ -72,7 +115,10 @@ class RoidnetSettingsPage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const RoidnetSettingsSection(),
-        ],
+          ],
+        ),
+        ),
+      ),
       ),
     );
   }
