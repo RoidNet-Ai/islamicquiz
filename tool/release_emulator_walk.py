@@ -130,13 +130,13 @@ def main():
     # Categories carry visible free/locked counts (anbiya 34 free, 61
     # locked on the shipped bank).
     tap('ابدأ جولة')
-    shot('04-categories', 'المجاني: ٣٤ · المقفل: ٦١')
+    shot('04-categories', 'المجاني: ٣٣ · المقفل: ٦٢')
     find('الأنبياء', exact=False)
 
     # A free question opens and answers.
     tap('الأنبياء', exact=False)
     shot('05-free-question', 'السؤال: ١ من ١٠', exact=False)
-    find('المجاني: ٣٤ · المقفل: ٦١')
+    find('المجاني: ٣٣ · المقفل: ٦٢')
     for attempt in (1, 2):
         buttons = answer_buttons()
         if not buttons:

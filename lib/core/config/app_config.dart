@@ -14,8 +14,9 @@ class AppConfig {
 
   /// Monetization: free tier + Pro (RevenueCat) + AdMob.
   ///
-  /// Free is 35% of every category, capped at 100 questions per category
-  /// (the first ones in bank order, so the free set is deterministic).
+  /// Free is 35% of every category (rounded down), capped at 100
+  /// questions per category, chosen by deterministic interleaving over
+  /// the whole category so the free set represents it (see FreeTierGate).
   /// A rewarded ad unlocks 10 more questions in one category, stackable
   /// up to the category size. Fail-closed: with no RevenueCat key, a
   /// configure failure or no network, paid content stays locked and the

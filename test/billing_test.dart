@@ -71,8 +71,8 @@ void main() {
     expect(billing.pro, isFalse);
     expect(billing.gating, isTrue);
     final gate = c.read(gateProvider);
-    expect(gate.totalUnlocked, 255);
-    expect(gate.totalLocked, 881);
+    expect(gate.totalUnlocked, 250);
+    expect(gate.totalLocked, 886);
   });
 
   test('configure failure: fail-closed, cached Pro not cleared', () async {
@@ -92,7 +92,7 @@ void main() {
     addTearDown(c.dispose);
     await c.read(billingProvider.notifier).ensureReady();
     expect(c.read(billingProvider).pro, isFalse);
-    expect(c.read(gateProvider).totalLocked, 881);
+    expect(c.read(gateProvider).totalLocked, 886);
   });
 
   test('entitlement unlocks and is cached', () async {

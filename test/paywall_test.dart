@@ -63,13 +63,13 @@ void main() {
     );
     await t.pumpAndSettle();
     final s = S('ar');
-    // anbiya: 34 free of 95, 61 locked.
+    // anbiya: 33 free of 95, 62 locked.
     expect(
       find.textContaining(
         s
             .t('free_locked_counts')
-            .replaceAll('{free}', s.digits(34))
-            .replaceAll('{locked}', s.digits(61)),
+            .replaceAll('{free}', s.digits(33))
+            .replaceAll('{locked}', s.digits(62)),
       ),
       findsOneWidget,
     );
@@ -101,10 +101,10 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
-    expect(container.read(gateProvider).unlockedCount('aqida'), 12);
+    expect(container.read(gateProvider).unlockedCount('aqida'), 11);
     await t.tap(find.byKey(const Key('locked_rewarded')));
     await t.pumpAndSettle();
-    expect(container.read(gateProvider).unlockedCount('aqida'), 22);
+    expect(container.read(gateProvider).unlockedCount('aqida'), 21);
   });
 
   testWidgets('paywall once after onboarding, then not again', (t) async {

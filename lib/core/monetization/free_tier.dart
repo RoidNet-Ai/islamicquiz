@@ -9,16 +9,26 @@ import '../questions.dart';
 
 /// The free/Pro gate over the question bank.
 ///
-/// Free is 35% of every category, capped at 100 questions per category:
-/// the FIRST questions of the category in bank order, so the free set is
-/// deterministic and identical on every device and launch. With the
-/// shipped bank (anbiya 95, quran 704, sira 146, fiqh 106, aqida 32,
-/// akhlaq 53 = 1,136) free is 34 + 100 + 52 + 38 + 12 + 19 = 255 and
-/// 881 stay locked.
+/// Free is 35% of every category (rounded down, so never more than
+/// 35%), capped at 100 questions per category. With the shipped bank
+/// (anbiya 95, quran 704, sira 146, fiqh 106, aqida 32, akhlaq 53 =
+/// 1,136) free is 33 + 100 + 51 + 37 + 11 + 18 = 250 and 886 stay
+/// locked.
+///
+/// The free set is NOT the first questions in bank order. The quran
+/// category is 115 reviewed questions followed by 589 generated ones,
+/// so a bank-order prefix would make the free tier almost entirely
+/// reviewed with no generated questions and would misrepresent the
+/// category. Instead each question carries a deterministic rank from a
+/// golden-ratio stride over its bank index (see [_rankKey]), and the
+/// free set is the lowest ranks: evenly interleaved across the whole
+/// category, identical on every device and launch, and monotonic --
+/// when a rewarded ad raises the open count, questions only ever join
+/// the open set, none ever leave it.
 ///
 /// A rewarded ad unlocks [AppConfig.rewardedUnlockCount] more questions
-/// in one category (the next ones in bank order), persisted per category
-/// and stackable up to the category size. Pro unlocks everything.
+/// in one category (the next ranks), persisted per category and
+/// stackable up to the category size. Pro unlocks everything.
 ///
 /// Fail-closed: the gate is built from [pro] alone. No RevenueCat key, a
 /// configure failure or no network all leave pro false, so paid content
@@ -36,12 +46,28 @@ class FreeTierGate {
     required this.pro,
     this.rewardedUnlocks = const {},
   }) {
+    final byCategory = <String, List<Q>>{};
     for (final q in bank) {
-      final index = _categorySizes[q.cat] ?? 0;
-      _indexInCategory[q.id] = index;
-      _categorySizes[q.cat] = index + 1;
+      byCategory.putIfAbsent(q.cat, () => []).add(q);
     }
+    byCategory.forEach((cat, questions) {
+      _categorySizes[cat] = questions.length;
+      final order = List<int>.generate(questions.length, (i) => i)
+        ..sort((a, b) => _rankKey(a).compareTo(_rankKey(b)));
+      for (var rank = 0; rank < order.length; rank++) {
+        _indexInCategory[questions[order[rank]].id] = rank;
+      }
+    });
   }
+
+  /// Deterministic interleaving key for a bank index: the fractional
+  /// part of (index + 1) times the golden-ratio conjugate. Sorting by
+  /// it spreads any prefix evenly over the whole category (a low-
+  /// discrepancy sequence), so the free set represents the category --
+  /// reviewed and generated quran questions alike -- instead of being
+  /// its first slice.
+  static double _rankKey(int index) =>
+      ((index + 1) * 0.6180339887498949) % 1.0;
 
   /// The gate for a reader who has bought nothing and watched nothing:
   /// the default every entry point falls back to.
@@ -56,11 +82,11 @@ class FreeTierGate {
   final Map<String, int> _categorySizes = {};
 
   /// How many of [categorySize] questions are free before rewarded ads:
-  /// 35% of the category (rounded up), capped at 100, never more than
-  /// the category.
+  /// 35% of the category (rounded down, never more than 35%), capped at
+  /// 100, never more than the category.
   static int freeCountFor(int categorySize) {
     if (categorySize <= 0) return 0;
-    final share = (categorySize * AppConfig.freeFractionPerCategory).ceil();
+    final share = (categorySize * AppConfig.freeFractionPerCategory).floor();
     return min(categorySize, min(AppConfig.freeCapPerCategory, share));
   }
 
