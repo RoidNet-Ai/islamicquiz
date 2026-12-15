@@ -107,7 +107,7 @@ class FullScreenAds {
     _roundsSinceInterstitial = 0;
     _shownInterstitialOnce = true;
     _lastInterstitialAt = DateTime.now();
-    _show(ad, 'interstitial');
+    _showInterstitial(ad);
     return true;
   }
 
@@ -128,11 +128,11 @@ class FullScreenAds {
     }
     _appOpen = null;
     _lastAppOpenAt = DateTime.now();
-    _show(ad, 'app-open');
+    _showAppOpen(ad);
     return true;
   }
 
-  static void _show(dynamic ad, String label) {
+  static void _showInterstitial(InterstitialAd ad) {
     _showing = true;
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (ad) {
@@ -143,13 +143,34 @@ class FullScreenAds {
       onAdFailedToShowFullScreenContent: (ad, error) {
         _showing = false;
         debugPrint(
-          '${AdsInit.logTag}: $label show failed ${error.code} ${error.message}',
+          '${AdsInit.logTag}: interstitial show failed ${error.code} ${error.message}',
         );
         ad.dispose();
         preload();
       },
     );
     ad.show();
-    debugPrint('${AdsInit.logTag}: $label shown');
+    debugPrint('${AdsInit.logTag}: interstitial shown');
+  }
+
+  static void _showAppOpen(AppOpenAd ad) {
+    _showing = true;
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        _showing = false;
+        ad.dispose();
+        preload();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        _showing = false;
+        debugPrint(
+          '${AdsInit.logTag}: app-open show failed ${error.code} ${error.message}',
+        );
+        ad.dispose();
+        preload();
+      },
+    );
+    ad.show();
+    debugPrint('${AdsInit.logTag}: app-open shown');
   }
 }
