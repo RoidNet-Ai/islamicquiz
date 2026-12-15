@@ -98,6 +98,38 @@ echo "launching"
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 || true
 sleep 12
 
+# Taps the first answer row: a clickable node carrying text, in the lower part of
+# the screen. The option rows carry no content-desc, so a fixed coordinate lands
+# on the gap between them as often as on a row.
+tap_first_option() {
+  dump_ui opt
+  python3 - <<'PY2' > /tmp/opt.txt
+import re, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    raise SystemExit(0)
+for node in root.iter('node'):
+    if node.get('clickable') != 'true':
+        continue
+    if not (node.get('text') or '').strip():
+        continue
+    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
+    if not m:
+        continue
+    y = (int(m.group(2)) + int(m.group(4))) // 2
+    if y < 900 or y > 2000:
+        continue
+    print((int(m.group(1)) + int(m.group(3))) // 2, y)
+    break
+PY2
+  local coords
+  coords=$(cat /tmp/opt.txt)
+  if [ -n "$coords" ]; then echo "answer row at $coords"; adb shell input tap $coords || true
+  else echo "no answer row found, tapping 540,1350"; adb shell input tap 540 1350 || true; fi
+  sleep 4
+}
+
 # 1. The app opens in Arabic whatever the device locale is. Dismiss the
 #    Arabic-only notice, checking that it is gone, then press translate.
 wait_node 'فهمت|Got it|Learn and review|Start a round|تعلّم' 240
@@ -123,9 +155,11 @@ shot 03-round; dump_ui 03
 tapw '^Quran$|Quran' 50 45 10
 wait_node 'Correct answer|Incorrect answer|Choose a level|1 /|Question' 45 || true
 shot 04-question; dump_ui 04
-tap 540 1300 4
+tap_first_option
+wait_node 'Correct answer|Incorrect answer|الإجابة الصحيحة|إجابة خاطئة|Next|Continue' 30 || true
 shot 05-answered; dump_ui 05
-tapw 'Next|Continue' 50 92 6
+tapw 'Next|Continue|التالي' 50 92 6
+wait_node 'Question|Correct answer|الإجابة' 45 || true
 shot 06-next; dump_ui 06
 
 # 3. Daily review.
@@ -135,8 +169,10 @@ tapw 'Daily|Daily review|Ten questions' 50 70 8
 shot 07-daily; dump_ui 07
 adb shell input keyevent 4 || true; sleep 3
 
-# 4. Settings.
-tapw 'Settings' 92 6 6
+# 4. Settings, reached from the hub's own icon.
+adb shell input keyevent 4 || true; sleep 3
+tapw 'Settings|الإعدادات' 92 6 6
+wait_node 'Language|Appearance|Daily reminder|اللغة|المظهر' 45 || true
 shot 08-settings; dump_ui 08
 
 ls -la "$out"
