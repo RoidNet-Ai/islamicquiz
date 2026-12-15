@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/ads/rewarded_ad.dart';
 import 'package:islamicquiz/core/billing/billing.dart';
-import 'package:islamicquiz/core/billing/store.dart';
 import 'package:islamicquiz/core/config/app_config.dart';
 import 'package:islamicquiz/core/monetization/free_tier.dart';
 import 'package:islamicquiz/core/strings.dart';
