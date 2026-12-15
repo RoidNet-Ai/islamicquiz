@@ -21,6 +21,11 @@ void main() {
           reason: 'android banner unit: ${AdConfig.androidBannerUnitId}');
       expect(AdConfig.isReal(AdConfig.iosBannerUnitId), isTrue,
           reason: 'ios banner unit: ${AdConfig.iosBannerUnitId}');
+      expect(AdConfig.isReal(AdConfig.androidRewardedUnitId), isTrue,
+          reason: 'android rewarded unit: ${AdConfig.androidRewardedUnitId}');
+      expect(AdConfig.isReal(AdConfig.iosRewardedUnitId), isTrue,
+          reason: 'ios rewarded unit: ${AdConfig.iosRewardedUnitId}');
+      expect(AdConfig.isRewardedConfigured, isTrue);
       expect(AdConfig.isConfigured, isTrue);
     });
 
