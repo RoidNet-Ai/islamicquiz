@@ -86,17 +86,18 @@ sleep 12
 
 # 1. The app opens in Arabic whatever the device locale is. Dismiss the
 #    Arabic-only notice, checking that it is gone, then press translate.
-wait_node 'فهمت|Learn|Start a round|تعلّم' 240
+wait_node 'فهمت|Got it|Learn and review|Start a round|تعلّم' 240
 shot 00-arabic-home; dump_ui 00
 for i in 1 2 3 4; do
-  coords=$(find_node 'فهمت')
+  coords=$(find_node 'فهمت|Got it')
   if [ -n "$coords" ]; then echo "notice button at $coords"; adb shell input tap $coords || true
   else adb shell input tap 540 1263 || true; fi
   sleep 4
-  if [ -z "$(find_node 'فهمت')" ]; then echo "notice dismissed on attempt $i"; break; fi
+  if [ -z "$(find_node 'فهمت|Got it')" ]; then echo "notice dismissed on attempt $i"; break; fi
 done
 shot 01-arabic-after-notice; dump_ui 01
-tapw 'الإنجليزية|English' 78 5 8
+# A capture build already opens in English; this only fires if it did not.
+if [ -n "$(find_node 'الإنجليزية')" ]; then tapw 'الإنجليزية' 78 5 8; fi
 shot 02-home; dump_ui 02
 
 # 2. A round, answered.
@@ -112,7 +113,7 @@ shot 06-next; dump_ui 06
 # 3. Daily review.
 adb shell input keyevent 4 || true; sleep 3
 adb shell input keyevent 4 || true; sleep 3
-tapw 'Daily review|Ten questions' 50 70 8
+tapw 'Daily|Daily review|Ten questions' 50 70 8
 shot 07-daily; dump_ui 07
 adb shell input keyevent 4 || true; sleep 3
 

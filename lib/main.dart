@@ -34,7 +34,12 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  String _lang = 'ar';
+  // The app opens in Arabic, which is the language its readers use. A capture
+  // build opens in the language of the store set being taken, so an English
+  // set is a photograph of the English app and not an Arabic one wearing an
+  // English caption. Shipped builds never see this: CAPTURE_MODE is set only
+  // by the screenshot job.
+  String _lang = const bool.fromEnvironment('CAPTURE_MODE') ? 'en' : 'ar';
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'أسئلة دينية',
