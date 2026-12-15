@@ -108,6 +108,31 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 height: 150,
               ),
               const SizedBox(height: 16),
+              for (final benefit in [
+                'pro_benefit_all',
+                'pro_benefit_ads',
+                'pro_benefit_daily',
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.check_circle_outline, size: 22),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          s.t(benefit),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 12),
               if (billing.pro)
                 Card(

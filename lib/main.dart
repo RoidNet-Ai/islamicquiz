@@ -397,10 +397,10 @@ ThemeData quizTheme({required bool arabic}) => ThemeData(
   textTheme: const TextTheme(
     headlineMedium: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
     titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-    titleMedium: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+    titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
     bodyLarge: TextStyle(fontSize: 16, height: 1.4),
     bodyMedium: TextStyle(fontSize: 14.5, height: 1.4),
-    labelLarge: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+    labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
   ),
 );
 
