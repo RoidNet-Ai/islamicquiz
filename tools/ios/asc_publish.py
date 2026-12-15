@@ -2,7 +2,7 @@
 """Publish an iOS build and the App Store copy for islamicquiz.
 
 Ported from RoidNet-Ai/ekpssprep and adapted: bundle com.roidnet.islamicquiz,
-target version defaults to 1.0 (the open ASC version), releaseType is kept
+target version defaults to 1.0.0 (the open ASC version, aligned with pubspec), releaseType is kept
 MANUAL, and the IPA's own Info.plist version/build are read and checked
 against the target before anything uploads (Apple will not attach a build
 whose short version differs from the version string).
@@ -388,8 +388,8 @@ def ensure_manual_release(client, ver, dry_run):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--ipa', help='path to the .ipa to upload')
-    ap.add_argument('--short-version', default='1.0',
-                    help='target ASC version string (default 1.0, the open version)')
+    ap.add_argument('--short-version', default='1.0.0',
+                    help='target ASC version string (default 1.0.0, the open version)')
     ap.add_argument('--build-number', help='default: read from pubspec.yaml')
     ap.add_argument('--skip-build', action='store_true')
     ap.add_argument('--skip-metadata', action='store_true')
