@@ -49,6 +49,20 @@ wait_node() {
   echo "'$pattern' never appeared"; return 1
 }
 
+tapw() {  # pattern fx% fy% [wait] -- label tap with retries, fraction fallback
+  local pat="$1" fx="$2" fy="$3" wait="${4:-3}" i=0 coords W H
+  while [ "$i" -lt 3 ]; do
+    coords=$(find_node "$pat"); [ -n "$coords" ] && break
+    sleep 3; i=$((i+1))
+  done
+  read W H <<EOF2
+$(adb shell wm size | sed 's/.*: //' | tr 'x' ' ')
+EOF2
+  if [ -n "$coords" ]; then echo "tapw '$pat' at $coords"; adb shell input tap $coords || true
+  else echo "tapw '$pat' missed; tapping $((W*fx/100)),$((H*fy/100))"; adb shell input tap $((W*fx/100)) $((H*fy/100)) || true; fi
+  sleep "$wait"
+}
+
 tap_text() {
   local pattern="$1" fx="$2" fy="$3" wait="${4:-3}" coords
   coords=$(find_node "$pattern")
