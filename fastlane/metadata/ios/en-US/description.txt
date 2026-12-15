@@ -15,10 +15,10 @@ Every question is checked against its cited source before it ships.
 
 Contains ads (Google AdMob).
 
-⭐ Islamic Quiz Pro
-✅ Unlock every question in all six categories
-✅ Remove all ads
-✅ Daily challenge and duel mode without limits
+Islamic Quiz Pro
+• Unlock every question in all six categories
+• Remove all ads
+• Daily challenge and duel mode without limits
 Pro is available as a weekly ($2.99), monthly ($5.99) or yearly ($24.99) auto-renewable subscription, or a one-time lifetime purchase ($39.99). Prices in USD; local prices may vary. Payment is charged to your store account at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; manage or cancel in your store account settings.
 
 Terms of Use (EULA): https://roidnet.com/links/app-terms.html
