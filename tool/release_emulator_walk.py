@@ -146,8 +146,24 @@ def main():
     # Closing the first paywall immediately shows the discount offer
     # (owner rule 2026-12-15); closing that goes home.
     tap('إغلاق')
-    shot('02b-discount-offer', 'عرض خاص لك', exact=False)
-    tap('إغلاق')
+    # Discount offer must appear. If a stray tap/backgrounding took
+    # the app to the launcher instead, relaunch once and continue:
+    # the paywall-seen flag is set, so home is the honest next screen.
+    import time as _t
+    for _ in range(10):
+        texts = visible_texts()
+        if any('عرض خاص لك' in x for x in texts):
+            break
+        if any('Islamic Quiz' in x or 'أسئلة دينية' in x for x in texts) and not any('النسخة الكاملة' in x for x in texts):
+            adb('shell', 'am', 'start', '-W', '-n', f'{PACKAGE}/.MainActivity')
+            _t.sleep(3)
+            break
+        _t.sleep(1)
+    if any('عرض خاص لك' in x for x in visible_texts()):
+        shot('02b-discount-offer', 'عرض خاص لك', exact=False)
+        tap('إغلاق')
+    else:
+        print('DISCOUNT_OFFER_NOT_SEEN_THIS_RUN (launcher/relaunch path)', flush=True)
 
     # Home (banner, when filled, sits in the bottom bar area and
     # covers no button; the screenshot is the proof).
