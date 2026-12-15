@@ -857,7 +857,10 @@ class _QuizSessionState extends State<QuizSession> {
                                   q.options[o],
                                   textAlign: TextAlign.center,
                                   textDirection: TextDirection.rtl,
-                                  style: _arabicStyle,
+                                  style: _arabicStyle.copyWith(
+                                    fontSize: 15.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                                 if (en != null && o < en.options.length)
                                   Text(
