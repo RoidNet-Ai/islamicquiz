@@ -187,7 +187,7 @@ class S {
     'arabic_notice_title': 'Some questions are in Arabic only',
     'arabic_notice_body':
         '{n} of {total} questions are Arabic only, and the rest carry English today. The Arabic-only ones stay Arabic because their answer is a verse or a word of one.',
-    'questions_arabic_and_english': 'Arabic with English',
+    'questions_arabic_and_english': 'Arabic + English',
     'arabic_notice_ok': 'Got it',
     'arabic_notice_line': '{n} of {total} questions are Arabic only',
     'questions_in_arabic': 'Questions in Arabic',
