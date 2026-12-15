@@ -30,9 +30,15 @@ import 'features/settings/settings_page.dart';
 /// the store set being taken, so an English set is a photograph of the
 /// English app and not an Arabic one wearing an English caption. Shipped
 /// builds never see this: CAPTURE_MODE is set only by the screenshot job.
-final langProvider = StateProvider<String>(
-  (ref) => const bool.fromEnvironment('CAPTURE_MODE') ? 'en' : 'ar',
-);
+class LangNotifier extends Notifier<String> {
+  @override
+  String build() =>
+      const bool.fromEnvironment('CAPTURE_MODE') ? 'en' : 'ar';
+
+  void set(String lang) => state = lang;
+}
+
+final langProvider = NotifierProvider<LangNotifier, String>(LangNotifier.new);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -307,10 +313,9 @@ class _HomeState extends ConsumerState<Home> {
               key: const Key('language_button'),
               icon: const Icon(Icons.translate),
               tooltip: lang == 'ar' ? 'الإنجليزية' : 'العربية',
-              onPressed: () =>
-                  ref.read(langProvider.notifier).state = lang == 'ar'
-                  ? 'en'
-                  : 'ar',
+              onPressed: () => ref
+                  .read(langProvider.notifier)
+                  .set(lang == 'ar' ? 'en' : 'ar'),
             ),
           ],
         ),
