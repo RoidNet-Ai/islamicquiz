@@ -186,11 +186,17 @@ def main():
     tap('الأسئلة المقفلة في هذه الفئة')
     shot('07-locked-sheet', 'شاهد إعلانًا وافتح 10 أسئلة')
     find('افتح الكل بالنسخة الكاملة')
-    back()
-    back()
-    back()
-
-    # Settings carries the Pro entry and the published phone.
+    # Return home robustly: dismiss the sheet, step back through the
+    # category pages, and if a paywall is in the way close it (first
+    # close shows the discount offer, second close goes home).
+    for _ in range(8):
+        texts = visible_texts()
+        if any('ابدأ جولة' in x for x in texts):
+            break
+        if any(x == 'إغلاق' for x in texts):
+            tap('إغلاق', seconds=10)
+        else:
+            back()
     find('ابدأ جولة')
     tap('خيارات الاختبار')
     tap('الإعدادات')
