@@ -2,10 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'core/billing/billing.dart';
+import 'core/config/app_config.dart';
+import 'core/monetization/free_tier.dart';
 import 'core/questions.dart';
 import 'core/round_progress.dart';
 import 'core/ads/ads_init.dart';
@@ -16,7 +21,18 @@ import 'core/widgets/arabic_notice.dart';
 import 'core/guide.dart';
 import 'reminder_tile.dart';
 
+import 'features/paywall/locked_sheet.dart';
+import 'features/paywall/paywall_page.dart';
 import 'features/settings/settings_page.dart';
+
+/// Interface language ('ar' or 'en'). The app opens in Arabic, which is
+/// the language its readers use. A capture build opens in the language of
+/// the store set being taken, so an English set is a photograph of the
+/// English app and not an Arabic one wearing an English caption. Shipped
+/// builds never see this: CAPTURE_MODE is set only by the screenshot job.
+final langProvider = StateProvider<String>(
+  (ref) => const bool.fromEnvironment('CAPTURE_MODE') ? 'en' : 'ar',
+);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,44 +43,159 @@ void main() {
   runApp(const App());
 }
 
-class App extends StatefulWidget {
+class App extends StatelessWidget {
   const App({super.key});
   @override
-  State<App> createState() => _AppState();
+  Widget build(BuildContext context) =>
+      const ProviderScope(child: _AppRoot());
 }
 
-class _AppState extends State<App> {
-  // The app opens in Arabic, which is the language its readers use. A capture
-  // build opens in the language of the store set being taken, so an English
-  // set is a photograph of the English app and not an Arabic one wearing an
-  // English caption. Shipped builds never see this: CAPTURE_MODE is set only
-  // by the screenshot job.
-  String _lang = const bool.fromEnvironment('CAPTURE_MODE') ? 'en' : 'ar';
+class _AppRoot extends ConsumerStatefulWidget {
+  const _AppRoot();
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'أسئلة دينية',
-    debugShowCheckedModeBanner: false,
-    locale: Locale(_lang),
-    supportedLocales: const [Locale('ar'), Locale('en')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    theme: quizTheme(arabic: _lang == 'ar'),
-    home: Home(lang: _lang, onLang: (l) => setState(() => _lang = l)),
+  ConsumerState<_AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends ConsumerState<_AppRoot> {
+  late final GoRouter _router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const Home()),
+      GoRoute(
+        path: '/categories',
+        builder: (_, _) => _page(
+          (s, gate) => PlayPage(s: s, gate: gate),
+          titleKey: 'choose_cat',
+        ),
+      ),
+      GoRoute(
+        path: '/category/:cat',
+        builder: (_, state) {
+          final cat = state.pathParameters['cat']!;
+          return _page(
+            (s, gate) => CategoryRounds(s: s, cat: cat, gate: gate),
+            titleKey: cat,
+            bare: true,
+          );
+        },
+      ),
+      // Deep link into a category's locked set. The redirect below sends
+      // a reader who has not bought Pro to the paywall; a Pro reader (or
+      // one whose rewarded unlocks opened the whole category) lands in
+      // the category itself. A restored route can never open paid
+      // questions around the gate.
+      GoRoute(
+        path: '/locked/:cat',
+        builder: (_, state) {
+          final cat = state.pathParameters['cat']!;
+          return _page(
+            (s, gate) => CategoryRounds(s: s, cat: cat, gate: gate),
+            titleKey: cat,
+            bare: true,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/daily',
+        builder: (_, _) => _page(
+          (s, gate) => DailyPage(s: s, gate: gate),
+          titleKey: 'tab_daily',
+        ),
+      ),
+      GoRoute(
+        path: '/duel',
+        builder: (_, _) =>
+            _page((s, gate) => DuelPage(s: s, gate: gate), titleKey: 'tab_duel'),
+      ),
+      GoRoute(
+        path: '/guide',
+        builder: (_, _) =>
+            _page((s, _) => GuidePage(s: s), titleKey: 'tab_guide'),
+      ),
+      GoRoute(
+        path: '/paywall',
+        builder: (_, _) => Consumer(
+          builder: (context, ref, _) =>
+              PaywallPage(s: S(ref.watch(langProvider))),
+        ),
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (_, _) => Consumer(
+          builder: (context, ref, _) => RoidnetSettingsPage(
+            pro: ref.watch(billingProvider).pro,
+            onOpenPaywall: () => context.push('/paywall'),
+          ),
+        ),
+      ),
+    ],
+    redirect: (context, state) {
+      final path = state.uri.path;
+      final gate = ref.read(gateProvider);
+      if (path.startsWith('/category/')) {
+        final cat = path.substring('/category/'.length);
+        if (!cats.contains(cat)) return '/categories';
+      }
+      if (path.startsWith('/locked/')) {
+        final cat = path.substring('/locked/'.length);
+        if (!cats.contains(cat)) return '/categories';
+        if (gate.lockedCount(cat) > 0) return '/paywall';
+        return '/category/$cat';
+      }
+      return null;
+    },
   );
-}
 
-class Home extends StatefulWidget {
-  const Home({super.key, required this.lang, required this.onLang});
-  final String lang;
-  final ValueChanged<String> onLang;
+  /// A pushed page with the hub's app bar and direction, reading the
+  /// current language and gate so a purchase or a rewarded unlock is
+  /// reflected the moment the reader comes back.
+  Widget _page(
+    Widget Function(S s, FreeTierGate gate) build, {
+    required String titleKey,
+    bool bare = false,
+  }) => Consumer(
+    builder: (context, ref, _) {
+      final s = S(ref.watch(langProvider));
+      final gate = ref.watch(gateProvider);
+      final child = build(s, gate);
+      if (bare) return child;
+      return Directionality(
+        textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Scaffold(
+          appBar: AppBar(title: Text(s.t(titleKey))),
+          body: SafeArea(child: child),
+        ),
+      );
+    },
+  );
 
   @override
-  State<Home> createState() => _HomeState();
+  Widget build(BuildContext context) {
+    final lang = ref.watch(langProvider);
+    return MaterialApp.router(
+      title: AppConfig.appNameAr,
+      debugShowCheckedModeBanner: false,
+      locale: Locale(lang),
+      supportedLocales: const [Locale('ar'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: quizTheme(arabic: lang == 'ar'),
+      routerConfig: _router,
+    );
+  }
 }
 
-class _HomeState extends State<Home> {
+class Home extends ConsumerStatefulWidget {
+  const Home({super.key});
+  @override
+  ConsumerState<Home> createState() => _HomeState();
+}
+
+class _HomeState extends ConsumerState<Home> {
   /// Set once the reader has met the Arabic-only line, so it is a first launch
   /// rather than every launch.
   static const noticeSeenKey = 'arabic_notice_seen';
+
+  /// Set once the one post-onboarding paywall has been shown.
+  static const paywallSeenKey = 'paywall_seen_after_onboarding';
 
   @override
   void initState() {
@@ -77,6 +208,12 @@ class _HomeState extends State<Home> {
   /// The reader meets the line once, at first launch, instead of finding out
   /// after they open a quiz. The same line stays in settings and on the play
   /// hub afterwards, and both open the same explanation.
+  ///
+  /// Onboarding ends here, so this is also the one moment the paywall is
+  /// shown unasked: once, after the notice, never during it, and never to
+  /// a subscriber. A reader who onboarded before the paywall existed is
+  /// not ambushed on a later launch; locked entries, the menu and
+  /// settings are their way in.
   Future<void> _showFirstLaunchNotice() async {
     if (!mounted) return;
     SharedPreferences prefs;
@@ -89,30 +226,38 @@ class _HomeState extends State<Home> {
     }
     if (prefs.getBool(noticeSeenKey) ?? false) return;
     if (!mounted) return;
-    await showArabicNotice(context, S(widget.lang));
+    await showArabicNotice(context, S(ref.read(langProvider)));
     await prefs.setBool(noticeSeenKey, true);
+    if (!mounted) return;
+    if (prefs.getBool(paywallSeenKey) ?? false) return;
+    // Wait for the entitlement check to settle so a subscriber is never
+    // shown the paywall; after the timeout the gate is fail-closed and
+    // the paywall is the honest screen.
+    try {
+      await ref
+          .read(billingProvider.notifier)
+          .ensureReady()
+          .timeout(const Duration(seconds: 5));
+    } catch (_) {}
+    if (!mounted) return;
+    await prefs.setBool(paywallSeenKey, true);
+    if (ref.read(billingProvider).pro) return;
+    if (!mounted) return;
+    await context.push('/paywall');
   }
 
   @override
   Widget build(BuildContext context) {
-    final s = S(widget.lang);
-    void open(Widget page, String title) => Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => Directionality(
-          textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-          child: Scaffold(
-            appBar: AppBar(title: Text(title)),
-            body: SafeArea(child: page),
-          ),
-        ),
-      ),
-    );
+    final lang = ref.watch(langProvider);
+    final pro = ref.watch(billingProvider).pro;
+    final s = S(lang);
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
         // Collapses to nothing until an ad has loaded, so a build with ads off,
-        // unfilled or unconfigured leaves no empty box behind.
-        bottomNavigationBar: const BannerAdBar(),
+        // unfilled or unconfigured leaves no empty box behind. Every paid
+        // plan removes all ads, so a Pro reader gets no bar at all.
+        bottomNavigationBar: BannerAdBar(enabled: !pro),
         appBar: AppBar(
           // Large accessibility text used to push the toolbar wider than a
           // small phone, clipping the app name. Shrink it instead.
@@ -127,23 +272,22 @@ class _HomeState extends State<Home> {
               onSelected: (value) {
                 switch (value) {
                   case 0:
-                    open(DailyPage(s: s), s.t('tab_daily'));
+                    context.push('/daily');
                   case 1:
-                    open(DuelPage(s: s), s.t('tab_duel'));
+                    context.push('/duel');
                   case 2:
-                    open(GuidePage(s: s), s.t('tab_guide'));
+                    context.push('/guide');
                   case 3:
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const RoidnetSettingsPage(),
-                      ),
-                    );
+                    context.push('/settings');
+                  case 4:
+                    context.push('/paywall');
                 }
               },
               itemBuilder: (_) => [
                 PopupMenuItem(value: 0, child: Text(s.t('tab_daily'))),
                 PopupMenuItem(value: 1, child: Text(s.t('tab_duel'))),
                 PopupMenuItem(value: 2, child: Text(s.t('tab_guide'))),
+                PopupMenuItem(value: 4, child: Text(s.t('menu_pro'))),
                 PopupMenuItem(value: 3, child: Text(s.t('settings'))),
               ],
             ),
@@ -155,23 +299,26 @@ class _HomeState extends State<Home> {
                 context: context,
                 builder: (_) => Directionality(
                   textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-                  child: SafeArea(child: ReminderTile(lang: widget.lang)),
+                  child: SafeArea(child: ReminderTile(lang: lang)),
                 ),
               ),
             ),
             IconButton(
               key: const Key('language_button'),
               icon: const Icon(Icons.translate),
-              tooltip: widget.lang == 'ar' ? 'الإنجليزية' : 'العربية',
-              onPressed: () => widget.onLang(widget.lang == 'ar' ? 'en' : 'ar'),
+              tooltip: lang == 'ar' ? 'الإنجليزية' : 'العربية',
+              onPressed: () =>
+                  ref.read(langProvider.notifier).state = lang == 'ar'
+                  ? 'en'
+                  : 'ar',
             ),
           ],
         ),
         body: SafeArea(
           child: _QuizHub(
             s: s,
-            onStart: () => open(PlayPage(s: s), s.t('choose_cat')),
-            onDaily: () => open(DailyPage(s: s), s.t('tab_daily')),
+            onStart: () => context.push('/categories'),
+            onDaily: () => context.push('/daily'),
           ),
         ),
       ),
@@ -304,6 +451,7 @@ class QuizSession extends StatefulWidget {
     required this.s,
     required this.qs,
     required this.onDone,
+    this.gate,
     this.label,
     this.doneLabel,
     this.contextLabel,
@@ -311,6 +459,13 @@ class QuizSession extends StatefulWidget {
   });
   final S s;
   final List<Q> qs;
+
+  /// The free/Pro gate, when the caller has one. The session re-checks
+  /// every question against it as a backstop: a locked bank question
+  /// handed in by any entry point (list tap, deep link, restored route,
+  /// review) is dropped before it can be shown. Fixture questions that
+  /// are not in the bank are never locked by the gate.
+  final FreeTierGate? gate;
   /// What this round was: the category name, or today's round. The result
   /// screen says it back, so a result never arrives without its subject.
   final String? contextLabel;
@@ -324,7 +479,7 @@ class QuizSession extends StatefulWidget {
 }
 
 class _QuizSessionState extends State<QuizSession> {
-  late List<Q> _qs = widget.qs;
+  late List<Q> _qs = widget.gate?.unlockedOnly(widget.qs) ?? widget.qs;
   final _missed = <Q>[];
   final _scroll = ScrollController();
   final _feedbackKey = GlobalKey();
@@ -402,6 +557,16 @@ class _QuizSessionState extends State<QuizSession> {
   @override
   Widget build(BuildContext context) {
     final s = widget.s;
+    if (_qs.isEmpty) {
+      // Everything handed in was locked. Say so instead of showing a
+      // result for a round that never happened.
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(s.t('locked_title'), textAlign: TextAlign.center),
+        ),
+      );
+    }
     if (_i >= _qs.length) {
       // A result is a moment, so the score stays centred; the actions are
       // full-width bars like every other primary action in the app.
@@ -792,51 +957,85 @@ class _QuizHub extends StatelessWidget {
 }
 
 class PlayPage extends StatelessWidget {
-  const PlayPage({super.key, required this.s});
+  const PlayPage({super.key, required this.s, this.gate});
   final S s;
 
+  /// The gate the counts come from. Defaults to the free gate so the
+  /// counts are honest even when the page is pumped standalone.
+  final FreeTierGate? gate;
+
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      ArabicNoticeCard(
-        s: s,
-        translated: translationsEn.length,
-        total: allQuestions.length,
-      ),
-      const SizedBox(height: 12),
-      for (final cat in cats)
-        if (byCat(cat).length >= 10) ...[
-          ListTile(
-            title: Text(s.t(cat)),
-            // The hub gives a total; each row should say how much it holds.
-            subtitle: Text(s.countLabel(byCat(cat).length, 'questions_count')),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => CategoryRounds(s: s, cat: cat),
+  Widget build(BuildContext context) {
+    final gate = this.gate ?? FreeTierGate.free();
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        ArabicNoticeCard(
+          s: s,
+          translated: translationsEn.length,
+          total: allQuestions.length,
+        ),
+        const SizedBox(height: 12),
+        for (final cat in cats)
+          if (byCat(cat).length >= 10) ...[
+            ListTile(
+              title: Text(s.t(cat)),
+              // The hub gives a total; each row says how much it holds and
+              // how much of it is open, so the free/locked split is
+              // visible before the reader taps anything.
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.countLabel(byCat(cat).length, 'questions_count')),
+                  Text(
+                    s
+                        .t('free_locked_counts')
+                        .replaceAll('{free}', s.digits(gate.unlockedCount(cat)))
+                        .replaceAll('{locked}', s.digits(gate.lockedCount(cat))),
+                  ),
+                ],
               ),
+              trailing: gate.lockedCount(cat) > 0
+                  ? IconButton(
+                      key: Key('locked_$cat'),
+                      icon: const Icon(Icons.lock_outline),
+                      tooltip: s.t('locked_entry'),
+                      onPressed: () =>
+                          showLockedSheet(context, s: s, cat: cat),
+                    )
+                  : const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push('/category/$cat'),
             ),
-          ),
-          const Divider(height: 1),
-        ],
-      const SizedBox(height: 12),
-      Text(s.t('disclaimer'), style: Theme.of(context).textTheme.bodySmall),
-    ],
-  );
+            const Divider(height: 1),
+          ],
+        const SizedBox(height: 12),
+        Text(s.t('disclaimer'), style: Theme.of(context).textTheme.bodySmall),
+      ],
+    );
+  }
 }
 
 class CategoryRounds extends StatefulWidget {
-  const CategoryRounds({super.key, required this.s, required this.cat});
+  const CategoryRounds({
+    super.key,
+    required this.s,
+    required this.cat,
+    this.gate,
+  });
   final S s;
   final String cat;
+
+  /// Rounds are dealt only from the questions this gate opens. Defaults
+  /// to the free gate when pumped standalone.
+  final FreeTierGate? gate;
 
   @override
   State<CategoryRounds> createState() => _CategoryRoundsState();
 }
 
 class _CategoryRoundsState extends State<CategoryRounds> {
-  late final List<Q> _bank = byCat(widget.cat);
+  FreeTierGate get _gate => widget.gate ?? FreeTierGate.free();
+  List<Q> get _bank => _gate.unlockedOnly(byCat(widget.cat));
   late final String _storageKey = 'quiz_category_seen_${widget.cat}';
   late final Future<void> _load = _restoreProgress();
   SharedPreferences? _prefs;
@@ -877,6 +1076,14 @@ class _CategoryRoundsState extends State<CategoryRounds> {
         appBar: AppBar(
           title: Text(s.t(widget.cat)),
           actions: [
+            if (_gate.lockedCount(widget.cat) > 0)
+              IconButton(
+                key: Key('locked_${widget.cat}'),
+                icon: const Icon(Icons.lock_outline),
+                tooltip: s.t('locked_entry'),
+                onPressed: () =>
+                    showLockedSheet(context, s: s, cat: widget.cat),
+              ),
             if (widget.cat == 'quran')
               IconButton(
                 icon: const Icon(Icons.info_outline),
@@ -903,20 +1110,46 @@ class _CategoryRoundsState extends State<CategoryRounds> {
           ],
         ),
         body: SafeArea(
-          child: FutureBuilder<void>(
-            future: _load,
-            builder: (context, _) => _questions.isEmpty
-                ? const Center(child: CircularProgressIndicator())
-                : QuizSession(
-                    key: ValueKey(_round),
-                    s: s,
-                    qs: _questions,
-                    contextLabel: s.t(widget.cat),
-                    label: _repeats ? s.t('review_round') : null,
-                    doneLabel: s.t('next_round'),
-                    onRoundComplete: _recordCompletedRound,
-                    onDone: (_, _) => _advance(),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    s
+                        .t('free_locked_counts')
+                        .replaceAll(
+                          '{free}',
+                          s.digits(_gate.unlockedCount(widget.cat)),
+                        )
+                        .replaceAll(
+                          '{locked}',
+                          s.digits(_gate.lockedCount(widget.cat)),
+                        ),
+                    style: TextStyle(color: Colors.grey.shade700),
                   ),
+                ),
+              ),
+              Expanded(
+                child: FutureBuilder<void>(
+                  future: _load,
+                  builder: (context, _) => _questions.isEmpty
+                      ? const Center(child: CircularProgressIndicator())
+                      : QuizSession(
+                          key: ValueKey(_round),
+                          s: s,
+                          qs: _questions,
+                          gate: _gate,
+                          contextLabel: s.t(widget.cat),
+                          label: _repeats ? s.t('review_round') : null,
+                          doneLabel: s.t('next_round'),
+                          onRoundComplete: _recordCompletedRound,
+                          onDone: (_, _) => _advance(),
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -933,16 +1166,22 @@ class _CategoryRoundsState extends State<CategoryRounds> {
 }
 
 class DailyPage extends StatelessWidget {
-  const DailyPage({super.key, required this.s});
+  const DailyPage({super.key, required this.s, this.gate});
   final S s;
+
+  /// The daily set is dealt from the questions this gate opens, so a
+  /// locked question can never enter it. Defaults to the free gate.
+  final FreeTierGate? gate;
 
   @override
   Widget build(BuildContext context) {
-    final qs = dailyChallenge(DateTime.now());
+    final gate = this.gate ?? FreeTierGate.free();
+    final qs = dailyFromPool(gate.unlockedOnly(allQuestions), DateTime.now());
     return QuizSession(
       key: ValueKey(DateTime.now().day),
       s: s,
       qs: qs,
+      gate: gate,
       contextLabel: s.t('tab_daily'),
       label: s.t('daily_intro'),
       doneLabel: s.t('choose_cat'),
@@ -952,8 +1191,12 @@ class DailyPage extends StatelessWidget {
 }
 
 class DuelPage extends StatefulWidget {
-  const DuelPage({super.key, required this.s});
+  const DuelPage({super.key, required this.s, this.gate});
   final S s;
+
+  /// Both duel sets are dealt from the questions this gate opens.
+  /// Defaults to the free gate.
+  final FreeTierGate? gate;
   @override
   State<DuelPage> createState() => _DuelPageState();
 }
@@ -966,10 +1209,18 @@ class _DuelPageState extends State<DuelPage> {
   @override
   Widget build(BuildContext context) {
     final s = widget.s;
+    final pool = (widget.gate ?? FreeTierGate.free()).unlockedOnly(
+      allQuestions,
+    );
+    final today = dailyFromPool(pool, DateTime.now());
+    final other = dailyFromPool(
+      pool,
+      DateTime.now().add(Duration(days: 7 + _round)),
+    );
     final qs = [
-      for (var i = 0; i < 10; i++) ...[
-        dailyChallenge(DateTime.now())[i],
-        dailyChallenge(DateTime.now().add(Duration(days: 7 + _round)))[i],
+      for (var i = 0; i < 10 && i < today.length && i < other.length; i++) ...[
+        today[i],
+        other[i],
       ],
     ];
     if (_i >= qs.length) {

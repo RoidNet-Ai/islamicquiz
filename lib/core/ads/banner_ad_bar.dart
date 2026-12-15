@@ -11,7 +11,11 @@ import 'ads_init.dart';
 /// ads off, no consent, no fill or no network leaves no empty box behind. Only
 /// the Banner placement is used.
 class BannerAdBar extends StatefulWidget {
-  const BannerAdBar({super.key});
+  const BannerAdBar({super.key, this.enabled = true});
+
+  /// Every paid plan removes all ads: the home screen passes false for a
+  /// Pro reader and the bar takes no space and requests nothing.
+  final bool enabled;
 
   @override
   State<BannerAdBar> createState() => _BannerAdBarState();
@@ -23,7 +27,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
   bool _requested = false;
 
   Future<void> _load() async {
-    if (_requested || !mounted || kIsWeb) return;
+    if (_requested || !mounted || kIsWeb || !widget.enabled) return;
     _requested = true;
     try {
       // A fixed 320x50 banner, not an anchored adaptive one. The adaptive size
@@ -79,6 +83,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
 
   @override
   Widget build(BuildContext context) {
+    if (!widget.enabled) return const SizedBox.shrink();
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
     return SafeArea(

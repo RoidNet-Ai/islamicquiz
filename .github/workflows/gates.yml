@@ -48,4 +48,5 @@ jobs:
           python3 tool/audit_citations.py "$RUNNER_TEMP/compiled.json"
       - name: Generated sample read
         run: python3 tool/sample_generated_read.py
+      - run: flutter analyze
       - run: flutter test

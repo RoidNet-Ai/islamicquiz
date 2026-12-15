@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Walk the installed RELEASE app on an emulator and prove the monetization
+path on the same build type the owner tests: cold launch, onboarding
+notice, the one post-onboarding paywall, home, category free/locked
+counts, a free question answered, the locked sheet with its rewarded
+entry, and settings with the published phone. Any FATAL in logcat for
+the package fails the walk. Missing screen labels fail the walk; a
+screenshot is kept for every confirmed screen.
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+from xml.etree import ElementTree
+
+APK = Path(os.environ.get(
+    'RELEASE_APK', 'build/app/outputs/flutter-apk/app-release.apk'))
+OUT = Path('build/release-shots')
+PACKAGE = 'com.roidnet.islamicquiz'
+REMOTE_TREE = '/sdcard/window.xml'
+
+
+def adb(*args, timeout=30, check=True):
+    return subprocess.run(
+        ['adb', *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        timeout=timeout, check=check).stdout
+
+
+def candidates():
+    adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
+    data = adb('exec-out', 'cat', REMOTE_TREE, timeout=4)
+    try:
+        return list(ElementTree.fromstring(data).iter('node'))
+    except ElementTree.ParseError:
+        return []
+
+
+def visible_texts():
+    return [v for node in candidates()
+            for key in ('text', 'content-desc')
+            if (v := node.attrib.get(key))]
+
+
+def find(label, *, exact=True, seconds=40):
+    deadline = time.monotonic() + seconds
+    visible = []
+    while time.monotonic() < deadline:
+        try:
+            nodes = candidates()
+            visible = [v for node in nodes for key in ('text', 'content-desc')
+                       if (v := node.attrib.get(key))]
+            for node in nodes:
+                for key in ('text', 'content-desc'):
+                    value = node.attrib.get(key, '')
+                    if (value == label if exact else label in value):
+                        return node
+        except (subprocess.SubprocessError, ElementTree.ParseError):
+            pass
+        time.sleep(0.7)
+    raise AssertionError(f'Screen did not contain {label!r}; visible: {visible!r}')
+
+
+def tap(label, *, exact=True, seconds=40):
+    node = find(label, exact=exact, seconds=seconds)
+    bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
+    if len(bounds) != 4 or bounds[0] >= bounds[2] or bounds[1] >= bounds[3]:
+        raise AssertionError(f'Invalid tap bounds for {label!r}: {bounds!r}')
+    adb('shell', 'input', 'tap', str((bounds[0] + bounds[2]) // 2),
+        str((bounds[1] + bounds[3]) // 2))
+
+
+def back():
+    adb('shell', 'input', 'keyevent', '4')
+    time.sleep(1.0)
+
+
+def shot(name, label, *, exact=True):
+    find(label, exact=exact)
+    png = adb('exec-out', 'screencap', '-p')
+    if not png.startswith(b'\x89PNG\r\n\x1a\n') or len(png) < 4096:
+        raise AssertionError(f'Screenshot did not contain a full PNG for {name}')
+    (OUT / f'{name}.png').write_bytes(png)
+    print(f'Confirmed {name}: {label}', flush=True)
+
+
+def answer_buttons():
+    found = []
+    for node in candidates():
+        bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
+        if len(bounds) != 4 or node.attrib.get('clickable') != 'true':
+            continue
+        width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
+        if bounds[1] < 600 or width < 600 or not 60 < height < 400:
+            continue
+        found.append((bounds[1], bounds, node.attrib.get('text') or ''))
+    return sorted(found)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    adb('wait-for-device')
+    adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+    # Fresh install: onboarding and the one paywall only exist on a
+    # first launch, which is exactly the owner's test path.
+    adb('uninstall', PACKAGE, check=False)
+    print(adb('install', str(APK), timeout=180).decode(), flush=True)
+    adb('logcat', '-c')
+    run = adb('shell', 'am', 'start', '-W', '-n',
+              f'{PACKAGE}/.MainActivity').decode()
+    print(run, flush=True)
+    if 'Status: ok' not in run and 'Status: timeout' not in run:
+        raise AssertionError(f'App did not start: {run}')
+
+    # Onboarding: the Arabic-only notice, and no paywall during it.
+    shot('01-onboarding-notice', 'فهمت')
+    if any('النسخة الكاملة' == t for t in visible_texts()):
+        raise AssertionError('Paywall appeared during onboarding')
+    tap('فهمت')
+
+    # The one post-onboarding paywall, with its close control.
+    shot('02-paywall-once', 'النسخة الكاملة', exact=False)
+    find('إزالة كل الإعلانات')
+    tap('إغلاق')
+
+    # Home.
+    shot('03-home', 'ابدأ جولة')
+
+    # Categories carry visible free/locked counts (anbiya 34 free, 61
+    # locked on the shipped bank).
+    tap('ابدأ جولة')
+    shot('04-categories', 'المجاني: ٣٤ · المقفل: ٦١')
+    find('الأنبياء', exact=False)
+
+    # A free question opens and answers.
+    tap('الأنبياء', exact=False)
+    shot('05-free-question', 'السؤال: ١ من ١٠', exact=False)
+    find('المجاني: ٣٤ · المقفل: ٦١')
+    for attempt in (1, 2):
+        buttons = answer_buttons()
+        if not buttons:
+            raise AssertionError('No answer button on screen')
+        _, bounds, label = buttons[0]
+        print(f'Tapping answer node {label!r} at {bounds}', flush=True)
+        adb('shell', 'input', 'tap', str((bounds[0] + bounds[2]) // 2),
+            str((bounds[1] + bounds[3]) // 2))
+        try:
+            find('التالي', seconds=12)
+            break
+        except AssertionError:
+            if attempt == 2:
+                raise
+    shot('06-free-answer', 'التالي')
+
+    # The locked entry opens the sheet with the rewarded unlock.
+    tap('الأسئلة المقفلة في هذه الفئة')
+    shot('07-locked-sheet', 'شاهد إعلانًا وافتح ١٠ أسئلة')
+    find('افتح الكل بالنسخة الكاملة')
+    back()
+    back()
+    back()
+
+    # Settings carries the Pro entry and the published phone.
+    find('ابدأ جولة')
+    tap('خيارات الاختبار')
+    tap('الإعدادات')
+    shot('08-settings', 'هاتف التواصل')
+    find('٩٠٥٥١٠١٨٥٤٨٨', exact=False)
+
+    # No crash in logcat for the package during the whole walk.
+    dump = adb('logcat', '-d', check=False).decode('utf-8', 'replace')
+    fatal = [line for line in dump.splitlines()
+             if 'FATAL' in line and PACKAGE in line]
+    if fatal:
+        raise AssertionError(f'FATAL in logcat: {fatal[:5]}')
+    print('No FATAL for the package in logcat', flush=True)
+    ads = [line for line in dump.splitlines() if 'AdsInit' in line]
+    print('\n'.join(ads[-10:]), flush=True)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except AssertionError:
+        dump = adb('logcat', '-d', '-t', '400', check=False).decode(
+            'utf-8', 'replace')
+        keep = [line for line in dump.splitlines()
+                if re.search(r'flutter|AndroidRuntime|FATAL|roidnet',
+                             line, re.I)]
+        print('--- logcat (device) ---', flush=True)
+        print('\n'.join(keep[-200:]) or dump[-4000:], flush=True)
+        raise

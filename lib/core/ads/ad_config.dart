@@ -19,10 +19,33 @@ class AdConfig {
   static const String androidAppId = 'ca-app-pub-1953373847953177~2150957824';
   static const String iosAppId = 'ca-app-pub-1953373847953177~8708627319';
 
-  /// The Banner unit of each record. Only the Banner placement is used.
+  /// The Banner unit of each record.
   static const String androidBannerUnitId =
       'ca-app-pub-1953373847953177/3647872324';
   static const String iosBannerUnitId = 'ca-app-pub-1953373847953177/7395545647';
+
+  /// The Rewarded unit of each record, injected at build time:
+  ///   --dart-define=ADMOB_REWARDED_ANDROID=ca-app-pub-.../...
+  ///   --dart-define=ADMOB_REWARDED_IOS=ca-app-pub-.../...
+  /// The units do not exist on the AdMob records yet (only Banner was
+  /// created), so until they are created and injected the rewarded entry
+  /// point is present but reports itself unavailable and unlocks nothing.
+  /// There is deliberately no test-unit fallback.
+  static const String androidRewardedUnitId = String.fromEnvironment(
+    'ADMOB_REWARDED_ANDROID',
+    defaultValue: '',
+  );
+  static const String iosRewardedUnitId = String.fromEnvironment(
+    'ADMOB_REWARDED_IOS',
+    defaultValue: '',
+  );
+
+  static String get rewardedUnitId =>
+      isIos ? iosRewardedUnitId : androidRewardedUnitId;
+
+  /// True only when a real rewarded unit id was injected for this platform.
+  static bool get isRewardedConfigured =>
+      isConfigured && isReal(rewardedUnitId);
 
   /// Ads are non-personalised on iOS, always: no tracking permission is asked
   /// for and no advertising identifier is used, so the app needs no prompt and

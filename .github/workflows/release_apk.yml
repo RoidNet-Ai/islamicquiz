@@ -1,0 +1,119 @@
+name: Release APK (owner test)
+
+# Builds the signed arm64 release APK the owner tests, publishes it as a
+# GitHub release, and optionally sends it to Telegram. Manual only.
+# The build refuses to fall back to debug signing: an owner-test APK
+# signed with the debug key would not install over a store build.
+#
+# How the coordinator sends the final APK after all parallel paths merge:
+#   dispatch this workflow on main with send_telegram=true and a note
+#   naming the version and what changed, or dispatch send_apk.yml with
+#   the build number to re-send an already-published release APK.
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_telegram:
+        description: 'Send the APK to Telegram after building'
+        required: false
+        default: false
+        type: boolean
+      telegram_note:
+        description: 'Extra Telegram caption line (what changed / supersedes)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Every signing secret must be present
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+        run: |
+          missing=""
+          [ -n "$KEYSTORE" ] || missing="$missing KEYSTORE_BASE64"
+          [ -n "$STORE_PASSWORD" ] || missing="$missing KEYSTORE_STORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || missing="$missing KEYSTORE_KEY_ALIAS"
+          if [ -n "$missing" ]; then
+            echo "::error::Release APK stopped: missing secrets:$missing"
+            exit 1
+          fi
+      - name: Materialise the keystore and key.properties
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload-keystore.jks"
+          {
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyPassword=${KEY_PASSWORD:-$STORE_PASSWORD}"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=$RUNNER_TEMP/upload-keystore.jks"
+          } > android/key.properties
+          keytool -list -keystore "$RUNNER_TEMP/upload-keystore.jks" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Read the version from pubspec
+        run: |
+          version=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "TAG=v${version%+*}-${version#*+}" >> "$GITHUB_ENV"
+          echo "version $version"
+      - name: Build the signed release APK (arm64)
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
+        run: |
+          flutter build apk --release --target-platform android-arm64 --no-pub \
+            --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" \
+            --dart-define=ADMOB_REWARDED_ANDROID="$ADMOB_REWARDED_ANDROID"
+      - name: Prove the APK is not debug-signed
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          test -f "$apk" || { echo "::error::no APK at $apk"; exit 1; }
+          keytool -printcert -jarfile "$apk" > "$RUNNER_TEMP/cert.txt" || true
+          if grep -qi "Android Debug" "$RUNNER_TEMP/cert.txt"; then
+            echo "::error::The APK is signed with the debug key. Refusing it."
+            exit 1
+          fi
+          ls -la "$apk"
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Release ${{ env.VERSION }}
+          files: build/app/outputs/flutter-apk/app-release.apk
+          fail_on_unmatched_files: true
+      - name: Send the APK to Telegram
+        if: ${{ github.event.inputs.send_telegram == 'true' }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet telethon
+          python3 .github/scripts/send_to_telegram.py \
+            build/app/outputs/flutter-apk/app-release.apk \
+            "🚀 islamicquiz $VERSION ${{ github.event.inputs.telegram_note }}"

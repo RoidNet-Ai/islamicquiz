@@ -1,0 +1,185 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/billing/billing.dart';
+import '../../core/billing/store.dart';
+import '../../core/config/app_config.dart';
+import '../../core/strings.dart';
+
+/// The paywall. Shown once after onboarding, from a locked entry point,
+/// from the menu and from settings; never to a subscriber (a Pro reader
+/// who opens it manually sees the active state instead of prices).
+///
+/// Prices come only from the store offering. When RevenueCat is not
+/// configured or the offering cannot load, the page says purchases are
+/// unavailable instead of inventing a price, and the free tier stays
+/// open behind it.
+class PaywallPage extends ConsumerWidget {
+  const PaywallPage({super.key, required this.s});
+
+  final S s;
+
+  Future<void> _open(String url) async {
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final billing = ref.watch(billingProvider);
+    final plans = billing.current?.plans ?? const <StorePlan>[];
+    return Directionality(
+      textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(s.t('pro_title')),
+          actions: [
+            IconButton(
+              key: const Key('paywall_close'),
+              icon: const Icon(Icons.close),
+              tooltip: s.t('paywall_close'),
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Text(
+                s.t('pro_title'),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(s.t('pro_sub')),
+              const SizedBox(height: 16),
+              for (final benefit in [
+                'pro_benefit_all',
+                'pro_benefit_ads',
+                'pro_benefit_daily',
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.check_circle_outline, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(s.t(benefit))),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 12),
+              if (billing.pro)
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.verified_outlined),
+                    title: Text(s.t('pro_active')),
+                  ),
+                )
+              else if (billing.loading && plans.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Column(
+                    children: [
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 12),
+                      Text(s.t('paywall_loading')),
+                    ],
+                  ),
+                )
+              else if (plans.isEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(s.t('paywall_unavailable')),
+                  ),
+                )
+              else
+                for (final plan in plans)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: FilledButton.tonal(
+                      key: Key('plan_${plan.kind}'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                      ),
+                      onPressed: billing.loading
+                          ? null
+                          : () async {
+                              final messenger = ScaffoldMessenger.of(context);
+                              final navigator = Navigator.of(context);
+                              final ok = await ref
+                                  .read(billingProvider.notifier)
+                                  .buy(plan);
+                              if (ok) {
+                                navigator.maybePop();
+                              } else if (ref.read(billingProvider).error ==
+                                  'purchase') {
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    content: Text(s.t('purchase_failed')),
+                                  ),
+                                );
+                              }
+                            },
+                      child: Text(
+                        '${s.t('plan_${plan.kind}')} · ${plan.priceString}',
+                      ),
+                    ),
+                  ),
+              const SizedBox(height: 8),
+              TextButton(
+                key: const Key('paywall_restore'),
+                onPressed: billing.loading
+                    ? null
+                    : () async {
+                        final messenger = ScaffoldMessenger.of(context);
+                        final ok = await ref
+                            .read(billingProvider.notifier)
+                            .restore();
+                        messenger.showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              s.t(ok ? 'restore_done' : 'restore_none'),
+                            ),
+                          ),
+                        );
+                      },
+                child: Text(s.t('restore_purchases')),
+              ),
+              const Divider(height: 32),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: () => _open(AppConfig.privacyPolicyUrl),
+                    child: Text(s.t('paywall_privacy')),
+                  ),
+                  TextButton(
+                    onPressed: () => _open(AppConfig.termsOfUseUrl),
+                    child: Text(s.t('paywall_terms')),
+                  ),
+                ],
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.phone_outlined),
+                title: Text(s.t('contact_phone')),
+                subtitle: Text(
+                  s.numberIdentifier(AppConfig.storeContactPhone),
+                  textDirection: TextDirection.ltr,
+                ),
+                onTap: () => _open('tel:${AppConfig.storeContactPhone}'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

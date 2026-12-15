@@ -6,6 +6,7 @@
 // screens that happen to have a number today.
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/monetization/free_tier.dart';
 import 'package:islamicquiz/core/questions.dart';
 import 'package:islamicquiz/core/strings.dart';
 import 'package:islamicquiz/features/settings/settings_page.dart';
@@ -110,7 +111,10 @@ void main() {
     // same day. It read a fixed 2026-12-13 and passed while that was today; on
     // the next calendar day the page showed a different first question and the
     // finder found nothing.
-    final q = dailyChallenge(DateTime.now()).first;
+    final q = dailyFromPool(
+      FreeTierGate.free().unlockedOnly(allQuestions),
+      DateTime.now(),
+    ).first;
     final wrong = find.text(q.options[(q.answer + 1) % 4]);
     await t.ensureVisible(wrong);
     await tapVisible(t, wrong);
