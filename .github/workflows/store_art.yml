@@ -11,13 +11,14 @@ name: Store art (Apple screenshots + header/search)
 # resolves to. Run verify first, read the numbers, then run apply.
 #
 # locales scopes both the screenshots and the header/search placement, so a
-# re-capture of one language never rewrites the other.
+# re-capture of one language never rewrites the other. sets scopes the
+# display types the same way (all|iphone|ipad).
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'verify (read only) or apply (replace the iPhone sets)'
+        description: 'verify (read only) or apply (replace the selected sets)'
         type: choice
         options: [verify, apply]
         default: verify
@@ -27,6 +28,11 @@ on:
       locales:
         description: 'Comma-separated locales to touch'
         default: 'en-US,ar-SA'
+      sets:
+        description: 'Which screenshot sets to touch'
+        type: choice
+        options: [all, iphone, ipad]
+        default: all
       creative:
         description: 'Also place the header and search asset for those locales'
         type: boolean
@@ -59,7 +65,7 @@ jobs:
       - name: Apple iPhone screenshots
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 tools/ios/asc_shots.py --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}" --locales "${{ inputs.locales }}"
+        run: python3 tools/ios/asc_shots.py --mode "${{ inputs.mode }}" --limit "${{ inputs.limit }}" --locales "${{ inputs.locales }}" --sets "${{ inputs.sets }}"
 
       - name: The four creative files must exist before anything is placed
         if: inputs.mode == 'apply' && inputs.creative == true
@@ -84,6 +90,6 @@ jobs:
           {
             echo "### Store art, mode ${{ inputs.mode }}, locales ${{ inputs.locales }}"
             echo ""
-            echo "- Screenshots replaced in the iPhone sets the local art resolves to; iPad set and all other display types untouched."
+            echo "- Screenshots: sets=${{ inputs.sets }} (iPad art: fastlane/screenshots/<locale>/designed-ipad-2048x2732/, 2048x2732). Sets with no local art are skipped, never emptied."
             echo "- Nothing submitted for review, no build uploaded, no text or price changed."
           } >> "$GITHUB_STEP_SUMMARY"

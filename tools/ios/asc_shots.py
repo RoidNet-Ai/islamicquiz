@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Replace the Apple iPhone screenshot sets from the repo's finished art.
+"""Replace the Apple screenshot sets from the repo's finished art.
 
 Sets and their source folders:
-  APP_IPHONE_67  <- fastlane/screenshots/<locale>/designed/
-  APP_IPHONE_61  <- fastlane/screenshots/<locale>/designed-1179x2556/
+  APP_IPHONE_67          <- fastlane/screenshots/<locale>/designed/
+  APP_IPHONE_61          <- fastlane/screenshots/<locale>/designed-1179x2556/
+  APP_IPAD_PRO_3GEN_129  <- fastlane/screenshots/<locale>/designed-ipad-2048x2732/
+
+--sets all|iphone|ipad scopes which sets a run may touch, so an iPad
+re-capture never rewrites the iPhone sets (and vice versa). A set whose
+folder has no numbered PNGs yet is skipped and reported; nothing is
+deleted from a set this run will not refill.
 
 Modes:
   verify  read only: app/version state, locales, existing sets and shot states,
@@ -41,7 +47,11 @@ EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED",
 LOCALES = ["en-US", "ar-SA"]
 BASE = "fastlane/screenshots/%s"
 SETS = [("APP_IPHONE_67", "designed"),
-        ("APP_IPHONE_61", "designed-1179x2556")]
+        ("APP_IPHONE_61", "designed-1179x2556"),
+        ("APP_IPAD_PRO_3GEN_129", "designed-ipad-2048x2732")]
+SET_GROUPS = {"all": [d for d, _ in SETS],
+              "iphone": ["APP_IPHONE_67", "APP_IPHONE_61"],
+              "ipad": ["APP_IPAD_PRO_3GEN_129"]}
 # Apple accepts one size per display type; these are the sizes a phone set takes.
 DISPLAY = {
     (1290, 2796): "APP_IPHONE_67",
@@ -50,6 +60,8 @@ DISPLAY = {
     (1206, 2622): "APP_IPHONE_61",
     (1242, 2688): "APP_IPHONE_65",
     (1284, 2778): "APP_IPHONE_65",
+    (2048, 2732): "APP_IPAD_PRO_3GEN_129",
+    (2732, 2048): "APP_IPAD_PRO_3GEN_129",
 }
 
 
@@ -169,7 +181,7 @@ def resolve_type(files, want):
         say("local", "%s %sx%s -> %s" % (os.path.basename(f), w, h,
                                          dt or "UNSUPPORTED SIZE"))
         if dt is None:
-            raise RuntimeError("%s is not an accepted iPhone size; fix the art, "
+            raise RuntimeError("%s is not an accepted screenshot size; fix the art, "
                                "this script will not resize it"
                                % os.path.basename(f))
         types.add(dt)
@@ -229,6 +241,8 @@ def main():
     ap.add_argument("--mode", choices=["verify", "apply"], default="verify")
     ap.add_argument("--limit", type=int, default=8)
     ap.add_argument("--locales", default=",".join(LOCALES))
+    ap.add_argument("--sets", choices=sorted(SET_GROUPS), default="all",
+                    help="which display-type sets this run may touch")
     args = ap.parse_args()
     locales_wanted = [l.strip() for l in args.locales.split(",") if l.strip()]
 
@@ -243,6 +257,8 @@ def main():
             say("skip", "%s: no localization on this version" % locale)
             continue
         for dtype, folder in SETS:
+            if dtype not in SET_GROUPS[args.sets]:
+                continue
             path, files = local_files(locale, folder, args.limit)
             if not files:
                 say("skip", "%s %s: no numbered PNG in %s" % (locale, dtype, path))
