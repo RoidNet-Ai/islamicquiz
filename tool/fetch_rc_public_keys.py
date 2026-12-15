@@ -49,14 +49,36 @@ def main():
         data = json.load(resp)
     apps = data.get("items", [])
     exported = {}
+    # API v2 app objects may not carry the public key; probe the
+    # public-keys subresources and log only statuses/field names.
+    for app in apps:
+        for suffix in ("public_keys", "api_keys", "public_api_keys"):
+            url = f"{BASE}/projects/{PROJECT}/apps/{app.get('id')}/{suffix}"
+            probe = urllib.request.Request(
+                url,
+                headers={
+                    "Authorization": f"Bearer {dev_key}",
+                    "Accept": "application/json",
+                },
+            )
+            try:
+                with urllib.request.urlopen(probe, timeout=30) as resp:
+                    payload = json.load(resp)
+                print(f"probe {suffix} for {app.get('type')}: {resp.status}")
+                prefix = "goog_" if app.get("type") == "play_store" else "appl_"
+                key = find_key(payload, prefix)
+                if key:
+                    app["_public_key"] = key
+            except Exception as exc:
+                print(f"probe {suffix} for {app.get('type')}: {exc}")
     for app in apps:
         app_type = app.get("type", "")
         if app_type == "play_store":
-            key = find_key(app, "goog_")
+            key = app.get("_public_key") or find_key(app, "goog_")
             if key:
                 exported["RC_ANDROID_KEY"] = key
         elif app_type == "app_store":
-            key = find_key(app, "appl_")
+            key = app.get("_public_key") or find_key(app, "appl_")
             if key:
                 exported["RC_IOS_KEY"] = key
     env_file = os.environ.get("GITHUB_ENV")
