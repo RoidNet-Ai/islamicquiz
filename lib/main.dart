@@ -429,7 +429,7 @@ class _QuestionFeedback extends StatelessWidget {
           child: Text(
             en!.why,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(fontSize: 15, height: 1.4),
+            style: const TextStyle(fontSize: 13.5, height: 1.4),
           ),
         ),
       const SizedBox(height: 8),
@@ -792,7 +792,7 @@ class _QuizSessionState extends State<QuizSession> {
                       en.stem,
                       textDirection: TextDirection.ltr,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 14.5,
                         height: 1.4,
                         color: Colors.black54,
                       ),
@@ -868,7 +868,7 @@ class _QuizSessionState extends State<QuizSession> {
                                     textAlign: TextAlign.center,
                                     textDirection: TextDirection.ltr,
                                     style: const TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 12.5,
                                       height: 1.35,
                                       color: Colors.black54,
                                     ),
