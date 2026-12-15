@@ -24,28 +24,31 @@ class AdConfig {
       'ca-app-pub-1953373847953177/3647872324';
   static const String iosBannerUnitId = 'ca-app-pub-1953373847953177/7395545647';
 
-  /// The Rewarded unit of each record, injected at build time:
-  ///   --dart-define=ADMOB_REWARDED_ANDROID=ca-app-pub-.../...
-  ///   --dart-define=ADMOB_REWARDED_IOS=ca-app-pub-.../...
-  /// The units do not exist on the AdMob records yet (only Banner was
-  /// created), so until they are created and injected the rewarded entry
-  /// point is present but reports itself unavailable and unlocks nothing.
-  /// There is deliberately no test-unit fallback.
-  static const String androidRewardedUnitId = String.fromEnvironment(
-    'ADMOB_REWARDED_ANDROID',
-    defaultValue: '',
-  );
-  static const String iosRewardedUnitId = String.fromEnvironment(
-    'ADMOB_REWARDED_IOS',
-    defaultValue: '',
-  );
+  /// The Rewarded unit of each record: watching one unlocks 10 more
+  /// questions in a category (see AppConfig.rewardedUnlockCount).
+  /// Committed like the banner ids, from the app's own AdMob records;
+  /// there is deliberately no test-unit fallback.
+  static const String androidRewardedUnitId =
+      'ca-app-pub-1953373847953177/1680184531';
+  static const String iosRewardedUnitId =
+      'ca-app-pub-1953373847953177/7722848703';
 
-  static String get rewardedUnitId =>
-      isIos ? iosRewardedUnitId : androidRewardedUnitId;
-
-  /// True only when a real rewarded unit id was injected for this platform.
-  static bool get isRewardedConfigured =>
-      isConfigured && isReal(rewardedUnitId);
+  /// The remaining units of each record. They are wired here so the ids
+  /// live in one place, but no interstitial, app-open or native ad is
+  /// shown: only the banner and the user-chosen rewarded ad run, so
+  /// nothing interrupts a round.
+  static const String androidInterstitialUnitId =
+      'ca-app-pub-1953373847953177/8410737707';
+  static const String iosInterstitialUnitId =
+      'ca-app-pub-1953373847953177/6082463979';
+  static const String androidAppOpenUnitId =
+      'ca-app-pub-1953373847953177/1349012041';
+  static const String iosAppOpenUnitId =
+      'ca-app-pub-1953373847953177/4279921000';
+  static const String androidNativeUnitId =
+      'ca-app-pub-1953373847953177/5898631146';
+  static const String iosNativeUnitId =
+      'ca-app-pub-1953373847953177/4849273357';
 
   /// Ads are non-personalised on iOS, always: no tracking permission is asked
   /// for and no advertising identifier is used, so the app needs no prompt and
