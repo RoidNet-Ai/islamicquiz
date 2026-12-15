@@ -1,0 +1,20 @@
+Islamic Quiz: Daily Challenge — App Review notes
+
+Purpose and audience: an educational Islamic quiz for general audiences (age rating 4+). It contains 1,100+ multiple-choice questions in six categories (Prophets, Quran, Sira, Fiqh, Aqida, Manners). Every question shows an explanation and the source it is checked against (Quran verse or hadith reference). The app is a learning quiz, not a fatwa/ruling service, and it is not affiliated with any religious authority.
+
+How to access features: no account, no login, no demo account needed. On first launch the home screen offers a ten-question round (choose a category), a daily challenge (ten questions), and a two-player pass-and-play duel mode on the same device. The interface is Arabic and English (language switch on the home screen); questions are in Arabic with English translations for part of the bank. The app works fully offline.
+
+Free and paid content: a free tier of questions in every category is open to everyone. Locked questions show the paywall. A rewarded ad can unlock a small number of extra questions. Islamic Quiz Pro unlocks every question in all categories, removes all ads, and removes limits on the daily challenge and duel mode.
+
+In-app purchases (all unlock the same Pro entitlement):
+- com.roidnet.islamicquiz.pro_weekly — auto-renewable subscription, 1 week, $2.99
+- com.roidnet.islamicquiz.pro_monthly — auto-renewable subscription, 1 month, $5.99
+- com.roidnet.islamicquiz.pro_yearly — auto-renewable subscription, 1 year, $24.99
+- com.roidnet.islamicquiz.pro_lifetime — non-consumable one-time purchase, $39.99
+The paywall is reachable by tapping a locked question/category or the Pro entry in Settings; it shows prices, subscription terms, Restore Purchases, and links to Terms of Use (EULA) and Privacy Policy. No free trial is offered.
+
+External services: RevenueCat (subscription management), Google AdMob (banner/interstitial/rewarded/native/app-open ads for free users, behind Google UMP consent; no App Tracking Transparency prompt and no cross-app tracking), store billing (Apple/Google). No backend account system, no user-generated content, no chat, no location.
+
+Regional differences: none. The same content and prices (store-equalized) are offered in all territories.
+
+Contact: info@roidnet.com, +905510185488.
