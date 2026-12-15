@@ -87,7 +87,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq8_a6': QEn(
-    'When may the marriage tie be concluded, as in the verse of Al-Baqarah?',
+    'When may the marriage tie be concluded with a woman in her waiting period, as in the verse of Al-Baqarah?',
     [
       'At the start of the waiting period',
       'At any time during the waiting period',
@@ -898,7 +898,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'si7_q4': QEn(
-    'What is Allah\'s share of the spoils, as in the passage shown above?',
+    'What portion of the spoils does the verse assign to Allah, the Messenger and those named with them?',
     [
       'A quarter',
       'A fifth',
@@ -3490,7 +3490,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'an43_e1': QEn(
-    'What word does the Quran use for the ship of Nuh, peace be upon him?',
+    'What word does the Quran use for the ship of Nuh, peace be upon him, in Surat Hud?',
     [
       'The ship',
       'The boat',
@@ -3498,7 +3498,7 @@ const translationsEn = <String, QEn>{
       'The steamer',
     ],
     2,
-    'Allah says this in the passage shown above (11:37). nor The ship, which the text does not mention, nor The boat, which the text does not mention, nor The steamer, which the text does not mention; the text names only The ark.',
+    'Allah says this in the passage shown above (11:37). The Quran also calls it a ship elsewhere (29:15), so the question is bound to the wording of Surat Hud.',
     provenance: 'verse',
   ),
   'an43_e3': QEn(
@@ -4006,7 +4006,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'an52_m2': QEn(
-    'Which prophet did Allah say of: and he was honoured with Allah?',
+    'Which prophet did Allah describe as honoured in this world and the next, and among those brought near?',
     [
       'Zakariya',
       'Isa',
@@ -4524,7 +4524,7 @@ const translationsEn = <String, QEn>{
   'fi14_m2': QEn(
     'Which prayer did the Prophet ﷺ command to be the last prayer of the night in this hadith?',
     [
-      'Qiyas',
+      'Qiyam al-layl',
       'Duha',
       'Witr',
       'Tarawih',
@@ -5014,7 +5014,7 @@ const translationsEn = <String, QEn>{
     provenance: 'verse',
   ),
   'fq7_a23': QEn(
-    'What is the punishment the verse mentions in the verse of An-Nūr?',
+    'What is the punishment for the adulterer and the adulteress that the verse mentions in Surat an-Nur?',
     [
       'Eighty lashes',
       'A hundred lashes',
@@ -5185,7 +5185,7 @@ const translationsEn = <String, QEn>{
     'Until what time is the fast completed, in the verse of Al-Baqarah?',
     [
       'Until noon',
-      'Until sunset',
+      'Until the Isha prayer',
       'Until dawn',
       'Until the night',
     ],
@@ -7301,7 +7301,7 @@ const translationsEn = <String, QEn>{
   'qu4_e7': QEn(
     'In which surah does the ayah shown above occur?',
     [
-      'Al-Inshirāḥ, under either name',
+      'Al-ʿAṣr',
       'Ash-Sharḥ',
       'At-Tīn',
       'Aḍ-Ḍuḥā',
@@ -8435,7 +8435,7 @@ const translationsEn = <String, QEn>{
       'Aṣ-Ṣaff',
     ],
     3,
-    'Surat As-Saff reports the disciples’ answer to Jesus son of Mary, ayah 14.',
+    'Surat As-Saff reports the disciples’ answer to Jesus son of Mary, ayah 14. Their words also occur in Surat Aal-Imran (3:52), which is not among the options.',
     provenance: 'verse',
   ),
   'qu42_m2': QEn(
