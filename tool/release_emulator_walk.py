@@ -216,7 +216,6 @@ def main():
         else:
             back()
     find('ابدأ جولة')
-    tap('خيارات الاختبار')
     tap('الإعدادات')
     shot('08-settings', 'تواصل معنا عبر واتساب', exact=False)
     if any('963' in t or '90551' in t for t in visible_texts()):

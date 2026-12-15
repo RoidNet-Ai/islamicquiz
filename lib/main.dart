@@ -941,7 +941,8 @@ class _QuizSessionState extends State<QuizSession> {
                     ),
                     const SizedBox(height: 16),
                     for (var o = 0; o < q.options.length; o++)
-                      Padding(
+                      Expanded(
+                        child: Padding(
                         key: o == q.options.length - 1 ? _lastOptionKey : null,
                         padding: EdgeInsets.only(top: o == 0 ? 0 : 12),
                         child: ElevatedButton(
@@ -1032,8 +1033,9 @@ class _QuizSessionState extends State<QuizSession> {
                             ],
                           ),
                         ),
+                        ),
                       ),
-                    if (!revealed) const Spacer(),
+                    if (!revealed) const SizedBox(height: 4),
                     if (revealed) ...[
                       const SizedBox(height: 16),
                       Card(
@@ -1119,7 +1121,7 @@ class _QuizHub extends StatelessWidget {
       builder: (context, constraints) {
         // Fixed blocks take about 526dp; the grid takes the rest so
         // the page ends at the banner, never in empty space.
-        final gridHeight = (constraints.maxHeight - 526).clamp(264.0, 380.0);
+        final gridHeight = (constraints.maxHeight - 500).clamp(246.0, 380.0);
         return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
           child: ConstrainedBox(
@@ -1132,9 +1134,9 @@ class _QuizHub extends StatelessWidget {
                 MosqueArchHeader(
                   title: s.t('hub_title'),
                   subtitle: s.t('hub_caption'),
-                  height: 168,
+                  height: 152,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 Material(
                   color: _emerald,
                   borderRadius: BorderRadius.circular(18),
@@ -1249,7 +1251,7 @@ class _QuizHub extends StatelessWidget {
                                       alignment:
                                           AlignmentDirectional.centerStart,
                                       child: SizedBox(
-                                        width: 118,
+                                        width: 130,
                                         child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
