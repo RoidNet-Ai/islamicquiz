@@ -217,7 +217,7 @@ def apple_read(tag):
         notes = (d.get("data") or {}).get("attributes", {}).get("notes") if st < 300 else None
         print(tag, "APPLE reviewDetail", st, "notes_len", len(notes or ""), repr((notes or "")[:80]))
         if not notes: issues.append(f"{tag} APPLE review notes empty")
-    st, d = call("GET", f"/v1/apps/{app['id']}/appAvailability")
+    st, d = call("GET", f"/v2/appAvailabilities/{app['id']}")
     if st < 300 and d.get("data"):
         tas = getall(f"/v2/appAvailabilities/{d['data']['id']}/territoryAvailabilities", limit=200)
         avail = sum(1 for t in tas if t["attributes"].get("available"))
