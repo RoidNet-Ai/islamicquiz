@@ -1,1 +1,1 @@
-religion,prophets,quran,fiqh,trivia,questions,seerah,aqidah,sunnah,islam,hadith
+religion,prophets,quran,fiqh,trivia,questions,seerah,aqidah,sunnah,hadith,muslim,knowledge,learn,dua
