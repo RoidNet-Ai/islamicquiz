@@ -42,9 +42,17 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: bash tool/emulator_shots.sh
+      # Semantic mapping language+scene -> build/final-shots. Fails loudly
+      # naming every missing scene; UI dumps are checked locally by the
+      # capture script and are never uploaded.
+      - name: Prepare final shots (semantic map + provenance)
+        run: python3 tool/prepare_final_shots.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: emulator-screenshots
-          path: build/emulator-shots/
-          if-no-files-found: warn
+          path: |
+            build/emulator-shots/*.png
+            build/final-shots/*.png
+            build/final-shots/provenance.json
+          if-no-files-found: error
