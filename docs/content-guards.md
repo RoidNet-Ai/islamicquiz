@@ -23,7 +23,7 @@ that only runs when someone dispatches it is not a gate.
 | Seeded read of the generated bank | `tool/sample_generated_read.py` | `Generated sample read` |
 | Every Dart guard in this file, including the surah-name spelling test and the citation verdict test | `test/` | `flutter test` |
 
-No gate carries a baseline, an exemption list or a skip. There is no
+No gate carries a baseline or a skip that silences a file. There is no
 `tool/gate_scope.tsv` in this repo, which is the file that would let a gate
 declare itself not applicable; every gate listed above fails on a real
 violation, and each one is proven to fail by mutation rather than assumed to:
@@ -34,6 +34,24 @@ violation, and each one is proven to fail by mutation rather than assumed to:
 | Hadith text gate | put a word into a stored matn that the item's own distractor sentence says the matn does not mention | `distractor sentence not supported by the stored matn: fi18_e1`, exit 1 |
 | Citation audit | moved one record's locator to the neighbouring ayah, then changed its source link instead | `an_e2 33:41 Locator or edition does not match the source`, exit 1 both times |
 | Generated sample read | appended a word to every corpus verse so the relations stop holding | `before relation does not hold at 10:95` and others, exit 1 |
+| Question-count claims | put a false total in the Android full description (`1,500 questions` where the bank holds 1,136) | `fastlane/metadata/android/en-US/full_description.txt:42 claims 1500 questions; the bank ships 1136`, exit 1 |
+
+## Question-count claims: the listing, not the release note
+
+`tool/count_claims_gate.py` compares an "N questions" claim with the bank's row
+count in the files that become a listing: the title, the short and full
+descriptions, the promotional text, `store/` copy and the README. It does not
+compare a release note. `fastlane/metadata/*/changelogs/*` and every
+`*/release_notes.txt` describe one release, so "1,136 questions" there was true
+when that release shipped, and "10 new questions every day" is a rate rather
+than a size. Reading either as the bank's size fails a correct sentence, and a
+gate that fails on a correct sentence hides the real failures behind it. Both
+are printed as exemptions with the reason, so the output says what was read and
+why it was not compared.
+
+The per-day and per-release rule is tested on every line of every file,
+changelogs included, so a rate can never be read as a total even in a file the
+gate does read.
 
 The citation audit's hadith side reads `test/fixtures/citations/hadith-texts.json`,
 the stored matn per item, so it runs from a clone with nothing else installed. A
