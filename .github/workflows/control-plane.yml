@@ -1,0 +1,48 @@
+name: Islamic Quiz • Control Plane
+run-name: "Pilot ${{ inputs.stage }} • ${{ inputs.version }} • ${{ github.actor }}"
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Only prepare, test, inspect, verify_art and build avoid store submissions and uploads'
+        required: true
+        type: choice
+        options: [test, inspect, verify_art, build, prepare, draft_play, draft_apple, send_play, send_apple]
+      version:
+        description: 'Exact pubspec version including +build'
+        required: true
+        type: string
+      commit:
+        description: 'Full reviewed SHA on main'
+        required: true
+        type: string
+      build_id:
+        description: 'Signed build run ID for draft stages'
+        type: string
+      approval:
+        description: 'Store writes only. Enter stage, full repository, SHA, version and optional draft build ID separated by spaces'
+        type: string
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: pilot-islamicquiz
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main' && github.repository == 'RoidNet-Ai/islamicquiz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify this request and run stages serially
+        env:
+          STAGE: ${{ inputs.stage }}
+          EXACT_VERSION: ${{ inputs.version }}
+          TARGET: ${{ inputs.commit }}
+          BUILD_ID: ${{ inputs.build_id }}
+          OWNER_APPROVAL: ${{ inputs.approval }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/control/runner.py "$STAGE" --version "$EXACT_VERSION" --sha "$TARGET" --build-id "$BUILD_ID" --execute
