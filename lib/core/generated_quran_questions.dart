@@ -7539,7 +7539,7 @@ const generatedQuranQuestions = <Q>[
     'الآية المطلوبة: «إن الإنسان لربه لكنود».',
     'القرآن الكريم: سورة العاديات، 5-6',
     'Quran: Al-‘Ādiyāt 5-6',
-    ['https://quran.com/100/4-5'],
+    ['https://quran.com/100/5-6'],
   ),
   Q(
     'gen_before_87_15',
