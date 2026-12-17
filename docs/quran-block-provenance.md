@@ -34,9 +34,13 @@ is recorded here because a reader of the file cannot see them:
    «سلام هي حتى مطلع الفجر», and its id changed from `gen_surah_97_3` to
    `gen_surah_97_5` with it.
 3. **2954856** (the owner's Latin-digit rule of 15 Dec 2026) rewrote the source
-   lines of all 588 remaining records from Arabic-Indic to Latin digits. The
-   app shows Arabic-Indic digits in the Arabic interface through `S.numerals`,
-   which converts at render time; the stored string is Latin.
+   lines of all 588 remaining records from Arabic-Indic to Latin digits. That
+   rule holds in the app too: `S.numerals` turns any Arabic-Indic digit into a
+   Latin one in every language, Arabic interface included, so the stored string
+   and the rendered one agree. `test/arabic_numerals_test.dart` holds every
+   Arabic UI string and every question field to it, and
+   `test/rendered_digits_test.dart` renders the screens and fails on any
+   Arabic-Indic digit that reaches the glass.
 
 ## Why the generator no longer reproduces it
 
