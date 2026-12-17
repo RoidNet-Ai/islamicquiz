@@ -100,7 +100,36 @@ void main() {
       }
     }
 
+    // A citation names the surah too: «(سبإ 10)», «سبأ 10», «سبأ: 10». A place
+    // name is not a citation - «ملكة سبأ» has no verse number after it - so the
+    // number is what tells the two apart, and Sheba stays out of this check.
+    final cited = RegExp(r'\s*[:(]?\s*[0-9\u0660-\u0669]+');
+    void checkCitation(String where, String text) {
+      final t = _norm(text);
+      final ft = fold(t);
+      for (final name in byLength) {
+        if (name.length < 3) continue;
+        if (RegExp(RegExp.escape(name) + cited.pattern).hasMatch(t)) {
+          return; // exact spelling, the common case
+        }
+      }
+      for (final name in byLength) {
+        if (name.length < 3) continue;
+        final f = fold(name);
+        if (f == name) continue;
+        for (final m in RegExp(RegExp.escape(f) + cited.pattern).allMatches(ft)) {
+          final written = t.substring(m.start, m.start + f.length);
+          if (bankSet.contains(written)) continue;
+          problems.add('$where: «$written» should be «$name»');
+          return;
+        }
+      }
+    }
+
     for (final q in allQuestions) {
+      checkCitation('${q.id} stem', q.q);
+      checkCitation('${q.id} source', q.sourceAr);
+      checkCitation('${q.id} explanation', q.why);
       for (final m in RegExp(r'سورة\s+').allMatches(q.sourceAr)) {
         checkPrefix('${q.id} source', q.sourceAr.substring(m.end));
       }
@@ -115,5 +144,24 @@ void main() {
     expect(problems, isEmpty,
         reason: 'surah names not spelled the display way:\n'
             '${problems.join('\n')}');
+
+    // The denominator: how many citation-shaped positions exist at all. If the
+    // shape regex ever stops matching, this collapses and the guard fails
+    // instead of passing on an empty scan. A floor rather than an exact count,
+    // so adding questions does not mean editing this number, but losing the
+    // shape entirely does fail.
+    final foldedNames = <String>{for (final n in byLength) fold(n)}.toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    final citationShape = RegExp(
+        '(?:${foldedNames.map(RegExp.escape).join('|')})${cited.pattern}');
+    var citationPositions = 0;
+    for (final q in allQuestions) {
+      for (final t in [q.q, q.sourceAr, q.why]) {
+        citationPositions += citationShape.allMatches(fold(t)).length;
+      }
+    }
+    expect(citationPositions, greaterThanOrEqualTo(80),
+        reason: 'the citation-shape scan saw only $citationPositions positions, '
+            'so it is no longer looking at the citations it used to find');
   });
 }

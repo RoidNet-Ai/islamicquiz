@@ -740,7 +740,7 @@
     },
     "an40_e2": {
       "ref": "34:10",
-      "digest": "c6b883f3b736fd08b705eef15135e748dc912e05bd4f36ee101ddc8770001692",
+      "digest": "6779dbb8670815154205e91681b2cb4f687e5c3c372928ff77ceca4476bfac6e",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
@@ -1020,7 +1020,7 @@
     },
     "an49_m3": {
       "ref": "34:10",
-      "digest": "40dd939f9a720930d020ae4c0aa86f2950f5fd63c043a59311d05be88d531010",
+      "digest": "ba56df2f579cc5c414f2bd0d67e872ff73d76ab6a574c867b3a3740ae0a04c30",
       "kind": "verified_quotation",
       "verdict": "pass",
       "anchors": [
