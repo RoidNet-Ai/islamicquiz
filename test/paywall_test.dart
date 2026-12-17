@@ -127,6 +127,10 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.byType(PaywallPage), findsNothing);
     await t.tap(find.byKey(const Key('arabic_notice_dismiss')));
+    // The gate waits up to 5s for the entitlement check before it decides,
+    // so a subscriber is never ambushed; a build with a key always spends
+    // that wait when the store cannot answer.
+    await t.pump(const Duration(seconds: 6));
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsOneWidget);
     // Closing the first paywall immediately shows the discount offer
@@ -150,6 +154,7 @@ void main() {
     await t.pumpWidget(const App());
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('arabic_notice_dismiss')));
+    await t.pump(const Duration(seconds: 6));
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsNothing);
     expect(find.text(S('ar').t('hub_start')), findsOneWidget);

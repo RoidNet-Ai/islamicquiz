@@ -9,10 +9,19 @@ import 'package:flutter/foundation.dart';
 class IAPConfig {
   IAPConfig._();
 
+  /// This app's own RevenueCat public keys (read from the project on
+  /// 2026-12-17). A public key is made to ship inside the app: it can only
+  /// read this project's offerings, never the account. A build can still
+  /// override them with `--dart-define`, and an empty define falls back here
+  /// instead of blanking the key.
+  static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
+  static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
+  static const String _androidBuiltIn = 'goog_ThlhRXUoWHDjvdFZWQgPWvLsHoj';
+  static const String _iosBuiltIn = 'appl_AewsYbvkJCrDnFKayPnRoAUYxFC';
+
   static const String rcAndroidKey =
-      String.fromEnvironment('RC_ANDROID_KEY', defaultValue: '');
-  static const String rcIosKey =
-      String.fromEnvironment('RC_IOS_KEY', defaultValue: '');
+      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const String rcIosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
 
   /// Entitlement that unlocks Pro across all products.
   static const String entitlement = 'pro';
