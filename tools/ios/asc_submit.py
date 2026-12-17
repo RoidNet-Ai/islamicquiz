@@ -119,6 +119,24 @@ def main():
     if ver["attributes"].get("releaseType") != "MANUAL":
         blockers.append("releaseType is %s, want MANUAL"
                         % ver["attributes"].get("releaseType"))
+    if ver["attributes"].get("appStoreState") == "WAITING_FOR_REVIEW":
+        print("RESULT already WAITING_FOR_REVIEW; nothing to submit")
+        return 0
+    if ver["attributes"].get("appStoreState") != "PREPARE_FOR_SUBMISSION":
+        blockers.append("version state is %s, want PREPARE_FOR_SUBMISSION"
+                        % ver["attributes"].get("appStoreState"))
+    _, rd = call("GET", f"/v1/appStoreVersions/{ver['id']}/appStoreReviewDetail")
+    notes_len = len(((rd.get("data") or {}).get("attributes") or {})
+                    .get("notes") or "")
+    print("REVIEW_NOTES_LEN", notes_len)
+    if not notes_len:
+        blockers.append("App Review Notes are empty")
+    tas = getall(f"/v2/appAvailabilities/{app}/territoryAvailabilities",
+                 limit=200)
+    avail = sum(1 for t in tas if t["attributes"].get("available"))
+    print("AVAILABILITY territories=", len(tas), "available=", avail)
+    if avail != 175:
+        blockers.append(f"availability is {avail}/175")
 
     _, bd = call("GET", f"/v1/appStoreVersions/{ver['id']}/build")
     bdata = bd.get("data") or {}
@@ -163,7 +181,8 @@ def main():
                        for x in sets):
                 blockers.append(f"{locale}: {need} set missing")
 
-    items = [("appStoreVersion", "appStoreVersions", ver["id"], VERSION)]
+    # Products and group first, version last, in one combined submission.
+    items = []
     for iap in getall(f"/v1/apps/{app}/inAppPurchasesV2", limit=50):
         pid = iap["attributes"]["productId"]
         print("IAP", pid, iap["attributes"].get("state"))
@@ -172,7 +191,8 @@ def main():
             print(" IAPVERSION", iv["id"], iv["attributes"].get("state"),
                   iv["attributes"].get("version"))
             if iv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION",
+                    "READY_FOR_REVIEW"):
                 items.append(("inAppPurchaseVersion",
                               "inAppPurchaseVersions", iv["id"], pid))
     for g in getall(f"/v1/apps/{app}/subscriptionGroups", limit=50):
@@ -181,7 +201,8 @@ def main():
             print("GROUPVERSION", gv["id"], gv["attributes"].get("state"),
                   gv["attributes"].get("version"))
             if gv["attributes"].get("state") in (
-                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                    "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION",
+                    "READY_FOR_REVIEW"):
                 items.append(("subscriptionGroupVersion",
                               "subscriptionGroupVersions", gv["id"], "group"))
         for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions",
@@ -194,15 +215,25 @@ def main():
                       sv["attributes"].get("state"),
                       sv["attributes"].get("version"))
                 if sv["attributes"].get("state") in (
-                        "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION"):
+                        "READY_TO_SUBMIT", "PREPARE_FOR_SUBMISSION",
+                        "READY_FOR_REVIEW"):
                     items.append(("subscriptionVersion",
                                   "subscriptionVersions", sv["id"], pid))
+    items.append(("appStoreVersion", "appStoreVersions", ver["id"], VERSION))
     print("ITEMS", [(i[0], i[3]) for i in items])
 
     subs = getall(f"/v1/apps/{app}/reviewSubmissions",
                   **{"filter[platform]": "IOS", "limit": 20})
     for rs in subs:
         print("REVIEW_SUBMISSION", rs["id"], rs["attributes"])
+        if rs["attributes"].get("state") in (
+                "READY_FOR_REVIEW", "WAITING_FOR_REVIEW"):
+            for it in getall(f"/v1/reviewSubmissions/{rs['id']}/items",
+                             limit=50):
+                rels = {k: (v.get("data") or {}).get("id")
+                        for k, v in (it.get("relationships") or {}).items()
+                        if (v.get("data") or {}).get("id")}
+                print(" EXISTING_ITEM", it["id"], it["attributes"], rels)
 
     print("BLOCKERS", blockers if blockers else "none")
     if MODE != "submit":
@@ -287,7 +318,8 @@ def main():
                                               "id": rs_id}},
                 rel: {"data": {"type": typ, "id": rid}}}}})
         print("ADD ITEM", rel, label, st)
-        failed += 1 if st >= 300 else 0
+        # 409 = item already part of this submission; that is success.
+        failed += 1 if st >= 300 and st != 409 else 0
     if failed:
         print("RESULT item adds failed; not submitting a partial set")
         return 1
