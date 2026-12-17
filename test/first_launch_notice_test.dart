@@ -54,7 +54,7 @@ void main() {
     await tester.pumpAndSettle();
     // The gate behind the notice waits up to 5s for the entitlement check
     // when a key is built in, so let that settle before reading the flag.
-    await tester.pump(const Duration(seconds: 6));
+    await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
 

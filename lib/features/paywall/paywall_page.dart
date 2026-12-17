@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -31,9 +33,18 @@ class PaywallPage extends ConsumerStatefulWidget {
 }
 
 class _PaywallPageState extends ConsumerState<PaywallPage> {
+  /// The entitlement check is allowed a moment to settle before the page
+  /// calls the store unavailable. Bounded so a store that never answers
+  /// cannot leave a spinner on screen forever.
+  bool _settled = false;
+  Timer? _settleTimer;
+
   @override
   void initState() {
     super.initState();
+    _settleTimer = Timer(const Duration(milliseconds: 1500), () {
+      if (mounted) setState(() => _settled = true);
+    });
     // Offerings are fetched once at billing init; if that raced the
     // network, opening the paywall is the moment to try again instead
     // of showing unavailable for the whole session.
@@ -45,6 +56,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ref.read(billingProvider.notifier).refreshOfferings();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _settleTimer?.cancel();
+    super.dispose();
   }
 
   S get s => widget.s;
@@ -71,9 +88,22 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     } catch (_) {}
   }
 
+  /// A subscriber must never be left looking at a paywall: if the
+  /// entitlement lands while this page is open (it can arrive after the
+  /// 1.5s the launch gate waits), leave on the next frame.
+  void _leaveIfPro(bool pro) {
+    if (!pro || !mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final nav = Navigator.of(context);
+      if (nav.canPop()) nav.pop();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final billing = ref.watch(billingProvider);
+    _leaveIfPro(billing.pro);
     final plans = widget.discount
         ? (billing.current?.discountPlans ?? const <StorePlan>[])
         : (billing.current?.plans ?? const <StorePlan>[]);
@@ -152,7 +182,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     title: Text(s.t('pro_active')),
                   ),
                 )
-              else if (billing.loading && plans.isEmpty)
+              // Not ready yet is the same experience as loading: the
+              // entitlement check is still in flight, so a spinner is the
+              // honest thing to show rather than "unavailable".
+              else if ((billing.loading || (!billing.ready && !_settled)) &&
+                  plans.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Column(

@@ -281,13 +281,16 @@ class _HomeState extends ConsumerState<Home> {
     if (!mounted) return;
     if (prefs.getBool(paywallSeenKey) ?? false) return;
     // Wait for the entitlement check to settle so a subscriber is never
-    // shown the paywall; after the timeout the gate is fail-closed and
-    // the paywall is the honest screen.
+    // shown the paywall, but never for long: a phone on a bad signal must
+    // not sit for seconds before the offer appears. After 1.5s the gate is
+    // fail-closed and the paywall opens; the paywall keeps its loading state
+    // until the entitlement settles, and dismisses itself if it turns out
+    // the reader is already a subscriber.
     try {
       await ref
           .read(billingProvider.notifier)
           .ensureReady()
-          .timeout(const Duration(seconds: 5));
+          .timeout(const Duration(milliseconds: 1500));
     } catch (_) {}
     if (!mounted) return;
     await prefs.setBool(paywallSeenKey, true);
