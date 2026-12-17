@@ -64,6 +64,12 @@ void main() {
 
     final problems = <String>[];
 
+    // A name is matched as a prefix of what follows «سورة», longest first: in a
+    // source line the name is followed by a comma, but in an explanation it is
+    // followed by the sentence that uses it, so slicing to the next punctuation
+    // would swallow the rest and match nothing.
+    final byLength = bank.toList()..sort((a, b) => b.length.compareTo(a.length));
+
     void checkName(String where, String candidate) {
       var c = _norm(candidate).replaceAll(RegExp(r'^سورة\s+'), '');
       c = c.replaceAll(RegExp(r'[،؛:].*$'), '').trim();
@@ -75,9 +81,31 @@ void main() {
       }
     }
 
+    /// Whether the text right after «سورة» starts with a bank name, and if so
+    /// whether it is spelled exactly that way.
+    void checkPrefix(String where, String rest) {
+      final text = _norm(rest);
+      for (final name in byLength) {
+        if (!text.startsWith(name)) continue;
+        return; // exact spelling, the common case
+      }
+      for (final name in byLength) {
+        final f = fold(name);
+        if (f.length < 3 || !fold(text).startsWith(f)) continue;
+        final written = text.substring(0, f.length);
+        if (written != name) {
+          problems.add('$where: «$written» should be «$name»');
+        }
+        return;
+      }
+    }
+
     for (final q in allQuestions) {
-      for (final m in RegExp(r'سورة\s+([^،؛:]+)').allMatches(q.sourceAr)) {
-        checkName('${q.id} source', m.group(1)!);
+      for (final m in RegExp(r'سورة\s+').allMatches(q.sourceAr)) {
+        checkPrefix('${q.id} source', q.sourceAr.substring(m.end));
+      }
+      for (final m in RegExp(r'سورة\s+').allMatches(q.why)) {
+        checkPrefix('${q.id} explanation', q.why.substring(m.end));
       }
       for (final o in q.options) {
         checkName('${q.id} option', o);
