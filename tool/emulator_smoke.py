@@ -2,6 +2,7 @@
 """Walk the real installed debug app. Missing screen labels fail this job."""
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 from xml.etree import ElementTree
@@ -93,6 +94,51 @@ def dismiss_dialogs():
     return False
 
 
+# A first launch does not end at the hub: the Arabic-only notice hands over to
+# the «النسخة الكاملة» paywall, and closing that opens the «عرض خاص لك»
+# discount offer (owner rule 2026-12-15). Those two screens are deliberate and
+# tool/release_emulator_walk.py is what proves they appear, with their close
+# controls and their prices. This walk only has to get past them to the hub a
+# reader reaches once they are closed, so it closes them and says how many it
+# closed - a run that silently skipped them would not be walking the real path.
+PAYWALL_TITLE = 'النسخة الكاملة'
+DISCOUNT_TITLE = 'عرض خاص لك'
+PAYWALL_CLOSE = 'إغلاق'
+
+
+def visible_texts():
+    texts = []
+    for node in candidates():
+        for key in ('text', 'content-desc'):
+            value = node.attrib.get(key)
+            if value:
+                texts.append(value)
+    return texts
+
+
+def close_launch_paywalls(rounds=3):
+    """Close the paywall and the discount offer if either is up.
+
+    Bounded on purpose: at most `rounds` screens, so a page that will not close
+    fails the hub check that follows instead of looping here. Returns how many
+    were closed.
+    """
+    closed = 0
+    for _ in range(rounds):
+        texts = visible_texts()
+        if not any(PAYWALL_TITLE in t or DISCOUNT_TITLE in t for t in texts):
+            return closed
+        try:
+            tap(PAYWALL_CLOSE, seconds=6, retries=0)
+        except AssertionError:
+            print('A purchase screen was up with no close control on it', flush=True)
+            return closed
+        closed += 1
+        time.sleep(1.0)
+    return closed
+
+
+
 # Label matching, swept: the category row merges its title and its count into
 # one node, so those taps are loose. 'التالي' stays exact on purpose, because a
 # loose match would also hit 'الجولة التالية' (next round) on another screen and
@@ -125,7 +171,7 @@ def start(package):
 
 
 def home():
-    """Back on the hub, relaunching once if the emulator dropped the app."""
+    """Back on the hub, clearing the first-launch screens on the way."""
     try:
         find('ابدأ جولة', seconds=8)
         return
@@ -136,12 +182,19 @@ def home():
     # until it is acknowledged, so the hub is not reachable until it is gone.
     try:
         tap('فهمت', seconds=6, retries=0)
+    except AssertionError:
+        pass
+    closed = close_launch_paywalls()
+    if closed:
+        print(f'Closed {closed} first-launch purchase screen(s)', flush=True)
+    try:
         find('ابدأ جولة', seconds=20)
         return
     except AssertionError:
         pass
     adb('shell', 'am', 'start', '-W', '-n',
         'com.roidnet.islamicquiz/.MainActivity')
+    close_launch_paywalls()
     find('ابدأ جولة', seconds=45)
 
 
@@ -284,5 +337,119 @@ def run():
         raise
 
 
+SCREENS = {
+    # First launch, in the order a fresh install shows them.
+    'notice': '<hierarchy><node text="ملاحظة"/><node text="فهمت" '
+              'bounds="[10,10][110,110]"/></hierarchy>',
+    'paywall': '<hierarchy><node text="النسخة الكاملة"/>'
+               '<node text="إزالة كل الإعلانات"/>'
+               '<node content-desc="إغلاق" bounds="[10,10][110,110]"/></hierarchy>',
+    'discount': '<hierarchy><node text="عرض خاص لك"/>'
+                '<node content-desc="إغلاق" bounds="[10,10][110,110]"/></hierarchy>',
+    'hub': '<hierarchy><node text="ابدأ جولة"/></hierarchy>',
+    # A purchase screen with no way out, which must not become a loop.
+    'paywall_no_close': '<hierarchy><node text="النسخة الكاملة"/></hierarchy>',
+}
+
+# What a tap on each screen leads to, and the label that does it.
+ADVANCE = {
+    ('notice', 'فهمت'): 'paywall',
+    ('paywall', PAYWALL_CLOSE): 'discount',
+    ('discount', PAYWALL_CLOSE): 'hub',
+}
+
+
+def _self_check():
+    """Drive home() through a first launch on synthetic screens, no device.
+
+    Proves the launch path this walk depends on: the notice, then the paywall,
+    then the discount, then the hub. It also proves the handling is what gets
+    there - with close_launch_paywalls disabled the same launch must fail at the
+    hub check - so removing it from home() cannot leave a green run behind.
+    """
+    global candidates, tap, find, dismiss_dialogs, adb
+    real = (candidates, tap, find, dismiss_dialogs, adb)
+    state = {'screen': 'notice', 'taps': []}
+
+    def nodes():
+        return list(ElementTree.fromstring(SCREENS[state['screen']]).iter('node'))
+
+    def texts():
+        return [v for node in nodes() for key in ('text', 'content-desc')
+                if (v := node.attrib.get(key))]
+
+    def fake_find(label, *, exact=True, seconds=32, retries=2):
+        for node in nodes():
+            for key in ('text', 'content-desc'):
+                value = node.attrib.get(key, '')
+                if (value == label if exact else label in value):
+                    return node
+        raise AssertionError(f'Screen {state["screen"]!r} did not contain {label!r}; '
+                             f'visible: {texts()!r}')
+
+    def fake_tap(label, *, exact=True, seconds=32, retries=2):
+        fake_find(label, exact=exact)
+        state['taps'].append(label)
+        nxt = ADVANCE.get((state['screen'], label))
+        if nxt is None:
+            raise AssertionError(f'{label!r} on {state["screen"]!r} leads nowhere')
+        state['screen'] = nxt
+
+    def fake_dismiss():
+        return False
+
+    def fake_adb(*args, **kwargs):
+        raise AssertionError(f'the launch path should not need adb: {args!r}')
+
+    candidates, tap, find, dismiss_dialogs, adb = nodes, fake_tap, fake_find, fake_dismiss, fake_adb
+    try:
+        home()
+        assert state['screen'] == 'hub', state['screen']
+        assert state['taps'] == ['فهمت', PAYWALL_CLOSE, PAYWALL_CLOSE], state['taps']
+
+        # Nothing up: it must not tap anything.
+        state.update(screen='hub', taps=[])
+        assert close_launch_paywalls() == 0, 'closed something on a clean hub'
+        assert state['taps'] == [], state['taps']
+
+        # A purchase screen with no close control: no tap, no loop.
+        state.update(screen='paywall_no_close', taps=[])
+        assert close_launch_paywalls() == 0
+        assert state['taps'] == [], state['taps']
+
+        # A screen that refuses to close: bounded by rounds, not endless.
+        state.update(screen='paywall', taps=[])
+        stuck = []
+
+        def stubborn(label, *, exact=True, seconds=32, retries=2):
+            stuck.append(label)
+
+        tap = stubborn
+        assert close_launch_paywalls(rounds=2) == 2, 'the bound was not honoured'
+        assert len(stuck) == 2, stuck
+
+        # And the handling is load-bearing: without it the launch fails.
+        tap = fake_tap
+        state.update(screen='notice', taps=[])
+        real_closer = globals()['close_launch_paywalls']
+        globals()['close_launch_paywalls'] = lambda rounds=3: 0
+        try:
+            home()
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError('home() reached the hub with the paywall unclosed, '
+                                 'so the first-launch handling is not doing anything')
+        finally:
+            globals()['close_launch_paywalls'] = real_closer
+    finally:
+        candidates, tap, find, dismiss_dialogs, adb = real
+    print('self-check ok: notice, paywall, discount, hub - and the hub is '
+          'unreachable when the paywall is left up', flush=True)
+
+
 if __name__ == '__main__':
-    run()
+    if '--self-check' in sys.argv:
+        _self_check()
+    else:
+        run()

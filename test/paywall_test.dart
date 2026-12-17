@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/ads/rewarded_ad.dart';
 import 'package:islamicquiz/core/billing/billing.dart';
+import 'package:islamicquiz/core/billing/store.dart';
 import 'package:islamicquiz/core/config/app_config.dart';
 import 'package:islamicquiz/core/monetization/free_tier.dart';
 import 'package:islamicquiz/core/strings.dart';
@@ -12,6 +13,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'billing_test.dart' show FakeStore;
+
+/// A store that is configured but cannot reach the network. This is the
+/// offline case the launch gate has to survive: the key is there, so the
+/// app believes in a store, and every product load fails.
+class OfflineStore extends FakeStore {
+  OfflineStore() : super(hasKey: true);
+
+  @override
+  Future<StoreOfferings?> loadOfferings() async =>
+      throw StateError('offline');
+}
 
 /// The paywall and the locked sheet: honest when the store is not
 /// configured, counts visible, rewarded entry present, links and the
@@ -141,5 +153,39 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(PaywallPage), findsNothing);
     expect(find.text(S('ar').t('hub_start')), findsOneWidget);
+  });
+
+  testWidgets('offline: both purchase screens load nothing and still close '
+      'to the hub', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storeGatewayProvider.overrideWithValue(OfflineStore()),
+        ],
+        child: const App(),
+      ),
+    );
+    await t.pumpAndSettle();
+    final s = S('ar');
+    await t.tap(find.byKey(const Key('arabic_notice_dismiss')));
+    await t.pumpAndSettle();
+    // A first launch with no network: the paywall is up, says so honestly
+    // instead of inventing a price, and carries a way out.
+    expect(find.byType(PaywallPage), findsOneWidget);
+    expect(find.text(s.t('paywall_unavailable')), findsOneWidget);
+    expect(find.byKey(const Key('paywall_close')), findsOneWidget);
+    await t.tap(find.byKey(const Key('paywall_close')));
+    await t.pumpAndSettle();
+    // The discount offer follows, equally empty, equally dismissible.
+    expect(find.text(s.t('discount_title')), findsOneWidget);
+    expect(find.text(s.t('paywall_unavailable')), findsOneWidget);
+    expect(find.byKey(const Key('paywall_close')), findsOneWidget);
+    await t.tap(find.byKey(const Key('paywall_close')));
+    await t.pumpAndSettle();
+    // Which leaves the reader on the hub, not on a dead screen.
+    expect(find.byType(PaywallPage), findsNothing);
+    expect(find.text(s.t('hub_start')), findsOneWidget);
+    expect(find.byKey(const Key('paywall_close')), findsNothing);
   });
 }

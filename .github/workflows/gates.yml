@@ -36,6 +36,13 @@ jobs:
         run: python3 tools/listing_guard.py
       - name: Locale content gate
         run: python3 tools/l10n_content_gate.py
+      # The emulator walk itself needs a device, but its first-launch path does
+      # not: the app opens through the Arabic notice, the paywall and the
+      # discount offer, and a walk that no longer handles them would time out
+      # on a screen that is not first any more. This drives that path on
+      # synthetic screens, and fails if the paywall handling stops mattering.
+      - name: First-launch path of the emulator walk (no device)
+        run: python3 tool/emulator_smoke.py --self-check
       - name: Answer-key gate
         run: python3 tool/answer_key_gate.py
       - name: Pinned Quran corpus
