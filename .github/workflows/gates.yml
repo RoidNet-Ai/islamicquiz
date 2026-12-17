@@ -38,6 +38,13 @@ jobs:
         run: python3 tools/l10n_content_gate.py
       - name: Answer-key gate
         run: python3 tool/answer_key_gate.py
+      - name: Pinned Quran corpus
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hafs18.json" \
+            https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/data/hafsData_v18.json
+          echo "5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140  $RUNNER_TEMP/hafs18.json" | sha256sum -c -
+      - name: Generated Quran block against the pinned corpus
+        run: python3 tool/verify_generated_block.py --king-fahd "$RUNNER_TEMP/hafs18.json"
       - name: Question-count claims gate
         run: python3 tool/count_claims_gate.py
       - name: Verse answer gate

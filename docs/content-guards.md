@@ -220,6 +220,16 @@ and checks the relation:
 All 589 pass. Changing one generated item's key to a neighbouring surah fails
 the guard with the id, the key and the wanted name.
 
+## The generated block is frozen
+
+`lib/core/generated_quran_questions.dart` was generated once at e9a3e7a and has
+been edited by hand three times since. The generator no longer reproduces it -
+its verse pool depends on a matcher the citation audit has since rewritten - so
+it is marked frozen and refuses to write without an owner decision. The block
+itself is checked against the pinned King Fahd corpus on every push.
+`docs/quran-block-provenance.md` has the provenance, the three edits with their
+commits, and what each guard proves.
+
 ## What a generated Quran item must carry
 
 Every generated item is built from the Tanzil simple-clean corpus, and it counts

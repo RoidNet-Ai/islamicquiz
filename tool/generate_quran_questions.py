@@ -1,5 +1,20 @@
 #!/usr/bin/env python3
-"""Build deterministic text questions from passages identical in both editions."""
+"""Build deterministic text questions from passages identical in both editions.
+
+FROZEN - THIS IS NOT THE SOURCE OF TRUTH FOR THE COMMITTED BLOCK.
+
+lib/core/generated_quran_questions.dart was generated once, at commit e9a3e7a,
+and then edited by hand. Its selection is a function of matches_uthmani() in
+tool/audit_citations.py, which has been rewritten since for the citation
+audit's sake: run today, this script selects a different 502 of 589 verses, so
+it can no longer reproduce the committed block and must not be used to rewrite
+it. See docs/quran-block-provenance.md for the provenance and for what now
+guards the block.
+
+Running it writes lib/core/generated_quran_questions.dart and
+test/fixtures/citations/surah-names.json. It refuses to do either unless
+--rewrite-block is passed, which is an owner decision, not a maintenance step.
+"""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
@@ -66,7 +81,17 @@ def main():
     cli = argparse.ArgumentParser()
     cli.add_argument('--king-fahd', type=Path, required=True, help='local, unmodified Hafs v18 JSON')
     cli.add_argument('--records', type=Path, required=True, help='destination for generated audit records JSON')
+    cli.add_argument('--rewrite-block', action='store_true',
+                     help='overwrite the frozen block; needs an owner decision, '
+                          'see docs/quran-block-provenance.md')
     args = cli.parse_args()
+    if not args.rewrite_block:
+        raise SystemExit(
+            'The committed Quran block is frozen and this script no longer '
+            'reproduces it.\nIt would write lib/core/generated_quran_questions.dart '
+            'and test/fixtures/citations/surah-names.json.\n'
+            'See docs/quran-block-provenance.md. Pass --rewrite-block only with '
+            'an owner decision to replace the block.')
     raw = args.king_fahd.read_bytes()
     if hashlib.sha256(raw).hexdigest() != KING_FAHD_HASH:
         raise ValueError('Unexpected King Fahd Hafs v18 file digest')
