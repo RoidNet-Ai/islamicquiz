@@ -270,4 +270,22 @@ void main() {
           'hollow boxes:\n${missing.toSet().join('\n')}',
     );
   });
+
+  test('the check can fail: a face does not carry what it does not have', () {
+    // Without these, a parser that read nothing and reported nothing looks
+    // exactly like a pass. Both directions, so an empty read cannot satisfy the
+    // negatives either: Noto Sans has no Arabic and Almarai has no emoji, and
+    // Almarai does draw Arabic while Noto does draw Latin.
+    final almarai = _Font('assets/fonts/almarai/Almarai-Regular.ttf').codePoints;
+    final noto = _Font('assets/fonts/NotoSans-Regular.ttf').codePoints;
+    expect(noto.contains(0x627), isFalse,
+        reason: 'Noto Sans has no Arabic; if this holds the parser is reading '
+            'the cmap and the test above proves something');
+    expect(almarai.contains(0x1F600), isFalse, reason: 'no emoji in Almarai');
+    expect(almarai.contains(0x627), isTrue,
+        reason: 'Almarai draws Arabic; an empty read would fail here');
+    expect(noto.contains(0x41), isTrue,
+        reason: 'Noto Sans draws Latin; an empty read would fail here');
+  });
+
 }
