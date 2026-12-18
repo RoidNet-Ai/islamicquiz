@@ -71,6 +71,9 @@ void main() {
           final file = File('build/store_shots/$lang/$n.png')
             ..createSync(recursive: true);
           file.writeAsBytesSync(bytes!.buffer.asUint8List());
+          // A blank/truncated render must fail here, not reach store art.
+          expect(file.lengthSync(), greaterThan(4096),
+              reason: 'store shot $lang/$n looks blank');
         });
       }
 
@@ -89,6 +92,11 @@ void main() {
           await tapVisible(tester, find.byKey(const Key('language_button')));
           await settle();
         }
+        expect(
+          find.text(lang == 'ar' ? 'ابدأ جولة' : 'Start a round'),
+          findsWidgets,
+          reason: 'home shot must show the $lang hub',
+        );
         await shoot(lang, 1);
         // The daily round, not a category round: the daily set is seeded by the
         // day alone, so both languages show the same questions, while a category
