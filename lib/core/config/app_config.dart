@@ -1,3 +1,5 @@
+import '../ads/ad_config.dart';
+
 /// Central app configuration (RoidNet standard).
 class AppConfig {
   AppConfig._();
@@ -25,7 +27,7 @@ class AppConfig {
   static const double freeFractionPerCategory = 0.35;
   static const int freeCapPerCategory = 100;
   static const int rewardedUnlockCount = 10;
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true;
 
   // The owner's published privacy/terms pages. The paywall and the store
