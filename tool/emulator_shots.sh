@@ -10,6 +10,44 @@ mkdir -p "$out"
 shot() { adb exec-out screencap -p > "$out/$1.png" || true; echo "captured $1"; }
 tap() { adb shell input tap "$1" "$2" || true; sleep "${3:-2}"; }
 
+# --- screen assertions -------------------------------------------------------
+# The taps below are blind, so a modal can silently replace every screen and the
+# artifact still looks like a set of screenshots. Every capture now asserts the
+# screen it expects first, dismisses the purchase sheet if it is in front, and
+# fails the run naming the step when the screen is not there.
+fail=0
+W=1080; H=2400
+devsize() {
+  local sz
+  sz=$(adb shell wm size | sed 's/.*: //' | tr 'x' ' ')
+  [ -n "${sz:-}" ] && read -r W H <<EOF3
+$sz
+EOF3
+  echo "device ${W}x${H}"
+}
+paywall_up() { [ -n "$(find_node 'Restore purchases|A special offer|Full version|Purchases are not available|الإصدار الكامل|شراء')" ]; }
+clear_paywall() {
+  local i=0 c
+  while [ "$i" -lt 2 ] && paywall_up; do
+    c=$(find_node 'Close|إغلاق|Dismiss|^×$')
+    if [ -n "$c" ]; then echo "paywall in front; tapping close at $c"; adb shell input tap $c || true
+    else echo "paywall in front; tapping close at $((W*95/100)),$((H*6/100))"; adb shell input tap $((W*95/100)) $((H*6/100)) || true; fi
+    sleep 4; i=$((i+1))
+  done
+  if paywall_up; then echo "FAIL: purchase sheet still in front after $i close taps"; fail=1; return 1; fi
+  return 0
+}
+expect() {  # pattern label
+  local pat="$1" label="$2"
+  if [ -n "$(find_node "$pat")" ]; then echo "ok: $label"; return 0; fi
+  clear_paywall || true
+  if [ -n "$(find_node "$pat")" ]; then echo "ok after dismiss: $label"; return 0; fi
+  echo "FAIL: $label -- expected '$pat', screen is something else"; fail=1; return 1
+}
+shot_checked() {  # name pattern
+  if expect "$2" "$1"; then shot "$1"; dump_ui "$1"; else echo "not saving $1"; fi
+}
+
 dump_ui() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
   adb pull /sdcard/ui.xml "$out/ui-$1.xml" >/dev/null 2>&1 || true
@@ -61,6 +99,12 @@ EOF2
   if [ -n "$coords" ]; then echo "tapw '$pat' at $coords"; adb shell input tap $coords || true
   else echo "tapw '$pat' missed; tapping $((W*fx/100)),$((H*fy/100))"; adb shell input tap $((W*fx/100)) $((H*fy/100)) || true; fi
   sleep "$wait"
+  if paywall_up; then
+    clear_paywall || true
+    echo "re-tapping '$pat' after dismissing the purchase sheet"
+    if [ -n "$coords" ]; then adb shell input tap $coords || true; else adb shell input tap $((W*fx/100)) $((H*fy/100)) || true; fi
+    sleep "$wait"
+  fi
 }
 
 tap_text() {
@@ -87,7 +131,7 @@ echo "locale now: $(adb shell getprop persist.sys.locale)"
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do
   adb shell settings put global "$s" 0 || true
 done
-adb shell wm size || true
+devsize
 adb shell am force-stop com.google.android.apps.nexuslauncher || true
 adb shell settings put global anr_show_background 0 || true
 
@@ -133,7 +177,7 @@ PY2
 # 1. The app opens in Arabic whatever the device locale is. Dismiss the
 #    Arabic-only notice, checking that it is gone, then press translate.
 wait_node 'فهمت|Got it|Learn and review|Start a round|تعلّم' 240
-shot 00-arabic-home; dump_ui 00
+shot_checked 00-arabic-home 'فهمت|Got it|Learn and review|Start a round|تعلّم'
 for i in 1 2 3 4; do
   coords=$(find_node 'فهمت|Got it')
   if [ -n "$coords" ]; then echo "notice button at $coords"; adb shell input tap $coords || true
@@ -141,26 +185,26 @@ for i in 1 2 3 4; do
   sleep 4
   if [ -z "$(find_node 'فهمت|Got it')" ]; then echo "notice dismissed on attempt $i"; break; fi
 done
-shot 01-arabic-after-notice; dump_ui 01
+shot_checked 01-arabic-after-notice 'Learn and review|تعلّم وتذكّر|Start a round|ابدأ'
 # A capture build already opens in English; this only fires if it did not.
 if [ -n "$(find_node 'الإنجليزية')" ]; then tapw 'الإنجليزية' 78 5 8; fi
-shot 02-home; dump_ui 02
+shot_checked 02-home 'Learn and review|Start a round|تعلّم'
 
 # 2. A round, answered.
 tapw 'Start a round|Choose a category|Learn and review' 50 55 8
 # The category list is the screen after the hub, and the round is over if a
 # tap lands while it is still animating in. Wait for it, then take the row.
 wait_node 'Choose a category' 60
-shot 03-round; dump_ui 03
+shot_checked 03-round 'Choose a category|اختر فئة|Quran|القرآن'
 tapw '^Quran$|Quran' 50 45 10
 wait_node 'Correct answer|Incorrect answer|Choose a level|1 /|Question' 45 || true
-shot 04-question; dump_ui 04
+shot_checked 04-question 'Question|سؤال|1 /|1/'
 tap_first_option
 wait_node 'Correct answer|Incorrect answer|الإجابة الصحيحة|إجابة خاطئة|Next|Continue' 30 || true
-shot 05-answered; dump_ui 05
+shot_checked 05-answered 'Correct answer|Incorrect answer|الإجابة'
 tapw 'Next|Continue|التالي' 50 92 6
 wait_node 'Question|Correct answer|الإجابة' 45 || true
-shot 06-next; dump_ui 06
+shot_checked 06-next 'Question|Correct answer|سؤال'
 
 # 3. The overflow menu, which is where this app keeps its other three screens.
 adb shell input keyevent 4 || true; sleep 3
@@ -168,28 +212,30 @@ adb shell input keyevent 4 || true; sleep 3
 wait_node 'Learn and review|Start a round|تعلّم' 60 || true
 tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
 wait_node 'Daily|Settings|Guide|Duel' 45 || true
-shot 07-menu; dump_ui 07
+shot_checked 07-menu 'Daily|Settings|Guide|Duel|يومي|الإعدادات'
 
 tapw 'Daily|Daily review|Ten questions' 50 70 8
 wait_node 'Daily|review|Learn and review' 45 || true
-shot 08-daily; dump_ui 08
+shot_checked 08-daily 'Daily|review|Learn and review|مراجعة'
 adb shell input keyevent 4 || true; sleep 3
 
 tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
 tapw 'Duel|Challenge' 50 62 8
 wait_node 'Duel|duel|Challenge|correct' 45 || true
-shot 09-duel; dump_ui 09
+shot_checked 09-duel 'Duel|Challenge|مبارزة'
 adb shell input keyevent 4 || true; sleep 3
 
 tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
 tapw 'Guide|guides' 50 68 8
 wait_node 'Guide|guide|Learn|المرشد' 45 || true
-shot 10-guide; dump_ui 10
+shot_checked 10-guide 'Guide|guide|Learn|المرشد'
 adb shell input keyevent 4 || true; sleep 3
 
 tapw 'More options|Show menu|المزيد|خيارات' 92 5 6
 tapw 'Settings|الإعدادات' 50 74 8
 wait_node 'Language|Appearance|Daily reminder|اللغة|المظهر' 45 || true
-shot 11-settings; dump_ui 11
+shot_checked 11-settings 'Language|Appearance|Daily reminder|اللغة'
 
 ls -la "$out"
+if [ "$fail" -ne 0 ]; then echo "capture run failed: a step landed on the wrong screen"; exit 1; fi
+echo "capture run ok"
