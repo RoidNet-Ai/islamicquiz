@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,9 @@ import 'features/settings/settings_page.dart';
 class LangNotifier extends Notifier<String> {
   @override
   String build() =>
-      const bool.fromEnvironment('CAPTURE_MODE') ? 'en' : 'ar';
+      // The kReleaseMode term is not redundant: without it a define that leaked
+      // into a release build would change a shipped app's interface language.
+      const bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode ? 'en' : 'ar';
 
   void set(String lang) => state = lang;
 }
