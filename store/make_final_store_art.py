@@ -93,7 +93,7 @@ AR=[
  ("08-settings.png",2060,"عربي وإنجليزي","بدّل اللغة في أي وقت"),
  ("06-free-answer.png",2140,"مصادر موثقة","إجابات بشرح ومصدر"),
  ("05-free-question.png",2060,"يعمل دون اتصال","تعلّم في أي مكان"),
- ("03-home.png",2060,"أكثر من 1100 سؤال","250 سؤالاً مجانياً للبدء"),
+ ("03-home.png",2060,"اختر موضوعًا وابدأ","١١٣٦ سؤالًا في ست فئات"),
 ]
 EN=[
  ("10-home-en.png",2060,"Learn and\nremember","A round of 10 questions"),
@@ -105,7 +105,7 @@ EN=[
  ("13-settings-en.png",2060,"Arabic + English","Switch language any time"),
  ("12-question-en.png",2060,"Checked\nsources","Answers with explanation"),
  ("10-home-en.png",2060,"Works\noffline","Learn anywhere"),
- ("11-categories-en.png",1660,"1100+ questions","250 free questions to start"),
+ ("11-categories-en.png",1660,"Pick a topic, start now","1136 questions across six categories"),
 ]
 
 def save(img,rel):
