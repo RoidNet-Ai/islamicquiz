@@ -43,3 +43,43 @@ citation order and check each verse against the linked page. The generated bank
 says it was produced by `tool/generate_quran_questions.py`; if that script pulls
 from a text source, the verses are only as right as that source and the run that
 made them.
+
+## Second pass, 20 December 2026 (a second reader)
+
+The UI table was read again in full (every string in `lib/core/strings.dart`), and
+the support-message boilerplate was fixed: the adjective مخصصة was stranded at the
+end of the sentence and أنا قادم من تطبيق was a calque of "I am coming from the
+app". Nothing else in the UI table was wrong. The disclaimer still says the quiz
+is for learning and not for fatwa, the credit still names Tanzil and the muṣḥaf,
+and the count forms are still correct.
+
+The bank was checked structurally this time, over all of it rather than a sample:
+547 hand-written questions plus 589 generated ones, 1,136 in total.
+
+- 0 duplicate ids, 0 duplicate question stems, 0 empty stems.
+- 0 questions with a wrong option count or an answer index outside the options.
+- 0 questions with the same option twice - which is the check that matters most
+  here, because a repeated option means two answers are right and the key picks
+  one of them by accident.
+
+Then 14 questions were drawn at random across the bank and checked against an
+external text, `api.alquran.cloud` edition `quran-simple`, not against the app's
+own citation. 14 of 14 were consistent with the verse they cite.
+
+One thing worth recording about that check: a mechanical matcher flagged six of
+the fourteen as "answer not found in the verse", and all six were the matcher's
+fault - داود against دَاوُود, النصر against نَصْر, الإحسان against إِحْسَانًا - or a
+question whose answer is the name of the surah rather than a phrase inside it.
+A false negative from a word matcher looks exactly like a finding, so the notes
+say so before anyone trusts one.
+
+One citation weakness, not an error: `qu7_e2` answers "سبع آيات" (seven verses)
+and cites Al-Fātiḥah 1-7. The count is right, but the number is not stated inside
+the sūrah - it is a count of the sūrah's own verses - and the source line does not
+say that. A reader who opens the cited text will not find "seven" in it.
+
+Still not done, and it is the biggest remaining job in this app: the rest of the
+547 hand-written questions verified against their citations, and the
+hadith-sourced ones checked against the repo's own fixtures
+(`test/fixtures/citations/hadith-texts.json`, `verdicts.json`). That is a job of
+hours, not minutes, and it should be done in citation order.
