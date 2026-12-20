@@ -11143,12 +11143,12 @@
       "sourceDigest": "404ca4498497d2ebb07944ccb6d9edc8c30ec19855acd2f2a2e02b25a74a442c"
     },
     "si6_e9": {
-      "ref": "h:muslim:2053a",
-      "digest": "7c7ac19e5a340ba0e78206c11c388877c71d03e4cbcf4803eabcd39e7b00f4c4",
+      "ref": "h:muslim:2053c",
+      "digest": "36b6fcd9e441deef74215f057319a763cc1656eba512efec47c53c3157f40392",
       "kind": "editorial_paraphrase",
       "verdict": "pass",
       "hadithLocator": "exact_sunnah_page",
-      "sourceDigest": "366468f598afee849bc5cf9779b981030972f6342fdc3883532920ff755c23a0"
+      "sourceDigest": "d5da29568075288e187d78c52fe2a54a5bd48c7e4aef784b4d57584a873c5f7f"
     },
     "si6_m2": {
       "ref": "h:bukhari:2889",

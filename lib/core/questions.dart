@@ -2355,9 +2355,9 @@ const reviewedQuestions = <Q>[
     ],
     1,
     'ذكرت الرواية نزول النبي ﷺ عند أبي أيوب الأنصاري.',
-    'صحيح مسلم، حديث 2053a',
-    'Sahih Muslim, hadith 2053a',
-    ['https://sunnah.com/muslim:2053a'],
+    'صحيح مسلم، حديث 2053c',
+    'Sahih Muslim, hadith 2053c',
+    ['https://sunnah.com/muslim:2053c'],
   ),
   Q(
     'si6_m2',

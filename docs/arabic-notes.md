@@ -27,7 +27,10 @@ with a citation attached, and the standard for it is not "does it read well" but
 The question banks: 589 generated Qur'an questions and the hand-written bank in
 `lib/core/questions.dart`, roughly 7,900 Arabic strings. Ten verses and six
 answer keys is a sample, not a review. Nothing in the hand-written bank was
-verified against its citation.
+verified against its citation. Corrected 20 Dec 2026: that was true when it was
+written; the bank has since been read in full against an external Qur'an text and
+the hadith reports, and no citation was wrong. The record is in
+`quran-verse-verification-2026-12-20.md`.
 
 ## How much was looked at
 
