@@ -5,6 +5,8 @@
 // source line names the hadith, so a reader sees exactly what settles them.
 import 'dart:math';
 
+import 'ads/ad_config.dart';
+
 part 'generated_quran_questions.dart';
 
 class Q {
@@ -7112,7 +7114,11 @@ List<Q> dailyChallenge(DateTime now) {
     now.month,
     now.day,
   ).difference(DateTime.utc(now.year)).inDays;
-  final rng = Random(day);
+  // A capture build must draw the same daily set every time; a person using
+  // the app must not. Random(day) is stable for a whole day and changes at
+  // midnight, so no same-day run and no run-twice-and-diff can ever see it
+  // move. The capture build pins the seed instead.
+  final rng = Random(AdConfig.captureMode ? 1 : day);
   final pools = [for (final cat in cats) byCat(cat).toList()..shuffle(rng)];
   final picked = <Q>[];
   for (var round = 0; picked.length < 10; round++) {
