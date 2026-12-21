@@ -2,7 +2,10 @@
 //
 //   LAYOUT_SHOTS=1 flutter test test/layout_stress_test.dart
 //
-// Screenshots land in /downloads/quiz-stress-<screen>.png at 2x.
+// Screenshots land in build/layout_shots/quiz-stress-<screen>.png at 2x, or
+// under QA_OUT when it is set. They used to go to /downloads, which only exists
+// on the machine they were first written on: everywhere else the write threw
+// and the check that produces the frame never ran.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -66,7 +69,10 @@ Future<void> _shoot(GlobalKey boundary, String name) async {
       boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   final picture = await layer.toImage(pixelRatio: 2);
   final png = await picture.toByteData(format: ui.ImageByteFormat.png);
-  File('/downloads/quiz-stress-$name.png')
+  final out = Directory(
+    Platform.environment['QA_OUT'] ?? 'build/layout_shots',
+  )..createSync(recursive: true);
+  File('${out.path}/quiz-stress-$name.png')
       .writeAsBytesSync(png!.buffer.asUint8List());
   picture.dispose();
 }

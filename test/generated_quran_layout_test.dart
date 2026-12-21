@@ -68,7 +68,10 @@ void main() {
                   as RenderRepaintBoundary;
           final picture = await layer.toImage(pixelRatio: 2);
           final png = await picture.toByteData(format: ui.ImageByteFormat.png);
-          File('/downloads/quiz-generated-$kind.png')
+          final out = Directory(
+            Platform.environment['QA_OUT'] ?? 'build/layout_shots',
+          )..createSync(recursive: true);
+          File('${out.path}/quiz-generated-$kind.png')
               .writeAsBytesSync(png!.buffer.asUint8List());
           picture.dispose();
         });
