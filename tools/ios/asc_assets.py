@@ -191,7 +191,7 @@ def apply_screenshots(app,ver):
 def apply_manual(app,ver):
     if ver['attributes'].get('releaseType')=='MANUAL':
         print('releaseType already MANUAL'); return 0
-    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'releaseType':'MANUAL'}}})
+    st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'releaseType':'AFTER_APPROVAL'}}})
     print('RELEASE_TYPE_MANUAL',st)
     return 0 if st<300 else 1
 def main():
