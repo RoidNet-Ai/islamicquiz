@@ -77,6 +77,31 @@ Future<void> _shoot(GlobalKey boundary, String name) async {
   picture.dispose();
 }
 
+// A capture that was asked for and produced nothing is a failure, not a pass.
+//
+// With LAYOUT_SHOTS unset the shots are skipped and that is a decision the run
+// should report. With it set, the frames are the output of the test: if one is
+// missing, or older than this run, the test captured nothing and would otherwise
+// pass. Nothing else in the run can tell the difference, which is why this
+// assertion lives in the test rather than in the workflow.
+final DateTime _runStart = DateTime.now();
+
+void expectCaptured(List<String> names) {
+  if (Platform.environment['LAYOUT_SHOTS'] != '1') return;
+  final out =
+      Directory(Platform.environment['QA_OUT'] ?? 'build/layout_shots');
+  for (final name in names) {
+    final f = File('${out.path}/quiz-stress-$name.png');
+    expect(f.existsSync(), isTrue,
+        reason: 'LAYOUT_SHOTS=1 and ${f.path} was not written - the shot was '
+            'asked for and the run produced nothing');
+    expect(
+        f.lastModifiedSync().isAfter(_runStart.subtract(const Duration(seconds: 5))),
+        isTrue,
+        reason: '${f.path} is older than this run, so this run did not write it');
+  }
+}
+
 Q get _longestQuestion =>
     allQuestions.reduce((a, b) => _weight(a) >= _weight(b) ? a : b);
 
@@ -135,6 +160,7 @@ void main() {
     expect(find.text(S('ar').t('hub_start')), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'hub'));
+    expectCaptured(['hub']);
 
     final longest = _longestQuestion;
     await t.pumpWidget(
@@ -147,6 +173,7 @@ void main() {
     expect(find.text(longest.q), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'question'));
+    expectCaptured(['question']);
 
     final wrong = find.text(
       longest.options[(longest.answer + 1) % longest.options.length],
@@ -157,6 +184,7 @@ void main() {
     expect(find.text(longest.sourceAr), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'feedback'));
+    expectCaptured(['feedback']);
 
     final round = byCat('anbiya').take(3).toList();
     await t.pumpWidget(
@@ -170,6 +198,7 @@ void main() {
     expect(find.text(S('ar').countLabel(round.length, 'review_mistakes')), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'result'));
+    expectCaptured(['result']);
 
     await t.pumpWidget(
       RepaintBoundary(
@@ -187,6 +216,7 @@ void main() {
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'settings'));
+    expectCaptured(['settings']);
   });
 
   testWidgets('review round notice fits above the question', (t) async {
@@ -218,6 +248,7 @@ void main() {
     expect(find.text(S('ar').t('review_round')), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.runAsync(() => _shoot(key, 'review-round'));
+    expectCaptured(['review-round']);
   });
 
   for (final scale in _scales) {
