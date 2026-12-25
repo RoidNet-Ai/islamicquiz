@@ -97,12 +97,19 @@ tapw() {  # pattern fx% fy% [wait] -- label tap with retries, fraction fallback
 $(adb shell wm size | sed 's/.*: //' | tr 'x' ' ')
 EOF2
   if [ -n "$coords" ]; then echo "tapw '$pat' at $coords"; adb shell input tap $coords || true
-  else echo "tapw '$pat' missed; tapping $((W*fx/100)),$((H*fy/100))"; adb shell input tap $((W*fx/100)) $((H*fy/100)) || true; fi
+  else
+    echo "tapw '$pat': no node matched - the screen is not the one this step expects"
+    adb exec-out uiautomator dump /dev/tty 2>/dev/null | head -c 2000 || true
+    adb exec-out screencap -p > "/tmp/missed_${pat// /_}.png" || true
+    echo "dumped the screen to /tmp/missed_${pat// /_}.png; stopping rather than tapping a guessed point"
+    exit 1
+  fi
   sleep "$wait"
   if paywall_up; then
     clear_paywall || true
     echo "re-tapping '$pat' after dismissing the purchase sheet"
-    if [ -n "$coords" ]; then adb shell input tap $coords || true; else adb shell input tap $((W*fx/100)) $((H*fy/100)) || true; fi
+    if [ -n "$coords" ]; then adb shell input tap $coords || true
+    else echo "tapw '$pat': the node was on screen before the sheet and is not after it"; exit 1; fi
     sleep "$wait"
   fi
 }
@@ -111,7 +118,12 @@ tap_text() {
   local pattern="$1" fx="$2" fy="$3" wait="${4:-3}" coords
   coords=$(find_node "$pattern")
   if [ -n "$coords" ]; then echo "tap '$pattern' at $coords"; adb shell input tap $coords || true
-  else echo "no node for '$pattern', tapping $fx,$fy"; adb shell input tap "$fx" "$fy" || true; fi
+  else
+    echo "tapbox '$pattern': no node matched - the screen is not the one this step expects"
+    adb exec-out screencap -p > "/tmp/missed_${pattern// /_}.png" || true
+    echo "dumped the screen to /tmp/missed_${pattern// /_}.png; stopping rather than tapping a guessed point"
+    exit 1
+  fi
   sleep "$wait"
 }
 
