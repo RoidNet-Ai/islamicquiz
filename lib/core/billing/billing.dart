@@ -74,9 +74,29 @@ class BillingNotifier extends Notifier<BillingState> {
 
   StoreGateway get _store => ref.read(storeGatewayProvider);
 
-  void _setPro(bool pro) {
-    _prefs?.setBool(IAPConfig.premiumStatusKey, pro);
+  /// Settles when the entitlement arrives while a purchase waits for it.
+  Completer<void>? _proArrived;
+
+  /// Writes the entitlement and the cache that carries it across restarts.
+  ///
+  /// The state moves first so the UI reacts on the same frame; the
+  /// SharedPreferences write is awaited by callers that must not report a
+  /// purchase as done before the cache can survive a crash in the next
+  /// instant. A write that fails is logged, never thrown: losing the cache
+  /// costs a re-read from the store, not the entitlement itself.
+  Future<void> _setPro(bool pro) async {
     state = state.copyWith(pro: pro);
+    if (pro) {
+      final waiting = _proArrived;
+      if (waiting != null && !waiting.isCompleted) waiting.complete();
+    }
+    final prefs = _prefs;
+    if (prefs == null) return;
+    try {
+      await prefs.setBool(IAPConfig.premiumStatusKey, pro);
+    } catch (e) {
+      debugPrint('Billing: could not cache the entitlement: $e');
+    }
   }
 
   Future<void> _init() async {
@@ -99,8 +119,10 @@ class BillingNotifier extends Notifier<BillingState> {
         return;
       }
       state = state.copyWith(configured: true);
-      _store.onEntitlementChanged(_setPro);
-      _setPro(await _store.hasEntitlement());
+      _store.onEntitlementChanged((pro) {
+        unawaited(_setPro(pro));
+      });
+      await _setPro(await _store.hasEntitlement());
       state = state.copyWith(ready: true);
       await refreshOfferings();
     } catch (e) {
@@ -125,21 +147,53 @@ class BillingNotifier extends Notifier<BillingState> {
     }
   }
 
-  /// Returns true when the purchase unlocked pro.
-  Future<bool> buy(StorePlan plan) async {
+  /// What the buyer should be told, which is not the same as what the store
+  /// returned: a charge whose entitlement has not landed yet is [confirming],
+  /// never a failure.
+  Future<BuyResult> buy(StorePlan plan) async {
     state = state.copyWith(loading: true, clearError: true);
     final outcome = await _store.buy(plan);
     switch (outcome) {
       case PurchaseOutcome.success:
-        _setPro(await _store.hasEntitlement());
-        state = state.copyWith(loading: false);
-        return state.pro;
+        final confirmed = await _confirmEntitlement();
+        state = confirmed
+            ? state.copyWith(loading: false, clearError: true)
+            : state.copyWith(loading: false, error: 'confirming');
+        return confirmed ? BuyResult.success : BuyResult.confirming;
       case PurchaseOutcome.cancelled:
         state = state.copyWith(loading: false);
-        return false;
+        return BuyResult.cancelled;
       case PurchaseOutcome.failed:
         state = state.copyWith(loading: false, error: 'purchase');
-        return false;
+        return BuyResult.failed;
+    }
+  }
+
+  /// True when the entitlement is active now or arrives within
+  /// [purchaseConfirmTimeoutProvider].
+  ///
+  /// The store reports a completed purchase a beat before RevenueCat's
+  /// customer info carries the entitlement. Reading once and calling that
+  /// failure told a charged buyer their purchase failed. The listener is
+  /// armed before the read so a late entitlement cannot slip between the two,
+  /// and a timeout answers "not yet", never "no".
+  Future<bool> _confirmEntitlement() async {
+    final arrived = Completer<void>();
+    _proArrived = arrived;
+    try {
+      if (await _store.hasEntitlement()) {
+        await _setPro(true);
+        return true;
+      }
+      await arrived.future.timeout(ref.read(purchaseConfirmTimeoutProvider));
+      return state.pro;
+    } on TimeoutException {
+      return state.pro;
+    } catch (e) {
+      debugPrint('Billing: entitlement confirm failed: $e');
+      return state.pro;
+    } finally {
+      if (identical(_proArrived, arrived)) _proArrived = null;
     }
   }
 
@@ -148,7 +202,7 @@ class BillingNotifier extends Notifier<BillingState> {
     state = state.copyWith(loading: true, clearError: true);
     try {
       final pro = await _store.restore();
-      _setPro(pro);
+      await _setPro(pro);
       state = state.copyWith(loading: false);
       return pro;
     } catch (_) {
@@ -157,6 +211,31 @@ class BillingNotifier extends Notifier<BillingState> {
     }
   }
 }
+
+/// What the buyer is told after a purchase attempt.
+enum BuyResult {
+  /// Charged, and the entitlement is active.
+  success,
+
+  /// The buyer backed out. Nothing changed and nothing needs saying.
+  cancelled,
+
+  /// The store refused. Nothing was charged.
+  failed,
+
+  /// Charged, and the entitlement has not landed yet. The app keeps listening
+  /// and unlocks when it arrives, so the buyer is told it is being confirmed
+  /// rather than told it failed.
+  confirming,
+}
+
+/// How long a completed purchase waits for the store's customer info to carry
+/// the entitlement before the buyer is told it is still confirming. Long
+/// enough for a slow network to answer, short enough that a spinner does not
+/// sit on screen.
+final purchaseConfirmTimeoutProvider = Provider<Duration>(
+  (ref) => const Duration(seconds: 10),
+);
 
 /// Overridden with a fake in tests so the whole purchase path can run without
 /// a store, a device or an account.

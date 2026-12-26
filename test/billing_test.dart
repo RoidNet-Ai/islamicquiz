@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:islamicquiz/core/billing/billing.dart';
@@ -54,6 +56,37 @@ class FakeStore implements StoreGateway {
 ProviderContainer containerWith(FakeStore store) => ProviderContainer(
   overrides: [storeGatewayProvider.overrideWithValue(store)],
 );
+
+/// The store reports a completed purchase, but RevenueCat's customer info only
+/// carries the entitlement a moment later. This is the case that used to be
+/// reported to a charged buyer as a failed purchase.
+class LaggingStore extends FakeStore {
+  LaggingStore({this.grants = true, this.delay = const Duration(milliseconds: 5)});
+
+  /// False models a purchase whose entitlement never arrives at all.
+  final bool grants;
+  final Duration delay;
+
+  void Function(bool)? _listener;
+  bool _granted = false;
+
+  @override
+  Future<PurchaseOutcome> buy(StorePlan plan) async {
+    if (grants) {
+      Timer(delay, () {
+        _granted = true;
+        _listener?.call(true);
+      });
+    }
+    return PurchaseOutcome.success;
+  }
+
+  @override
+  Future<bool> hasEntitlement() async => _granted;
+
+  @override
+  void onEntitlementChanged(void Function(bool) listener) => _listener = listener;
+}
 
 /// Fail-closed billing: no key, a configure failure or offline must keep
 /// paid content locked and the free tier open; only an entitlement
@@ -113,9 +146,45 @@ void main() {
     await c.read(billingProvider.notifier).ensureReady();
     expect(c.read(billingProvider).pro, isFalse);
     final plan = c.read(billingProvider).current!.plans.single;
-    final ok = await c.read(billingProvider.notifier).buy(plan);
-    expect(ok, isTrue);
+    final result = await c.read(billingProvider.notifier).buy(plan);
+    expect(result, BuyResult.success);
     expect(c.read(gateProvider).totalLocked, 0);
+  });
+
+  test('a purchase whose entitlement lands a tick late is not a failure',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final c = containerWith(LaggingStore());
+    addTearDown(c.dispose);
+    await c.read(billingProvider.notifier).ensureReady();
+    final plan = c.read(billingProvider).current!.plans.single;
+    final result = await c.read(billingProvider.notifier).buy(plan);
+    expect(result, BuyResult.success);
+    expect(c.read(billingProvider).error, isNull);
+    expect(c.read(billingProvider).pro, isTrue);
+    expect(c.read(gateProvider).totalLocked, 0);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(IAPConfig.premiumStatusKey), isTrue);
+  });
+
+  test('a purchase whose entitlement never lands is confirming, not failed',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final c = ProviderContainer(
+      overrides: [
+        storeGatewayProvider.overrideWithValue(LaggingStore(grants: false)),
+        purchaseConfirmTimeoutProvider.overrideWithValue(
+          const Duration(milliseconds: 20),
+        ),
+      ],
+    );
+    addTearDown(c.dispose);
+    await c.read(billingProvider.notifier).ensureReady();
+    final plan = c.read(billingProvider).current!.plans.single;
+    final result = await c.read(billingProvider.notifier).buy(plan);
+    expect(result, BuyResult.confirming);
+    expect(c.read(billingProvider).error, isNot('purchase'));
+    expect(c.read(billingProvider).pro, isFalse);
   });
 
   test('product ids follow the fleet pattern', () {

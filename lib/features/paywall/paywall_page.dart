@@ -232,13 +232,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           : () async {
                               final messenger = ScaffoldMessenger.of(context);
                               final navigator = Navigator.of(context);
-                              final ok = await ref
+                              final result = await ref
                                   .read(billingProvider.notifier)
                                   .buy(plan);
-                              if (ok) {
+                              if (result == BuyResult.success) {
                                 navigator.maybePop();
-                              } else if (ref.read(billingProvider).error ==
-                                  'purchase') {
+                              } else if (result == BuyResult.confirming) {
+                                // Charged, entitlement not landed yet. Never
+                                // the failure message: the page dismisses
+                                // itself the moment it arrives.
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    content: Text(s.t('purchase_confirming')),
+                                  ),
+                                );
+                              } else if (result == BuyResult.failed) {
                                 messenger.showSnackBar(
                                   SnackBar(
                                     content: Text(s.t('purchase_failed')),
