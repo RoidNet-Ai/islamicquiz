@@ -48,7 +48,11 @@ jobs:
         run: python3 tool/answer_key_gate.py
       - name: Pinned Quran corpus
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/hafs18.json" \
+          # A 429 or a 503 from raw.githubusercontent is not a corpus that moved:
+          # retry the fetch so a hiccup cannot turn this gate red. The sha256
+          # below is still what decides whether the bytes are the pinned ones.
+          curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+            -o "$RUNNER_TEMP/hafs18.json" \
             https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/hafs/data/hafsData_v18.json
           echo "5d8bb91726e482839d0057633cb1973031e4d706fa9604eea5e08892f20ba140  $RUNNER_TEMP/hafs18.json" | sha256sum -c -
       - name: Generated Quran block against the pinned corpus

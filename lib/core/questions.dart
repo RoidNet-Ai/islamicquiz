@@ -5,8 +5,6 @@
 // source line names the hadith, so a reader sees exactly what settles them.
 import 'dart:math';
 
-import 'ads/ad_config.dart';
-
 part 'generated_quran_questions.dart';
 
 class Q {
@@ -7108,7 +7106,14 @@ List<Q> byCat(String cat) => allQuestions.where((q) => q.cat == cat).toList();
 /// The bank is grouped by category, so walking it in order gave a daily set
 /// that could sit inside a single category. This deals one question from each
 /// category per pass instead, shuffled with the day as the seed.
-List<Q> dailyChallenge(DateTime now) {
+///
+/// [pinSeed] pins that seed to a constant. A capture build needs it: its frames
+/// must not depend on the date. It is passed in rather than read here, because
+/// this file is the question bank and the offline audit compiles it with the
+/// plain Dart VM (tool/export_citation_records.dart), where package:flutter -
+/// and the kReleaseMode that guards the capture flag - does not exist. A caller
+/// in the app passes AdConfig.captureMode.
+List<Q> dailyChallenge(DateTime now, {bool pinSeed = false}) {
   final day = DateTime.utc(
     now.year,
     now.month,
@@ -7117,8 +7122,8 @@ List<Q> dailyChallenge(DateTime now) {
   // A capture build must draw the same daily set every time; a person using
   // the app must not. Random(day) is stable for a whole day and changes at
   // midnight, so no same-day run and no run-twice-and-diff can ever see it
-  // move. The capture build pins the seed instead.
-  final rng = Random(AdConfig.captureMode ? 1 : day);
+  // move. A pinned seed is the same set on every date.
+  final rng = Random(pinSeed ? 1 : day);
   final pools = [for (final cat in cats) byCat(cat).toList()..shuffle(rng)];
   final picked = <Q>[];
   for (var round = 0; picked.length < 10; round++) {
