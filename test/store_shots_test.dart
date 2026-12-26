@@ -1,3 +1,9 @@
+// STATUS 26 Dec 2026: this capture test FAILS at head with STORE_SHOTS=1.
+// It throws at line 97 in tapVisible (test/support/taps.dart:9): the finder
+// matches nothing and Iterable.first throws "Bad state: No element", so the
+// harness is tapping a control that is not on the screen it pumped.
+// Diagnosed, not fixed: the next step is to name what line 97 is trying to tap
+// and dump the text tree of that screen before the tap.
 // Renders store screenshots for every language.
 //
 //   STORE_SHOTS=1 flutter test test/store_shots_test.dart
