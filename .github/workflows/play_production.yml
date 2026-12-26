@@ -1,41 +1,33 @@
-name: Play production draft (upload AAB, not sent)
+name: Play production release - DISABLED (islamicquiz)
 
-# Thin alias of play_upload.yml upload-draft, kept under the fleet name:
-# uploads the signed AAB to the production track as a DRAFT release with
-# en-US + ar release notes and reads the state back. It does NOT send for
-# review and does NOT release; that is play_send_review.yml, on purpose.
-# aab_run_id blank builds the signed AAB here (see play_upload.yml).
+# DISABLED 2026-12-26. On 25 Dec a dispatch of a publish workflow sent
+# migrainediary to App Store review without Muhammad's word. His standing rule:
+# nothing is published or submitted for review without it. A lane cannot supply
+# a human decision, so the submit path is not reachable from Actions at all.
+#
+# What it did: upload the AAB and send islamicquiz to production review in one dispatch.
+#
+# A human does this in the store console, not a lane:
+#   Play Console > the app > Production > Releases > Create new release.
+#   Upload the .aab from the GitHub release for that version code.
+#   Roll out only when Muhammad has said so for this release.
 
 on:
   workflow_dispatch:
-    inputs:
-      aab_run_id:
-        description: 'android_release run id to take the AAB artifact from (blank: build it here)'
-        required: false
-        default: ''
-      version_name:
-        description: 'Release name override (blank: pubspec version name)'
-        required: false
-        default: ''
-      version_code:
-        description: 'Version code override (blank: pubspec build number)'
-        required: false
-        default: ''
 
 permissions:
   contents: read
-  actions: read
-
-concurrency:
-  group: play-release
-  cancel-in-progress: false
 
 jobs:
-  production-draft:
-    uses: ./.github/workflows/play_upload.yml
-    with:
-      mode: upload-draft
-      aab_run_id: ${{ inputs.aab_run_id }}
-      version_name: ${{ inputs.version_name }}
-      version_code: ${{ inputs.version_code }}
-    secrets: inherit
+  disabled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Refuse, and name the human path
+        run: |
+          echo "::error::DISABLED: this workflow no longer submits anything."
+          echo "Play Console > the app > Production > Releases > Create new release."
+          echo "Upload the .aab from the GitHub release for that version code."
+          echo "Roll out only when Muhammad has said so for this release."
+          echo "Nothing was sent to Google Play."
+          exit 1
