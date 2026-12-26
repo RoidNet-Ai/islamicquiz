@@ -6,6 +6,7 @@
 // screens that happen to have a number today.
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:islamicquiz/core/ads/ad_config.dart';
 import 'package:islamicquiz/core/monetization/free_tier.dart';
 import 'package:islamicquiz/core/questions.dart';
 import 'package:islamicquiz/core/strings.dart';
@@ -114,6 +115,7 @@ void main() {
     final q = dailyFromPool(
       FreeTierGate.free().unlockedOnly(allQuestions),
       DateTime.now(),
+      pinnedSeed: AdConfig.captureMode ? 1 : null,
     ).first;
     final wrong = find.text(q.options[(q.answer + 1) % 4]);
     await t.ensureVisible(wrong);

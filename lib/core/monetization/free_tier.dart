@@ -140,13 +140,19 @@ class FreeTierGate {
 /// per pass, shuffled with the day as the seed (the dailyChallenge
 /// algorithm, applied to the unlocked pool so a locked question can
 /// never enter a daily or duel round).
-List<Q> dailyFromPool(List<Q> pool, DateTime now) {
+///
+/// [pinnedSeed] replaces the day as that seed. A capture build passes one so
+/// the frames it draws do not change with the date; nothing else passes it, so
+/// a reader is dealt the day's set exactly as before. A caller that deals two
+/// sets at once gives them different pins, or it deals the same questions
+/// twice.
+List<Q> dailyFromPool(List<Q> pool, DateTime now, {int? pinnedSeed}) {
   final day = DateTime.utc(
     now.year,
     now.month,
     now.day,
   ).difference(DateTime.utc(now.year)).inDays;
-  final rng = Random(day);
+  final rng = Random(pinnedSeed ?? day);
   final pools = [
     for (final cat in cats)
       pool.where((q) => q.cat == cat).toList()..shuffle(rng),

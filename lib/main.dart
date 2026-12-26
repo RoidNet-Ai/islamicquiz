@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'core/ads/ad_config.dart';
 import 'core/billing/billing.dart';
 import 'core/config/app_config.dart';
 import 'core/monetization/free_tier.dart';
@@ -1782,7 +1783,13 @@ class DailyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gate = this.gate ?? FreeTierGate.free();
-    final qs = dailyFromPool(gate.unlockedOnly(allQuestions), DateTime.now());
+    // A capture build has to draw the same frame tomorrow, so it deals from a
+    // pinned seed there and only there; a reader still gets the day's set.
+    final qs = dailyFromPool(
+      gate.unlockedOnly(allQuestions),
+      DateTime.now(),
+      pinnedSeed: AdConfig.captureMode ? 1 : null,
+    );
     return QuizSession(
       key: ValueKey(DateTime.now().day),
       s: s,
@@ -1818,10 +1825,17 @@ class _DuelPageState extends State<DuelPage> {
     final pool = (widget.gate ?? FreeTierGate.free()).unlockedOnly(
       allQuestions,
     );
-    final today = dailyFromPool(pool, DateTime.now());
+    final today = dailyFromPool(
+      pool,
+      DateTime.now(),
+      pinnedSeed: AdConfig.captureMode ? 1 : null,
+    );
     final other = dailyFromPool(
       pool,
       DateTime.now().add(Duration(days: 7 + _round)),
+      // A different pin, or the two sets are the same ten questions. The round
+      // keeps moving it, so each round is still a different set.
+      pinnedSeed: AdConfig.captureMode ? 2 + _round : null,
     );
     final qs = [
       for (var i = 0; i < 10 && i < today.length && i < other.length; i++) ...[
