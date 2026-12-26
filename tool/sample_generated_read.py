@@ -36,7 +36,15 @@ FIXTURES = ROOT / 'test/fixtures/citations'
 def load_records():
     import subprocess
     out = subprocess.run(['dart', 'run', 'tool/export_citation_records.dart'],
-                         cwd=ROOT, capture_output=True, text=True, check=True)
+                         cwd=ROOT, capture_output=True, text=True)
+    if out.returncode != 0:
+        # An uncaught CalledProcessError here reads as a bare traceback and the
+        # compiler's own message - the one thing that says why - is thrown away.
+        # dart exits 254 when the script does not compile and 255 when it throws;
+        # both mean no record was read, and the gate must say so in words.
+        sys.exit(f'dart run tool/export_citation_records.dart exited '
+                 f'{out.returncode}: no records were read.\n'
+                 f'{out.stderr.strip()}')
     return json.loads(out.stdout)
 
 
