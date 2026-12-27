@@ -1,5 +1,16 @@
 name: CI
 
+# The build and the emulator capture, and nothing else.
+#
+# The steps that used to run here before the build - pub get, the locale gate,
+# the two bank gates, analyze with its info baseline, and the whole suite - all
+# run on the same push in the two lanes every repo calls: "Check"
+# (flutter-check.yml) and "Gates" (gates.yml). A third copy here meant three
+# places to change for one defect and three ways to go red for it.
+#
+# The build itself is now the shared lane, so the Gradle cache, the retry and the
+# pinned Flutter version live in one file instead of this one.
+
 on:
   workflow_dispatch:
   push:
@@ -13,60 +24,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-build.yml@main
+    with:
+      # The emulator below boots x86_64, so the APK has to carry that ABI.
+      target_platform: android-x64
+
   emulator:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Take the APK the build lane produced
+        uses: actions/download-artifact@v4
         with:
-          distribution: temurin
-          java-version: '17'
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - name: Locale content gate
-        run: python3 tools/l10n_content_gate.py
-      - name: Bank gates (answer key, question-count claims)
-        run: |
-          python3 tool/answer_key_gate.py
-          python3 tool/count_claims_gate.py
-      # Infos are reported and do not fail the job, which is the fleet standard: a
-      # wall of red over a hundred style lints teaches everyone to ignore red. The
-      # count is what is gated. It goes to the run summary every time and is
-      # compared with the committed baseline, so an info added on top of the
-      # existing ones fails the job while the ones already there do not.
-      - name: Analyze
-        run: |
-          set +e
-          flutter analyze --no-fatal-infos > analyze.log 2>&1
-          status=$?
-          cat analyze.log
-          infos=$(grep -c 'info .' analyze.log)
-          baseline=$(cat .github/analyze_infos.txt 2>/dev/null | tr -d '[:space:]')
-          echo "analyze: $infos infos, baseline ${baseline:-none}, exit $status" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$status" -ne 0 ]; then exit "$status"; fi
-          if [ -z "$baseline" ]; then
-            echo "no baseline committed: $infos is the first count, recorded in the summary"
-            exit 0
-          fi
-          if [ "$infos" -gt "$baseline" ]; then
-            echo "::error::$infos analyzer infos against a baseline of $baseline: an info was added"
-            exit 1
-          fi
-        if: always()
-      - run: flutter test
-        if: always()
-      - name: flutter build apk --debug --target-platform android-x64 --no-pub
-        run: |
-          if ! flutter build apk --debug --target-platform android-x64 --no-pub; then
-            echo "first attempt failed, waiting 30s, then running it once more"
-            sleep 30
-            echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
-            flutter build apk --debug --target-platform android-x64 --no-pub
-          fi
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: build/app/outputs/flutter-apk/
       - name: Enable KVM
         run: |
           test -e /dev/kvm
