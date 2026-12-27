@@ -28,8 +28,28 @@ def adb(*args, timeout=30, check=True):
         timeout=timeout, check=check).stdout
 
 
+DUMP_ATTEMPTS = 3
+DUMP_RETRY_PAUSE = 1.0
+
+
 def candidates():
-    adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
+    # Same failure as tool/emulator_smoke.py, and this is the release proof path,
+    # which is the one place a red result is believed. On a busy device, just
+    # after a launch that has not drawn yet, uiautomator is killed and exits 137
+    # (SIGKILL). check=True raised, and a walk that would have found the label a
+    # second later failed instead. Retried here; an exhausted retry returns
+    # nothing so the caller's own deadline decides.
+    for attempt in range(DUMP_ATTEMPTS):
+        try:
+            adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
+            break
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            status = getattr(exc, 'returncode', None) or type(exc).__name__
+            print(f'uiautomator dump failed ({status}), '
+                  f'attempt {attempt + 1} of {DUMP_ATTEMPTS}', flush=True)
+            if attempt + 1 == DUMP_ATTEMPTS:
+                return []
+            time.sleep(DUMP_RETRY_PAUSE)
     data = adb('exec-out', 'cat', REMOTE_TREE, timeout=4)
     try:
         return list(ElementTree.fromstring(data).iter('node'))

@@ -17,10 +17,34 @@ def adb(*args, timeout=30, check=True):
                           timeout=timeout, check=check).stdout
 
 
+DUMP_ATTEMPTS = 3
+DUMP_RETRY_PAUSE = 1.0
+
+
 def candidates():
     # The hierarchy is rebuilt after every navigation and checked again before
     # selecting anything, rather than tapping a guessed screen coordinate.
-    adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
+    #
+    # The dump is the one adb call that fails on a busy device. On a cold
+    # emulator, just after a launch that has not drawn yet, uiautomator is killed
+    # and exits 137 (SIGKILL). The failing run said the app was slow to draw in
+    # the same breath: the launch reported "Status: timeout" and "LaunchState:
+    # UNKNOWN". With check=True that raised, find() catches only AssertionError,
+    # so one killed dump ended the whole walk, and a label that would have been
+    # on screen a second later was never looked for again. Retried here; a retry
+    # that runs out returns nothing, so the caller's own deadline decides instead
+    # of an exception deciding.
+    for attempt in range(DUMP_ATTEMPTS):
+        try:
+            adb('shell', 'uiautomator', 'dump', REMOTE_TREE, timeout=8)
+            break
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            status = getattr(exc, 'returncode', None) or type(exc).__name__
+            print(f'uiautomator dump failed ({status}), '
+                  f'attempt {attempt + 1} of {DUMP_ATTEMPTS}', flush=True)
+            if attempt + 1 == DUMP_ATTEMPTS:
+                return []
+            time.sleep(DUMP_RETRY_PAUSE)
     data = adb('exec-out', 'cat', REMOTE_TREE, timeout=4)
     try:
         return list(ElementTree.fromstring(data).iter('node'))
@@ -359,6 +383,46 @@ ADVANCE = {
 }
 
 
+def _self_check_dump_retry():
+    """A killed dump is retried, and a retry that runs out is not fatal.
+
+    The failing run of 26 December died here: uiautomator dump exited 137, the
+    walk raised out of find(), and the step went red without ever reaching a
+    screen assertion. Both halves are pinned: a first dump that is killed must
+    still return the hierarchy, and a dump that never succeeds must return
+    nothing so the deadline decides, rather than raising.
+    """
+    global adb, DUMP_RETRY_PAUSE
+    real_adb, real_pause = adb, DUMP_RETRY_PAUSE
+    calls = []
+
+    def killed(*args, **kwargs):
+        calls.append(args)
+        raise subprocess.CalledProcessError(137, args)
+
+    def killed_once(*args, **kwargs):
+        calls.append(args)
+        if args[:3] == ('shell', 'uiautomator', 'dump') and len(calls) == 1:
+            raise subprocess.CalledProcessError(137, args)
+        if args[:1] == ('exec-out',):
+            return SCREENS['hub'].encode()
+        return b''
+
+    DUMP_RETRY_PAUSE = 0
+    try:
+        adb = killed_once
+        nodes = candidates()
+        assert [n.attrib.get('text') for n in nodes] == ['ابدأ جولة'], nodes
+        assert len(calls) == 3, calls  # killed dump, retried dump, then cat
+
+        adb = killed
+        calls.clear()
+        assert candidates() == [], 'a dump that never succeeds must return nothing'
+        assert len(calls) == DUMP_ATTEMPTS, calls
+    finally:
+        adb, DUMP_RETRY_PAUSE = real_adb, real_pause
+
+
 def _self_check():
     """Drive home() through a first launch on synthetic screens, no device.
 
@@ -444,8 +508,10 @@ def _self_check():
             globals()['close_launch_paywalls'] = real_closer
     finally:
         candidates, tap, find, dismiss_dialogs, adb = real
+    _self_check_dump_retry()
     print('self-check ok: notice, paywall, discount, hub - and the hub is '
-          'unreachable when the paywall is left up', flush=True)
+          'unreachable when the paywall is left up. A killed uiautomator dump is '
+          'retried and does not end the walk', flush=True)
 
 
 if __name__ == '__main__':
