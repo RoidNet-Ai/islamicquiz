@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart' show MissingPluginException;
+import 'package:flutter/services.dart'
+    show MissingPluginException, SystemNavigator;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -244,6 +245,9 @@ class Home extends ConsumerStatefulWidget {
 }
 
 class _HomeState extends ConsumerState<Home> {
+  /// When Android back was last pressed on home, for double-press exit.
+  DateTime? _lastBackPress;
+
   /// Set once the reader has met the Arabic-only line, so it is a first launch
   /// rather than every launch.
   static const noticeSeenKey = 'arabic_notice_seen';
@@ -315,7 +319,33 @@ class _HomeState extends ConsumerState<Home> {
     final s = S(lang);
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-      child: Scaffold(
+      // Android back on home: first press shows the notice and stays,
+      // a second press within 2 seconds exits (owner rule 2026-12-29).
+      // Pushed pages keep normal back, returning here first.
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          final now = DateTime.now();
+          final last = _lastBackPress;
+          if (last != null &&
+              now.difference(last) <= const Duration(seconds: 2)) {
+            SystemNavigator.pop();
+            return;
+          }
+          _lastBackPress = now;
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'اضغط مرة ثانية للخروج / Press back again to exit',
+                ),
+                duration: Duration(seconds: 2),
+              ),
+            );
+        },
+        child: Scaffold(
         // Collapses to nothing until an ad has loaded, so a build with ads off,
         // unfilled or unconfigured leaves no empty box behind. Every paid
         // plan removes all ads, so a Pro reader gets no bar at all.
@@ -386,6 +416,7 @@ class _HomeState extends ConsumerState<Home> {
               onRewarded: (cat) => showLockedSheet(context, s: s, cat: cat),
             ),
           ),
+        ),
         ),
       ),
     );
